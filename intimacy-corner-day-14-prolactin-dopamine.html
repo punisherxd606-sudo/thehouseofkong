@@ -1,0 +1,112 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;0,700;1,500&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap');
+.hok{--wine:#4a0e1b;--brass:#b8923f;--paper:#faf6ee;--ink:#231a1c;--mute:#6d5f5f;--rule:#e2d6bd;font-family:'Source Serif 4',Georgia,serif;color:var(--ink);background:var(--paper);line-height:1.75;font-size:18px;max-width:720px;margin:0 auto;padding:0 0 24px;border:1px solid var(--rule)}
+.hok *{box-sizing:border-box}
+.hok h2,.hok h3{font-family:'Bodoni Moda',Georgia,serif;font-weight:700;line-height:1.2;margin:1.6em 0 .5em}
+.hok a{color:var(--wine);text-decoration-color:var(--brass);text-underline-offset:3px}
+.hok .in{padding:0 28px}
+.hok .mascot{text-align:center;padding:20px 12px 4px;background:var(--paper)}
+.hok .mascot img{width:310px;max-width:86%;height:auto;display:inline-block;border:0}
+.hok .mascot .say{font-family:'Bodoni Moda',Georgia,serif;font-style:italic;font-size:17px;color:var(--mute);max-width:520px;margin:0 auto 14px;line-height:1.5}
+.hok .pass{background:var(--wine);color:#f3e6c8;padding:26px 28px 22px;border-bottom:4px solid var(--brass);position:relative}
+.hok .pass .tag{font-family:'Bodoni Moda',serif;font-style:italic;font-size:15px;color:var(--brass);margin:0}
+.hok .pass h1{font-family:'Bodoni Moda',Georgia,serif;font-size:34px;line-height:1.12;margin:.35em 0 .3em;color:#fff7e3;font-weight:700}
+.hok .pass .meta{font-size:14px;margin:0;color:#e4d3ab}
+.hok .pass .deck{font-family:'Bodoni Moda',Georgia,serif;font-style:italic;font-size:17px;line-height:1.5;color:#f3e6c8;margin:.2em 0 .4em;max-width:640px}
+.hok .stand{font-size:21px;font-style:italic;color:var(--mute);border-left:3px solid var(--brass);padding-left:16px;margin:28px 0 8px}
+.hok .arc{display:flex;gap:6px;margin:22px 0 4px}
+.hok .arc i{flex:1;height:6px;background:var(--rule);border-radius:3px}
+.hok .arc i.on{background:var(--brass)}
+.hok .arcnote{font-size:14px;color:var(--mute);margin:0 0 6px}
+.hok .callout{background:#fff;border:1px solid var(--rule);border-top:3px solid var(--brass);padding:18px 20px;margin:22px 0;font-size:17px;line-height:1.6}
+.hok .callout b{font-family:'Bodoni Moda',Georgia,serif}
+.hok .nav{display:flex;justify-content:space-between;gap:12px;margin:28px 0 0;padding:18px 0 0;border-top:1px solid var(--rule);font-size:15px}
+.hok .nav a{display:inline-block;text-decoration:none}
+.hok .nav .prev{color:var(--mute)}
+.hok .nav .next{font-family:'Bodoni Moda',Georgia,serif;font-weight:700;text-align:right}
+.hok .foot{font-size:14px;color:var(--mute);margin:18px 0 0;text-align:center}
+.hokb{position:fixed;right:16px;bottom:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:2147483647;font-family:'Source Serif 4',Georgia,serif}
+.hokb .bub{display:block;width:64px;height:64px;border-radius:50%;background:#4a0e1b;color:#c9a24a;font-family:'Bodoni Moda',Georgia,serif;font-weight:700;font-size:22px;line-height:58px;text-align:center;border:3px solid #b8923f;box-shadow:0 6px 18px rgba(74,14,27,.35);cursor:pointer;padding:0}
+.hokb .panel{display:none;position:absolute;right:0;bottom:76px;width:260px;background:#faf6ee;border:1px solid #e2d6bd;border-top:4px solid #4a0e1b;box-shadow:0 10px 28px rgba(0,0,0,.25);padding:14px 16px;font-size:15px;line-height:1.45}
+.hokb.open .panel{display:block}
+.hokb .panel b{font-family:'Bodoni Moda',Georgia,serif;color:#4a0e1b}
+.hokb .panel a{color:#4a0e1b}
+@media(min-width:1100px){.hokb{right:28px;bottom:232px}}@media(min-width:601px) and (max-width:1099px){.hokb{bottom:96px}}@media(max-width:600px){.hok{font-size:17px}.hok .pass h1{font-size:27px}.hok .in{padding:0 18px}.hok .nav{flex-direction:column}.hokb{right:16px;left:auto;transform:none;bottom:96px}.hokb .bub{width:56px;height:56px;line-height:50px;font-size:19px}.hokb .panel{right:0;left:auto;transform:none;bottom:68px;width:230px;max-width:80vw}}
+</style>
+
+<div class="hok">
+  <div class="mascot"><div class="say">The hour after is not the end of it. It is the part the studies keep measuring.</div><br><img alt="The Intimacy Corner mascot — a modern man and a modern woman" src="https://drive.google.com/thumbnail?id=16QMj4tKmZpi7FdDzHgqHd1nCSygS6pIm&amp;sz=w512" width="310"></div>
+  <div class="pass">
+    <p class="tag">House of Kong, The Intimacy Corner. Admit one reader.</p>
+    <h1>Prolactin, dopamine and the afterglow</h1>
+    <p class="deck">Prolactin, dopamine and the afterglow: what happens in the hour after — and why the next two days still count.</p>
+    <p class="meta">Day 14, Arc 2 — Hormones. The Intimacy Corner, Project D Lab. By Neal Lloyd.</p>
+  </div>
+  <div class="in">
+    <div class="arc"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <p class="arcnote">Arc 2 — Hormones · Day 4 of 10</p>
+<p class="stand">Everybody writes about the main event. Almost nobody writes about the hour after it — the quiet, the sleepiness, the arm that stays where it is. But the body is doing some of its most important work in that hour, and the next two days are still cashing the cheque.</p>
+
+    <h2>Sunday, 9:20 a.m.</h2>
+    <p>The room is warm and the light is the good kind, the kind that comes through a curtain at an angle and makes everything look like a photograph. He is already half asleep. She is awake, staring at the ceiling, thinking.</p>
+    <p>"Are you asleep?" she says.</p>
+    <p>"Nearly," he says, which is honest. "I am in the queue for sleep. There are two people ahead of me."</p>
+    <p>"You always fall asleep after," she says. "Every time. It is like someone switches you off."</p>
+    <p>"Someone does," he says. "I just don't know who. Is it a compliment or a complaint?"</p>
+    <p>"Neither," she says. "It is a question. I stay awake and think about everything, and you switch off like a television. I want to know what is actually happening in there. In the after."</p>
+    <p>He opens one eye. "In the after, I am very happy and very tired, and if you want the science, I am going to need coffee first."</p>
+    <p>"Coffee after the science," she says. "Stay awake. This one is about you, mostly."</p>
+    <p>She is right, and wrong. The after is about both of them — but the chemistry that runs it was measured, first and most precisely, in him.</p>
+
+    <h2>The blood test, every two minutes</h2>
+    <p>The cleanest measurement of what happens after orgasm was taken in Hanover, in a laboratory, by researchers who were not embarrassed enough to stop asking.</p>
+    <p>Krüger and his colleagues, in the <i>Journal of Endocrinology</i> (2003), drew blood from ten healthy men continuously — every two minutes, for forty minutes — before, during and after masturbation to orgasm, and compared it with a control session.</p>
+    <p>The picture it drew is precise. During orgasm, adrenaline and noradrenaline spiked — the sympathetic surge, the heart racing — and then fell away fast, back to baseline within minutes. Testosterone, luteinizing hormone and follicle-stimulating hormone did not move at all. And prolactin — prolactin rose immediately after orgasm, and stayed elevated for the whole rest of the experiment.</p>
+    <p>That is the shape of the after, in one graph: a fast spike that fades, a hormone that does not move, and a slow rise that stays. The fast spike is the excitement leaving. The slow rise is the settling in. And the hormone that stays up is the one that explains why he is in the queue for sleep.</p>
+
+    <h2>Prolactin, the "enough" signal</h2>
+    <p>Prolactin is best known as the breastfeeding hormone — it is made in the pituitary, and its famous job is milk production. But it has a second job, quieter and older: it is the body's "enough" signal. After orgasm, it rises in both men and women — the same laboratory had shown it in women too — and its rise is specific to orgasm itself. Arousal without orgasm does not produce it. The body does not send the signal for almost. It sends it for done.</p>
+    <p>What does "enough" actually do? The review that put the idea together — Krüger and colleagues, in <i>Neuroscience &amp; Biobehavioral Reviews</i> (2002) — proposed that the post-orgasmic prolactin rise acts as a feedback signal on the brain's dopamine systems: the circuits that drive wanting, seeking, appetite. Dopamine is the wanting chemical, Day 5's department — it climbs with anticipation and reward, and it is what makes the chase feel good. Prolactin pushes back against it. The want goes down; the satisfaction settles in; the body stops asking for more and starts asking for rest. That is the refractory period, Day 6's subject, with its chemistry named: not a failure, not a flaw, a feedback loop doing its job.</p>
+    <p>And the loop is not a theory. It was tested directly. In a second study from the same group (Krüger and colleagues, <i>Journal of Endocrinology</i>, 2003), ten men were given drugs that moved their prolactin up or down, in a blinded crossover — each man his own control. When prolactin was lowered with cabergoline, every measure of sexual drive and function improved, and the men rated their refractory period more positively. When prolactin was raised with protirelin, the measures dipped slightly, though not enough to clear the statistical bar. Lower the "enough" signal, and the want comes back sooner. Raise it, and it stays away longer. The pause has a dial, and prolactin is holding it.</p>
+    <p>The honest caveat, because the Corner keeps its receipts honest: ten men, in a laboratory, with drugs doing the moving. Small, artificial, and a long way from a bedroom. But the direction of the effect — prolactin up, want down; prolactin down, want up — has held across the group's whole programme of work, and it fits the blood measurements like a key fits a lock.</p>
+
+    <h2>Dopamine falls, and that is the point</h2>
+    <p>There is a second half to the after that nobody mourns properly: the fall of dopamine.</p>
+    <p>Dopamine is the chemical of the chase — anticipation, novelty, the next thing. During arousal it is high, and after orgasm it falls, pushed down in part by the prolactin that just rose. The two chemicals are antagonists by design: one says "more", the other says "enough", and the handover between them is the whole feeling of the after. Contentment is not dopamine. Contentment is dopamine standing down.</p>
+    <p>That is why the after can feel flat if you are expecting a second peak, and why it feels so good if you are not. The body is not broken in the hour after. It is doing the other half of the job — the half that turns a peak into a memory instead of a treadmill. A body that stayed in dopamine forever would never sleep, never settle, never bond. The fall is the feature.</p>
+    <p>And one correction worth making, because the internet will not make it for you: orgasm does not crash testosterone. In the same laboratory's earlier work (Exton and colleagues, <i>World Journal of Urology</i>, 2001), ten men were tested before and after three weeks without sex, and orgasm left their testosterone untouched in both sessions. The tiredness after is prolactin and the dopamine handover, not a testosterone collapse — and anyone selling you a supplement to fix a crash that does not happen is selling you a solution to a problem the blood says does not exist.</p>
+
+    <h2>The 48-hour afterglow</h2>
+    <p>But the after does not end in an hour. It lasts two days — and the proof is the best study in this whole arc.</p>
+    <p>Meltzer and her colleagues, in <i>Psychological Science</i> (2017), pooled two independent longitudinal studies of newlywed couples — 96 couples in one, 118 in the other — and asked them to keep daily diaries for fourteen days: when they had sex, and how sexually satisfied they felt, day by day. Then they measured marital satisfaction again, four to six months later.</p>
+    <p>The result was neat enough to name. Sexual satisfaction stayed elevated for approximately 48 hours after sex — not just the day itself, but the next day, and the day after that. And the couples with the stronger afterglow — the ones whose satisfaction stayed higher across those two days — reported higher marital satisfaction at the start, and a slower decline in marital satisfaction across the first four to six months of marriage. The effect held in both studies, and it held even when the researchers controlled for how often the couples were having sex. It was not the frequency. It was the lingering.</p>
+    <p>The authors' own reading is the one worth keeping: the afterglow is the mechanism through which sex promotes pair bonding — a short-term boost to satisfaction that sustains the bond in between sexual experiences. Sex does not only matter while it is happening. It matters for two days afterwards, in the way two people feel about each other on an ordinary Tuesday, doing ordinary things, with the glow still on.</p>
+    <p>The honest caveat: newlyweds, married less than six months, almost all heterosexual, in two American samples. Whether the afterglow runs the same length in a couple ten years in, or in a same-sex couple, the study cannot say — the authors say so themselves. What it can say is that the afterglow is real, it lasts about two days, and it is doing bonding work the whole time.</p>
+
+    <h2>What the after is for</h2>
+    <p>Put the chemistry and the psychology together and the after stops looking like dead time.</p>
+    <p>The body, in the hour after, is standing down: adrenaline falling, prolactin rising, dopamine handing over to contentment. The relationship, in the two days after, is still drawing on the satisfaction — the glow that makes the ordinary days a little warmer, and the bond a little stronger. The chemistry and the feeling are the same event, told in two languages.</p>
+    <p>Which is why the ten minutes after matter — Day 53 will take aftercare apart properly, and Day 45 the after-talk — and why the worst thing you can do in the after is leave it. Roll over and reach for the phone, and the body is still doing its chemistry, but the relationship is not doing its half. Stay — the arm, the hand, the few words, the falling asleep together — and the prolactin and the afterglow are working on the same thing, at the same time, in the same direction.</p>
+    <p>And her side of the after, because the scene asked and the answer is owed: the same prolactin rise was measured in women, and the same dopamine handover happens — but the pause looks different. Women do not have the same refractory period, and many can stay aroused where he has gone quiet. That is not a mismatch. It is two bodies running the same chemistry on different timetables, and the after is long enough for both of them if nobody rushes it.</p>
+
+    <h2>When it is a doctor, not a lie-in</h2>
+    <p>So when does the after earn a doctor's visit, rather than a sleepy Sunday?</p>
+    <p>When the pause never ends, or never comes. Desire gone for months, orgasm that will not arrive at all, or a refractory period that stretches into days and stays there — those are Day 22's checklist, and they are worth a doctor now. And one specific line: prolactin that stays high all the time — not the hour after orgasm, but always — can suppress desire in both sexes, and it has causes a doctor can name. Milky discharge from the breasts when not breastfeeding, periods that stop without pregnancy, headaches with changes in vision: those are not quirks. They are symptoms, and they have a blood test.</p>
+    <p>Some medicines raise prolactin too — certain antipsychotics and some antidepressants among them — which is Day 38's territory. If desire changed when a medicine started, that is a conversation with the doctor who prescribed it, not a reason to stop the medicine on your own.</p>
+
+    <h2>What changes</h2>
+    <p>So what changes, now that the after has been measured and given its proper size?</p>
+    <p>First, the sleep gets its dignity back. He is not bored. He is not uninterested. He is running a feedback loop that ends in rest, and the kindest reading of a man falling asleep after sex is the truest one: his body has done its work, and it is standing down. Let him sleep. Stay beside him.</p>
+    <p>Second, the hour gets protected. Ten minutes, no phones, no getting up to do the thing that could wait. The after is not the credits rolling. It is the scene the whole film was building towards, and Day 53 will say so at length.</p>
+    <p>Third, the two days get used. The afterglow is a window, not a mood — and the ordinary days inside it, the Tuesday and the Wednesday, are when the bond is quietly doing its compounding. A hand on the back on Tuesday is still spending the same satisfaction. Use the window.</p>    <p>Fourth, the question changes. Not "why did it end?" but "what is the after doing for us?" — taken to a doctor if the pause never ends, or never comes.</p>
+    <p>And that is Arc 2, Day 4: a spike that fades, a rise that stays, a fall that is the point; a 48-hour glow that keeps working long after the main event is over.</p>
+    <p>Tomorrow, Arc 2 turns to the chemical that does the bonding itself — oxytocin, and why touch matters far beyond the bedroom.</p>
+    <p>For tonight, stay. The after is not the end of it. It is the part the studies keep measuring — and the part the two of you get to keep, for two whole days.</p>
+    <p>— DK, House of Kong</p>
+    <div class="callout"><b>P.S.</b> If he falls asleep after, he is not bored — his prolactin is doing its job. Stay beside him. The glow lasts 48 hours, and the staying is what spends it well.</div>
+    <div class="nav"><a class="prev" href="https://projectdlab.blogspot.com/search/label/THE%20INTIMACY%20CORNER">← Previously: Day 13 — Cortisol is the anti-aphrodisiac</a><a class="next" href="https://projectdlab.blogspot.com/search/label/THE%20INTIMACY%20CORNER">Next: Day 15 — Oxytocin: the bonding chemical →</a></div>
+    <p class="foot">The Intimacy Corner · Project D Lab · House of Kong · Educational, frank, not graphic.</p>
+  </div>
+</div>
+
+<div class="hokb" id="hokb"><button class="bub" aria-label="About The Intimacy Corner" onclick="document.getElementById('hokb').classList.toggle('open')">IC</button><div class="panel"><b>New to the Corner?</b><br>Ten arcs and counting, two pairs of eyes. Start at Day 0, or browse the whole series under the label.<br><br><a href="https://projectdlab.blogspot.com/search/label/THE%20INTIMACY%20CORNER">Browse THE INTIMACY CORNER →</a></div></div>

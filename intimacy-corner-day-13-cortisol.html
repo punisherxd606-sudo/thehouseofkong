@@ -1,0 +1,118 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;0,700;1,500&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap');
+.hok{--wine:#4a0e1b;--brass:#b8923f;--paper:#faf6ee;--ink:#231a1c;--mute:#6d5f5f;--rule:#e2d6bd;font-family:'Source Serif 4',Georgia,serif;color:var(--ink);background:var(--paper);line-height:1.75;font-size:18px;max-width:720px;margin:0 auto;padding:0 0 24px;border:1px solid var(--rule)}
+.hok *{box-sizing:border-box}
+.hok h2,.hok h3{font-family:'Bodoni Moda',Georgia,serif;font-weight:700;line-height:1.2;margin:1.6em 0 .5em}
+.hok a{color:var(--wine);text-decoration-color:var(--brass);text-underline-offset:3px}
+.hok .in{padding:0 28px}
+.hok .mascot{text-align:center;padding:20px 12px 4px;background:var(--paper)}
+.hok .mascot img{width:310px;max-width:86%;height:auto;display:inline-block;border:0}
+.hok .mascot .say{font-family:'Bodoni Moda',Georgia,serif;font-style:italic;font-size:17px;color:var(--mute);max-width:520px;margin:0 auto 14px;line-height:1.5}
+.hok .pass{background:var(--wine);color:#f3e6c8;padding:26px 28px 22px;border-bottom:4px solid var(--brass);position:relative}
+.hok .pass .tag{font-family:'Bodoni Moda',serif;font-style:italic;font-size:15px;color:var(--brass);margin:0}
+.hok .pass h1{font-family:'Bodoni Moda',Georgia,serif;font-size:34px;line-height:1.12;margin:.35em 0 .3em;color:#fff7e3;font-weight:700}
+.hok .pass .meta{font-size:14px;margin:0;color:#e4d3ab}
+.hok .pass .deck{font-family:'Bodoni Moda',Georgia,serif;font-style:italic;font-size:17px;line-height:1.5;color:#f3e6c8;margin:.2em 0 .4em;max-width:640px}
+.hok .stand{font-size:21px;font-style:italic;color:var(--mute);border-left:3px solid var(--brass);padding-left:16px;margin:28px 0 8px}
+.hok .arc{display:flex;gap:6px;margin:22px 0 4px}
+.hok .arc i{flex:1;height:6px;background:var(--rule);border-radius:3px}
+.hok .arc i.on{background:var(--brass)}
+.hok .arcnote{font-size:14px;color:var(--mute);margin:0 0 6px}
+.hok .callout{background:#fff;border:1px solid var(--rule);border-top:3px solid var(--brass);padding:18px 20px;margin:22px 0;font-size:17px;line-height:1.6}
+.hok .callout b{font-family:'Bodoni Moda',Georgia,serif}
+.hok .nav{display:flex;justify-content:space-between;gap:12px;margin:28px 0 0;padding:18px 0 0;border-top:1px solid var(--rule);font-size:15px}
+.hok .nav a{display:inline-block;text-decoration:none}
+.hok .nav .prev{color:var(--mute)}
+.hok .nav .next{font-family:'Bodoni Moda',Georgia,serif;font-weight:700;text-align:right}
+.hok .foot{font-size:14px;color:var(--mute);margin:18px 0 0;text-align:center}
+.hokb{position:fixed;right:16px;bottom:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:2147483647;font-family:'Source Serif 4',Georgia,serif}
+.hokb .bub{display:block;width:64px;height:64px;border-radius:50%;background:#4a0e1b;color:#c9a24a;font-family:'Bodoni Moda',Georgia,serif;font-weight:700;font-size:22px;line-height:58px;text-align:center;border:3px solid #b8923f;box-shadow:0 6px 18px rgba(74,14,27,.35);cursor:pointer;padding:0}
+.hokb .panel{display:none;position:absolute;right:0;bottom:76px;width:260px;background:#faf6ee;border:1px solid #e2d6bd;border-top:4px solid #4a0e1b;box-shadow:0 10px 28px rgba(0,0,0,.25);padding:14px 16px;font-size:15px;line-height:1.45}
+.hokb.open .panel{display:block}
+.hokb .panel b{font-family:'Bodoni Moda',Georgia,serif;color:#4a0e1b}
+.hokb .panel a{color:#4a0e1b}
+@media(min-width:1100px){.hokb{right:28px;bottom:232px}}@media(min-width:601px) and (max-width:1099px){.hokb{bottom:96px}}@media(max-width:600px){.hok{font-size:17px}.hok .pass h1{font-size:27px}.hok .in{padding:0 18px}.hok .nav{flex-direction:column}.hokb{right:16px;left:auto;transform:none;bottom:96px}.hokb .bub{width:56px;height:56px;line-height:50px;font-size:19px}.hokb .panel{right:0;left:auto;transform:none;bottom:68px;width:230px;max-width:80vw}}
+</style>
+
+<div class="hok">
+  <div class="mascot"><div class="say">The hormone that keeps the lights on for the crisis — and off for everything else.</div><br><img alt="The Intimacy Corner mascot — a modern man and a modern woman" src="https://drive.google.com/thumbnail?id=16QMj4tKmZpi7FdDzHgqHd1nCSygS6pIm&amp;sz=w512" width="310"></div>
+  <div class="pass">
+    <p class="tag">House of Kong, The Intimacy Corner. Admit one reader.</p>
+    <h1>Cortisol is the anti-aphrodisiac</h1>
+    <p class="deck">Cortisol is the anti-aphrodisiac: when the body is running a crisis, desire waits outside — and the science says why.</p>
+    <p class="meta">Day 13, Arc 2 — Hormones. The Intimacy Corner, Project D Lab. By Neal Lloyd.</p>
+  </div>
+  <div class="in">
+    <div class="arc"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <p class="arcnote">Arc 2 — Hormones · Day 3 of 10</p>
+<p class="stand">Cortisol is the only hormone in this arc that has a job description with a deadline. It does not care about your evening. It cares about the threat, the invoice, the meeting at nine — and it will spend the whole budget on that, and leave desire standing outside with its coat on.</p>
+
+    <h2>Tuesday, 11:40 p.m.</h2>
+    <p>She is in bed, laptop open, answering an email she already answered once. He is beside her, book open, reading the same paragraph for the fourth time.</p>
+    <p>"Are you coming to bed?" he says. "You are in bed."</p>
+    <p>"I am nearly done," she says, which is what she said at ten.</p>
+    <p>He closes the book. "You have been nearly done since the news. The news is over. The news has been over for an hour."</p>
+    <p>"It is just this one thing," she says. "If I don't send it tonight, I will be thinking about it all night."</p>
+    <p>"And if you do send it tonight," he says, "you will be thinking about the next thing all night."</p>
+    <p>She stops typing. "I am not in the mood," she says. "Not tonight. My brain won't switch off."</p>
+    <p>"I know," he says. "I can hear it from here. It sounds like a fridge."</p>
+    <p>She laughs, which is the first time her shoulders have come down all evening. "Is that a medical term? Fridge brain?"</p>
+    <p>"It should be," he says. "The fridge brain is the reason nothing is happening tonight, and I would like to know what is actually in the fridge."</p>
+    <p>Fair question. The fridge is full of cortisol — and cortisol is the one hormone in this whole series that argues with all the others, out loud, and usually wins.</p>
+
+    <h2>What cortisol actually does</h2>
+    <p>Start with the job description, because it is the most honest one in the body.</p>
+    <p>Cortisol is the slow half of the stress response. Adrenaline is the sprint — the heart hammering, the hands shaking, the thing that gets you out of the way of the bus. Cortisol is the marathon: released by the adrenal glands a little later, it stays in the blood for hours, and its job is to keep fuel available and the body alert until the threat is over. It raises blood sugar, sharpens attention, and — here is the part that matters for this post — it quietly switches off everything the body considers non-essential during a crisis. Digestion slows. Immunity is dampened. And reproduction, including desire, goes on the shelf.</p>
+    <p>That is not a design flaw. It is the design. A body running from a lion does not need to be in the mood, and evolution did not build a separate switch for the modern version of the lion — the deadline, the mortgage, the inbox at 11:40 p.m. The body reads them all the same way, and spends the budget the same way.</p>
+    <p>The catch is that the lion used to leave. The modern lion does not. It sends follow-up emails.</p>
+
+    <h2>The argument with the sex hormones</h2>
+    <p>Cortisol does not just ignore testosterone and estrogen. It argues with them, directly, at the level of the wiring.</p>
+    <p>The sex hormones run on one axis — the hypothalamic-pituitary-gonadal axis, the HPG axis, which Days 11 and 12 have been quietly describing: the brain signals, the gonads answer, the hormones travel. Cortisol runs on a parallel axis, the HPA axis, and when the HPA axis is switched on, it reaches across and turns the HPG axis down. Cortisol interferes with the release of the brain signals that drive the sex hormones — gonadotropin-releasing hormone, luteinizing hormone and follicle-stimulating hormone — at the hypothalamus and the pituitary. Less signal, less sex hormone, less desire.</p>
+    <p>The cleanest demonstration of the argument is the dual-hormone hypothesis. Mehta and Josephs, in <i>Hormones and Behavior</i> (2010), proposed that testosterone's effect on dominance and status-seeking depends on cortisol: testosterone only pushes a person towards dominance when cortisol is low. When cortisol is high, the effect is blocked — or reversed. In their second study, men competed, lost, and were offered a rematch. Among the losers, every man with high testosterone and low cortisol asked for the rematch. Every man with high testosterone and high cortisol declined. Same testosterone, opposite behaviour — the difference was the stress hormone standing next to it.</p>
+    <p>The honest footnote, because the Corner keeps its receipts honest: later attempts to replicate that interaction have been mixed, and a large review found the published studies were mostly too small to settle it. The idea is plausible and the original result is real; the proof is still arguing with itself. What is not in doubt is the mechanism underneath it — the two axes genuinely inhibit each other — and the next two studies show what that looks like in the bedroom rather than the boardroom.</p>
+
+    <h2>What the study actually found</h2>
+    <p>Hamilton and Meston, in the <i>Journal of Sexual Medicine</i> (2013), ran the test the hard way — in a laboratory, with measurements, not a questionnaire.</p>
+    <p>Thirty women came in and were sorted by how much chronic, daily stress they were carrying: fifteen high, fifteen average. Each gave saliva samples, then watched an erotic film while her genital arousal was measured, and her psychological arousal tracked alongside it. The high-stress group had higher cortisol, as predicted — and lower genital arousal. But not lower psychological arousal. Their minds were responding. Their bodies were not keeping up.</p>
+    <p>And here is the twist that makes the study worth a whole post. The researchers tested three explanations for the lower arousal — cortisol, the hormone, and distraction, the mind wandering — and when all three were put in the model together, only one survived as a significant predictor: distraction. The high-stress women were more distracted during the film, and the distraction is what predicted the lower arousal. Cortisol was higher and arousal was lower, but the bridge between them was not the molecule. It was the fridge brain — the mind still in the office, still in the inbox, still running the list while the body was asked to be somewhere else.</p>
+    <p>That is a kinder finding than it first looks. A hormone is hard to argue with. A wandering mind can be brought back. But it is also a harder finding, because it means the problem is not only chemical. You cannot supplement your way out of a to-do list.</p>
+
+    <h2>The second study, and the one in three</h2>
+    <p>Five years earlier, the same laboratory had found the other half of the picture. Hamilton, Rellini and Meston, in the <i>Journal of Sexual Medicine</i> (2008), measured cortisol in thirty women while they watched an erotic film. For most of them — twenty women — cortisol fell during the film, exactly as the theory says it should: the stress response switches off when arousal switches on, and the body stands down.</p>
+    <p>But for nine women, cortisol went up.</p>
+    <p>And those nine were different in real life. They scored lower on the arousal, desire and satisfaction domains of the Female Sexual Function Index — the standard questionnaire for how a woman's sex life is actually going, outside the laboratory. Same film, same room, same measurement — but for one in three, the body treated the erotic film as a stressor, and their everyday sex lives carried the mark of it. The researchers' reading was plain: stress related to sexual performance may interfere with sexual arousal. The body that cannot stand down cannot switch on.</p>
+    <p>Put the two studies together and the picture is complete. Chronic stress raises cortisol and fills the mind with the day's business, and both of those blunt arousal — but the mind's business is the part doing the most damage, and the body's failure to stand down is the part that shows up in real life. Cortisol is the anti-aphrodisiac, but distraction is its delivery driver.</p>
+
+    <h2>Short stress is a different animal</h2>
+    <p>Now the correction, because this post could easily be misread as "all stress kills desire", and that is not what the evidence says.</p>
+    <p>Short stress — a deadline that ends, a scare that passes, a burst of adrenaline before something exciting — is a different animal from chronic stress. In a follow-up study from the same laboratory (Hamilton and Meston, 2011), nineteen women watched three films on three separate days: a sexual film, an anxiety-inducing film, and a humorous film. Cortisol fell during the sexual film and the funny film, and the anxiety film did not even produce a physiological stress response — which is why it did not impair arousal. The body knows the difference between a threat and a thrill, and a little activation can sharpen attention rather than scatter it.</p>
+    <p>The line, then, is not between stress and no stress. It is between stress that ends and stress that does not. A sprint is fuel. A second job is a thief.</p>
+
+    <h2>His side of the argument</h2>
+    <p>And him? The same budget applies, with one extra piece of wiring.</p>
+    <p>An erection, as Day 7 showed, is plumbing and wiring — and the wiring runs on the parasympathetic nervous system, the rest-and-digest branch. Stress runs on the sympathetic branch, the fight-or-flight one. The two branches are a seesaw: when one is up, the other is down. A man whose sympathetic system is still running the day cannot simply decide to switch branches, any more than she can decide to stop being distracted. The want can be there and the wiring can still be busy elsewhere, which is why stress is one of the most common causes of erection difficulty in younger men — and why it so often clears up when the stress does, without anyone touching the plumbing.</p>
+    <p>His testosterone is in the argument too. Chronic stress suppresses the same HPG axis in men, through the same cortisol mechanism.</p>
+
+    <h2>When it is a doctor, not a wind-down</h2>
+    <p>So when does stress earn a doctor's visit, rather than a better evening routine?</p>
+    <p>When the stress does not lift. When desire has gone and stayed gone for months, when erections keep failing, when sleep is broken for weeks, when the low mood does not lift with rest — those are the lines Day 22 will draw in full, and they are worth a doctor now, not later. Stress that never switches off stops being a busy week and starts being a health problem, and a doctor can tell the difference between the two in one conversation.</p>
+    <p>And one hard line of the Corner's own: if the stress is coming from somewhere no wind-down can reach — a job that is harming you, a home that is not safe — no post, and no breathing exercise, is the answer. That is a doctor or a counsellor. The wind-down is for the fridge brain. It is not for the fire.</p>
+
+    <h2>What changes</h2>
+    <p>So what changes, now that the fridge has been opened and inventoried?</p>
+    <p>First, the evening gets a border. The laptop closes an hour before bed — not as a rule about discipline, but as a rule about budgets. The inbox will still be there in the morning, and the body cannot spend the same hour on a crisis and a romance. One of them has to wait, and the crisis has had the whole day.</p>
+    <p>Second, the distraction gets named. When the mind wanders mid-embrace, the fix is not to push harder — it is to say it out loud. "My brain is still at work." Naming it is half the cure, and a partner who hears it can help bring the mind back instead of reading the wandering as rejection. Hamilton and Meston's finding, translated into a sentence you can actually say.</p>
+    <p>Third, the body gets its stand-down. Sleep, movement, daylight — the boring levers again, doing double duty: they lower cortisol and they raise everything cortisol was suppressing. Day 71 will take the sleep half of this apart properly. For now, the short version is that a rested body stands down faster.</p>
+    <p>Fourth, the question changes. Not "why am I not in the mood?" but "what is my body still spending its budget on?" — taken to a doctor if the answer stays the same for months.</p>
+    <p>And that is Arc 2, Day 3: one body, one budget, and a stress hormone with seniority; a molecule that argues with the sex hormones and usually wins — until the mind is brought home, and the body is allowed to stand down.</p>
+    <p>Tomorrow, Arc 2 turns to the morning after — prolactin, dopamine and the afterglow, and why the hour after sex is doing more work than anyone gives it credit for.</p>
+    <p>For tonight, the email can wait until morning, where it belongs. The two of you already have the only inbox that matters: the one you answer out loud, with the laptop closed.</p>
+    <p>— DK, House of Kong</p>
+    <div class="callout"><b>P.S.</b> If your brain is still at work while your body is in bed, that is not a lack of desire. That is a budget already spent — and the fix is closing the laptop, not opening a new tab.</div>
+    <div class="nav"><a class="prev" href="https://projectdlab.blogspot.com/search/label/THE%20INTIMACY%20CORNER">← Previously: Day 12 — Estrogen and desire</a><a class="next" href="https://projectdlab.blogspot.com/search/label/THE%20INTIMACY%20CORNER">Next: Day 14 — Prolactin, dopamine and the afterglow →</a></div>
+    <p class="foot">The Intimacy Corner · Project D Lab · House of Kong · Educational, frank, not graphic.</p>
+  </div>
+</div>
+
+<div class="hokb" id="hokb"><button class="bub" aria-label="About The Intimacy Corner" onclick="document.getElementById('hokb').classList.toggle('open')">IC</button><div class="panel"><b>New to the Corner?</b><br>Ten arcs and counting, two pairs of eyes. Start at Day 0, or browse the whole series under the label.<br><br><a href="https://projectdlab.blogspot.com/search/label/THE%20INTIMACY%20CORNER">Browse THE INTIMACY CORNER →</a></div></div>

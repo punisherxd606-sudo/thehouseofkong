@@ -1,0 +1,114 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;0,700;1,500&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap');
+.hok{--wine:#4a0e1b;--brass:#b8923f;--paper:#faf6ee;--ink:#231a1c;--mute:#6d5f5f;--rule:#e2d6bd;font-family:'Source Serif 4',Georgia,serif;color:var(--ink);background:var(--paper);line-height:1.75;font-size:18px;max-width:720px;margin:0 auto;padding:0 0 24px;border:1px solid var(--rule)}
+.hok *{box-sizing:border-box}
+.hok h2,.hok h3{font-family:'Bodoni Moda',Georgia,serif;font-weight:700;line-height:1.2;margin:1.6em 0 .5em}
+.hok a{color:var(--wine);text-decoration-color:var(--brass);text-underline-offset:3px}
+.hok .in{padding:0 28px}
+.hok .mascot{text-align:center;padding:20px 12px 4px;background:var(--paper)}
+.hok .mascot img{width:310px;max-width:86%;height:auto;display:inline-block;border:0}
+.hok .mascot .say{font-family:'Bodoni Moda',Georgia,serif;font-style:italic;font-size:17px;color:var(--mute);max-width:520px;margin:0 auto 14px;line-height:1.5}
+.hok .pass{background:var(--wine);color:#f3e6c8;padding:26px 28px 22px;border-bottom:4px solid var(--brass);position:relative}
+.hok .pass .tag{font-family:'Bodoni Moda',serif;font-style:italic;font-size:15px;color:var(--brass);margin:0}
+.hok .pass h1{font-family:'Bodoni Moda',Georgia,serif;font-size:34px;line-height:1.12;margin:.35em 0 .3em;color:#fff7e3;font-weight:700}
+.hok .pass .meta{font-size:14px;margin:0;color:#e4d3ab}
+.hok .pass .deck{font-family:'Bodoni Moda',Georgia,serif;font-style:italic;font-size:17px;line-height:1.5;color:#f3e6c8;margin:.2em 0 .4em;max-width:640px}
+.hok .stand{font-size:21px;font-style:italic;color:var(--mute);border-left:3px solid var(--brass);padding-left:16px;margin:28px 0 8px}
+.hok .arc{display:flex;gap:6px;margin:22px 0 4px}
+.hok .arc i{flex:1;height:6px;background:var(--rule);border-radius:3px}
+.hok .arc i.on{background:var(--brass)}
+.hok .arcnote{font-size:14px;color:var(--mute);margin:0 0 6px}
+.hok .arcs{list-style:none;margin:18px 0 8px;padding:0;counter-reset:arc}
+.hok .arcs li{counter-increment:arc;position:relative;padding:12px 0 12px 52px;border-top:1px solid var(--rule);font-size:17px;line-height:1.55}
+.hok .arcs li:last-child{border-bottom:1px solid var(--rule)}
+.hok .arcs li:before{content:counter(arc,decimal-leading-zero);position:absolute;left:0;top:12px;font-family:'Bodoni Moda',Georgia,serif;font-weight:700;font-size:20px;color:var(--brass)}
+.hok .arcs li b{font-family:'Bodoni Moda',Georgia,serif}
+.hok .rules{list-style:none;margin:18px 0 8px;padding:0;counter-reset:rule}
+.hok .rules li{counter-increment:rule;position:relative;padding:12px 0 12px 52px;border-top:1px solid var(--rule);font-size:17px;line-height:1.55}
+.hok .rules li:last-child{border-bottom:1px solid var(--rule)}
+.hok .rules li:before{content:counter(rule);position:absolute;left:0;top:10px;width:32px;height:32px;border-radius:50%;background:var(--wine);color:#f3e6c8;text-align:center;line-height:32px;font-family:'Bodoni Moda',Georgia,serif;font-weight:700;font-size:16px}
+.hok .rules li b{font-family:'Bodoni Moda',Georgia,serif}
+.hok .callout{background:#fff;border:1px solid var(--rule);border-top:3px solid var(--brass);padding:18px 20px;margin:22px 0;font-size:17px;line-height:1.6}
+.hok .callout b{font-family:'Bodoni Moda',Georgia,serif}
+.hok .nav{display:flex;justify-content:space-between;gap:12px;margin:28px 0 0;padding:18px 0 0;border-top:1px solid var(--rule);font-size:15px}
+.hok .nav a{display:inline-block;text-decoration:none}
+.hok .nav .prev{color:var(--mute)}
+.hok .nav .next{font-family:'Bodoni Moda',Georgia,serif;font-weight:700;text-align:right}
+.hok .foot{font-size:14px;color:var(--mute);margin:18px 0 0;text-align:center}
+.hokb{position:fixed;right:16px;bottom:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:2147483647;font-family:'Source Serif 4',Georgia,serif}
+.hokb .bub{display:block;width:64px;height:64px;border-radius:50%;background:#4a0e1b;color:#c9a24a;font-family:'Bodoni Moda',Georgia,serif;font-weight:700;font-size:22px;line-height:58px;text-align:center;border:3px solid #b8923f;box-shadow:0 6px 18px rgba(74,14,27,.35);cursor:pointer;padding:0}
+.hokb .panel{display:none;position:absolute;right:0;bottom:76px;width:260px;background:#faf6ee;border:1px solid #e2d6bd;border-top:4px solid #4a0e1b;box-shadow:0 10px 28px rgba(0,0,0,.25);padding:14px 16px;font-size:15px;line-height:1.45}
+.hokb.open .panel{display:block}
+.hokb .panel b{font-family:'Bodoni Moda',Georgia,serif;color:#4a0e1b}
+.hokb .panel a{color:#4a0e1b}
+@media(min-width:1100px){.hokb{right:28px;bottom:232px}}@media(min-width:601px) and (max-width:1099px){.hokb{bottom:96px}}@media(max-width:600px){.hok{font-size:17px}.hok .pass h1{font-size:27px}.hok .in{padding:0 18px}.hok .nav{flex-direction:column}.hokb{right:16px;left:auto;transform:none;bottom:96px}.hokb .bub{width:56px;height:56px;line-height:50px;font-size:19px}.hokb .panel{right:0;left:auto;transform:none;bottom:68px;width:230px;max-width:80vw}}
+</style>
+
+<div class="hok">
+  <div class="mascot"><div class="say">If the scoreboard only counts one person's finish, the game was never fair.</div><br><img alt="The Intimacy Corner mascot — a modern man and a modern woman" src="https://drive.google.com/thumbnail?id=16QMj4tKmZpi7FdDzHgqHd1nCSygS6pIm&amp;sz=w512" width="310"></div>
+  <div class="pass">
+    <p class="tag">House of Kong, The Intimacy Corner. Admit one reader.</p>
+    <h1>The orgasm gap</h1>
+    <p class="deck">The numbers don't lie: one side finishes far more often than the other. The King shows the gap &mdash; and how to close it.</p>
+    <p class="meta">Day 4 of 10, Arc 1 — The Foundations. The Intimacy Corner, Project D Lab. By Neal Lloyd.</p>
+  </div>
+  <div class="in">
+    <div class="arc"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <p class="arcnote">Arc 1 — The Foundations · Day 4 of 10</p>
+    <p class="stand">They both walked out of the same bedroom, on the same night, with the same smile. They were not keeping the same score.</p>
+
+    <h2>Saturday, 11:05 a.m., over coffee</h2>
+    <p>He is in a good mood. You can tell because he is whistling while he makes the coffee, and he only whistles when he thinks last night went well.</p>
+    <p>She is in a good mood too. She is relaxed, the kitchen is warm, and nobody is keeping score out loud. That is the whole trick of this scene. Inside, though, they are both counting — and they are counting different things.</p>
+    <p>He is counting the finish. Last night ended the way it usually ends for him — the way it has ended, more or less, since he was nineteen. So in his head, the night was a success. One-nil. Job done. Coffee tastes better on mornings like this.</p>
+    <p>She is counting the evening. The kiss that started it, the long slow middle that felt like it was going somewhere, and then the part where the somewhere quietly stopped arriving. She enjoyed it — she is not pretending otherwise. But enjoyment and arrival are not the same destination, and she knows the difference the way you know the difference between a meal that filled you up and a meal that actually satisfied you.</p>
+    <p>Neither says any of this. He does not want to sound like he is asking for a performance review. She does not want to sound ungrateful. So they drink the coffee, and the gap sits at the table like a third person, saying nothing.</p>
+    <p>Here is the awkward truth it is waiting to say: the gap is real, it has been measured, and it is not a private failure. It is a thirty-point canyon, and millions of couples are standing on opposite sides of it, drinking coffee, saying nothing.</p>
+
+    <h2>Ninety-five and sixty-five</h2>
+    <p>The numbers come from the largest study of its kind. In 2018, David Frederick and colleagues asked 52,588 American adults a simple question — during the past month, how often did you reach orgasm when you were sexually intimate? — and published the results in the <i>Archives of Sexual Behavior</i>.</p>
+    <p>Heterosexual men said they usually or always did, 95 per cent of the time. Heterosexual women said the same thing 65 per cent of the time.</p>
+    <p>Out of every twenty encounters, he is arriving nineteen times. She is arriving thirteen. The other seven times, she enjoyed herself, she was close — and the evening simply ended before she got there. Nobody cheated. Nobody failed. The evening just ran out.</p>
+    <p>It is not a one-off. Justin Garcia and colleagues, in 2014, found the same shape with a familiar partner: 86 per cent of men, 62 per cent of women. Different sample, different year, same canyon.</p>
+    <p>Neither of them is imagining it. They are both living inside a statistic. The question is why it exists — because if it were simply biology, the story would end here, with a shrug. It does not. It ends with the one group in Frederick's study that blows the biology excuse apart.</p>
+
+    <h2>The control group nobody expected</h2>
+    <p>Frederick's study did not only ask straight couples. It asked everyone. Gay men: 89 per cent usually or always. Bisexual men: 88 per cent. Bisexual women: 66 per cent. And lesbian women: 86 per cent.</p>
+    <p>Stop on that last number. Lesbian women — women, with women's bodies, the same anatomy Day 1 mapped out — arrive 86 per cent of the time. Twenty-one points higher than heterosexual women, only nine below heterosexual men.</p>
+    <p>If the gap were about women's bodies being difficult, or slow, or mysterious, that number could not exist. Lesbian women would be stuck on the same side of the canyon. They are not.</p>
+    <p>So what is different? Not the body. The script. The encounter itself.</p>
+    <p>That changes this from a sad statistic into a fixable problem. Women who have sex with women tend to have encounters built around the stimulation that actually works for them — longer, more varied, less fixated on one act as the finish line. And in Frederick's data, women with men were more likely to arrive when the encounter included oral sex, manual stimulation, deep kissing — not as a warm-up to the real thing, but as part of it.</p>
+    <p><i>Him:</i> "So it's not that you're… harder to please?"<br><i>Her:</i> "I'm not harder to please. You're just playing a different game and calling it the same one."<br><i>Him:</i> "What game am I playing?"<br><i>Her:</i> "The one where the finish line is in the same place for both of us. It's not. Mine's further down the road, and you keep stopping the car at yours."</p>
+
+    <h2>The script that ends too soon</h2>
+    <p>Every couple has a script, whether they wrote it or not. Sociologists William Simon and John Gagnon named it in the 1980s: the sexual script, the shared, unspoken idea of how an encounter is supposed to go. And the dominant script for a straight couple is so familiar you could hum it: a bit of kissing, a brief warm-up, then the main event, then he finishes, and then it is over. Someone reaches for a glass of water.</p>
+    <p>Notice what that script does. It treats one act as the main event, and everything before it as the prelude — the thing you do <i>before</i> the real sex starts. It treats his finish as the finish. And it treats her arrival as a bonus, a nice-to-have, the kind of thing you hope for but do not plan for.</p>
+    <p>Nobody sat down and designed it to be unfair. It is the script most of us inherited from films, schoolyard talk and the embarrassed silence of sex education. But a script is a choice, even when you did not know you were choosing — and this one gives her the least reliable route to arrival and calls it the main road.</p>
+    <p>Day 1 already gave you the map. The clitoris is the organ built for this, with its thousands of nerve endings, most of them sitting outside the body, not inside it. Intercourse alone, for most women, does not reliably stimulate it. That is not a defect. It is geography.</p>
+    <p>A recent Canadian study makes the point bluntly. Nicole Andrejek, Tina Fetner and Melanie Heath surveyed 2,303 Canadian adults about their most recent encounter: 86 per cent of the men had arrived, 62 per cent of the women. They tested the three usual explanations. Masturbating more? No difference. Being in a committed relationship? No difference. Receiving oral sex in that encounter? Women were 16 per cent more likely to have arrived. The gap, the researchers concluded, is mostly about a lesser emphasis on clitoral stimulation — and the low expectations both partners bring to the evening, the quiet assumption that her arrival is optional. Low expectations. Not low ability. Low expectations.</p>
+
+    <h2>The things that actually move the number</h2>
+    <p>So what moves it? Frederick's data is useful here, because it does not just count the gap — it counts what the couples on the better side of it were doing differently.</p>
+    <p>First, variety. Women were more likely to arrive when the encounter included more than one kind of stimulation — oral sex, manual stimulation, deep kissing, the things the script files under "foreplay" and hurries past. The couples who treated those as part of the evening, not the waiting room before it, did better.</p>
+    <p>Second, time. Her route takes longer, on average, than his. If the evening ends the moment he arrives, she is being asked to run a longer race in the time it takes him to run a shorter one. The fix is not to slow him down. It is to stop treating his finish as the end of the race.</p>
+    <p>Third, asking. In Frederick's study, women whose partner asked what they liked, and who felt comfortable asking for it, arrived more often. Communication is not a mood-killer. It is the map. You cannot navigate to a place nobody has named.</p>
+    <p>And fourth — the one nobody wants to say out loud — honesty about the times it does not happen. A great many women have, at some point, pretended: out of kindness, tiredness, not wanting to spoil his good mood over the coffee. But every pretended arrival teaches the same lesson: this script works, keep running it. "That was lovely, and I didn't get there" is not a complaint. It is information. Without it, he is navigating with a map that says the road is finished when it is not.</p>
+    <p><i>Her:</i> "I don't want you to feel bad. I want you to know."<br><i>Him:</i> "Isn't that the same thing?"<br><i>Her:</i> "No. Feeling bad is about last night. Knowing is about every night after this one."<br><i>Him:</i> "So what do you want me to do differently?"<br><i>Her:</i> "Ask me. And then believe me when I answer."</p>
+
+    <h2>What changes on Saturday morning</h2>
+    <p>Nothing dramatic. No new technique, no gadget, no scoreboard on the wall. The change is smaller than that, and it is the only one that works: they stop treating his finish as the end of the evening.</p>
+    <p>That means the evening gets a new ending. Sometimes it ends with her arrival, sometimes with both of them tired and happy and nowhere near it, sometimes with a conversation and a rain check. What it stops doing is ending on autopilot, the moment one of them arrives.</p>
+    <p>It also means the warm-up stops being a warm-up. The kissing, the touch, the slow middle she loved — that <i>is</i> the evening. The main event is not one act. It is the whole of it.</p>
+    <p>And it means one question, asked in daylight, when nobody is performing: "What works for you?" Not "did you?", not the questions that only have yes as a safe answer. The answer is allowed to change. It will change. That is normal. The question is not a one-off. It is a habit.</p>
+    <p>One honest note, because this corner always says it: if arrival is painful, or absent for months, or tangled up with medication or grief — that is a doctor's conversation, or a therapist's, not a blog's. Most gaps, though, are not that. Most gaps are a script, and scripts can be rewritten at the kitchen table, over coffee, by two people who like each other enough to say the true thing out loud.</p>
+    <p>He stops whistling, for a moment, and asks the question. She answers it. The coffee is still warm. The gap is still there — thirty points do not close in one morning — but it is no longer a third person at the table. It is a project, and it is theirs.</p>
+    <p>Tomorrow, the brain: why the biggest sex organ is the one between your ears, and what dopamine, anticipation and novelty are actually doing while you think you are just in the mood.</p>
+    <p>— DK, House of Kong</p>
+    <div class="callout"><b>P.S.</b> Ninety-five and sixty-five is not a verdict on either of you. It is a verdict on the script — and scripts, unlike bodies, can be rewritten.</div>
+
+    <div class="nav"><span class="prev">← Day 3 — Desire isn't a switch</span><a class="next" href="https://projectdlab.blogspot.com/search/label/THE%20INTIMACY%20CORNER">Next: Day 5 — The brain is the biggest sex organ →</a></div>
+    <p class="foot">The Intimacy Corner · Project D Lab · House of Kong · Educational, frank, not graphic.</p>
+  </div>
+</div>
+
+<div class="hokb" id="hokb"><button class="bub" aria-label="About The Intimacy Corner" onclick="document.getElementById('hokb').classList.toggle('open')">IC</button><div class="panel"><b>New to the Corner?</b><br>Ten arcs and counting, two pairs of eyes. Start at Day 0, or browse the whole series under the label.<br><br><a href="https://projectdlab.blogspot.com/search/label/THE%20INTIMACY%20CORNER">Browse THE INTIMACY CORNER →</a></div></div>

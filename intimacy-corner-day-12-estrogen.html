@@ -1,0 +1,117 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;0,700;1,500&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap');
+.hok{--wine:#4a0e1b;--brass:#b8923f;--paper:#faf6ee;--ink:#231a1c;--mute:#6d5f5f;--rule:#e2d6bd;font-family:'Source Serif 4',Georgia,serif;color:var(--ink);background:var(--paper);line-height:1.75;font-size:18px;max-width:720px;margin:0 auto;padding:0 0 24px;border:1px solid var(--rule)}
+.hok *{box-sizing:border-box}
+.hok h2,.hok h3{font-family:'Bodoni Moda',Georgia,serif;font-weight:700;line-height:1.2;margin:1.6em 0 .5em}
+.hok a{color:var(--wine);text-decoration-color:var(--brass);text-underline-offset:3px}
+.hok .in{padding:0 28px}
+.hok .mascot{text-align:center;padding:20px 12px 4px;background:var(--paper)}
+.hok .mascot img{width:310px;max-width:86%;height:auto;display:inline-block;border:0}
+.hok .mascot .say{font-family:'Bodoni Moda',Georgia,serif;font-style:italic;font-size:17px;color:var(--mute);max-width:520px;margin:0 auto 14px;line-height:1.5}
+.hok .pass{background:var(--wine);color:#f3e6c8;padding:26px 28px 22px;border-bottom:4px solid var(--brass);position:relative}
+.hok .pass .tag{font-family:'Bodoni Moda',serif;font-style:italic;font-size:15px;color:var(--brass);margin:0}
+.hok .pass h1{font-family:'Bodoni Moda',Georgia,serif;font-size:34px;line-height:1.12;margin:.35em 0 .3em;color:#fff7e3;font-weight:700}
+.hok .pass .meta{font-size:14px;margin:0;color:#e4d3ab}
+.hok .pass .deck{font-family:'Bodoni Moda',Georgia,serif;font-style:italic;font-size:17px;line-height:1.5;color:#f3e6c8;margin:.2em 0 .4em;max-width:640px}
+.hok .stand{font-size:21px;font-style:italic;color:var(--mute);border-left:3px solid var(--brass);padding-left:16px;margin:28px 0 8px}
+.hok .arc{display:flex;gap:6px;margin:22px 0 4px}
+.hok .arc i{flex:1;height:6px;background:var(--rule);border-radius:3px}
+.hok .arc i.on{background:var(--brass)}
+.hok .arcnote{font-size:14px;color:var(--mute);margin:0 0 6px}
+.hok .callout{background:#fff;border:1px solid var(--rule);border-top:3px solid var(--brass);padding:18px 20px;margin:22px 0;font-size:17px;line-height:1.6}
+.hok .callout b{font-family:'Bodoni Moda',Georgia,serif}
+.hok .nav{display:flex;justify-content:space-between;gap:12px;margin:28px 0 0;padding:18px 0 0;border-top:1px solid var(--rule);font-size:15px}
+.hok .nav a{display:inline-block;text-decoration:none}
+.hok .nav .prev{color:var(--mute)}
+.hok .nav .next{font-family:'Bodoni Moda',Georgia,serif;font-weight:700;text-align:right}
+.hok .foot{font-size:14px;color:var(--mute);margin:18px 0 0;text-align:center}
+.hokb{position:fixed;right:16px;bottom:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:2147483647;font-family:'Source Serif 4',Georgia,serif}
+.hokb .bub{display:block;width:64px;height:64px;border-radius:50%;background:#4a0e1b;color:#c9a24a;font-family:'Bodoni Moda',Georgia,serif;font-weight:700;font-size:22px;line-height:58px;text-align:center;border:3px solid #b8923f;box-shadow:0 6px 18px rgba(74,14,27,.35);cursor:pointer;padding:0}
+.hokb .panel{display:none;position:absolute;right:0;bottom:76px;width:260px;background:#faf6ee;border:1px solid #e2d6bd;border-top:4px solid #4a0e1b;box-shadow:0 10px 28px rgba(0,0,0,.25);padding:14px 16px;font-size:15px;line-height:1.45}
+.hokb.open .panel{display:block}
+.hokb .panel b{font-family:'Bodoni Moda',Georgia,serif;color:#4a0e1b}
+.hokb .panel a{color:#4a0e1b}
+@media(min-width:1100px){.hokb{right:28px;bottom:232px}}@media(min-width:601px) and (max-width:1099px){.hokb{bottom:96px}}@media(max-width:600px){.hok{font-size:17px}.hok .pass h1{font-size:27px}.hok .in{padding:0 18px}.hok .nav{flex-direction:column}.hokb{right:16px;left:auto;transform:none;bottom:96px}.hokb .bub{width:56px;height:56px;line-height:50px;font-size:19px}.hokb .panel{right:0;left:auto;transform:none;bottom:68px;width:230px;max-width:80vw}}
+</style>
+
+<div class="hok">
+  <div class="mascot"><div class="say">The hormone blamed for every mood — and credited for almost none of the want.</div><br><img alt="The Intimacy Corner mascot — a modern man and a modern woman" src="https://drive.google.com/thumbnail?id=16QMj4tKmZpi7FdDzHgqHd1nCSygS6pIm&amp;sz=w512" width="310"></div>
+  <div class="pass">
+    <p class="tag">House of Kong, The Intimacy Corner. Admit one reader.</p>
+    <h1>Estrogen and desire</h1>
+    <p class="deck">Estrogen and desire: what the cycle really does to libido — the rise, the peak, and the quiet half nobody talks about.</p>
+    <p class="meta">Day 12, Arc 2 — Hormones. The Intimacy Corner, Project D Lab. By Neal Lloyd.</p>
+  </div>
+  <div class="in">
+    <div class="arc"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <p class="arcnote">Arc 2 — Hormones · Day 2 of 10</p>
+<p class="stand">Estrogen gets blamed for everything and credited for almost nothing. It is the hormone of the mood swing, the tearful advert, the week nobody wants to talk about — and quietly, underneath all of that, one of the main reasons desire rises and falls at all.</p>
+
+    <h2>Wednesday, 7:15 p.m.</h2>
+    <p>She is on the couch with her phone, scrolling through a calendar she did not ask to keep. It keeps itself. Little dots, little predictions, a small flower icon that has the confidence of a weather forecast and roughly the same accuracy.</p>
+    <p>"It says I should be in the mood on Thursday," she says.</p>
+    <p>He looks up from his own phone. "Thursday. That's very specific for a flower."</p>
+    <p>"It says my estrogen peaks then. Apparently I am a tide, and Thursday is high tide."</p>
+    <p>"Are you?" he says. "A tide?"</p>
+    <p>"I am a person," she says, "with a tide in her. There is a difference, and the flower does not know it."</p>
+    <p>He puts his phone down, which is how she knows he is listening properly. "So is the flower right?"</p>
+    <p>"Sometimes," she says. "Some months I could set a clock by it. Other months the clock is wrong, the flower is wrong, and I am wrong about being wrong. I want to know what is actually happening in there, instead of taking a flower's word for it."</p>
+    <p>Fair enough. The flower means well, but it is a prediction, not a person. Here is what the hormone actually does — plainly, the way Day 11 did testosterone.</p>
+
+    <h2>What estrogen actually does</h2>
+    <p>Start with the job description, because it is wider than the reputation.</p>
+    <p>Estrogen — mostly estradiol, the strongest form — is a messenger, like testosterone in Day 11: made in the ovaries, read in several departments at once. The departments it works in are not only the reproductive ones. It helps keep bones dense, blood vessels flexible, skin and hair in good repair, and the brain's mood and memory circuits running smoothly. Desire is one department among many, not the whole building.</p>
+    <p>In the bedroom's department, estrogen does three quiet jobs. It keeps the vaginal tissue healthy and elastic, which is why low estrogen — after menopause, most famously, and during breastfeeding — can make sex uncomfortable, and why that discomfort is a medical fact, not a failure of enthusiasm. It supports blood flow and lubrication, which Day 8 covered from the other side: wetness is a response, not a verdict, and estrogen is part of what makes the response possible. And it works in the brain, where desire actually lives — Day 5's department — nudging the circuits that register interest, attention and reward.</p>
+    <p>That last job is the one the flower is trying to predict. The question is whether it can.</p>
+
+    <h2>The cycle, in plain English</h2>
+    <p>The menstrual cycle is roughly 28 days, though roughly is doing a lot of work in that sentence — anywhere from 21 to 35 days is normal, and the same woman's cycle can vary from month to month, which is the first reason the flower gets it wrong.</p>
+    <p>Think of it in two halves. The first half, the follicular phase, runs from the first day of bleeding to ovulation: estrogen climbs steadily, and peaks just before the egg is released, around day 12 to 14 in a textbook 28-day cycle. The second half, the luteal phase, runs from ovulation to the next bleed: progesterone takes over, estrogen falls back, and the body waits to see whether a pregnancy has begun.</p>
+    <p>So the hormone story, told simply, is this: estrogen rises through the first half and peaks near ovulation; progesterone dominates the second half. If desire tracked estrogen alone, it would peak around ovulation and fall afterwards — and for a lot of women, some of the time, that is roughly what happens. But desire does not track one hormone alone. It never does.</p>
+
+    <h2>What the study actually found</h2>
+    <p>The cleanest test of the question ran in 2013, and it is still the one researchers cite first — because it was designed the hard way.</p>
+    <p>Roney and Simmons, in <i>Hormones and Behavior</i> (2013), followed 43 naturally cycling young women across one to two full menstrual cycles. Not a questionnaire at one point in time — daily saliva samples, assayed for estradiol, progesterone and testosterone, alongside a daily diary in which each woman rated how much she desired sexual contact, on a scale of one to seven.</p>
+    <p>The result was neat, and neatly qualified. Within a woman, from day to day, higher estradiol predicted higher desire, and higher progesterone predicted lower desire. Desire showed a mid-cycle peak, around ovulation, and progesterone statistically explained the fall in desire from mid-cycle into the luteal phase — the second half of the cycle really is quieter, and progesterone is a real part of why.</p>
+    <p>But the follicular rise — the climb towards that mid-cycle peak — was not fully explained by the hormones measured. Something else is in the mix: the brain, the relationship, the week itself. And testosterone, the molecule Day 11 spent a whole post on, had no significant effect on desire in these women once estradiol and progesterone were accounted for. In her cycle, at least, testosterone is not the driver the advertisements say it is.</p>
+    <p>There is an honest caveat, and the Corner keeps its receipts honest: 43 women is a small sample, all of them young undergraduates, and the effect was within-woman — the rise and fall inside one person's cycle — not between women. A woman with higher estrogen on average than another woman did not, on average, want more. The hormone predicts the tide, not the person.</p>
+    <p>The finding held up at scale, though. Jones and colleagues (2018), with 375 women and repeated measurements across the cycle, found the same pattern: within a woman, estradiol positively predicted desire and progesterone negatively predicted it, with desire and sexual activity both higher around ovulation than in the luteal phase. Two studies, very different sizes, same shape. That is what a real pattern looks like.</p>
+
+    <h2>Progesterone is not the villain</h2>
+    <p>It would be easy, at this point, to cast progesterone as the killjoy — the hormone that arrives after ovulation and switches the lights off. That is unfair, and it misses what progesterone is for.</p>
+    <p>Progesterone's job in the second half is to prepare and protect: it thickens the uterine lining, calms the uterus, and holds the body steady while it waits. A hormone that steadies a body for a possible pregnancy is not going to spend the same fortnight shouting "go". Its calming effect is the point, not a side effect — and the same calming shows up in mood and sleep, where progesterone's metabolites act a little like a mild sedative. Some women sleep better in the luteal phase. Some feel steadier. The desire dips, and something else steadies.</p>
+    <p>There is a second fairness point. The luteal dip is not a failure of desire, and it is not a problem to fix. A cycle that only ever rose would be a broken cycle. The fall is the body doing its job — and a partner who reads the fall as rejection is reading a tide table as a personal letter.</p>
+
+    <h2>His estrogen too</h2>
+    <p>And him? He has estrogen as well — smaller amounts, made mostly by converting testosterone into estradiol, with an enzyme called aromatase. Day 11 mentioned the conversion in passing: body fat carries aromatase, so carrying more fat tends to mean lower testosterone, partly because more of it is being converted away.</p>
+    <p>In men, that converted estrogen is not a mistake. It helps keep his bones dense, his brain working, and his own desire circuits running — men with almost no estrogen lose desire along with everything else. The hormone is not a women's-only molecule, any more than testosterone is a men's-only one.</p>
+    <p>Which is also why his booster, from Day 11, would be a bad idea for her, and why her cycle is not his business to manage. The proportions are the point.</p>
+
+    <h2>What it doesn't mean</h2>
+    <p>Now the corrections, because this is the post the flower app will misquote.</p>
+    <p><i>It doesn't mean desire runs on a schedule.</i> The mid-cycle peak is an average, drawn from daily diaries, and averages are where individual women go to disappear. Stress, sleep, illness, a bad week at work, a good conversation on a Tuesday — Day 5's brain, Day 13's cortisol, all of Arc 3 — move desire more, on any given day, than the hormone curve does. A woman who feels nothing special on ovulation day is not broken. A woman who feels most herself in the luteal phase is not backwards. The study found a tide. It did not find a timetable.</p>
+    <p><i>It doesn't mean the pill erases desire.</i> The contraceptive pill flattens the cycle — no ovulation, no mid-cycle estrogen peak — and Day 17 will take the pill and desire apart properly, with the evidence. The short version now: some women notice a change on the pill, many notice none, and the studies disagree precisely because the effect, if there is one, is small next to everything else in a life.</p>
+    <p><i>It doesn't mean low desire is a hormone problem.</i> If desire has gone and stayed gone, for months, the checklist is Day 22 — sleep, stress, medicines, mood, the relationship itself — before anyone orders a blood test. Estrogen explains the rise and fall inside a cycle. It does not explain a flat line. A flat line has other causes, and they are usually more boring, and more fixable, than a hormone.</p>
+
+    <h2>When it is a doctor, not a flower</h2>
+    <p>So when does the cycle earn a doctor's visit, rather than a shrug and a flower?</p>
+    <p>When the cycle itself changes and stays changed: periods that stop for months without pregnancy, bleeding so heavy it soaks through protection every hour, pain that stops you working or sleeping, bleeding between periods or after sex, or a cycle that swings wildly from 21 days to 40 and back. Those are not personality traits. They are symptoms, and they have causes a doctor can name — thyroid, prolactin, perimenopause, and a list longer than this post.</p>
+    <p>And one hard line, the same as Day 11's: never take a hormone because an app, an advertisement or a quiz told you to. Estrogen is a prescription for a reason. If the cycle is the problem, a doctor manages it. If the cycle is a calendar, the calendar manages itself.</p>
+
+    <h2>What changes</h2>
+    <p>So what changes, now that the flower has been demoted from oracle to rough guide?</p>
+    <p>First, the peak gets its proper size. Desire does rise around ovulation, on average, and estrogen is a real part of why — but it is a tide, not a timetable, and the rise is modest next to a good night's sleep or a bad week at work.</p>
+    <p>Second, the second half gets its dignity back. Progesterone is not the villain of the cycle. It steadies the body for a possible pregnancy, and the quieter fortnight is the body doing its job — not a rejection, and not a problem.</p>
+    <p>Third, the comparison stops. Her cycle is not her friend's cycle, and it is not last year's cycle either. The only pattern that matters is her own, noticed over months, not judged on one Thursday.</p>
+    <p>Fourth, the question changes. Not "what day am I?" but "how do I feel, and what is the week doing to me?" — taken to a doctor if the cycle itself changes and stays changed.</p>
+    <p>And that is Arc 2, Day 2: a messenger, not a mood; a tide, not a timetable; a peak with a quiet half, and both halves doing their job.</p>
+    <p>Tomorrow, Arc 2 continues with the hormone that argues with all the others — cortisol, the stress hormone, and why the body does not run a crisis and a romance on the same budget.</p>
+    <p>For tonight, the flower can stay on the phone, where it belongs. The two of you already have the only calendar that matters: the one you ask each other about, out loud.</p>
+    <p>— DK, House of Kong</p>
+    <div class="callout"><b>P.S.</b> If an app tells you which day you should want sex, ask it for the receipt. The Corner's rule is simple: no number without a source — and a flower is not a source.</div>
+    <div class="nav"><a class="prev" href="https://projectdlab.blogspot.com/search/label/THE%20INTIMACY%20CORNER">← Previously: Day 11 — Testosterone, plainly</a><a class="next" href="https://projectdlab.blogspot.com/search/label/THE%20INTIMACY%20CORNER">Next: Day 13 — Cortisol is the anti-aphrodisiac →</a></div>
+    <p class="foot">The Intimacy Corner · Project D Lab · House of Kong · Educational, frank, not graphic.</p>
+  </div>
+</div>
+
+<div class="hokb" id="hokb"><button class="bub" aria-label="About The Intimacy Corner" onclick="document.getElementById('hokb').classList.toggle('open')">IC</button><div class="panel"><b>New to the Corner?</b><br>Ten arcs and counting, two pairs of eyes. Start at Day 0, or browse the whole series under the label.<br><br><a href="https://projectdlab.blogspot.com/search/label/THE%20INTIMACY%20CORNER">Browse THE INTIMACY CORNER →</a></div></div>

@@ -1,0 +1,111 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;0,700;1,500&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap');
+.hok{--wine:#4a0e1b;--brass:#b8923f;--paper:#faf6ee;--ink:#231a1c;--mute:#6d5f5f;--rule:#e2d6bd;font-family:'Source Serif 4',Georgia,serif;color:var(--ink);background:var(--paper);line-height:1.75;font-size:18px;max-width:720px;margin:0 auto;padding:0 0 24px;border:1px solid var(--rule)}
+.hok *{box-sizing:border-box}
+.hok h2,.hok h3{font-family:'Bodoni Moda',Georgia,serif;font-weight:700;line-height:1.2;margin:1.6em 0 .5em}
+.hok a{color:var(--wine);text-decoration-color:var(--brass);text-underline-offset:3px}
+.hok .in{padding:0 28px}
+.hok .mascot{text-align:center;padding:20px 12px 4px;background:var(--paper)}
+.hok .mascot img{width:310px;max-width:86%;height:auto;display:inline-block;border:0}
+.hok .mascot .say{font-family:'Bodoni Moda',Georgia,serif;font-style:italic;font-size:17px;color:var(--mute);max-width:520px;margin:0 auto 14px;line-height:1.5}
+.hok .pass{background:var(--wine);color:#f3e6c8;padding:26px 28px 22px;border-bottom:4px solid var(--brass);position:relative}
+.hok .pass .tag{font-family:'Bodoni Moda',serif;font-style:italic;font-size:15px;color:var(--brass);margin:0}
+.hok .pass h1{font-family:'Bodoni Moda',Georgia,serif;font-size:34px;line-height:1.12;margin:.35em 0 .3em;color:#fff7e3;font-weight:700}
+.hok .pass .meta{font-size:14px;margin:0;color:#e4d3ab}
+.hok .pass .deck{font-family:'Bodoni Moda',Georgia,serif;font-style:italic;font-size:17px;line-height:1.5;color:#f3e6c8;margin:.2em 0 .4em;max-width:640px}
+.hok .stand{font-size:21px;font-style:italic;color:var(--mute);border-left:3px solid var(--brass);padding-left:16px;margin:28px 0 8px}
+.hok .arc{display:flex;gap:6px;margin:22px 0 4px}
+.hok .arc i{flex:1;height:6px;background:var(--rule);border-radius:3px}
+.hok .arc i.on{background:var(--brass)}
+.hok .arcnote{font-size:14px;color:var(--mute);margin:0 0 6px}
+.hok .callout{background:#fff;border:1px solid var(--rule);border-top:3px solid var(--brass);padding:18px 20px;margin:22px 0;font-size:17px;line-height:1.6}
+.hok .callout b{font-family:'Bodoni Moda',Georgia,serif}
+.hok .nav{display:flex;justify-content:space-between;gap:12px;margin:28px 0 0;padding:18px 0 0;border-top:1px solid var(--rule);font-size:15px}
+.hok .nav a{display:inline-block;text-decoration:none}
+.hok .nav .prev{color:var(--mute)}
+.hok .nav .next{font-family:'Bodoni Moda',Georgia,serif;font-weight:700;text-align:right}
+.hok .foot{font-size:14px;color:var(--mute);margin:18px 0 0;text-align:center}
+.hokb{position:fixed;right:16px;bottom:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:2147483647;font-family:'Source Serif 4',Georgia,serif}
+.hokb .bub{display:block;width:64px;height:64px;border-radius:50%;background:#4a0e1b;color:#c9a24a;font-family:'Bodoni Moda',Georgia,serif;font-weight:700;font-size:22px;line-height:58px;text-align:center;border:3px solid #b8923f;box-shadow:0 6px 18px rgba(74,14,27,.35);cursor:pointer;padding:0}
+.hokb .panel{display:none;position:absolute;right:0;bottom:76px;width:260px;background:#faf6ee;border:1px solid #e2d6bd;border-top:4px solid #4a0e1b;box-shadow:0 10px 28px rgba(0,0,0,.25);padding:14px 16px;font-size:15px;line-height:1.45}
+.hokb.open .panel{display:block}
+.hokb .panel b{font-family:'Bodoni Moda',Georgia,serif;color:#4a0e1b}
+.hokb .panel a{color:#4a0e1b}
+@media(min-width:1100px){.hokb{right:28px;bottom:232px}}@media(min-width:601px) and (max-width:1099px){.hokb{bottom:96px}}@media(max-width:600px){.hok{font-size:17px}.hok .pass h1{font-size:27px}.hok .in{padding:0 18px}.hok .nav{flex-direction:column}.hokb{right:16px;left:auto;transform:none;bottom:96px}.hokb .bub{width:56px;height:56px;line-height:50px;font-size:19px}.hokb .panel{right:0;left:auto;transform:none;bottom:68px;width:230px;max-width:80vw}}
+</style>
+
+<div class="hok">
+  <div class="mascot"><div class="say">The most mythologised molecule in the house.</div><br><img alt="The Intimacy Corner mascot — a modern man and a modern woman" src="https://drive.google.com/thumbnail?id=16QMj4tKmZpi7FdDzHgqHd1nCSygS6pIm&amp;sz=w512" width="310"></div>
+  <div class="pass">
+    <p class="tag">House of Kong, The Intimacy Corner. Admit one reader.</p>
+    <h1>Testosterone, plainly</h1>
+    <p class="deck">Testosterone, plainly. What it does, what it doesn't, and the truth about the numbers &mdash; no hype, no fear, just the facts.</p>
+    <p class="meta">Day 11, Arc 2 — Hormones. The Intimacy Corner, Project D Lab. By Neal Lloyd.</p>
+  </div>
+  <div class="in">
+    <div class="arc"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <p class="arcnote">Arc 2 — Hormones · Day 1 of 10 — a new arc begins</p>
+<p class="stand">Testosterone is the most mythologised molecule in the house — blamed for everything from bad tempers to bad decisions, credited with everything from six-packs to superhuman focus, and understood by almost no one, including the men buying the supplements.</p>
+
+    <h2>Saturday, 9:40 a.m.</h2>
+    <p>He is on the couch, phone in hand, taking a quiz about himself — the thing the internet was built for.</p>
+    <p>"Is your testosterone low? Take the two-minute quiz!"</p>
+    <p>She comes in with two coffees and reads over his shoulder. Question one: <i>Do you feel tired?</i> He taps yes. He is always tired. He has a job.</p>
+    <p>Question two: <i>Have you lost interest in sex?</i> He hesitates. She says, "You fell asleep during the quiz. Does that count as losing interest, or just losing consciousness?"</p>
+    <p>Question three: <i>Do you struggle to build muscle?</i> He taps yes. He has built a shed, once, badly.</p>
+    <p>He hits submit. The screen turns red.</p>
+    <p>"YOUR TESTOSTERONE MAY BE LOW."</p>
+    <p>Underneath, an advertisement, helpfully: BOOST YOUR T BY 300% — TRIBULUS, FENUGREEK AND ANCIENT WARRIOR ROOT. As seen on the internet.</p>
+    <p>"Three hundred per cent of what?" she says. "Of your current level? Of a hamster's? And it says you may be low because you answered yes to being tired on a Saturday morning. A corpse would score low on this quiz."</p>
+    <p>She sits down. "Before you spend forty dollars on Ancient Warrior Root, let's find out what this molecule actually does. Plainly."</p>
+
+    <h2>What it actually does</h2>
+    <p>Start with the job description, because it is smaller — and more interesting — than the mythology.</p>
+    <p>Testosterone is a messenger: the brain signals the testes, the testes make it, and it travels around the body telling tissues what to do. It is not fuel. It is not a battery. It is a memo, read in several departments at once.</p>
+    <p>The departments: desire — one of the main drivers of libido in men, and a real one in women too, which we will come to. Erections — it supports them, but as Day 7 showed, the erection itself is plumbing and wiring; testosterone fuels the want, not the hydraulics. Muscle and strength, bone density, red blood cells, mood and energy — low levels are genuinely linked to flat mood and tiredness, though tiredness has about forty other causes, starting with the obvious ones.</p>
+    <h2>The number</h2>
+    <p>So what is the number? For adult men, most laboratories call roughly 300 to 1,000 nanograms per decilitre the normal range for total testosterone, and "low" sits at the bottom of it: below about 300, on two separate morning blood tests, plus symptoms. That is the entry bar the biggest trial in the field used — the TRAVERSE trial, which we will get to.</p>
+    <p>Two tests, morning, fasting. Testosterone peaks in the morning and slides down by evening, so an afternoon reading is a different number — and one bad night can dip a single reading. Nobody gets diagnosed on one number, and nobody should be sold a supplement on one quiz.</p>
+    <p>And the number drifts with age. Harman and his colleagues, following 890 men in the Baltimore Longitudinal Study of Aging, found total testosterone falling by roughly one per cent a year from the thirties onward (2001). The arithmetic is blunt: about one in five men over sixty, three in ten over seventy, and half of men over eighty sit in the hypogonadal range. At eighty, low testosterone is not the exception. It is the coin toss.</p>
+    <p>There is a second number hiding inside the first. Most testosterone in the blood is bound to a protein called SHBG, and only the unbound part — the free testosterone — can do the work. SHBG rises with age, so free testosterone falls faster than the total, and a total that looks fine on paper can hide a free level that is quietly low.</p>
+
+    <h2>What it doesn't do</h2>
+    <p>Now the myths, because the myths are where the money is.</p>
+    <p><i>Myth one: more testosterone means more desire.</i> Within the normal range, desire barely tracks the number at all — it is built in the brain, Day 5's department, out of stress, sleep, connection and novelty. The one place raising testosterone clearly helps desire is in men who are genuinely low. In the Testosterone Trials (Snyder and colleagues, <i>New England Journal of Medicine</i>, 2016), 790 men aged sixty-five and over with levels under 275 and symptoms to match got testosterone gel for a year. Sexual activity, desire and erectile function all improved — but those men were actually low, and the treatment brought them to mid-normal, not to superhero. There is no evidence that pushing a normal man higher buys him more want.</p>
+    <p><i>Myth two: testosterone makes men aggressive.</i> The "roid rage" story comes from steroid abuse — doses many times higher than anything a doctor prescribes, taken for muscle, not medicine. In the trials of ordinary therapy, mood moved the other way: the Testosterone Trials found slightly better mood and milder depressive symptoms on testosterone. A molecule that makes you slightly less miserable is a strange villain for every bar fight.</p>
+    <p><i>Myth three: it is the erection hormone.</i> It is the wanting hormone, and the wanting and the doing run on different wiring — Day 7's plumbing, Day 3's responsive desire. Low testosterone can dull the want, but it rarely explains an erection problem on its own, and raising it rarely fixes one by itself. If the pipes are the problem, the memo does not fix the pipes.</p>
+    <p><i>Myth four: the booster.</i> The capsule with the warrior on the label. No over-the-counter pill has a receipt for reliably raising testosterone in a healthy man. If a capsule genuinely tripled a hormone, it would be regulated like a drug, not sold next to the protein bars.</p>
+    <p><i>Myth five: therapy is a fountain of youth.</i> The Testosterone Trials are the honest version of the story: sexual function improved, walking distance modestly, mood slightly — but vitality, the energy most men are actually buying it for, did not significantly improve. That is the real advertisement, and you will notice nobody is selling it.</p>
+
+    <h2>What actually moves the number</h2>
+    <p>So if the quiz is useless and the booster is a font size, what does move testosterone? The boring levers. The ones that never get a red screen.</p>
+    <p>Sleep, first, because the Corner has been saying it since Day 0 and the receipts keep agreeing. Leproult and Van Cauter, in a 2011 research letter in <i>JAMA</i>, kept ten young, healthy men in a sleep laboratory: three nights of ten hours in bed, then eight nights of five. After the short-sleep week, daytime testosterone was down ten to fifteen per cent, and their self-rated vigour fell from 28 to 19. The honest caveat: ten men is a small sample, the result cleared the statistical bar by a hair, and later studies have been mixed. But a week of five-hour nights cost those men roughly what a decade of ageing costs. Sleep is the steroid nobody wants to take.</p>
+    <p>Weight, second, and exercise, third. Body fat carries an enzyme that converts testosterone into estrogen, so carrying more fat tends to mean lower testosterone, and losing weight tends to raise it. It is chemistry, not a moral point. And a heavy lifting session spikes testosterone for an hour or two, then it settles back to baseline — the lift does not reset your normal level. Still worth doing, because the muscle is the point, but if you are lifting for the spike, you are lifting for the wrong number.</p>
+    <p>Stress, fourth, is coming — cortisol, the stress hormone, is the subject of Day 13, and it has a direct argument with testosterone. For now, the short version: the body does not run a crisis and a romance on the same budget.</p>
+
+    <h2>Her side of the molecule</h2>
+    <p>And her? She makes it too — in the ovaries and the adrenal glands, in much smaller amounts, and it plays a real part in her desire as well. The entire conversation treats testosterone as a men's-only molecule, and it is not. Her levels run on a different scale, so comparing his number to hers is like comparing shoe sizes and declaring a winner. Do not buy her his booster, and do not hand her his quiz: if her desire has changed, the checklist is Day 22, not a red screen on his phone.</p>
+
+    <h2>When it is a doctor, not a quiz</h2>
+    <p>So when does testosterone earn a blood test? When the symptoms have been there for months, not a weekend: desire gone and staying gone, erections failing and staying failed, tiredness sleep does not fix, mood flattened, muscle quietly leaving. Then a doctor, two morning bloods, and a conversation about the whole picture — sleep, weight, medicines, mood — before anyone talks about treatment. Therapy itself is Day 18, in full. But the short version is worth having now.</p>
+    <p>In 2023, Lincoff and his colleagues published TRAVERSE in the <i>New England Journal of Medicine</i>: 5,246 men, aged forty-five to eighty, all with testosterone under 300 on two morning tests, all with symptoms, all with heart disease or a high risk of it — the exact men everyone was worried about. Half got testosterone gel, half placebo, for nearly two years on average. Heart attacks, strokes and cardiovascular deaths: 7.0 per cent on testosterone, 7.3 per cent on placebo. No increase. The heart fear, in the largest trial ever run, did not survive contact with the evidence.</p>
+    <p>The honest rest: it was not risk-free. The testosterone group had more atrial fibrillation, more acute kidney injury, and more pulmonary embolism — blood clots in the lungs. Reassuring on the heart, not harmless, and only in men who were genuinely low.</p>
+    <p>And one hard line: never self-treat with testosterone bought at a gym, online, or from a mate. It shuts down your own production, it can shut down fertility, and it puts you outside every safety net the trials were conducted inside. If the number is real, a doctor manages it. If the number is a quiz result, the quiz manages you.</p>
+
+    <h2>What changes</h2>
+    <p>So what changes, now that the quiz is in the bin?</p>
+    <p>First, the number becomes a blood test, not a personality test. Two morning draws, plus symptoms, plus a doctor — or it is not a diagnosis, whatever the red screen says.</p>
+    <p>Second, the comparison stops. His mate at the gym is not a laboratory, and neither is the man in the advertisement. The only level that matters is the one in his own blood, on a morning he slept.</p>
+    <p>Third, the levers get boring, in the best way: sleep the hours, move the body, carry less of the weight that converts the hormone away. They move the number, and everything else with it.</p>
+    <p>Fourth, the question changes. Not "am I low T?" but "do I feel like myself?" — taken to a doctor if the answer stays no for months.</p>
+    <p>And that is Arc 2, Day 1: a memo, not a fuel gauge; a range, not a score; a trade-off with receipts, not a miracle in a capsule.</p>
+    <p>Tomorrow, Arc 2 continues with the other half of the story — estrogen and desire, and what the cycle actually does to libido.</p>
+    <p>For tonight, the quiz can stay unanswered and the Ancient Warrior Root can stay on the shelf. The two of you already have the only number that matters: the one you ask each other, out loud.</p>
+    <p>— DK, House of Kong</p>
+    <div class="callout"><b>P.S.</b> If an advertisement promises to triple your testosterone with a capsule, ask it for the receipt. The Corner's rule is simple: no number without a source — and no source, no sale.</div>
+    <div class="nav"><a class="prev" href="https://projectdlab.blogspot.com/search/label/THE%20INTIMACY%20CORNER">← Previously: Day 10 — What "normal" even means</a><a class="next" href="https://projectdlab.blogspot.com/search/label/THE%20INTIMACY%20CORNER">Next: Day 12 — Estrogen and desire →</a></div>
+    <p class="foot">The Intimacy Corner · Project D Lab · House of Kong · Educational, frank, not graphic.</p>
+  </div>
+</div>
+
+<div class="hokb" id="hokb"><button class="bub" aria-label="About The Intimacy Corner" onclick="document.getElementById('hokb').classList.toggle('open')">IC</button><div class="panel"><b>New to the Corner?</b><br>Ten arcs and counting, two pairs of eyes. Start at Day 0, or browse the whole series under the label.<br><br><a href="https://projectdlab.blogspot.com/search/label/THE%20INTIMACY%20CORNER">Browse THE INTIMACY CORNER →</a></div></div>

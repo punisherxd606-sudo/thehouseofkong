@@ -1,0 +1,108 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;0,700;1,500&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap');
+.hok{--wine:#4a0e1b;--brass:#b8923f;--paper:#faf6ee;--ink:#231a1c;--mute:#6d5f5f;--rule:#e2d6bd;font-family:'Source Serif 4',Georgia,serif;color:var(--ink);background:var(--paper);line-height:1.75;font-size:18px;max-width:720px;margin:0 auto;padding:0 0 24px;border:1px solid var(--rule)}
+.hok *{box-sizing:border-box}
+.hok h2,.hok h3{font-family:'Bodoni Moda',Georgia,serif;font-weight:700;line-height:1.2;margin:1.6em 0 .5em}
+.hok a{color:var(--wine);text-decoration-color:var(--brass);text-underline-offset:3px}
+.hok .in{padding:0 28px}
+.hok .mascot{text-align:center;padding:20px 12px 4px;background:var(--paper)}
+.hok .mascot img{width:310px;max-width:86%;height:auto;display:inline-block;border:0}
+.hok .mascot .say{font-family:'Bodoni Moda',Georgia,serif;font-style:italic;font-size:17px;color:var(--mute);max-width:520px;margin:0 auto 14px;line-height:1.5}
+.hok .pass{background:var(--wine);color:#f3e6c8;padding:26px 28px 22px;border-bottom:4px solid var(--brass);position:relative}
+.hok .pass .tag{font-family:'Bodoni Moda',serif;font-style:italic;font-size:15px;color:var(--brass);margin:0}
+.hok .pass h1{font-family:'Bodoni Moda',Georgia,serif;font-size:34px;line-height:1.12;margin:.35em 0 .3em;color:#fff7e3;font-weight:700}
+.hok .pass .meta{font-size:14px;margin:0;color:#e4d3ab}
+.hok .pass .deck{font-family:'Bodoni Moda',Georgia,serif;font-style:italic;font-size:17px;line-height:1.5;color:#f3e6c8;margin:.2em 0 .4em;max-width:640px}
+.hok .stand{font-size:21px;font-style:italic;color:var(--mute);border-left:3px solid var(--brass);padding-left:16px;margin:28px 0 8px}
+.hok .arc{display:flex;gap:6px;margin:22px 0 4px}
+.hok .arc i{flex:1;height:6px;background:var(--rule);border-radius:3px}
+.hok .arc i.on{background:var(--brass)}
+.hok .arcnote{font-size:14px;color:var(--mute);margin:0 0 6px}
+.hok .callout{background:#fff;border:1px solid var(--rule);border-top:3px solid var(--brass);padding:18px 20px;margin:22px 0;font-size:17px;line-height:1.6}
+.hok .callout b{font-family:'Bodoni Moda',Georgia,serif}
+.hok .nav{display:flex;justify-content:space-between;gap:12px;margin:28px 0 0;padding:18px 0 0;border-top:1px solid var(--rule);font-size:15px}
+.hok .nav a{display:inline-block;text-decoration:none}
+.hok .nav .prev{color:var(--mute)}
+.hok .nav .next{font-family:'Bodoni Moda',Georgia,serif;font-weight:700;text-align:right}
+.hok .foot{font-size:14px;color:var(--mute);margin:18px 0 0;text-align:center}
+.hokb{position:fixed;right:16px;bottom:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:2147483647;font-family:'Source Serif 4',Georgia,serif}
+.hokb .bub{display:block;width:64px;height:64px;border-radius:50%;background:#4a0e1b;color:#c9a24a;font-family:'Bodoni Moda',Georgia,serif;font-weight:700;font-size:22px;line-height:58px;text-align:center;border:3px solid #b8923f;box-shadow:0 6px 18px rgba(74,14,27,.35);cursor:pointer;padding:0}
+.hokb .panel{display:none;position:absolute;right:0;bottom:76px;width:260px;background:#faf6ee;border:1px solid #e2d6bd;border-top:4px solid #4a0e1b;box-shadow:0 10px 28px rgba(0,0,0,.25);padding:14px 16px;font-size:15px;line-height:1.45}
+.hokb.open .panel{display:block}
+.hokb .panel b{font-family:'Bodoni Moda',Georgia,serif;color:#4a0e1b}
+.hokb .panel a{color:#4a0e1b}
+@media(min-width:1100px){.hokb{right:28px;bottom:232px}}@media(min-width:601px) and (max-width:1099px){.hokb{bottom:96px}}@media(max-width:600px){.hok{font-size:17px}.hok .pass h1{font-size:27px}.hok .in{padding:0 18px}.hok .nav{flex-direction:column}.hokb{right:16px;left:auto;transform:none;bottom:96px}.hokb .bub{width:56px;height:56px;line-height:50px;font-size:19px}.hokb .panel{right:0;left:auto;transform:none;bottom:68px;width:230px;max-width:80vw}}
+</style>
+
+<div class="hok">
+  <div class="mascot"><div class="say">Two clocks, one evening. Listen to both.</div><br><img alt="The Intimacy Corner mascot — a modern man and a modern woman" src="https://drive.google.com/thumbnail?id=16QMj4tKmZpi7FdDzHgqHd1nCSygS6pIm&amp;sz=w512" width="310"></div>
+  <div class="pass">
+    <p class="tag">House of Kong, The Intimacy Corner. Admit one reader.</p>
+    <h1>Lubrication and arousal</h1>
+    <p class="deck">Arousal you can see. What lubrication actually means, why it varies, and what to do when it doesn't show up.</p>
+    <p class="meta">Day 8 of 10, Arc 1 — The Foundations. The Intimacy Corner, Project D Lab. By Neal Lloyd.</p>
+  </div>
+  <div class="in">
+    <div class="arc"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+    <p class="arcnote">Arc 1 — The Foundations · Day 8 of 10</p>
+<p class="stand">She is wet and not ready. She is ready and not wet. Both happen, both are normal — and the body and the mind are two different instruments, measuring two different things.</p>
+
+    <h2>Saturday, 10:20 p.m.</h2>
+    <p>The lights are low and the evening has been good — dinner, a glass of wine, the kind of slow, easy talk that only happens after a long week — and now they are in bed, and he is reaching for her, and his hand finds what he was hoping to find.</p>
+    <p>She is wet. Very wet. And he reads it the way he has always read it: as a green light. As a yes. As the starting gun.</p>
+    <p>So he moves faster. He skips the slow part — the kissing, the talking, the long warm-up — and moves straight to the main event, because the body has told him she is ready.</p>
+    <p>She stiffens — a small, quiet tightening he would miss if he wasn't paying attention. Tonight he isn't, because he is listening to her body instead of to her.</p>
+    <p>"Wait," she says. "Not yet."</p>
+    <p>He stops, hearing rejection — the door closing, the evening over. But she was wet. How can she be wet and not ready? The two things are supposed to be the same thing. Everybody knows that.</p>
+    <p>Except they aren't the same thing. They never were — and the gap between them is the subject of this post.</p>
+    <p>Because last time it was his machine being read wrong. This time it is hers.</p>
+
+    <h2>What wetness actually is</h2>
+    <p>Start with the mechanism, because the mechanism clears up half the confusion on its own.</p>
+    <p>When she becomes aroused, blood flow to the pelvis rises — the same rush that fills his machine, arriving at her tissues instead. As the vaginal wall swells with blood, fluid seeps through it, drop by drop: a transudate, the body's own filtered fluid, pushed through the wall by pressure. The Bartholin's glands add a little more, but the seep is the main event, and the seep is driven by blood flow.</p>
+    <p>Masters and Johnson wrote it down in 1966, in the excitement phase of their four-stage map from Day 2: lubrication is one of the first things that happens when arousal begins, often within seconds. It is the body's preparation — the ground crew getting the runway ready. Like his erection, it is plumbing responding to arousal: automatic, fast, and not under her conscious control.</p>
+    <p>Preparation. Not permission. Not a verdict. Not a green light.</p>
+    <p>That is the first thing to understand: wetness is the body getting ready for something it thinks might happen. It is not the mind saying yes. The body prepares like a kitchen before a dinner party that hasn't been confirmed — aprons on, oven warm, just in case. The preparation is real, and it is not the same thing as the decision.</p>
+    <p><i>Him:</i> "But you were — I mean, your body said yes."<br><i>Her:</i> "My body said ready. I said not yet. Those are two different sentences."<br><i>Him:</i> "I thought they were the same sentence."<br><i>Her:</i> "So did I, until someone explained it to me. Nobody explained it to you either."</p>
+
+    <h2>Two instruments, again</h2>
+    <p>Here is the number that makes the whole thing click, and it is a number this series has already met — in Day 3, on desire.</p>
+    <p>Chivers and her colleagues, in 2010, pulled together 132 laboratory studies — 2,505 women and 1,918 men — and asked: when the body responds, does the mind agree? For men, the two mostly lined up: a correlation of .66. For women, the match was weak — .26. The body can respond while the mind is still at the sink, and the mind can be ready while the body is still catching up. Two different instruments, measuring two different things.</p>
+    <p>That is Saturday night, in a statistic. Her body responded — blood flow up, fluid seeping, runway ready — while her mind was still in the slow part of the evening, ten minutes away from ready. The instruments disagreed, and he listened to the wrong one.</p>
+    <p>And it runs the other way too. She can be completely ready — mind made up, wanting him — and still be dry, because the body is tired, stressed, rushed, or the warm-up was too short. The mind says yes and the body says not yet, and a man who reads the dryness as rejection has made the same error in reverse.</p>
+    <p>Wetness is not wanting. Dryness is not rejection. They are weather reports from two different towns, and a wise man checks both before he plans the day.</p>
+
+    <h2>Why dryness happens</h2>
+    <p>So why is she dry, on the nights when she is dry? The honest answer is usually the most boring one: not enough time.</p>
+    <p>Go back to Day 3, to Basson's responsive desire. For many women, desire doesn't arrive first — arousal arrives first, slowly, and desire follows once the body has warmed up. The warm-up is not a formality. It is the mechanism. The blood flow needs minutes, not seconds, and a man who skips it asks the body to do in thirty seconds what it needs ten minutes to do.</p>
+    <p>Stress does the same thing, through the same wiring as Day 7: the sympathetic branch narrows the blood vessels and pulls blood away from the pelvis, because the body does not prepare for sex while running from a lion. A bad week, a mind still answering emails at ten at night — all of it dries the body out, and none of it means she doesn't want him.</p>
+    <p>Then the slower changes. Oestrogen keeps the vaginal tissue thick, elastic and well supplied with blood; when it falls — at menopause, after childbirth, while breastfeeding — the tissue thins, blood flow drops, and lubrication falls with it. That is physiology, not rejection, and one of the least discussed reasons women in their fifties start dreading the bedroom: not because they want less, but because the plumbing changed and nobody told them.</p>
+    <p>And medicines. Some common ones dry the body out as a side effect — antihistamines dry every mucous membrane they touch, and some antidepressants blunt arousal and lubrication together. If the dryness arrived in the same month as a new prescription, that is a conversation for her doctor or pharmacist, not a verdict on the relationship.</p>
+    <p>None of these are her fault. None of them are his fault. They are the body doing what bodies do — and two people who love each other can spend years reading a plumbing report as a love letter, and getting both wrong.</p>
+
+    <h2>The lube evidence</h2>
+    <p>And then there is the simplest fix in the whole Corner, the one that embarrasses people for no reason at all: a bottle of lubricant, kept by the bed.</p>
+    <p>Here is what the evidence says. Herbenick and her colleagues, in 2011, ran a five-week daily diary study — 2,453 women, aged eighteen to sixty-eight, using water-based or silicone-based lubricants — published in the <i>Journal of Sexual Medicine</i>. When a lubricant was used, women rated the sex as significantly more pleasurable and more satisfying, solo and partnered, and the lubricants were rarely associated with genital symptoms. Water-based caused fewer symptoms than silicone-based, but both beat going without.</p>
+    <p>Read that again. The largest systematic study of its kind found lube makes sex better, and almost never worse. Not a crutch. Not an admission of failure. A tool — like glasses, like a good mattress.</p>
+    <p>And yet couples treat the bottle like a confession — as if reaching for it means something is wrong with her, or him, or the two of them. It means nothing of the kind. It means the runway needed a little help tonight.</p>
+    <p>Keep it by the bed. Don't make a ceremony of it. Don't apologise for it, and don't let her apologise for it. The night it stops being a big deal is the night it starts working — quietly, in the background.</p>
+    <p>One practical note: if you use condoms, use a water-based or silicone-based lubricant, not an oil-based one — oil weakens latex. And if the dryness comes with itching, unusual discharge, or bleeding, that is a doctor's visit, not a lube problem.</p>
+
+    <h2>What changes</h2>
+    <p>So what changes, now that he knows the two instruments?</p>
+    <p>First, he stops reading her body as a scoreboard. Wetness is information, not a verdict — and the information it gives is about blood flow, not about whether she wants him. The question he asks is not "is she wet?" but "is she here with me?" — and he asks it with his mouth, not his hand.</p>
+    <p>Second, the warm-up gets the time it deserves — not as a prelude to the real thing, but as the real thing. The kissing, the talking, the slow arrival: ten minutes that let the blood flow catch up with the mind. The slow part is not the delay before the evening. The slow part is the evening.</p>
+    <p>Third, the dry nights stop being a crisis. If she is dry and she wants him, the bottle is there, and nobody apologises. If she is wet and she is not ready yet, he waits, because the waiting is the respect — and the waiting, it turns out, is also what gets her ready. The two instruments converge when neither one is being rushed.</p>
+    <p>And fourth, her side of it, because she is reading this too: your body is not betraying you when it is wet before you are ready, and it is not failing you when it is dry while you are ready. Both are normal. Both are common. The body and the mind run on different clocks, and the only error is letting one clock speak for both of them.</p>
+    <p>One honest note: most of this is normal, and normal covers a wide range. But some things are worth a doctor's visit, not a shrug. Pain during or after, that doesn't settle. Bleeding after sex. A sudden change in discharge, or itching that won't go away. Dryness arriving suddenly with hot flushes, mood shifts, broken sleep — that can be the menopause announcing itself, and there are treatments that help. Go. Doctors have heard all of it before.</p>
+    <p>Tomorrow: the pelvic floor. The muscle group nobody trains and everyone uses — for both of you.</p>
+    <p>For tonight, the green light is off the dashboard. Her body is not a traffic signal — it is a person, with two clocks, and the evening goes better when he listens to both.</p>
+    <p>— DK, House of Kong</p>
+    <div class="callout"><b>P.S.</b> If you have ever taken wetness as a yes and been confused by the "not yet" that followed — you weren't misreading her. You were reading one instrument and missing the other. Listen to both, and the evening gets simpler, not harder.</div>
+
+    <div class="nav"><a class="prev" href="https://projectdlab.blogspot.com/search/label/THE%20INTIMACY%20CORNER">← Previously: Day 7 — Erections: plumbing and wiring</a><a class="next" href="https://projectdlab.blogspot.com/search/label/THE%20INTIMACY%20CORNER">Next: Day 9 — The pelvic floor →</a></div>
+    <p class="foot">The Intimacy Corner · Project D Lab · House of Kong · Educational, frank, not graphic.</p>
+  </div>
+</div>
+
+<div class="hokb" id="hokb"><button class="bub" aria-label="About The Intimacy Corner" onclick="document.getElementById('hokb').classList.toggle('open')">IC</button><div class="panel"><b>New to the Corner?</b><br>Ten arcs and counting, two pairs of eyes. Start at Day 0, or browse the whole series under the label.<br><br><a href="https://projectdlab.blogspot.com/search/label/THE%20INTIMACY%20CORNER">Browse THE INTIMACY CORNER →</a></div></div>

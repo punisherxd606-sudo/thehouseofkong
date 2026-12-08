@@ -1,0 +1,109 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;0,700;1,500&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap');
+.hok{--wine:#4a0e1b;--brass:#b8923f;--paper:#faf6ee;--ink:#231a1c;--mute:#6d5f5f;--rule:#e2d6bd;font-family:'Source Serif 4',Georgia,serif;color:var(--ink);background:var(--paper);line-height:1.75;font-size:18px;max-width:720px;margin:0 auto;padding:0 0 24px;border:1px solid var(--rule)}
+.hok *{box-sizing:border-box}
+.hok h2,.hok h3{font-family:'Bodoni Moda',Georgia,serif;font-weight:700;line-height:1.2;margin:1.6em 0 .5em}
+.hok a{color:var(--wine);text-decoration-color:var(--brass);text-underline-offset:3px}
+.hok .in{padding:0 28px}
+.hok .mascot{text-align:center;padding:20px 12px 4px;background:var(--paper)}
+.hok .mascot img{width:310px;max-width:86%;height:auto;display:inline-block;border:0}
+.hok .mascot .say{font-family:'Bodoni Moda',Georgia,serif;font-style:italic;font-size:17px;color:var(--mute);max-width:520px;margin:0 auto 14px;line-height:1.5}
+.hok .pass{background:var(--wine);color:#f3e6c8;padding:26px 28px 22px;border-bottom:4px solid var(--brass);position:relative}
+.hok .pass .tag{font-family:'Bodoni Moda',serif;font-style:italic;font-size:15px;color:var(--brass);margin:0}
+.hok .pass h1{font-family:'Bodoni Moda',Georgia,serif;font-size:34px;line-height:1.12;margin:.35em 0 .3em;color:#fff7e3;font-weight:700}
+.hok .pass .meta{font-size:14px;margin:0;color:#e4d3ab}
+.hok .pass .deck{font-family:'Bodoni Moda',Georgia,serif;font-style:italic;font-size:17px;line-height:1.5;color:#f3e6c8;margin:.2em 0 .4em;max-width:640px}
+.hok .stand{font-size:21px;font-style:italic;color:var(--mute);border-left:3px solid var(--brass);padding-left:16px;margin:28px 0 8px}
+.hok .arc{display:flex;gap:6px;margin:22px 0 4px}
+.hok .arc i{flex:1;height:6px;background:var(--rule);border-radius:3px}
+.hok .arc i.on{background:var(--brass)}
+.hok .arcnote{font-size:14px;color:var(--mute);margin:0 0 6px}
+.hok .callout{background:#fff;border:1px solid var(--rule);border-top:3px solid var(--brass);padding:18px 20px;margin:22px 0;font-size:17px;line-height:1.6}
+.hok .callout b{font-family:'Bodoni Moda',Georgia,serif}
+.hok .nav{display:flex;justify-content:space-between;gap:12px;margin:28px 0 0;padding:18px 0 0;border-top:1px solid var(--rule);font-size:15px}
+.hok .nav a{display:inline-block;text-decoration:none}
+.hok .nav .prev{color:var(--mute)}
+.hok .nav .next{font-family:'Bodoni Moda',Georgia,serif;font-weight:700;text-align:right}
+.hok .foot{font-size:14px;color:var(--mute);margin:18px 0 0;text-align:center}
+.hokb{position:fixed;right:16px;bottom:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:2147483647;font-family:'Source Serif 4',Georgia,serif}
+.hokb .bub{display:block;width:64px;height:64px;border-radius:50%;background:#4a0e1b;color:#c9a24a;font-family:'Bodoni Moda',Georgia,serif;font-weight:700;font-size:22px;line-height:58px;text-align:center;border:3px solid #b8923f;box-shadow:0 6px 18px rgba(74,14,27,.35);cursor:pointer;padding:0}
+.hokb .panel{display:none;position:absolute;right:0;bottom:76px;width:260px;background:#faf6ee;border:1px solid #e2d6bd;border-top:4px solid #4a0e1b;box-shadow:0 10px 28px rgba(0,0,0,.25);padding:14px 16px;font-size:15px;line-height:1.45}
+.hokb.open .panel{display:block}
+.hokb .panel b{font-family:'Bodoni Moda',Georgia,serif;color:#4a0e1b}
+.hokb .panel a{color:#4a0e1b}
+@media(min-width:1100px){.hokb{right:28px;bottom:232px}}@media(min-width:601px) and (max-width:1099px){.hokb{bottom:96px}}@media(max-width:600px){.hok{font-size:17px}.hok .pass h1{font-size:27px}.hok .in{padding:0 18px}.hok .nav{flex-direction:column}.hokb{right:16px;left:auto;transform:none;bottom:96px}.hokb .bub{width:56px;height:56px;line-height:50px;font-size:19px}.hokb .panel{right:0;left:auto;transform:none;bottom:68px;width:230px;max-width:80vw}}
+</style>
+
+<div class="hok">
+  <div class="mascot"><div class="say">The ten minutes after matter more than the ten minutes before. Shall we?</div><br><img alt="The Intimacy Corner mascot — a modern man and a modern woman" src="https://drive.google.com/thumbnail?id=16QMj4tKmZpi7FdDzHgqHd1nCSygS6pIm&amp;sz=w512" width="310"></div>
+  <div class="pass">
+    <p class="tag">House of Kong, The Intimacy Corner. Admit one reader.</p>
+    <h1>The refractory period</h1>
+    <p class="deck">The pause after is real, and it's not a flaw. What the refractory period is, why it happens, and how long is normal.</p>
+    <p class="meta">Day 6 of 10, Arc 1 — The Foundations. The Intimacy Corner, Project D Lab. By Neal Lloyd.</p>
+  </div>
+  <div class="in">
+    <div class="arc"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
+    <p class="arcnote">Arc 1 — The Foundations · Day 6 of 10</p>
+    <p class="stand">His body has gone quiet and won't restart. Her body hasn't finished yet. The ten minutes after are the part nobody ever talks about.</p>
+
+    <h2>Saturday, 11:47 p.m.</h2>
+    <p>The room is dark and the evening is over, and he is staring at the ceiling.</p>
+    <p>She is still there, warm against his side, one hand resting on his chest, breathing slow. She is not asleep. She is not in a hurry. She is, as far as she is concerned, still in the middle of the evening.</p>
+    <p>He is somewhere else entirely. He is doing maths — the quiet, private kind. Counting the minutes since. Wondering when the machine comes back. Wondering whether it is coming back at all.</p>
+    <p>He shifts his weight, just slightly, and she feels it. She reads the shift the way she always reads the shift: he is leaving. Not leaving the bed — leaving the evening. Rolling away, into his own head, into the silence, and she is suddenly alone in a bed with two people in it.</p>
+    <p>"Are you okay?" she says.</p>
+    <p>"Yeah," he says. "Great. Why?"</p>
+    <p>"Because you've gone very quiet."</p>
+    <p>"I'm just resting."</p>
+    <p>"You're not resting," she says. "You're doing maths."</p>
+    <p>He almost laughs. She always knows. The two of them have been together long enough that she can hear him thinking, and right now what she hears is a man quietly panicking about a machine that has gone silent — and about whether the silence means something is wrong with him.</p>
+    <p>Nothing is wrong with him. But nobody ever told him that, either.</p>
+    <p>So here is the part of the map that nobody ever drew: the quiet after.</p>
+
+    <h2>The machine cooling down</h2>
+    <p>Go back to the map from Day 2. Masters and Johnson, 1966, four stages: excitement, plateau, orgasm, resolution. The fourth stage is the one nobody talks about, because the fourth stage is the least photogenic. Resolution is the walk back down. The body standing down. The system resetting itself.</p>
+    <p>And for him, the reset comes with a locked gate.</p>
+    <p>After orgasm, his body floods with a wave of prolactin — the chemical that says stand down, rest now — and for a while, nothing will restart the system no matter how willing the mind is. The switch is off. The gate is locked. The machine is cooling down.</p>
+    <p>It is not a failure. It is the mechanism. A kettle after it boils. A muscle after a sprint. The thing that just happened was a full-body event, and full-body events need a reset.</p>
+    <p>And the reset is the whole point of this post, because almost every man in the world has had the Saturday 11:47 p.m. moment — staring at the ceiling, doing the maths, wondering whether the silence is a verdict — and almost none of them has ever been told that the silence is normal. They were told about the banana. They were told about the diagram. Nobody told them about the ten minutes after.</p>
+    <p><i>Him:</i> "It's not working."<br><i>Her:</i> "It's not supposed to work. It's supposed to rest."<br><i>Him:</i> "How long does resting take?"<br><i>Her:</i> "Longer than you think. Shorter than you fear."</p>
+
+    <h2>The clock gets longer</h2>
+    <p>Here is the second thing nobody told him: the clock gets longer.</p>
+    <p>When he was young, the reset was quick. A few minutes and the gate was open again, as if nothing had happened. That was the machine when it was new. With the years, the reset stretches — a little longer in his thirties, longer still in his forties, longer again after that. Not because anything is broken. Because the machine is older, and older machines take longer to cool down. That is true of knees and that is true of this.</p>
+    <p>And because nobody told him, he spends his forties quietly panicking about a maintenance schedule. He notices the reset taking longer than it used to, and he does what men do: he says nothing, and he worries. He compares himself to his younger self, which is a rigged comparison — the younger self had a new machine and no mortgage. He compares himself to the films, which is worse, because the films skip the reset entirely: the scene just ends, the next one starts, and the machine is somehow ready again.</p>
+    <p>The films lie by omission. Every real body has a reset. The only difference is the length of it.</p>
+    <p>And the length is not fixed, either. The same man, the same body, a different week: tired, stressed, a bad night's sleep, the third drink — all of it stretches the reset, because it runs on the same hydraulics as everything else in this series. Blood flow cares about arteries, not confidence. A tired body cools down slowly, and so does a body that has had three drinks, because the drink that loosened the evening also loosened the plumbing.</p>
+    <p>So the clock moves. It moves with age, it moves with the week, and none of that movement is a verdict. The panic is the problem, not the clock — and the panic, unlike the clock, is optional.</p>
+
+    <h2>Her side of the quiet</h2>
+    <p>Now her side, because the quiet after is where the two clocks from Day 2 come back for their second act.</p>
+    <p>She usually doesn't have a locked gate. Her resolution is a slow walk down, not a door slamming shut — the iceberg from Day 1 swelling down gradually, the dimmer fading rather than switching off. The gate, for her, is usually still open. Which means the ten minutes after are, for her, still part of the evening — and for him, the evening is already over, the machine is cooling, and he is staring at the ceiling doing maths.</p>
+    <p>That is the mismatch, and it is the same old error from Day 2 wearing different clothes: the idea that she is done when he is done. Only now it is the after-hours version. He rolls away — not far, just a shift of weight — and she reads the roll as the evening ending. He reads her hand on his chest as a question he can't answer yet. Both wrong. The roll was the machine cooling down. The hand was her staying in the evening.</p>
+    <p>What she wants in the ten minutes after is not performance. It is presence. The hand staying where it is. The warmth staying where it is. The knowledge that the evening didn't end when his machine stood down — that he is still here, in the room, in the bed, in the quiet, with her.</p>
+    <p><i>Her:</i> "You don't have to do anything."<br><i>Him:</i> "I know. It's just — I feel like I should be doing something."<br><i>Her:</i> "You are doing something. You're lying here."<br><i>Him:</i> "That doesn't feel like enough."<br><i>Her:</i> "It is enough. It was always enough. Nobody told you that either."</p>
+
+    <h2>What the waiting time is for</h2>
+    <p>So what is the waiting time for? The ten minutes after — and they are not dead time. They are the second half of the evening.</p>
+    <p>This is what the wait is for: the holding. The joke that only lands when you're both half-asleep. The glass of water. The shower together, or the shower after, with the door open and the steam drifting out. The talk — the real talk, the kind that only happens in the dark, when the performance is over and there is nothing left to prove. The ten minutes after are where the evening becomes a memory instead of a score.</p>
+    <p>And here is the practical part, because this corner always ends on something you can actually do: don't grade the restart. Don't lie there with a stopwatch in your head, checking every few minutes to see whether the gate is open yet — because checking is the fastest way to keep it locked. Pressure is the one thing the reset cannot work under. The body that is being audited will not stand down, and it will not stand back up either. It will just lie there, being watched, getting more nervous by the minute.</p>
+    <p>Don't reach for the phone, either. The phone is the exit from the room, and the room is where the evening is. Stay in the room. Stay warm. Let the machine cool down at its own speed — the ten minutes after ask nothing of you except being there.</p>
+    <p>That is the whole trick. The wait is not the price of the evening. The wait is part of the evening — the part where you find out whether the two of you are good at being quiet together.</p>
+
+    <h2>What changes</h2>
+    <p>Here is what changes when you know the map: the question changes.</p>
+    <p>He stops asking "when will it work again?" — the question of a man grading a machine — and starts asking "are you still here with me?" — the question of a man who wants the evening, not the performance. She stops reading the quiet as distance, because the quiet finally has a name, and things with names can be understood. The roll towards his own side of the bed stops being a departure and becomes what it always was: a machine cooling down, next to a woman who is still warm.</p>
+    <p>The pressure drops, because the map explains the things they were both blaming themselves for. The silence isn't a verdict. The lengthening clock isn't a failure. The gate isn't broken — it was just never drawn properly.</p>
+    <p>One honest note, because this corner always says it: most of what this post describes is normal, and normal covers a wide range. But some things are worth a doctor's visit, not a shrug. Pain during or after. A sudden change that doesn't settle back down. Months without function where there used to be function. And medicines — some common ones, the antidepressants and the blood pressure tablets among them, can stretch the wait or flatten desire altogether, and if yours changed when the prescription did, that is a conversation for your doctor, not a verdict on you. Go. Doctors have heard all of it before, and the ones worth seeing will be glad you came in.</p>
+    <p>Tomorrow: erections, plumbing and wiring. Blood flow, nerves, and why both matter — the post that explains the machine itself, so the next time it cools down, you'll know exactly what you're looking at.</p>
+    <p>For tonight, the ceiling is still there, and the quiet is still there — but it's a different kind of quiet now. The kind where two people are lying in the same bed, in the same evening, and nobody is doing maths.</p>
+    <p>— DK, House of Kong</p>
+    <div class="callout"><b>P.S.</b> If you recognised the ceiling-maths in this post, you're not behind. Every man who has ever lain there doing the sums has thought he was the only one. He wasn't. He was just the only one nobody told.</div>
+
+    <div class="nav"><a class="prev" href="https://projectdlab.blogspot.com/search/label/THE%20INTIMACY%20CORNER">← Previously: Day 5 — The brain is the biggest sex organ</a><a class="next" href="https://projectdlab.blogspot.com/search/label/THE%20INTIMACY%20CORNER">Next: Day 7 — Erections: plumbing and wiring →</a></div>
+    <p class="foot">The Intimacy Corner · Project D Lab · House of Kong · Educational, frank, not graphic.</p>
+  </div>
+</div>
+
+<div class="hokb" id="hokb"><button class="bub" aria-label="About The Intimacy Corner" onclick="document.getElementById('hokb').classList.toggle('open')">IC</button><div class="panel"><b>New to the Corner?</b><br>Ten arcs and counting, two pairs of eyes. Start at Day 0, or browse the whole series under the label.<br><br><a href="https://projectdlab.blogspot.com/search/label/THE%20INTIMACY%20CORNER">Browse THE INTIMACY CORNER →</a></div></div>
