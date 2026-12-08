@@ -16223,6 +16223,146 @@ PREMIUM PASS (Sat 2026-12-05): every tool carries a gold masthead and
 </code></pre>
 </section>
 
+<section class="step" id="F14-lib">
+<h3>F14 Library &mdash; <code>forge-library-section.html</code></h3>
+<p class="meta"><strong>Where:</strong> Pages &rarr; edit the existing &ldquo;Forge Resources&rdquo; page &rarr; HTML view &mdash; Project D Lab</p>
+<p class="meta"><strong>Title it exactly:</strong> <code>Forge Resources</code> &mdash; edit the existing page, do not create a new one</p>
+<p class="meta">The Forge Library: 65 downloadable PDF guides in five pillars. Thirty-six are ready to download now &mdash; all of Phase 1 (13 guides) and all of Phase 2 (23 guides), each with a working Drive download link. Paste this block into the Forge Resources page AFTER the 20 printable tools.</p>
+<p class="warn">Paste this into the EXISTING Forge Resources page &mdash; do not create a new page. It goes after the 20 tools, at the end of the page. Phase 3 (24 guides) and the five flagship &ldquo;Train Like&hellip;&rdquo; workouts stay &ldquo;Coming soon&rdquo; until they are built.</p>
+<button class="copy" data-target="code-F14-lib" type="button">📋 Copy F14 Library code (20,061 chars)</button>
+<pre id="code-F14-lib"><code>&lt;!-- ============================================================
+  THE FORGE LIBRARY — section for the Forge Resources page (F14)
+  Paste this block into the Forge Resources page
+  (/p/forge-resources.html) AFTER the 20 printable tools.
+  It is the roadmap for the downloadable PDF library: 65 PDFs
+  (60 core guides + 5 flagship &quot;Train Like…&quot; workouts).
+  Every guide is &quot;Coming soon&quot; until it is built; as each PDF
+  lands, flip its tag to &quot;Available&quot; and add the download link.
+  Styling is self-contained (.hok-lib) so it drops into F14 cleanly.
+  ============================================================ --&gt;
+&lt;style&gt;
+.hok-lib{--wine:#4a0e1b;--brass:#b8923f;--paper:#faf6ee;--ink:#231a1c;--mute:#6d5f5f;--rule:#e2d6bd;font-family:Georgia,serif;color:var(--ink);background:var(--paper);border-top:4px solid var(--wine);padding:28px 28px 22px;margin:28px 0 0}
+.hok-lib h2{font-family:Georgia,serif;font-size:30px;line-height:1.15;margin:0 0 6px;color:var(--wine)}
+.hok-lib .kick{font-style:italic;font-size:15px;color:var(--brass);margin:0 0 4px}
+.hok-lib .lede{font-size:18px;font-style:italic;color:var(--mute);line-height:1.55;margin:10px 0 14px;max-width:640px}
+.hok-lib .how{background:#fff;border:1px solid var(--rule);border-top:3px solid var(--brass);padding:16px 18px;margin:16px 0 22px;font-size:16px;line-height:1.6}
+.hok-lib .how b{color:var(--wine)}
+.hok-lib h3{font-size:21px;margin:26px 0 4px;color:var(--wine)}
+.hok-lib h3 .n{font-size:14px;color:var(--mute);font-weight:400}
+.hok-lib ol.lib{list-style:none;margin:10px 0 0;padding:0;counter-reset:lib}
+.hok-lib ol.lib li{counter-increment:lib;position:relative;padding:11px 0 11px 46px;border-top:1px solid var(--rule);font-size:16px;line-height:1.5}
+.hok-lib ol.lib li:last-child{border-bottom:1px solid var(--rule)}
+.hok-lib ol.lib li:before{content:counter(lib,decimal-leading-zero);position:absolute;left:0;top:11px;font-weight:700;font-size:15px;color:var(--brass)}
+.hok-lib ol.lib li b{color:var(--wine)}
+.hok-lib .tag{display:inline-block;font-size:12px;font-style:normal;border:1px solid var(--brass);color:var(--wine);border-radius:20px;padding:1px 8px;margin-left:6px;white-space:nowrap}
+.hok-lib .tag.p1{background:var(--wine);color:#f3e6c8;border-color:var(--wine)}
+.hok-lib .next{font-size:16px;line-height:1.6;margin:22px 0 0}
+.hok-lib .next b{color:var(--wine)}
+.hok-lib .tag.avail{background:var(--brass);color:var(--wine);border-color:var(--brass);font-weight:700}
+.hok-lib .dl{font-size:14px;color:var(--wine);font-weight:700;text-decoration:underline;margin-left:8px;white-space:nowrap}
+.hok-lib .latest{background:#fff;border:1px solid var(--rule);border-left:4px solid var(--brass);padding:12px 16px;margin:16px 0 0;font-size:16px;line-height:1.6}
+.hok-lib .latest b{color:var(--wine)}
+.hok-lib .foot{font-size:14px;color:var(--mute);margin:16px 0 0;text-align:center}
+&lt;/style&gt;
+
+&lt;div class=&quot;hok-lib&quot;&gt;
+  &lt;p class=&quot;kick&quot;&gt;House of Kong &amp;middot; The Forge&lt;/p&gt;
+  &lt;h2&gt;The Forge Library&lt;/h2&gt;
+  &lt;p class=&quot;lede&quot;&gt;Sixty-five PDF guides. One shelf. Every topic below becomes a downloadable, printable guide &amp;mdash; the most thought-provoking, engaging and informative PDFs a reader will find. Start at Phase 1. Keep coming back.&lt;/p&gt;
+  &lt;p class=&quot;latest&quot;&gt;&lt;b&gt;Latest:&lt;/b&gt; Phase 2 is complete &amp;mdash; 23 new guides, from the Complete Calisthenics 5-Level Progression through Reflexes &amp;amp; Reactions. Thirty-six guides in all are ready to download now.&lt;/p&gt;
+  &lt;div class=&quot;how&quot;&gt;&lt;b&gt;How it works.&lt;/b&gt; Each guide is one topic, in plain English: the method, the evidence, a &amp;ldquo;do this&amp;rdquo; checklist, and a progress log to tick off. Thirty-six guides are ready to download now &amp;mdash; all of Phase 1 and all of Phase 2. One new PDF lands every month after that. When a guide is ready, its tag flips to &lt;b&gt;Available&lt;/b&gt; and the download link appears here.&lt;/div&gt;
+
+  &lt;h3&gt;Kong Training &lt;span class=&quot;n&quot;&gt;&amp;mdash; 20 guides &amp;middot; strength, muscle, conditioning, movement&lt;/span&gt;&lt;/h3&gt;
+  &lt;ol class=&quot;lib&quot;&gt;
+    &lt;li&gt;&lt;b&gt;The Only 5 Calisthenics Exercises You Need.&lt;/b&gt; The no-gym baseline: pull-ups, dips, rows, push-ups, muscle-up. &lt;span class=&quot;tag avail&quot;&gt;Available&lt;/span&gt; &lt;a class=&quot;dl&quot; href=&quot;https://drive.google.com/file/d/1tjqsC7IDfL8YdOyGrHfQ2-1icjr0kHEr/view?usp=drive_link&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Download PDF&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;b&gt;Progressive Overload Without a Gym.&lt;/b&gt; The Forge&amp;rsquo;s core progression principle. &lt;span class=&quot;tag avail&quot;&gt;Available&lt;/span&gt; &lt;a class=&quot;dl&quot; href=&quot;https://drive.google.com/file/d/1KZvABHvBjxvtjW0b4USsTGSIL7cn91hk/view?usp=drive_link&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Download PDF&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;b&gt;Pull-Up Mastery: First Rep to Chest-to-Bar.&lt;/b&gt; The Forge&amp;rsquo;s signature pull test. &lt;span class=&quot;tag avail&quot;&gt;Available&lt;/span&gt; &lt;a class=&quot;dl&quot; href=&quot;https://drive.google.com/file/d/1rMSM_oXj13leE00g4rJLEQeIEpUI94j4/view?usp=drive_link&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Download PDF&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;b&gt;Push-Ups That Build Serious Muscle.&lt;/b&gt; The most accessible move, done right. &lt;span class=&quot;tag avail&quot;&gt;Available&lt;/span&gt; &lt;a class=&quot;dl&quot; href=&quot;https://drive.google.com/file/d/18MV4RdzKWjOyRONs8NxgaT6EshKdL06Z/view?usp=drive_link&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Download PDF&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;b&gt;Kettlebells, Clubbells &amp;amp; Odd Objects.&lt;/b&gt; The home-training toolkit. &lt;span class=&quot;tag avail&quot;&gt;Available&lt;/span&gt; &lt;a class=&quot;dl&quot; href=&quot;https://drive.google.com/file/d/1Q5YzPv5Xw-WSz0mr95dWRvD6K_nvKP2Z/view?usp=drive_link&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Download PDF&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;b&gt;Breathing &amp;amp; Bracing for Heavy Lifts (3-Step).&lt;/b&gt; Safe lifting is the foundation. &lt;span class=&quot;tag avail&quot;&gt;Available&lt;/span&gt; &lt;a class=&quot;dl&quot; href=&quot;https://drive.google.com/file/d/1oC3agDkmZTh-p7ofGQc0EpZkwnwsDAx8/view?usp=drive_link&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Download PDF&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;b&gt;The Complete Calisthenics 5-Level Progression.&lt;/b&gt; Beginner to master ladder; hand balance at the top end. &lt;span class=&quot;tag avail&quot;&gt;Available&lt;/span&gt; &lt;a class=&quot;dl&quot; href=&quot;https://drive.google.com/file/d/1pH6C3p4wUbd9pZommaxY5X4pS_89kVdF/view?usp=drive_link&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Download PDF&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;b&gt;Hybrid Training: Calisthenics + Weights.&lt;/b&gt; Bridges bodyweight phases to barbell work. &lt;span class=&quot;tag avail&quot;&gt;Available&lt;/span&gt; &lt;a class=&quot;dl&quot; href=&quot;https://drive.google.com/file/d/1c1d2abVP3Pupfdp2oRxqnDnGx6uMpWA_/view?usp=drive_link&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Download PDF&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;b&gt;Calisthenics &amp;times; Kettlebells: The Killer Combo.&lt;/b&gt; The exact hybrid the Forge Hybrid page is built on. &lt;span class=&quot;tag avail&quot;&gt;Available&lt;/span&gt; &lt;a class=&quot;dl&quot; href=&quot;https://drive.google.com/file/d/1TsJW8ohM4GbWbrUTVNqa-ikWhz_oxsd4/view?usp=drive_link&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Download PDF&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;b&gt;Loaded Carries: The Most Functional Exercise.&lt;/b&gt; Carrying, dragging, holding. &lt;span class=&quot;tag avail&quot;&gt;Available&lt;/span&gt; &lt;a class=&quot;dl&quot; href=&quot;https://drive.google.com/file/d/1m5LpPRJ-3ru8vm-owpFgAjdcnpGBxdAO/view?usp=drive_link&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Download PDF&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;b&gt;Rotational Strength.&lt;/b&gt; Punches, throws and carries are all rotational. &lt;span class=&quot;tag avail&quot;&gt;Available&lt;/span&gt; &lt;a class=&quot;dl&quot; href=&quot;https://drive.google.com/file/d/18VDbs2t3KMnbLI2x_t_MVttccW0i7bZd/view?usp=drive_link&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Download PDF&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;b&gt;Isometric Training for Awesome Power.&lt;/b&gt; Joint-friendly static strength for the holds combat demands. &lt;span class=&quot;tag avail&quot;&gt;Available&lt;/span&gt; &lt;a class=&quot;dl&quot; href=&quot;https://drive.google.com/file/d/1xuuDGAEED5Sw_C0jBgRfXioNZjiFqvaI/view?usp=drive_link&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Download PDF&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;b&gt;High-Rep Training for an Athletic Physique.&lt;/b&gt; Tendon and joint resilience + muscle, without heavy loads. &lt;span class=&quot;tag avail&quot;&gt;Available&lt;/span&gt; &lt;a class=&quot;dl&quot; href=&quot;https://drive.google.com/file/d/169kvIFL4-w6TjLagUpPZh6LvkUt_ZMTv/view?usp=drive_link&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Download PDF&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;b&gt;Weighted Calisthenics: When &amp;amp; How to Add Weight.&lt;/b&gt; The bridge from bodyweight to loaded strength. &lt;span class=&quot;tag avail&quot;&gt;Available&lt;/span&gt; &lt;a class=&quot;dl&quot; href=&quot;https://drive.google.com/file/d/1pHh-Q6bAenYfuSBFNgB0TSj0zh3ujXwl/view?usp=drive_link&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Download PDF&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;b&gt;Getting Stronger Without Getting Bigger.&lt;/b&gt; Relative strength (power-to-weight) for combat. &lt;span class=&quot;tag avail&quot;&gt;Available&lt;/span&gt; &lt;a class=&quot;dl&quot; href=&quot;https://drive.google.com/file/d/1TU5e1TvTi7NlC-xkGlDSXwH-bz2BxuzK/view?usp=drive_link&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Download PDF&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;b&gt;Assess &amp;amp; Fix Your Squat, Deadlift &amp;amp; Overhead Lift.&lt;/b&gt; Diagnostic form work for the Forge&amp;rsquo;s form-cue cards. &lt;span class=&quot;tag&quot;&gt;Phase 3&lt;/span&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;b&gt;Strength Endurance &amp;amp; Work Capacity.&lt;/b&gt; Combat is repeated efforts, not one max lift. &lt;span class=&quot;tag&quot;&gt;Phase 3&lt;/span&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;b&gt;VO2 Max &amp;amp; Stamina.&lt;/b&gt; The single best marker of combat readiness. &lt;span class=&quot;tag&quot;&gt;Phase 3&lt;/span&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;b&gt;Sprinting for a Ripped, Powerful Physique.&lt;/b&gt; The fastest way to build explosive conditioning. &lt;span class=&quot;tag&quot;&gt;Phase 3&lt;/span&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;b&gt;Rucking: Walking, Upgraded.&lt;/b&gt; Low-impact conditioning that builds the workhorse base. &lt;span class=&quot;tag&quot;&gt;Phase 3&lt;/span&gt;&lt;/li&gt;
+  &lt;/ol&gt;
+
+  &lt;h3&gt;Kong Nutrition &lt;span class=&quot;n&quot;&gt;&amp;mdash; 8 guides &amp;middot; eating for performance&lt;/span&gt;&lt;/h3&gt;
+  &lt;ol class=&quot;lib&quot;&gt;
+    &lt;li&gt;&lt;b&gt;Eating for Performance, Muscle &amp;amp; Longevity.&lt;/b&gt; Evidence-first eating; the Nutrition template. &lt;span class=&quot;tag avail&quot;&gt;Available&lt;/span&gt; &lt;a class=&quot;dl&quot; href=&quot;https://drive.google.com/file/d/1ZtUWC2raHUoxTFUQ-oqxMd2qFvfDeBCL/view?usp=drive_link&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Download PDF&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;b&gt;The Martial-Artist&amp;rsquo;s Plate: Eating for Training Days.&lt;/b&gt; A performance-eating template, not just a cut/bulk split. &lt;span class=&quot;tag avail&quot;&gt;Available&lt;/span&gt; &lt;a class=&quot;dl&quot; href=&quot;https://drive.google.com/file/d/1zTnuLLB580NDbw1fC0utmvutwMch8e2d/view?usp=drive_link&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Download PDF&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;b&gt;Weight Loss Without Counting Calories.&lt;/b&gt; Sustainable cutting for readers who hate tracking. &lt;span class=&quot;tag avail&quot;&gt;Available&lt;/span&gt; &lt;a class=&quot;dl&quot; href=&quot;https://drive.google.com/file/d/1mC5xnA65dwc0Un19CGySv9aqxxFSgPWM/view?usp=drive_link&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Download PDF&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;b&gt;Meal Prep &amp;amp; Eating on a Budget.&lt;/b&gt; Practical weekly prep; the Nutrition pages made usable. &lt;span class=&quot;tag avail&quot;&gt;Available&lt;/span&gt; &lt;a class=&quot;dl&quot; href=&quot;https://drive.google.com/file/d/1o7iXQS1vQvY49O6fppOhd0xuER1EOj1R/view?usp=drive_link&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Download PDF&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;b&gt;Protein: How Much, When, From What.&lt;/b&gt; The protein cheat sheet, expanded into a full guide. &lt;span class=&quot;tag avail&quot;&gt;Available&lt;/span&gt; &lt;a class=&quot;dl&quot; href=&quot;https://drive.google.com/file/d/13rZauLZeW85Nua6IckfxZOFrJWmP1Gas/view?usp=drive_link&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Download PDF&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;b&gt;Hydration &amp;amp; Electrolytes for Performance.&lt;/b&gt; Water, salt, sweat &amp;mdash; the cheapest performance lever. &lt;span class=&quot;tag avail&quot;&gt;Available&lt;/span&gt; &lt;a class=&quot;dl&quot; href=&quot;https://drive.google.com/file/d/1J9W3xyuQHWnN3dp0UNW5qXL04cD0vGGM/view?usp=drive_link&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Download PDF&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;b&gt;Supplements for Performance: What Actually Works.&lt;/b&gt; The stack, compared honestly. &lt;span class=&quot;tag avail&quot;&gt;Available&lt;/span&gt; &lt;a class=&quot;dl&quot; href=&quot;https://drive.google.com/file/d/13HZEV4yibz6NUoWJ1aD6DRmMV2HhdUPS/view?usp=drive_link&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Download PDF&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;b&gt;Caffeine &amp;amp; the Nervous System.&lt;/b&gt; The mechanism behind the pre-workout, not just the products. &lt;span class=&quot;tag avail&quot;&gt;Available&lt;/span&gt; &lt;a class=&quot;dl&quot; href=&quot;https://drive.google.com/file/d/1PqzPQf-Ecg499rCQM9hKHdzMot0Er_-W/view?usp=drive_link&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Download PDF&lt;/a&gt;&lt;/li&gt;
+  &lt;/ol&gt;
+
+  &lt;h3&gt;Kong Combat &lt;span class=&quot;n&quot;&gt;&amp;mdash; 18 guides &amp;middot; self-defence, situations, awareness&lt;/span&gt;&lt;/h3&gt;
+  &lt;ol class=&quot;lib&quot;&gt;
+    &lt;li&gt;&lt;b&gt;Street Self-Defence Fundamentals.&lt;/b&gt; Stance, striking, escape. &lt;span class=&quot;tag avail&quot;&gt;Available&lt;/span&gt; &lt;a class=&quot;dl&quot; href=&quot;https://drive.google.com/file/d/1C1KLUDGqPMxYLvptTethFn_nqLwDJKyA/view?usp=drive_link&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Download PDF&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;b&gt;Awareness &amp;amp; Avoidance First.&lt;/b&gt; The Forge&amp;rsquo;s avoid-first rule, made concrete. &lt;span class=&quot;tag avail&quot;&gt;Available&lt;/span&gt; &lt;a class=&quot;dl&quot; href=&quot;https://drive.google.com/file/d/1NIi7Reo3QNvBPQXsti21V22T70E6lfgD/view?usp=drive_link&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Download PDF&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;b&gt;Breakfalls &amp;amp; Falling Safely.&lt;/b&gt; The single most practical combat skill. &lt;span class=&quot;tag avail&quot;&gt;Available&lt;/span&gt; &lt;a class=&quot;dl&quot; href=&quot;https://drive.google.com/file/d/13jopjhEjakdO6PBi8Yr2XoC6_wObVbRt/view?usp=drive_link&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Download PDF&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;b&gt;Shadow Boxing for Cardio &amp;amp; Fluidity.&lt;/b&gt; Zero-equipment combat conditioning. &lt;span class=&quot;tag avail&quot;&gt;Available&lt;/span&gt; &lt;a class=&quot;dl&quot; href=&quot;https://drive.google.com/file/d/1AoEEROFGktPhGmNbim9S_V6uZoFRNwqK/view?usp=drive_link&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Download PDF&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;b&gt;Simple Techniques That Work Under Stress.&lt;/b&gt; Must work for untrained people under adrenaline. &lt;span class=&quot;tag avail&quot;&gt;Available&lt;/span&gt; &lt;a class=&quot;dl&quot; href=&quot;https://drive.google.com/file/d/1Rt2N9yulu4TwlTR9VQdhHBALmEIJt70X/view?usp=drive_link&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Download PDF&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;b&gt;Reality-Based Self-Defence: What Actually Works.&lt;/b&gt; Skeptical testing; no fantasy techniques. &lt;span class=&quot;tag avail&quot;&gt;Available&lt;/span&gt; &lt;a class=&quot;dl&quot; href=&quot;https://drive.google.com/file/d/15QMgCUg1kMLeVyiJiy1Ty7YSuDvbNlWM/view?usp=drive_link&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Download PDF&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;b&gt;Striking Power &amp;amp; Speed.&lt;/b&gt; Power generation: hips, relaxation, kinetic linking. &lt;span class=&quot;tag avail&quot;&gt;Available&lt;/span&gt; &lt;a class=&quot;dl&quot; href=&quot;https://drive.google.com/file/d/1DwN31YmQ6ArGp1r06BJZgVeQ0gwtMfRH/view?usp=drive_link&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Download PDF&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;b&gt;Kicking Fundamentals.&lt;/b&gt; A full kicking module. &lt;span class=&quot;tag avail&quot;&gt;Available&lt;/span&gt; &lt;a class=&quot;dl&quot; href=&quot;https://drive.google.com/file/d/1NL-uZzsvyRb1K0FZDy_x4xFZDMZ6cruO/view?usp=drive_link&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Download PDF&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;b&gt;Footwork &amp;amp; Agility for Fighters.&lt;/b&gt; Movement wins fights. &lt;span class=&quot;tag avail&quot;&gt;Available&lt;/span&gt; &lt;a class=&quot;dl&quot; href=&quot;https://drive.google.com/file/d/1Dj-imz57UIqbDfT-wQlVNkCU9E9pxCu3/view?usp=drive_link&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Download PDF&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;b&gt;Solo Martial Arts Training From Home.&lt;/b&gt; Solo drills for readers with no club. &lt;span class=&quot;tag avail&quot;&gt;Available&lt;/span&gt; &lt;a class=&quot;dl&quot; href=&quot;https://drive.google.com/file/d/1JOU9zADDTOuptavlOKDpWKZftwCGN1a6/view?usp=drive_link&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Download PDF&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;b&gt;Reflexes &amp;amp; Reactions.&lt;/b&gt; See it first, move first. &lt;span class=&quot;tag avail&quot;&gt;Available&lt;/span&gt; &lt;a class=&quot;dl&quot; href=&quot;https://drive.google.com/file/d/1r-5_fKZtMgCf0KpcXnYJdHgKO3P4VjZy/view?usp=drive_link&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Download PDF&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;b&gt;Heavy Bag Training.&lt;/b&gt; The bridge from shadow boxing to real impact. &lt;span class=&quot;tag&quot;&gt;Phase 3&lt;/span&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;b&gt;Grip &amp;amp; Forearm Strength.&lt;/b&gt; Grip decides grabs, holds, escapes and carries. &lt;span class=&quot;tag&quot;&gt;Phase 3&lt;/span&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;b&gt;See It First: Real Encounters &amp;amp; Decisions Under Pressure.&lt;/b&gt; Learn from real footage; rehearse situations before they happen. &lt;span class=&quot;tag&quot;&gt;Phase 3&lt;/span&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;b&gt;De-Escalation &amp;amp; the Law.&lt;/b&gt; When force is lawful, what to say and do after. &lt;span class=&quot;tag&quot;&gt;Phase 3&lt;/span&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;b&gt;The 7 Combat Situations: Printable Cards.&lt;/b&gt; Grab, choke, ground, home, street, followed, grabbed from behind &amp;mdash; as pocket cards. &lt;span class=&quot;tag&quot;&gt;Phase 3&lt;/span&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;b&gt;First Aid After an Incident.&lt;/b&gt; Bleeding, concussion signs, when to call 000. &lt;span class=&quot;tag&quot;&gt;Phase 3&lt;/span&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;b&gt;Training for a Crisis: General Preparedness.&lt;/b&gt; Fitness as insurance. &lt;span class=&quot;tag&quot;&gt;Phase 3&lt;/span&gt;&lt;/li&gt;
+  &lt;/ol&gt;
+
+  &lt;h3&gt;Mind &amp;amp; Recovery &lt;span class=&quot;n&quot;&gt;&amp;mdash; 14 guides &amp;middot; sleep, brain, discipline, injury prevention&lt;/span&gt;&lt;/h3&gt;
+  &lt;ol class=&quot;lib&quot;&gt;
+    &lt;li&gt;&lt;b&gt;Sleep: The Complete Guide.&lt;/b&gt; The Forge&amp;rsquo;s biggest recovery lever. &lt;span class=&quot;tag avail&quot;&gt;Available&lt;/span&gt; &lt;a class=&quot;dl&quot; href=&quot;https://drive.google.com/file/d/1LL9BXYGqIhPHOo5fFnqW64yprvP532DI/view?usp=drive_link&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Download PDF&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;b&gt;The Daily Mobility Routine: Big 5 + Follow-Along Flow.&lt;/b&gt; A daily 5&amp;ndash;15 minute mobility habit. &lt;span class=&quot;tag avail&quot;&gt;Available&lt;/span&gt; &lt;a class=&quot;dl&quot; href=&quot;https://drive.google.com/file/d/1cOpchy6sepWU6tmymxG71fli0QxoAzMH/view?usp=drive_link&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Download PDF&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;b&gt;Tendon Training &amp;amp; Joint Resilience.&lt;/b&gt; Tendons are the bottleneck for older readers. &lt;span class=&quot;tag&quot;&gt;Phase 3&lt;/span&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;b&gt;Bulletproof Shoulders, Neck, Knees &amp;amp; Elbows.&lt;/b&gt; Injury prevention for every Training program. &lt;span class=&quot;tag&quot;&gt;Phase 3&lt;/span&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;b&gt;Training Through Injury &amp;amp; Returning After Time Away.&lt;/b&gt; The &amp;ldquo;keep training around an injury&amp;rdquo; protocol. &lt;span class=&quot;tag&quot;&gt;Phase 3&lt;/span&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;b&gt;Ground Movement: Animal Moves, Crawls &amp;amp; Locomotion.&lt;/b&gt; Mobility + coordination; the ground skills Combat Situations needs. &lt;span class=&quot;tag&quot;&gt;Phase 3&lt;/span&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;b&gt;Jumps, Landings &amp;amp; Agility.&lt;/b&gt; Power + landing skill; the escape-and-evade side of self-defence. &lt;span class=&quot;tag&quot;&gt;Phase 3&lt;/span&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;b&gt;Natural Movement: The 13 MovNat Skills.&lt;/b&gt; Walk, run, crawl, climb, lift, carry, throw, catch, grapple, strike. &lt;span class=&quot;tag&quot;&gt;Phase 3&lt;/span&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;b&gt;Brain Training &amp;amp; Neuroplasticity.&lt;/b&gt; Train the brain like a muscle. &lt;span class=&quot;tag&quot;&gt;Phase 3&lt;/span&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;b&gt;Mental Toughness, Discipline &amp;amp; The Warrior Attitude.&lt;/b&gt; Composure under pressure + the streak mindset + training as becoming. &lt;span class=&quot;tag&quot;&gt;Phase 3&lt;/span&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;b&gt;Cold Showers &amp;amp; Recovery Habits.&lt;/b&gt; Recovery + resilience, cheap and daily. &lt;span class=&quot;tag&quot;&gt;Phase 3&lt;/span&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;b&gt;Home Gym for $100: Start Here.&lt;/b&gt; Removes the &amp;ldquo;no gym&amp;rdquo; barrier. &lt;span class=&quot;tag&quot;&gt;Phase 3&lt;/span&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;b&gt;The Forge Log &amp;amp; Lock-In Workbook.&lt;/b&gt; The printable 30-day log + the 30-day challenge as one workbook. &lt;span class=&quot;tag&quot;&gt;Phase 3&lt;/span&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;b&gt;Women&amp;rsquo;s Strength Training: Every Body.&lt;/b&gt; Strength, iron, pelvic floor, menopause, training through the cycle. &lt;span class=&quot;tag&quot;&gt;Phase 3&lt;/span&gt;&lt;/li&gt;
+  &lt;/ol&gt;
+
+  &lt;h3&gt;Flagship: Train Like&amp;hellip; &lt;span class=&quot;n&quot;&gt;&amp;mdash; 5 workouts &amp;middot; the most shareable thing in the library&lt;/span&gt;&lt;/h3&gt;
+  &lt;ol class=&quot;lib&quot;&gt;
+    &lt;li&gt;&lt;b&gt;Train Like Batman.&lt;/b&gt; Strength + combat + detective discipline. &lt;span class=&quot;tag&quot;&gt;Flagship&lt;/span&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;b&gt;Train Like Bruce Lee.&lt;/b&gt; Speed, isometrics, &amp;ldquo;be water.&amp;rdquo; &lt;span class=&quot;tag&quot;&gt;Flagship&lt;/span&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;b&gt;Train Like Goku.&lt;/b&gt; Saiyan work capacity + gravity training. &lt;span class=&quot;tag&quot;&gt;Flagship&lt;/span&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;b&gt;Train Like Baki.&lt;/b&gt; Grappling, toughness, the underground fighter. &lt;span class=&quot;tag&quot;&gt;Flagship&lt;/span&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;b&gt;Train Like The Witcher.&lt;/b&gt; Sword, monster-hunting conditioning, the Signs. &lt;span class=&quot;tag&quot;&gt;Flagship&lt;/span&gt;&lt;/li&gt;
+  &lt;/ol&gt;
+
+  &lt;p class=&quot;next&quot;&gt;&lt;b&gt;What&amp;rsquo;s next.&lt;/b&gt; Thirty-six guides are now available &amp;mdash; all of Phase 1 (13 guides) and all of Phase 2 (23 guides). Still to come: Phase 3 (24 guides) and the five flagship &amp;ldquo;Train Like&amp;hellip;&amp;rdquo; workouts, landing one new PDF every month &amp;mdash; the monthly Forge drop. When a guide is ready, its tag flips to &lt;b&gt;Available&lt;/b&gt; and the download link appears right here.&lt;/p&gt;
+  &lt;p class=&quot;foot&quot;&gt;The Forge Library &amp;middot; House of Kong &amp;middot; Project D Lab &amp;middot; 65 guides &amp;middot; one shelf, built to be kept.&lt;/p&gt;
+&lt;/div&gt;
+</code></pre>
+</section>
+
 <section class="step" id="F15">
 <h3>F15 — <code>kong-training-recovery.html</code></h3>
 <p class="meta"><strong>Where:</strong> Pages → New page → HTML view — Project D Lab</p>
