@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HOUSE OF KONG — Culture · Movement · Dominance</title>
+    <link rel="icon" type="image/jpeg" href="favicon.jpg">
+    <link rel="shortcut icon" type="image/jpeg" href="favicon.jpg">
+    <link rel="apple-touch-icon" href="apple-touch-icon.jpg">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #c9a227;
+            --gold-light: #e8d48b;
+            --gold-bright: #f0d060;
+            --gold-deep: #8a7019;
+        }
+        
+        * { box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #050505;
+            color: #e5e5e5;
+            overflow-x: hidden;
+            margin: 0;
+        }
+        
+        .font-cinzel { font-family: 'Cinzel', serif; }
+        
+        /* Melting Gold */
+        .melting-gold {
+            background: linear-gradient(120deg, #8a7019 0%, #c9a227 20%, #f0d060 40%, #e8d48b 50%, #c9a227 70%, #f0d060 85%, #8a7019 100%);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: meltFlow 5s ease-in-out infinite;
+            filter: drop-shadow(0 0 14px rgba(201, 162, 39, 0.5));
+        }
+        
+        @keyframes meltFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .enter-btn {
+            background: linear-gradient(135deg, #8a7019, #c9a227, #f0d060, #c9a227, #8a7019);
+            background-size: 200% 200%;
+            animation: meltFlow 4s ease infinite;
+            transition: all 0.35s ease;
+            box-shadow: 0 0 30px rgba(201, 162, 39, 0.4);
+        }
+        
+        .enter-btn:hover {
+            transform: scale(1.06);
+            box-shadow: 0 0 60px rgba(201, 162, 39, 0.65);
+        }
+        
+        .divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #8a7019, #c9a227, #f0d060, #c9a227, #8a7019, transparent);
+            background-size: 200% 100%;
+            animation: meltFlow 5s ease-in-out infinite;
+            box-shadow: 0 0 12px rgba(201, 162, 39, 0.5);
+        }
+        
+        /* Video Background */
+        .video-bg {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            object-fit: cover;
+            z-index: 0;
+            opacity: 0.45;
+        }
+        
+        .video-overlay {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at center, rgba(5,5,5,0.3) 0%, rgba(5,5,5,0.85) 70%, #050505 100%);
+            z-index: 1;
+        }
+        
+        /* Logo */
+        .logo-seal {
+            width: 46px; height: 46px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid rgba(201, 162, 39, 0.7);
+            box-shadow: 0 0 18px rgba(201, 162, 39, 0.5);
+        }
+        
+        .hero-logo {
+            width: 160px; height: 160px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid rgba(201, 162, 39, 0.6);
+            box-shadow: 0 0 50px rgba(201, 162, 39, 0.45), 0 0 100px rgba(201, 162, 39, 0.2);
+        }
+        
+        @media (min-width: 768px) {
+            .hero-logo { width: 200px; height: 200px; }
+        }
+        
+        .feature-image {
+            width: 100%;
+            max-width: 720px;
+            border-radius: 12px;
+            border: 1px solid rgba(201, 162, 39, 0.35);
+            box-shadow: 0 25px 60px -15px rgba(0,0,0,0.9), 0 0 40px rgba(201, 162, 39, 0.2);
+        }
+        
+        .card-glow {
+            transition: all 0.4s ease;
+            border: 1px solid rgba(201, 162, 39, 0.25);
+        }
+        
+        .card-glow:hover {
+            border-color: rgba(240, 208, 96, 0.65);
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -15px rgba(201, 162, 39, 0.35);
+        }
+        
+        .fade-in { animation: fadeIn 1.1s ease-out forwards; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .delay-1 { animation-delay: 0.15s; opacity: 0; }
+        .delay-2 { animation-delay: 0.3s; opacity: 0; }
+        .delay-3 { animation-delay: 0.45s; opacity: 0; }
+        .delay-4 { animation-delay: 0.6s; opacity: 0; }
+        
+        /* Video section */
+        .video-section {
+            position: relative;
+            height: 70vh;
+            min-height: 480px;
+            overflow: hidden;
+        }
+        
+        .video-section video {
+            position: absolute;
+            top: 50%; left: 50%;
+            min-width: 100%; min-height: 100%;
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+        }
+        
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0a0a0a; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-black/80 backdrop-blur-md border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-5 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <img src="seal-portrait.jpg" alt="House of Kong" class="logo-seal" onerror="this.style.display='none'">
+                <span class="font-cinzel text-lg md:text-xl tracking-widest melting-gold font-semibold">HOUSE OF KONG</span>
+            </div>
+            <div class="hidden md:flex items-center gap-7 text-sm tracking-wide">
+                <a href="#houses" class="hover:text-[#c9a227] transition">THE HOUSES</a>
+                <a href="#manifesto" class="hover:text-[#c9a227] transition">MANIFESTO</a>
+                <a href="#ranks" class="hover:text-[#c9a227] transition">RANKS</a>
+                <a href="#enter" class="hover:text-[#c9a227] transition">ENTER</a>
+            </div>
+            <a href="#enter" class="enter-btn text-black font-semibold text-sm px-5 py-2.5 rounded tracking-wider">ENTER THE HOUSE</a>
+        </div>
+    </nav>
+
+    <!-- ========== HERO WITH VIDEO BACKGROUND ========== -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <!-- Looping video background -->
+        <video class="video-bg" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="seal-portrait.jpg">
+            <source src="avatar-anime.mp4" type="video/mp4">
+            <source src="grok-video-36e777c9-b551-4731-b90c-6d619d11e05a.mp4" type="video/mp4">
+        </video>
+        <div class="video-overlay"></div>
+        
+        <div class="relative z-10 max-w-5xl mx-auto px-6 text-center pt-20">
+            <div class="flex justify-center mb-7 fade-in">
+                <img src="seal-portrait.jpg" alt="House of Kong Seal" class="hero-logo" onerror="this.style.display='none'">
+            </div>
+            
+            <p class="font-cinzel tracking-[0.35em] text-sm melting-gold mb-5 fade-in delay-1">CULTURE · MOVEMENT · DOMINANCE</p>
+            
+            <h1 class="font-cinzel text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight mb-7 fade-in delay-2">
+                HOUSE OF<br>
+                <span class="melting-gold">KONG</span>
+            </h1>
+            
+            <p class="text-lg md:text-xl text-gray-300 max-w-2xl mx-auto mb-10 leading-relaxed fade-in delay-3">
+                Not a blog network. Not content. Not entertainment.<br>
+                A living architecture for those who refuse to remain ordinary.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 fade-in delay-4">
+                <a href="#enter" class="enter-btn text-black font-bold text-base px-10 py-4 rounded tracking-wider">ENTER THE HOUSE</a>
+                <a href="#manifesto" class="border border-[#c9a227]/50 text-[#c9a227] font-medium text-base px-10 py-4 rounded tracking-wider hover:bg-[#c9a227]/10 transition">READ THE MANIFESTO</a>
+            </div>
+            
+            <div class="mt-14 text-xs tracking-[0.3em] text-gray-500 fade-in delay-4">
+                — THE DOOR IS OPEN —
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== THE ROARING KING ========== -->
+    <section class="py-20 bg-[#080808]">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <p class="font-cinzel tracking-[0.3em] text-xs melting-gold mb-3">THE SOVEREIGN</p>
+            <h2 class="font-cinzel text-3xl md:text-4xl font-bold mb-10">The Standard Embodied</h2>
+            
+            <img src="IMG_8426.jpeg" alt="House of Kong - The Roaring King" class="feature-image mx-auto" onerror="this.style.display='none'">
+            
+            <p class="text-gray-500 text-sm mt-6 tracking-wide">Strength. Presence. Dominance. This is the face of the House.</p>
+        </div>
+    </section>
+
+    <!-- ========== THE LAST DANCEKNIGHT ========== -->
+    <section class="py-24 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-[#080808] via-[#0a0a0a] to-[#050505]"></div>
+        <div class="relative z-10 max-w-3xl mx-auto px-6 text-center">
+            <p class="font-cinzel tracking-[0.35em] text-xs melting-gold mb-5">THE ORIGIN</p>
+            <h2 class="font-cinzel text-3xl md:text-5xl font-bold mb-8 leading-tight">
+                Follow the Journey of<br>
+                <span class="melting-gold">The Last Danceknight</span>
+            </h2>
+            
+            <div class="divider max-w-xs mx-auto mb-10"></div>
+            
+            <p class="text-lg text-gray-300 leading-relaxed mb-6">
+                Before the House had walls, before the ranks were named, there was a single flame moving through the dark.
+            </p>
+            <p class="text-lg text-gray-300 leading-relaxed mb-6">
+                Neal Lloyd — known across the culture as the Last Danceknight — did not inherit a kingdom. He built one from rhythm, discipline, and an unbreakable refusal to stay ordinary. Through movement he found mastery. Through mastery he forged a House.
+            </p>
+            <p class="text-lg text-gray-300 leading-relaxed mb-8">
+                What began as one soul’s ascent has become an architecture others can walk. His path is not a story to admire from afar. It is a living map — still being written — for anyone ready to rise.
+            </p>
+            
+            <p class="font-cinzel text-xl melting-gold tracking-wide mb-2">
+                Neal Lloyd
+            </p>
+            <p class="text-sm tracking-[0.2em] text-gray-500 uppercase">
+                Founder of House of Kong · The Last Danceknight
+            </p>
+            
+            <div class="mt-12">
+                <a href="https://danceknightprime.blogspot.com/?m=1" target="_blank" class="enter-btn text-black font-semibold text-sm px-8 py-3.5 rounded tracking-wider inline-block">
+                    FOLLOW THE JOURNEY
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECOND VIDEO SHOWCASE ========== -->
+    <section class="video-section">
+        <video autoplay muted loop playsinline webkit-playsinline preload="auto" poster="IMG_8426.jpeg">
+            <source src="grok-video-36e777c9-b551-4731-b90c-6d619d11e05a.mp4" type="video/mp4">
+        </video>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-[#050505] z-10"></div>
+        <div class="absolute inset-0 flex items-center justify-center z-20">
+            <div class="text-center px-6">
+                <p class="font-cinzel tracking-[0.3em] text-xs melting-gold mb-3">THE FORCE</p>
+                <h2 class="font-cinzel text-3xl md:text-5xl font-bold text-white drop-shadow-lg">Culture · Movement · Dominance</h2>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== THREE HOUSES ========== -->
+    <section id="houses" class="py-24 bg-[#0a0a0a]">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <p class="font-cinzel tracking-[0.3em] text-xs melting-gold mb-4">THE ARCHITECTURE</p>
+                <h2 class="font-cinzel text-3xl md:text-5xl font-bold mb-6">Three Wings. One House.</h2>
+                <div class="divider max-w-xs mx-auto"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-7">
+                <a href="https://projectdlab.blogspot.com/?m=1" target="_blank" class="card-glow bg-[#0c0c0c] rounded-xl p-8 block">
+                    <div class="w-12 h-12 rounded-full border border-[#c9a227]/40 flex items-center justify-center mb-5">
+                        <span class="font-cinzel melting-gold font-bold">01</span>
+                    </div>
+                    <h3 class="font-cinzel text-2xl font-semibold mb-3">Project D Lab</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">The forge of the self. Fitness. Combat readiness. Mindset. Relationships. Financial independence.</p>
+                    <span class="text-[#c9a227] text-sm font-medium tracking-wide">ENTER THE FORGE →</span>
+                </a>
+                
+                <a href="https://danceknightprime.blogspot.com/?m=1" target="_blank" class="card-glow bg-[#0c0c0c] rounded-xl p-8 block">
+                    <div class="w-12 h-12 rounded-full border border-[#c9a227]/40 flex items-center justify-center mb-5">
+                        <span class="font-cinzel melting-gold font-bold">02</span>
+                    </div>
+                    <h3 class="font-cinzel text-2xl font-semibold mb-3">Danceknightprime</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">The cultural engine. Hip-hop. Dance. Gaming. Urban aesthetics. Performance. Power in motion.</p>
+                    <span class="text-[#c9a227] text-sm font-medium tracking-wide">ENTER THE CULTURE →</span>
+                </a>
+                
+                <a href="https://emdexter.blogspot.com/?m=1" target="_blank" class="card-glow bg-[#0c0c0c] rounded-xl p-8 block">
+                    <div class="w-12 h-12 rounded-full border border-[#c9a227]/40 flex items-center justify-center mb-5">
+                        <span class="font-cinzel melting-gold font-bold">03</span>
+                    </div>
+                    <h3 class="font-cinzel text-2xl font-semibold mb-3">Emdexter</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">The forward operating base. Technology. AI. Business. Exotic machines. Tools that multiply force.</p>
+                    <span class="text-[#c9a227] text-sm font-medium tracking-wide">ENTER THE SYSTEMS →</span>
+                </a>
+            </div>
+            
+            <div class="mt-14 flex flex-wrap justify-center gap-6 text-sm text-gray-500">
+                <a href="https://www.youtube.com/@HouseOfKong" target="_blank" class="hover:text-[#c9a227] transition">YOUTUBE</a>
+                <span>|</span>
+                <a href="https://open.spotify.com/show/1Uh26YeHc8sQQQd2WjnkIo" target="_blank" class="hover:text-[#c9a227] transition">PODCAST</a>
+                <span>|</span>
+                <a href="https://www.threads.com/@chimp_magnettrillionaireclub" target="_blank" class="hover:text-[#c9a227] transition">THREADS</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== MANIFESTO ========== -->
+    <section id="manifesto" class="py-24">
+        <div class="max-w-3xl mx-auto px-6">
+            <div class="text-center mb-14">
+                <p class="font-cinzel tracking-[0.3em] text-xs melting-gold mb-4">THE DECLARATION</p>
+                <h2 class="font-cinzel text-3xl md:text-5xl font-bold mb-6">The Manifesto</h2>
+                <div class="divider max-w-xs mx-auto"></div>
+            </div>
+            
+            <div class="text-gray-300 leading-relaxed text-[17px] space-y-6">
+                <p class="text-xl md:text-2xl font-cinzel text-center melting-gold leading-snug mb-10">
+                    We did not come here to scroll.<br>We came here to build.
+                </p>
+                
+                <p>House of Kong is not a blog network. It is not content. It is not entertainment. It is a living architecture for those who refuse to remain ordinary.</p>
+                
+                <p>In a world that rewards distraction, comfort, and quiet decline, we choose the opposite: relentless self-mastery, cultural force, and the deliberate construction of power.</p>
+                
+                <p class="text-center font-cinzel text-lg tracking-wide my-10">
+                    This is the House.<br>
+                    <span class="melting-gold">Enter only if you intend to rise.</span>
+                </p>
+                
+                <div class="divider my-12"></div>
+                
+                <h3 class="font-cinzel text-[#c9a227] text-xl mb-4">Three-Year Vision (2026–2029)</h3>
+                <p>By the end of 2029, House of Kong will stand as the defining platform for high-agency individuals worldwide — a unified digital and physical ecosystem of content, community, protocols, tracking, and transformation.</p>
+                
+                <h3 class="font-cinzel text-[#c9a227] text-xl mt-10 mb-4">The Ranks</h3>
+                <p>
+                    <span class="text-gray-400">Initiate</span> → You have entered.<br>
+                    <span class="text-gray-400">Builder</span> → You train, track, and complete protocols.<br>
+                    <span class="text-gray-400">Knight</span> → You lead circles and hold the standard.<br>
+                    <span class="text-gray-400">Kong</span> → Sustained dominance. You shape the House itself.
+                </p>
+                
+                <h3 class="font-cinzel text-[#c9a227] text-xl mt-10 mb-4">Brand Pillars</h3>
+                <div class="grid sm:grid-cols-3 gap-5 my-8">
+                    <div class="p-5 border border-[#c9a227]/20 rounded-lg text-center">
+                        <h4 class="font-cinzel melting-gold mb-2">CULTURE</h4>
+                        <p class="text-sm text-gray-400">We set the temperature.</p>
+                    </div>
+                    <div class="p-5 border border-[#c9a227]/20 rounded-lg text-center">
+                        <h4 class="font-cinzel melting-gold mb-2">MOVEMENT</h4>
+                        <p class="text-sm text-gray-400">Stagnation is the enemy.</p>
+                    </div>
+                    <div class="p-5 border border-[#c9a227]/20 rounded-lg text-center">
+                        <h4 class="font-cinzel melting-gold mb-2">DOMINANCE</h4>
+                        <p class="text-sm text-gray-400">Over self first.</p>
+                    </div>
+                </div>
+                
+                <div class="divider my-12"></div>
+                
+                <p class="text-center font-cinzel text-xl tracking-wide">
+                    Comfort is the silent killer of potential.<br>
+                    Distraction is the tax the weak pay daily.<br>
+                    The House exists to make both obsolete.
+                </p>
+                
+                <p class="text-center font-cinzel text-2xl melting-gold mt-10">
+                    Welcome to House of Kong.<br>
+                    Build accordingly.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== RANKS ========== -->
+    <section id="ranks" class="py-24 bg-[#080808]">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-14">
+                <p class="font-cinzel tracking-[0.3em] text-xs melting-gold mb-4">THE ASCENT</p>
+                <h2 class="font-cinzel text-3xl md:text-5xl font-bold mb-6">Rank Progression</h2>
+                <div class="divider max-w-xs mx-auto"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-4 gap-5">
+                <div class="bg-[#111] rounded-xl p-6 border border-white/5">
+                    <div class="text-xs tracking-widest text-gray-500 mb-2">RANK 01</div>
+                    <h3 class="font-cinzel text-2xl mb-3">Initiate</h3>
+                    <p class="text-sm text-gray-400">You have entered. The starting point.</p>
+                </div>
+                <div class="bg-[#111] rounded-xl p-6 border border-[#c9a227]/25">
+                    <div class="text-xs tracking-widest text-[#c9a227]/70 mb-2">RANK 02</div>
+                    <h3 class="font-cinzel text-2xl melting-gold mb-3">Builder</h3>
+                    <p class="text-sm text-gray-400">Complete protocols. Track. Execute.</p>
+                </div>
+                <div class="bg-[#111] rounded-xl p-6 border border-[#c9a227]/35">
+                    <div class="text-xs tracking-widest text-[#c9a227] mb-2">RANK 03</div>
+                    <h3 class="font-cinzel text-2xl melting-gold mb-3">Knight</h3>
+                    <p class="text-sm text-gray-400">Lead. Contribute. Hold the standard.</p>
+                </div>
+                <div class="bg-[#111] rounded-xl p-6 border border-[#c9a227]/55">
+                    <div class="text-xs tracking-widest text-[#c9a227] mb-2">RANK 04</div>
+                    <h3 class="font-cinzel text-2xl melting-gold mb-3">Kong</h3>
+                    <p class="text-sm text-gray-400">Shape the House. Sustained dominance.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FINAL CTA ========== -->
+    <section id="enter" class="py-32 relative overflow-hidden">
+        <div class="absolute inset-0">
+            <video class="w-full h-full object-cover opacity-30" autoplay muted loop playsinline webkit-playsinline preload="auto">
+                <source src="avatar-anime.mp4" type="video/mp4">
+            </video>
+            <div class="absolute inset-0 bg-gradient-to-b from-[#050505] via-[#050505]/80 to-[#050505]"></div>
+        </div>
+        
+        <div class="relative z-10 max-w-3xl mx-auto px-6 text-center">
+            <img src="seal-portrait.jpg" alt="House of Kong" class="w-24 h-24 rounded-full mx-auto mb-8 border-2 border-[#c9a227]/50 shadow-[0_0_40px_rgba(201,162,39,0.4)]" onerror="this.style.display='none'">
+            
+            <p class="font-cinzel tracking-[0.3em] text-xs melting-gold mb-5">THE STANDARD</p>
+            <h2 class="font-cinzel text-4xl md:text-6xl font-bold mb-8 leading-tight">
+                Comfort is the silent killer<br>of potential.
+            </h2>
+            <p class="text-gray-400 text-lg mb-12">Distraction is the tax the weak pay daily.<br>The House exists to make both obsolete.</p>
+            
+            <div class="flex flex-col sm:flex-row justify-center gap-4 mb-14">
+                <a href="https://projectdlab.blogspot.com/?m=1" target="_blank" class="enter-btn text-black font-bold text-base px-10 py-4 rounded tracking-wider">BEGIN AT PROJECT D LAB</a>
+                <a href="https://danceknightprime.blogspot.com/?m=1" target="_blank" class="border border-[#c9a227]/50 text-[#c9a227] font-medium text-base px-8 py-4 rounded tracking-wider hover:bg-[#c9a227]/10 transition">EXPLORE ALL HOUSES</a>
+            </div>
+            
+            <p class="font-cinzel text-sm tracking-[0.2em] text-gray-500">
+                IF YOU ARE READY TO STOP CONSUMING<br>AND START CONSTRUCTING — THE DOOR IS OPEN.
+            </p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-white/5 py-10">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-5">
+            <div class="flex items-center gap-3">
+                <img src="seal-portrait.jpg" alt="" class="w-9 h-9 rounded-full object-cover border border-[#c9a227]/40" onerror="this.style.display='none'">
+                <span class="font-cinzel tracking-widest melting-gold">HOUSE OF KONG</span>
+            </div>
+            <div class="flex flex-wrap justify-center gap-5 text-sm text-gray-500">
+                <a href="https://projectdlab.blogspot.com/?m=1" target="_blank" class="hover:text-[#c9a227]">Project D Lab</a>
+                <a href="https://danceknightprime.blogspot.com/?m=1" target="_blank" class="hover:text-[#c9a227]">Danceknightprime</a>
+                <a href="https://emdexter.blogspot.com/?m=1" target="_blank" class="hover:text-[#c9a227]">Emdexter</a>
+                <a href="https://www.youtube.com/@HouseOfKong" target="_blank" class="hover:text-[#c9a227]">YouTube</a>
+            </div>
+        </div>
+        <div class="text-center text-xs text-gray-600 tracking-wider mt-6">
+            CULTURE · MOVEMENT · DOMINANCE — BUILD ACCORDINGLY
+        </div>
+    </footer>
+
+
+<script>
+// Force video playback on mobile
+document.addEventListener('DOMContentLoaded', function() {
+    const videos = document.querySelectorAll('video');
+    videos.forEach(video => {
+        video.muted = true;
+        video.playsInline = true;
+        video.setAttribute('playsinline', '');
+        video.setAttribute('webkit-playsinline', '');
+        
+        // Try to play
+        const playPromise = video.play();
+        if (playPromise !== undefined) {
+            playPromise.catch(() => {
+                // Autoplay blocked - try again on first user interaction
+                const tryPlay = () => {
+                    video.play().catch(() => {});
+                    document.removeEventListener('touchstart', tryPlay);
+                    document.removeEventListener('click', tryPlay);
+                };
+                document.addEventListener('touchstart', tryPlay, { once: true });
+                document.addEventListener('click', tryPlay, { once: true });
+            });
+        }
+    });
+});
+</script>
+
+</body>
+</html>
