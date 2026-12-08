@@ -1,0 +1,100 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;0,700;1,500&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap');
+.hok{--wine:#4a0e1b;--brass:#b8923f;--paper:#faf6ee;--ink:#231a1c;--mute:#6d5f5f;--rule:#e2d6bd;font-family:'Source Serif 4',Georgia,serif;color:var(--ink);background:var(--paper);line-height:1.75;font-size:18px;max-width:720px;margin:0 auto;padding:0 0 24px;border:1px solid var(--rule)}
+.hok *{box-sizing:border-box}
+.hok h2,.hok h3{font-family:'Bodoni Moda',Georgia,serif;font-weight:700;line-height:1.2;margin:1.6em 0 .5em}
+.hok a{color:var(--wine);text-decoration-color:var(--brass);text-underline-offset:3px}
+.hok .in{padding:0 28px}
+.hok .mascot{text-align:center;padding:20px 12px 4px;background:var(--paper)}
+.hok .mascot img{width:310px;max-width:86%;height:auto;display:inline-block;border:0}
+.hok .mascot .say{font-family:'Bodoni Moda',Georgia,serif;font-style:italic;font-size:17px;color:var(--mute);max-width:520px;margin:0 auto 14px;line-height:1.5}
+.hok .pass{background:var(--wine);color:#f3e6c8;padding:26px 28px 22px;border-bottom:4px solid var(--brass);position:relative}
+.hok .pass .tag{font-family:'Bodoni Moda',serif;font-style:italic;font-size:15px;color:var(--brass);margin:0}
+.hok .pass h1{font-family:'Bodoni Moda',Georgia,serif;font-size:34px;line-height:1.12;margin:.35em 0 .3em;color:#fff7e3;font-weight:700}
+.hok .pass .meta{font-size:14px;margin:0;color:#e4d3ab}
+.hok .pass .deck{font-family:'Bodoni Moda',Georgia,serif;font-style:italic;font-size:17px;line-height:1.5;color:#f3e6c8;margin:.2em 0 .4em;max-width:640px}
+.hok .stand{font-size:21px;font-style:italic;color:var(--mute);border-left:3px solid var(--brass);padding-left:16px;margin:28px 0 8px}
+.hok .arc{display:flex;gap:6px;margin:22px 0 4px}
+.hok .arc i{flex:1;height:6px;background:var(--rule);border-radius:3px}
+.hok .arc i.on{background:var(--brass)}
+.hok .arcnote{font-size:14px;color:var(--mute);margin:0 0 6px}
+.hok .callout{background:#fff;border:1px solid var(--rule);border-top:3px solid var(--brass);padding:18px 20px;margin:22px 0;font-size:17px;line-height:1.6}
+.hok .callout b{font-family:'Bodoni Moda',Georgia,serif}
+.hok .nav{display:flex;justify-content:space-between;gap:12px;margin:28px 0 0;padding:18px 0 0;border-top:1px solid var(--rule);font-size:15px}
+.hok .nav a{display:inline-block;text-decoration:none}
+.hok .nav .prev{color:var(--mute)}
+.hok .nav .next{font-family:'Bodoni Moda',Georgia,serif;font-weight:700;text-align:right}
+.hok .foot{font-size:14px;color:var(--mute);margin:18px 0 0;text-align:center}
+.hokb{position:fixed;right:16px;bottom:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:2147483647;font-family:'Source Serif 4',Georgia,serif}
+.hokb .bub{display:block;width:64px;height:64px;border-radius:50%;background:#4a0e1b;color:#c9a24a;font-family:'Bodoni Moda',Georgia,serif;font-weight:700;font-size:22px;line-height:58px;text-align:center;border:3px solid #b8923f;box-shadow:0 6px 18px rgba(74,14,27,.35);cursor:pointer;padding:0}
+.hokb .panel{display:none;position:absolute;right:0;bottom:76px;width:260px;background:#faf6ee;border:1px solid #e2d6bd;border-top:4px solid #4a0e1b;box-shadow:0 10px 28px rgba(0,0,0,.25);padding:14px 16px;font-size:15px;line-height:1.45}
+.hokb.open .panel{display:block}
+.hokb .panel b{font-family:'Bodoni Moda',Georgia,serif;color:#4a0e1b}
+.hokb .panel a{color:#4a0e1b}
+@media(min-width:1100px){.hokb{right:28px;bottom:232px}}@media(min-width:601px) and (max-width:1099px){.hokb{bottom:96px}}@media(max-width:600px){.hok{font-size:17px}.hok .pass h1{font-size:27px}.hok .in{padding:0 18px}.hok .nav{flex-direction:column}.hokb{right:16px;left:auto;transform:none;bottom:96px}.hokb .bub{width:56px;height:56px;line-height:50px;font-size:19px}.hokb .panel{right:0;left:auto;transform:none;bottom:68px;width:230px;max-width:80vw}}
+</style>
+
+<div class="hok">
+  <div class="mascot"><div class="say">Desire doesn't always knock first. Sometimes you have to open the door and see if it's standing there.</div><br><img alt="The Intimacy Corner mascot — a modern man and a modern woman" src="https://drive.google.com/thumbnail?id=16QMj4tKmZpi7FdDzHgqHd1nCSygS6pIm&amp;sz=w512" width="310"></div>
+  <div class="pass">
+    <p class="tag">House of Kong, The Intimacy Corner. Admit one reader.</p>
+    <h1>Desire isn't a switch</h1>
+    <p class="deck">Desire doesn't switch on. It builds, it fades, it mismatches &mdash; and 'not in the mood' is the start of the conversation, not the end.</p>
+    <p class="meta">Day 3 of 10, Arc 1 — The Foundations. The Intimacy Corner, Project D Lab. By Neal Lloyd.</p>
+  </div>
+  <div class="in">
+    <div class="arc"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <p class="arcnote">Arc 1 — The Foundations · Day 3 of 10</p>
+    <p class="stand">He asked a yes-or-no question. She gave the honest answer. And the honest answer was wrong — not because she lied, but because the question was.</p>
+
+    <h2>Thursday, 9:12 p.m., at the sink</h2>
+    <p>She is washing the last two plates. He is drying them, and tonight he is drying them with intent, because the plates are nearly done and the night is nearly his.</p>
+    <p>He says it the way he always says it — casual, like he's asking about the weather. "Tonight?"</p>
+    <p>She doesn't look up. "I'm not really in the mood."</p>
+    <p>And there it is. Five words, and the whole kitchen goes quiet. He puts the tea towel down. She keeps washing a plate that is already clean.</p>
+    <p>He hears: no. Not tonight, not ever, not you — and he starts counting the days since the last time, the way he always does.</p>
+    <p>She hears herself saying the truest thing she knows — that right now, standing at a sink with wet hands and tomorrow's lunches still unmade, she does not feel desire — and she hears it land like a rejection, because in the language they both speak, "not in the mood" is a door closing.</p>
+    <p>Neither of them is lying. But they are both working from the same broken idea, and the broken idea is this: that desire is a switch. That it is either on or off. That if it isn't on before you start, there is nothing to start with.</p>
+    <p>There is no switch. There never was. There are two doors, and she has been standing at the wrong one.</p>
+
+    <h2>The staircase that isn't there</h2>
+    <p>The switch idea didn't come from nowhere. It came from the model every textbook printed for decades: desire first, then arousal, then orgasm, then done — a neat staircase, one step after another. In 1979, a psychiatrist named Helen Singer Kaplan formalised it as a three-phase model: desire, arousal, orgasm, in that order, every time. It's a beautiful model. It is also, for a great many people, fiction.</p>
+    <p>It is fiction because it was built mostly on the way men in their twenties experience desire — spontaneous, out of the blue, like hunger. It arrives uninvited. It gnaws. It points at something and says <i>that</i>. If that's the only kind of desire you've ever heard described, then of course "I'm not in the mood" sounds like "the hunger isn't here, so there's nothing to eat."</p>
+    <p>But hunger isn't the only way appetite works. Sometimes you sit down to dinner because it's dinnertime, because the food smells good, because someone you love cooked it — and halfway through the first plate you realise you were hungrier than you thought.</p>
+    <p>That second kind has a name, and it took until the year 2000 for a researcher to write it down properly.</p>
+
+    <h2>The circle, not the staircase</h2>
+    <p>Rosemary Basson was a psychiatrist in Vancouver who spent years listening to women in long-term relationships describe a pattern the textbooks said shouldn't exist. They weren't lying in bed feeling desire and then acting on it. They were starting from nothing — from neutral, from tired, from a sink full of plates — and finding the desire <i>inside</i> the experience, once it had begun.</p>
+    <p>So in 2000, in the <i>Journal of Sex &amp; Marital Therapy</i>, she drew a different shape: a circle, not a staircase. Her model starts with a woman in a state of sexual neutrality — not wanting, not not-wanting, just neutral — who chooses to be open to intimacy for reasons that have nothing to do with hunger: closeness, tenderness, curiosity, the simple fact that she loves the person asking. The closeness brings the touch, the touch brings the arousal, and the arousal brings the desire — desire <i>following</i> arousal, instead of leading it.</p>
+    <p>Read that again, because it changes the whole kitchen scene. In Basson's model, "I'm not in the mood" is not a verdict. It is a starting position — the honest report from someone standing at the beginning of the circle, before anything has happened yet.</p>
+    <p>Basson's stated purpose, in her own paper, was to stop exactly what happens in that kitchen: diagnosing a dysfunction when the response is simply different from the traditional model. A lack of spontaneous desire, she argued, should not be taken as a sign that something is broken. And later work found the same pattern beyond the women Basson first studied: responsive desire shows up across genders in long-term relationships, which means the man drying the plates has stood at the same door himself, on nights he has already forgotten.</p>
+    <p><i>Him:</i> "So when you say you're not in the mood, you mean… not yet?"<br><i>Her:</i> "I mean I'm at the sink. The mood is in the other room. It hasn't met me yet."<br><i>Him:</i> "And if I just… asked differently?"<br><i>Her:</i> "Try me."</p>
+
+    <h2>The accelerator and the brakes</h2>
+    <p>There is a second piece of the puzzle, and it explains why some nights the circle turns easily and other nights it won't turn at all. It comes from the Kinsey Institute, where researchers John Bancroft and Erick Janssen built what they called the dual control model — later made famous by Emily Nagoski in her 2015 book <i>Come As You Are</i>. The idea is simple enough to fit on a dashboard: every person has a sexual accelerator and a sexual brake, two separate systems, running at the same time.</p>
+    <p>The accelerator notices what turns you on — a touch, a smell, a voice in the dark — and presses go. The brake notices what turns you off — stress, exhaustion, an argument from that morning, the fear of being overheard, the long list of tomorrow's jobs — and presses stop. Both systems are always on. Your desire at any given moment is not one pedal or the other. It is the difference between them.</p>
+    <p>Now look at the kitchen again, through the dashboard. Her accelerator is fine. It has never been the problem. But her brake is standing on the pedal with both feet: the lunches, the email she hasn't answered, the tiredness that lives in her shoulders, the plate she is still washing because stopping feels like one more thing left undone. And his response — the sigh, the tea towel going down, the quiet — just added weight to the brake. Not because he meant to. Because nobody ever told him there was a brake.</p>
+    <p>Here is the part Nagoski is most insistent about, and it is the part that changes everything: most of the time, the problem is not a weak accelerator. It is a brake nobody has thought to release. Pressing harder on the accelerator while the brake is engaged — more romance, more insistence, more "come on" — is the standard advice, and it is useless advice, because that is not how brakes work. You do not fix a car with the handbrake on by pressing the petrol harder. You take the handbrake off.</p>
+    <p><i>Her:</i> "The brake is the lunches. And the email. And the fact that I'm still wearing my work brain."<br><i>Him:</i> "I can do the lunches."<br><i>Her:</i> "You can do the lunches, and I can stop wearing my work brain."<br><i>Him:</i> "Is that a yes?"<br><i>Her:</i> "It's a maybe. A maybe is a door."</p>
+
+    <h2>The body and the mind don't always agree</h2>
+    <p>In 2010, Meredith Chivers and her colleagues pulled together 132 laboratory studies — 2,505 women and 1,918 men — and asked a simple question: when the body responds, does the mind agree that it is aroused? For men, the two mostly lined up: a correlation of .66, a strong match. For women, the match was weak — .26. The body can respond while the mind is still at the sink, and the mind can be ready while the body is still catching up, and neither one is lying. They are two different instruments measuring two different things.</p>
+    <p>Which means "are you turned on?" is the wrong question, asked of the wrong witness. The body is not a lie detector. And it means the woman at the sink is not being difficult when she says she isn't in the mood while her body is doing something else entirely. She is reporting the only instrument she can hear: her mind, which is still full of lunches.</p>
+
+    <h2>What changes on Thursday night</h2>
+    <p>He stops asking "tonight?" — a yes-or-no question about a switch that doesn't exist — and starts asking a different question: "What would make tonight easier?" Some nights the answer is the lunches. Some nights it is a shower, a door closed, a phone on silent. The answer is never "be more in the mood." You cannot order a mood like a takeaway. You can only clear the road for it.</p>
+    <p>And she stops answering "I'm not in the mood" as if it were a final answer, and starts saying the truer thing: "Not yet." Two words, and the whole sentence changes shape. "Not yet" leaves the door open. "Not yet" says the circle can still turn.</p>
+    <p>Then there is the agreement they make, standing at the sink: starting is not a promise. If they start — a back rub, a kiss that isn't going anywhere yet, twenty minutes with no destination — and the desire doesn't arrive, either of them can stop, and stopping is not a rejection. It is the deal that makes starting safe. Without that deal, "let's see" is a trap. With it, it's an experiment, and experiments are allowed to end early.</p>
+    <p>That is the whole secret of responsive desire. It doesn't ask you to want it before you begin. It asks you to be willing to begin, and to find out. Willingness is the door. Desire is what you find on the other side of it — sometimes, not always, and often enough to be worth opening.</p>
+    <p>One honest note, because this corner always says it: if the brake is something bigger — pain, or grief, or a medication, or a silence that has lasted months rather than nights — that is a doctor's conversation, or a therapist's, not a blog's.</p>
+    <p>For tonight, though, the brake is the lunches. He does the lunches. She takes off her work brain. The plates are done, the kitchen is quiet, and the quiet is a different kind of quiet now — the kind where two people have stopped arguing with a switch that was never there, and started walking around to the other door.</p>
+    <p>Tomorrow, the gap: the numbers behind the orgasm gap, why it exists, and what closing it actually takes.</p>
+    <p>— DK, House of Kong</p>
+    <div class="callout"><b>P.S.</b> If you've ever said "I'm not in the mood" and meant "not yet" — you were never broken. You were just answering the wrong question.</div>
+
+    <div class="nav"><span class="prev">← Day 2 — Arousal, explained</span><a class="next" href="https://projectdlab.blogspot.com/search/label/THE%20INTIMACY%20CORNER">Next: Day 4 — The orgasm gap →</a></div>
+    <p class="foot">The Intimacy Corner · Project D Lab · House of Kong · Educational, frank, not graphic.</p>
+  </div>
+</div>
+
+<div class="hokb" id="hokb"><button class="bub" aria-label="About The Intimacy Corner" onclick="document.getElementById('hokb').classList.toggle('open')">IC</button><div class="panel"><b>New to the Corner?</b><br>Ten arcs and counting, two pairs of eyes. Start at Day 0, or browse the whole series under the label.<br><br><a href="https://projectdlab.blogspot.com/search/label/THE%20INTIMACY%20CORNER">Browse THE INTIMACY CORNER →</a></div></div>

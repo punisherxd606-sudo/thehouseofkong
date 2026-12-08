@@ -1,0 +1,107 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;0,700;1,500&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap');
+.hok{--wine:#4a0e1b;--brass:#b8923f;--paper:#faf6ee;--ink:#231a1c;--mute:#6d5f5f;--rule:#e2d6bd;font-family:'Source Serif 4',Georgia,serif;color:var(--ink);background:var(--paper);line-height:1.75;font-size:18px;max-width:720px;margin:0 auto;padding:0 0 24px;border:1px solid var(--rule)}
+.hok *{box-sizing:border-box}
+.hok h2,.hok h3{font-family:'Bodoni Moda',Georgia,serif;font-weight:700;line-height:1.2;margin:1.6em 0 .5em}
+.hok a{color:var(--wine);text-decoration-color:var(--brass);text-underline-offset:3px}
+.hok .in{padding:0 28px}
+.hok .mascot{text-align:center;padding:20px 12px 4px;background:var(--paper)}
+.hok .mascot img{width:310px;max-width:86%;height:auto;display:inline-block;border:0}
+.hok .mascot .say{font-family:'Bodoni Moda',Georgia,serif;font-style:italic;font-size:17px;color:var(--mute);max-width:520px;margin:0 auto 14px;line-height:1.5}
+.hok .pass{background:var(--wine);color:#f3e6c8;padding:26px 28px 22px;border-bottom:4px solid var(--brass);position:relative}
+.hok .pass .tag{font-family:'Bodoni Moda',serif;font-style:italic;font-size:15px;color:var(--brass);margin:0}
+.hok .pass h1{font-family:'Bodoni Moda',Georgia,serif;font-size:34px;line-height:1.12;margin:.35em 0 .3em;color:#fff7e3;font-weight:700}
+.hok .pass .meta{font-size:14px;margin:0;color:#e4d3ab}
+.hok .pass .deck{font-family:'Bodoni Moda',Georgia,serif;font-style:italic;font-size:17px;line-height:1.5;color:#f3e6c8;margin:.2em 0 .4em;max-width:640px}
+.hok .stand{font-size:21px;font-style:italic;color:var(--mute);border-left:3px solid var(--brass);padding-left:16px;margin:28px 0 8px}
+.hok .arc{display:flex;gap:6px;margin:22px 0 4px}
+.hok .arc i{flex:1;height:6px;background:var(--rule);border-radius:3px}
+.hok .arc i.on{background:var(--brass)}
+.hok .arcnote{font-size:14px;color:var(--mute);margin:0 0 6px}
+.hok .callout{background:#fff;border:1px solid var(--rule);border-top:3px solid var(--brass);padding:18px 20px;margin:22px 0;font-size:17px;line-height:1.6}
+.hok .callout b{font-family:'Bodoni Moda',Georgia,serif}
+.hok .nav{display:flex;justify-content:space-between;gap:12px;margin:28px 0 0;padding:18px 0 0;border-top:1px solid var(--rule);font-size:15px}
+.hok .nav a{display:inline-block;text-decoration:none}
+.hok .nav .prev{color:var(--mute)}
+.hok .nav .next{font-family:'Bodoni Moda',Georgia,serif;font-weight:700;text-align:right}
+.hok .foot{font-size:14px;color:var(--mute);margin:18px 0 0;text-align:center}
+.hokb{position:fixed;right:16px;bottom:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:2147483647;font-family:'Source Serif 4',Georgia,serif}
+.hokb .bub{display:block;width:64px;height:64px;border-radius:50%;background:#4a0e1b;color:#c9a24a;font-family:'Bodoni Moda',Georgia,serif;font-weight:700;font-size:22px;line-height:58px;text-align:center;border:3px solid #b8923f;box-shadow:0 6px 18px rgba(74,14,27,.35);cursor:pointer;padding:0}
+.hokb .panel{display:none;position:absolute;right:0;bottom:76px;width:260px;background:#faf6ee;border:1px solid #e2d6bd;border-top:4px solid #4a0e1b;box-shadow:0 10px 28px rgba(0,0,0,.25);padding:14px 16px;font-size:15px;line-height:1.45}
+.hokb.open .panel{display:block}
+.hokb .panel b{font-family:'Bodoni Moda',Georgia,serif;color:#4a0e1b}
+.hokb .panel a{color:#4a0e1b}
+@media(min-width:1100px){.hokb{right:28px;bottom:232px}}@media(min-width:601px) and (max-width:1099px){.hokb{bottom:96px}}@media(max-width:600px){.hok{font-size:17px}.hok .pass h1{font-size:27px}.hok .in{padding:0 18px}.hok .nav{flex-direction:column}.hokb{right:16px;left:auto;transform:none;bottom:96px}.hokb .bub{width:56px;height:56px;line-height:50px;font-size:19px}.hokb .panel{right:0;left:auto;transform:none;bottom:68px;width:230px;max-width:80vw}}
+</style>
+
+<div class="hok">
+  <div class="mascot"><div class="say">He thinks it starts at 10 p.m. She knows it started at breakfast. Shall we?</div><br><img alt="The Intimacy Corner mascot — a modern man and a modern woman" src="https://drive.google.com/thumbnail?id=16QMj4tKmZpi7FdDzHgqHd1nCSygS6pIm&amp;sz=w512" width="310"></div>
+  <div class="pass">
+    <p class="tag">House of Kong, The Intimacy Corner. Admit one reader.</p>
+    <h1>Arousal, explained</h1>
+    <p class="deck">Arousal is not a switch, it's a system. Here's how it actually works &mdash; and why half the advice you've heard is backwards.</p>
+    <p class="meta">Day 2 of 10, Arc 1 — The Foundations. The Intimacy Corner, Project D Lab. By Neal Lloyd.</p>
+  </div>
+  <div class="in">
+    <div class="arc"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <p class="arcnote">Arc 1 — The Foundations · Day 2 of 10</p>
+    <p class="stand">The two of you are driving different cars, on different roads, at different speeds — and thinking you're in the same car is the problem.</p>
+
+    <h2>Friday, 9:30 p.m.</h2>
+    <p>He has been thinking about it since lunch. Not obsessively — just the way you think about the end of a long week. The week is done, the dishes are done, the couch is warm, and his mind has quietly arrived at the evening's destination a full eight hours early.</p>
+    <p>She has been thinking about the week. The emails, the tired, the thing that went wrong on Wednesday that nobody apologised for. Her mind is still in the day. Her body is still in the day. The couch is warm and the couch is enough.</p>
+    <p>He reaches over. It is a gentle reach, a hopeful reach, the reach of a man who has already finished the drive in his head.</p>
+    <p>She stiffens. Not a lot. Just enough. The small, honest flinch of a body that isn't there yet.</p>
+    <p>He feels it instantly and reads it wrong, the way he always reads it wrong: <i>she doesn't want me.</i></p>
+    <p>She feels him feel it and reads that wrong too: <i>he only wants one thing.</i></p>
+    <p>He pulls his hand back. She stares at the television. The television, which has no opinion on any of this, keeps playing.</p>
+    <p>"What's wrong?" he says. "Nothing's wrong," she says. And both of them are telling the truth, and both of them are wrong, and neither of them knows why.</p>
+    <p>Here's why. They are running on two different clocks, and nobody ever told them the clocks exist.</p>
+
+    <h2>Two clocks, one bed</h2>
+    <p>His clock is a light switch. Something happens — a look, a touch, a thought at lunch — and the light is on. Fast, obvious, impossible to miss. His body announces itself. There is a dashboard and the dashboard is lit up.</p>
+    <p>Her clock is a dimmer on a slow circuit. The light comes up gradually, and only if the room is right, and only if nobody is rushing it. Her body doesn't announce itself the same way. The dashboard is quieter, internal, and a man who is watching for his own dashboard will miss hers entirely — and then conclude, wrongly, that nothing is happening.</p>
+    <p>The committee metaphor helps. His committee is small and fast: three members, one of them asleep, a decision in seconds. Her committee is large and takes minutes to reach a quorum, and every member has a concern — the day, the tired, the dishes, the Wednesday thing — and the meeting cannot start until the concerns have been heard. This is not a flaw in her system. It is the system. Rushing the meeting doesn't speed it up. It adjourns it.</p>
+    <p>So on Friday at 9:30, he arrived at the destination at lunchtime and she is still on the road. He hears rejection. She hears pressure. Both wrong. The clocks are just different.</p>
+    <p>And here is the map, drawn properly for the first time in 1966, by two researchers named Masters and Johnson, who watched hundreds of people and wrote down what actually happens. Four stages. Excitement. Plateau. Orgasm. Resolution. That's the whole journey, for both of them — but the journey looks nothing alike from the inside.</p>
+    <p>Excitement, for him, is loud: blood flow, obvious, instant. Excitement, for her, is quiet: blood flow too — the same iceberg from yesterday, swelling inside — but the signs are subtler, slower, easier to miss if you're looking for a light switch instead of a dimmer. Plateau is the long middle, the part where the body builds and holds, where most of the pleasure actually lives — and we'll come back to that, because it is the most misunderstood stage in the whole map. Orgasm is the peak, and resolution is the long walk back down — his walk back is fast, with a locked gate behind him (the refractory period from yesterday: the machine cooling down), while hers is slower and the gate usually isn't locked at all, which is why the idea that she is "done" when he is done is one of the oldest errors in the book.</p>
+    <p>Four stages. Same map. Two very different drives.</p>
+
+    <h2>The plot twist</h2>
+    <p>Now the twist, and it is the single most useful fact in this whole series, so read it twice.</p>
+    <p>In 2000, a researcher named Rosemary Basson published a model of female sexual response that broke the old one in half. The old model said: desire first, then arousal, then everything else — a straight line, like his light switch. Basson said: for many women, it runs the other way round. Arousal first. Desire follows. She called it responsive desire, and it means this: "I'm not in the mood" is a starting position, not a verdict.</p>
+    <p>Think about Friday again. She wasn't in the mood at 9:30. That was true. But "not in the mood" did not mean "doesn't want this." It meant "hasn't started yet." The mood was not a door that was closed. It was a room she hadn't walked into — and walking into it was the whole point.</p>
+    <p>And before the men in the room get comfortable: your switch becomes a dimmer too. With age, with stress, with tiredness, the light switch starts taking its time. The men who panic about that are panicking about a normal clock change. The switch was never the whole story for you either. You just never had to notice, because it was fast enough to hide the mechanism.</p>
+    <p><i>Her:</i> "Don't ask if I want to. Ask if I want to start."<br><i>Him:</i> "What's the difference?"<br><i>Her:</i> "Everything. 'Do you want to' is a test I can fail. 'Do you want to start' is a door I can walk through."<br><i>Him:</i> "…And if you walk through and it's not working?"<br><i>Her:</i> "Then we stop. No is still no. That's the deal."</p>
+    <p>That last line is the whole contract, and it never changes: no always means no, a stop is a stop, and nobody owes anybody a finish. Starting is an invitation, not a commitment. That is what makes it safe to say yes to starting.</p>
+
+    <h2>The plateau is not a waiting room</h2>
+    <p>Back to the plateau — the long middle, the stage everyone rushes, the stage where most of the pleasure lives.</p>
+    <p>He treats the plateau like a waiting room: a corridor to get through on the way to the destination. She experiences it as the destination itself, or at least the best part of the drive. The mismatch is the whole argument in miniature: he is driving to arrive, she is driving to drive — and the moment he starts hurrying the middle, her committee adjourns the meeting.</p>
+    <p>Friday, replayed with the map: he reaches over at 9:30. She stiffens. Instead of reading it as rejection, he reads it as information — she's still on the road. So he doesn't pull back and he doesn't push forward. He stays. He slows down. He gives the dimmer time to come up. The committee hears its concerns. And ten minutes later, the room is a different room — not because anyone performed, but because someone waited.</p>
+    <p>That is the practical difference the map makes. Not a technique. A wait.</p>
+
+    <h2>Warming up starts at breakfast</h2>
+    <p>And here is the part nobody wants to hear, because it sounds like a chore and it isn't: the warm-up starts hours before the bedroom.</p>
+    <p>The day counts. The dishes done without being asked. The text at lunch that says <i>thinking of you</i> and means it. The argument from Wednesday, actually resolved, instead of filed under "later." Arousal is a shy animal: it does not come out in a room full of unresolved noise. It comes out when the room is quiet enough.</p>
+    <p>Context counts. The lights, the lock on the door, the phone in another room, the knowledge that nobody is about to walk in. Her committee needs to know the meeting won't be interrupted.</p>
+    <p>And the body counts: touch with no destination. A hand on the back while she's cooking. A shoulder rub that isn't the opening move of a chess game. Touch that asks for nothing teaches her body that touch is safe — and a body that feels safe is a body that can start.</p>
+    <p><i>Him:</i> "So foreplay starts at breakfast."<br><i>Her:</i> "Foreplay starts at breakfast, and at lunch, and in the argument you actually finished."<br><i>Him:</i> "That's a lot of foreplay."<br><i>Her:</i> "That's a lot of marriage."</p>
+
+    <h2>What changes</h2>
+    <p>Here is what changes when you know the clocks: the question changes.</p>
+    <p>He stops asking "do you want to?" — the test, the verdict, the question that makes her the judge of his evening — and starts asking "do you want to start?" — the invitation, the door, the question with no wrong answer. She stops bracing for the test and starts answering the invitation, because starting is a small yes and a small yes is easy to give.</p>
+    <p>He stops keeping score — how long it took, whether it was enough, whether "fine" was a grade — because the map explains the things he was grading himself on. The dimmer isn't a rejection. The committee isn't a verdict. The wait isn't a failure. It's the mechanism.</p>
+    <p>And she stops apologising for the committee, because the committee was never the problem. The problem was a map that only had one clock on it.</p>
+    <p>One honest note, because this corner always says it: if something hurts, or has changed suddenly, or worries you for more than a fortnight, that's a doctor's conversation, not a blog's. Go. Doctors have heard all of it before.</p>
+    <p>Tomorrow: desire isn't a switch. Why wanting and wanting-to-want are two different things, and what to do with the gap between them.</p>
+    <p>For tonight, the television is still playing. But the couch is a different couch now — because two people on it finally know they're driving different cars, and they've stopped expecting to arrive at the same time.</p>
+    <p>— DK, House of Kong</p>
+    <div class="callout"><b>P.S.</b> If you recognised Friday night in this post, you're not behind. Friday night happens in most houses. The difference is whether you keep driving with one clock, or learn to read both.</div>
+
+    <div class="nav"><a class="prev" href="https://projectdlab.blogspot.com/search/label/THE%20INTIMACY%20CORNER">← Previously: Day 1 — The anatomy they never taught you</a><a class="next" href="https://projectdlab.blogspot.com/search/label/THE%20INTIMACY%20CORNER">Next: Day 3 — Desire isn't a switch →</a></div>
+    <p class="foot">The Intimacy Corner · Project D Lab · House of Kong · Educational, frank, not graphic.</p>
+  </div>
+</div>
+
+<div class="hokb" id="hokb"><button class="bub" aria-label="About The Intimacy Corner" onclick="document.getElementById('hokb').classList.toggle('open')">IC</button><div class="panel"><b>New to the Corner?</b><br>Ten arcs and counting, two pairs of eyes. Start at Day 0, or browse the whole series under the label.<br><br><a href="https://projectdlab.blogspot.com/search/label/THE%20INTIMACY%20CORNER">Browse THE INTIMACY CORNER →</a></div></div>
