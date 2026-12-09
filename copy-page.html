@@ -3528,6 +3528,63 @@ MASCOTS
 &lt;/script&gt;
 </code></pre>
 </section>
+<section class="step" id="A8">
+<h3>A8 — <code>forge-bubble-snippet.html</code></h3>
+<p class="meta"><strong>Where:</strong> Theme → Edit HTML, above &lt;/body&gt; — Project D Lab ONLY</p>
+<p class="meta"><strong>New 9 Dec 2026 — the Forge nav bubble:</strong> the king&rsquo;s guide around the Forge pages, built in the same manner as the Intimacy Corner bubble — a floating king-gorilla button that opens a &ldquo;Where to?&rdquo; panel (the three rooms, the Forge landings, and the House links). URL-gated: it only appears on Forge pages (any page whose path starts with /p/kong- or /p/forge-, plus posts carrying the THE FORGE label) and removes itself everywhere else, so it never shows on the homepage or the Intimacy Corner. It carries the same lift script as the IC bubble, so it floats instead of sitting trapped at the end of the page. One paste, PDL theme only — do NOT paste on EMDEXTER or DanceKnightPrime.</p>
+<button class="copy" data-target="code-A8" type="button">📋 Copy A8 code (5,098 chars)</button>
+<pre id="code-A8"><code>&lt;!-- ============================================================
+  THE FORGE — NAV BUBBLE (theme snippet, Project D Lab ONLY)
+  The king&#x27;s guide around the Forge pages — same manner as the
+  Intimacy Corner bubble (floating button + panel), built for
+  the Forge.
+
+  PASTE: Blogger → Project D Lab → Theme → Edit HTML → paste
+  this above &lt;/body&gt; → Save theme. ONE paste, PDL theme only.
+  Do NOT paste on EMDEXTER or DanceKnightPrime.
+
+  URL-GATED: the bubble only appears on Forge pages — any page
+  whose path starts with /p/kong- or /p/forge- (all 22 Forge
+  pages + Strength Standard), or a post carrying the THE FORGE
+  label. On every other PDL page and post the bubble removes
+  itself, so it never shows on the homepage, the Intimacy
+  Corner, or any other room. The Intimacy Corner bubble lives
+  on IC posts/index; this one lives on Forge pages only.
+
+  LIFT SCRIPT: the script moves #hokf to be a direct child of
+  &lt;body&gt; so position:fixed resolves against the viewport — the
+  same hard-won fix as the IC bubble, which was trapped by a
+  theme ancestor and sat at the end of the post instead of
+  floating. Do not remove it.
+
+  Button: the king gorilla face (Kong Buddy logo, Drive-hosted
+  — same image as Kong Buddy, no new mascot). Panel:
+  &quot;Where to?&quot; — the three rooms, the Forge landings, and the
+  House links. Max z-index, so it sits above Kong Sentinel and
+  the IC bubble if they ever co-exist.
+  ============================================================ --&gt;
+&lt;style&gt;
+@import url(&#x27;https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;0,700;1,500&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;display=swap&#x27;);
+.hokf{display:none;position:fixed;right:16px;bottom:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:2147483647;font-family:&#x27;Source Serif 4&#x27;,Georgia,serif}
+.hokf.on{display:block}
+.hokf .bub{display:block;width:64px;height:64px;border-radius:50%;background:#4a0e1b;border:3px solid #b8923f;box-shadow:0 6px 18px rgba(74,14,27,.35);cursor:pointer;padding:0;overflow:hidden}
+.hokf .bub img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.hokf .panel{display:none;position:absolute;right:0;bottom:76px;width:280px;max-width:84vw;background:#faf6ee;border:1px solid #e2d6bd;border-top:4px solid #4a0e1b;box-shadow:0 10px 28px rgba(0,0,0,.25);padding:14px 16px;font-size:15px;line-height:1.45;color:#2b2b2b}
+.hokf.open .panel{display:block}
+.hokf .panel b{font-family:&#x27;Bodoni Moda&#x27;,Georgia,serif;color:#4a0e1b;font-size:18px}
+.hokf .panel .hokf-sub{color:#6b5a3a;font-style:italic;font-size:13px;margin:2px 0 8px}
+.hokf .panel .hokf-h{font-family:&#x27;Bodoni Moda&#x27;,Georgia,serif;color:#4a0e1b;font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin:10px 0 2px}
+.hokf .panel a{color:#4a0e1b;display:block;padding:3px 0;text-decoration:none}
+.hokf .panel a:hover{text-decoration:underline}
+@media(min-width:1100px){.hokf{right:28px;bottom:232px}}
+@media(min-width:601px) and (max-width:1099px){.hokf{bottom:96px}}
+@media(max-width:600px){.hokf{right:16px;left:auto;transform:none;bottom:96px}.hokf .bub{width:56px;height:56px}.hokf .panel{right:0;left:auto;transform:none;bottom:68px;width:250px}}
+&lt;/style&gt;
+
+&lt;div class=&quot;hokf&quot; id=&quot;hokf&quot;&gt;&lt;button class=&quot;bub&quot; aria-label=&quot;Forge guide — Where to?&quot; onclick=&quot;document.getElementById(&#x27;hokf&#x27;).classList.toggle(&#x27;open&#x27;)&quot;&gt;&lt;img src=&quot;https://drive.google.com/thumbnail?id=11tivSSmFmnsWu25QE5RovFW1ANXB75oA&amp;amp;sz=w512&quot; alt=&quot;King gorilla&quot;&gt;&lt;/button&gt;&lt;div class=&quot;panel&quot;&gt;&lt;b&gt;Where to?&lt;/b&gt;&lt;div class=&quot;hokf-sub&quot;&gt;The Forge is big. The king points the way.&lt;/div&gt;&lt;div class=&quot;hokf-h&quot;&gt;The rooms&lt;/div&gt;&lt;a href=&quot;https://emdexter.blogspot.com/&quot;&gt;The Study →&lt;/a&gt;&lt;a href=&quot;https://projectdlab.blogspot.com/&quot;&gt;The Forge →&lt;/a&gt;&lt;a href=&quot;https://danceknightprime.blogspot.com/&quot;&gt;The Stage →&lt;/a&gt;&lt;div class=&quot;hokf-h&quot;&gt;In the Forge&lt;/div&gt;&lt;a href=&quot;https://projectdlab.blogspot.com/p/kong-training.html&quot;&gt;Kong Training →&lt;/a&gt;&lt;a href=&quot;https://projectdlab.blogspot.com/p/kong-nutrition.html&quot;&gt;Kong Nutrition →&lt;/a&gt;&lt;a href=&quot;https://projectdlab.blogspot.com/p/kong-combat_01261028937.html&quot;&gt;Kong Combat →&lt;/a&gt;&lt;a href=&quot;https://projectdlab.blogspot.com/p/forge-resources.html&quot;&gt;Forge Resources →&lt;/a&gt;&lt;a href=&quot;https://projectdlab.blogspot.com/p/forge-log.html&quot;&gt;Forge Log →&lt;/a&gt;&lt;div class=&quot;hokf-h&quot;&gt;Around the House&lt;/div&gt;&lt;a href=&quot;https://projectdlab.blogspot.com/p/my-court.html&quot;&gt;My Court →&lt;/a&gt;&lt;a href=&quot;https://projectdlab.blogspot.com/p/trophy-room.html&quot;&gt;Trophy Room →&lt;/a&gt;&lt;a href=&quot;https://projectdlab.blogspot.com/p/find-your-room.html&quot;&gt;Find Your Room →&lt;/a&gt;&lt;a href=&quot;https://projectdlab.blogspot.com/p/three-rooms-map.html&quot;&gt;Three Rooms Map →&lt;/a&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;script&gt;(function(){var b=document.getElementById(&#x27;hokf&#x27;);if(!b)return;var p=location.pathname;var forgePage=/^\/p\/(kong|forge)-/.test(p);var forgePost=false;try{forgePost=!!document.querySelector(&#x27;.post-labels a[href*=&quot;THE%20FORGE&quot;],.post-labels a[href*=&quot;THE+FORGE&quot;]&#x27;);}catch(e){}if(!forgePage&amp;&amp;!forgePost){if(b.parentNode)b.parentNode.removeChild(b);return;}if(b.parentNode!==document.body)document.body.appendChild(b);b.classList.add(&#x27;on&#x27;);})();&lt;/script&gt;
+</code></pre>
+</section>
 <h2 class="part" id="part-b">Part B — Sidebar gadgets</h2>
 <p class="partsub">Layout → Add a Gadget → HTML/JavaScript, leave the Title BLANK, paste the whole file, Save, then “Save arrangement”. Same code on all three blogs.</p>
 <section class="step" id="B1">
@@ -7922,6 +7979,7 @@ HOW TO INSTALL (on Project D Lab only):
 &lt;/div&gt;
 </code></pre>
 <h3>C18 — <code>intimacy-corner-index-page.html</code></h3>
+<p class="warn"><strong>⚠ DO NOT PASTE C18 OVER THE LIVE PAGE.</strong> The live /p/the-intimacy-corner.html is Dee's OWN attraction design (Tonight's episode / Dimming the lights / Start from episode 1 / Surprise me) — C18 is a different arcs-map design and pasting it would replace her page (same class of overwrite as C6/C7). The finished mascot is already live via her GitHub image. For the bubble fix only, use the standalone bubble snippet (<code>intimacy-corner-bubble-snippet.html</code>), pasted at the very END of the live page HTML. C18 is kept here for reference only.</p>
 <p class="meta"><strong>Where:</strong> Pages → New page → HTML view — Project D Lab</p>
 <p class="meta"><strong>Title it exactly:</strong> <code>The Intimacy Corner</code></p>
 <p class="meta">The Intimacy Corner index page — the series front door, like /p/ceo-corner.html on EMDEXTER. Live "Latest from the Corner" list (fills itself from the label feed), the ten arcs, the twelve side doors, and the five Corner Rules. <strong>No post total and no end date anywhere on the page</strong> — the Corner is ongoing; the map grows.</p>
