@@ -1,0 +1,644 @@
+<!-- ============================================================
+  THE FORGE LIBRARY v2 — PREMIUM LIGHT (F14)
+  Replaces the old dark/list Library section on the Forge
+  Resources page (/p/forge-resources.html). Paste this block
+  IN PLACE OF the old .hok-lib section (delete the old one
+  first — do not paste alongside it).
+  92 guides, 63 Available, each with a View (in-page PDF
+  viewer, Drive preview) + Download button. Coming-soon
+  guides show View disabled. Light paper background, dark
+  ink text, gold accents — built for readability.
+  ============================================================ -->
+<style>
+.hok-lib2{--wine:#4a0e1b;--brass:#b8923f;--gold:#e6b94a;--paper:#fffdf6;--card:#ffffff;--ink:#221a17;--mute:#6b5f58;--rule:#e8ddc2;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-top:5px solid var(--wine);border-radius:18px;padding:30px 28px 24px;margin:28px 0 0}
+.hok-lib2 h2{font-size:32px;line-height:1.1;margin:0 0 6px;color:var(--wine)}
+.hok-lib2 .kick{font-style:italic;font-size:15px;color:var(--brass);margin:0 0 4px;letter-spacing:.04em}
+.hok-lib2 .lede{font-size:18px;font-style:italic;color:var(--mute);line-height:1.55;margin:10px 0 16px;max-width:660px}
+.hok-lib2 .stats{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+.hok-lib2 .stat{background:#fff;border:1px solid var(--rule);border-radius:999px;padding:7px 14px;font-size:14px;color:var(--wine)}
+.hok-lib2 .stat b{color:var(--wine)}
+.hok-lib2 .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 8px}
+.hok-lib2 .search{flex:1;min-width:220px;padding:11px 14px;font-size:16px;font-family:Georgia,serif;border:1px solid var(--rule);border-radius:999px;background:#fff;color:var(--ink);outline:none}
+.hok-lib2 .search:focus{border-color:var(--brass)}
+.hok-lib2 .chip{border:1px solid var(--brass);background:#fff;color:var(--wine);border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer;font-family:Georgia,serif}
+.hok-lib2 .chip.on{background:var(--wine);color:#f3e6c8;border-color:var(--wine)}
+.hok-lib2 .count{font-size:14px;color:var(--mute);margin:6px 0 0}
+.hok-lib2 h3{font-size:22px;margin:28px 0 12px;color:var(--wine)}
+.hok-lib2 h3 .n{font-size:14px;color:var(--mute);font-weight:400}
+.hok-lib2 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:700px){.hok-lib2 .grid{grid-template-columns:1fr} .hok-lib2{padding:22px 16px}}
+.hok-lib2 .card{background:var(--card);border:1px solid var(--rule);border-top:3px solid var(--brass);border-radius:14px;padding:18px 18px 14px;box-shadow:0 2px 10px rgba(74,14,27,.06);display:flex;flex-direction:column}
+.hok-lib2 .card.hidden{display:none}
+.hok-lib2 .card-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.hok-lib2 .pill{font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;background:var(--brass);color:var(--wine)}
+.hok-lib2 .pill.wave{background:#fff;border:1px solid var(--brass);color:var(--wine)}
+.hok-lib2 .pill.flag{background:var(--wine);color:#f3e6c8}
+.hok-lib2 .pages{font-size:12px;color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
+.hok-lib2 .card h4{font-size:19px;line-height:1.3;margin:0 0 6px;color:var(--wine)}
+.hok-lib2 .card p{font-size:16px;line-height:1.55;color:#3a322e;margin:0 0 14px;flex:1}
+.hok-lib2 .card-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--rule);padding-top:12px}
+.hok-lib2 .byline{font-size:13px;font-style:italic;color:var(--mute)}
+.hok-lib2 .actions{display:flex;gap:8px}
+.hok-lib2 .view{background:linear-gradient(180deg,#f6e27a,#d4af37 55%,#a67c00);color:#2a0a12;font-weight:700;font-size:14px;border:1px solid #fff3b0;border-radius:999px;padding:9px 16px;cursor:pointer;font-family:Georgia,serif}
+.hok-lib2 .view:disabled{background:#eee;color:#999;border-color:#ddd;cursor:not-allowed}
+.hok-lib2 .dl2{display:inline-block;border:1px solid var(--wine);color:var(--wine);font-weight:700;font-size:14px;border-radius:999px;padding:8px 16px;text-decoration:none}
+.hok-lib2 .dl2:hover{background:var(--wine);color:#f3e6c8}
+.hok-lib2 .how{background:#fff;border:1px solid var(--rule);border-top:3px solid var(--brass);border-radius:12px;padding:16px 18px;margin:18px 0 0;font-size:16px;line-height:1.6}
+.hok-lib2 .how b{color:var(--wine)}
+.hok-lib2 .foot{font-size:14px;color:var(--mute);margin:18px 0 0;text-align:center}
+.hok-lib2 .viewer{display:none;position:fixed;inset:0;z-index:2147483647;background:rgba(10,5,5,.78);padding:20px;box-sizing:border-box}
+.hok-lib2 .viewer.open{display:flex;align-items:center;justify-content:center}
+.hok-lib2 .viewer-box{background:#fffdf6;border-radius:16px;width:min(920px,94vw);height:min(86vh,860px);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.hok-lib2 .viewer-head{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--rule)}
+.hok-lib2 .viewer-head h4{font-size:18px;color:var(--wine);margin:0;flex:1}
+.hok-lib2 .viewer-head .dl2{flex-shrink:0}
+.hok-lib2 .viewer-x{background:none;border:0;font-size:24px;line-height:1;color:var(--mute);cursor:pointer;padding:4px 8px}
+.hok-lib2 .viewer iframe{flex:1;width:100%;border:0;background:#fff}
+.hok-lib2 .viewer-foot{padding:10px 18px;font-size:13px;color:var(--mute);border-top:1px solid var(--rule);text-align:center}
+</style>
+
+<div class="hok-lib2" id="hok-lib2">
+  <p class="kick">House of Kong &middot; The Forge</p>
+  <h2>The Forge Library</h2>
+  <p class="lede">Ninety-two PDF guides. One shelf, built to be kept. Read one here first, then take it with you &mdash; every guide is plain English, with the method, the evidence, a &ldquo;do this&rdquo; checklist and a progress log.</p>
+  <div class="stats"><span class="stat"><b>63</b> available now</span><span class="stat"><b>92</b> guides in all</span><span class="stat"><b>6 pages</b> each &middot; A4 printable</span><span class="stat">Free &middot; By Neal Lloyd</span></div>
+  <div class="tools"><input class="search" id="hok-lib2-search" type="text" placeholder="Search the Library&hellip; try &lsquo;grip&rsquo;, &lsquo;sleep&rsquo;, &lsquo;Batman&rsquo;" aria-label="Search the Library" /><button type="button" class="chip on" data-filter="all">All</button><button type="button" class="chip" data-filter="training">Training</button><button type="button" class="chip" data-filter="nutrition">Nutrition</button><button type="button" class="chip" data-filter="combat">Combat</button><button type="button" class="chip" data-filter="mind">Mind &amp; Recovery</button><button type="button" class="chip" data-filter="flagship">Flagship</button></div>
+  <p class="count" id="hok-lib2-count">Showing 92 of 92 guides &middot; 63 available now</p>
+<h3>Kong Training <span class="n">&mdash; 27 guides &middot; Strength, muscle, conditioning, movement</span></h3>
+<div class="grid" data-pillar-grid="training">
+<article class="card" data-pillar="training" data-search="the only 5 calisthenics exercises you need. the no-gym baseline: pull-ups, dips, rows, push-ups, muscle-up.">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>The Only 5 Calisthenics Exercises You Need.</h4>
+  <p>The no-gym baseline: pull-ups, dips, rows, push-ups, muscle-up.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1tjqsC7IDfL8YdOyGrHfQ2-1icjr0kHEr" data-title="The Only 5 Calisthenics Exercises You Need.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1tjqsC7IDfL8YdOyGrHfQ2-1icjr0kHEr" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="training" data-search="progressive overload without a gym. the forge&amp;rsquo;s core progression principle.">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Progressive Overload Without a Gym.</h4>
+  <p>The Forge&rsquo;s core progression principle.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1KZvABHvBjxvtjW0b4USsTGSIL7cn91hk" data-title="Progressive Overload Without a Gym.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1KZvABHvBjxvtjW0b4USsTGSIL7cn91hk" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="training" data-search="pull-up mastery: first rep to chest-to-bar. the forge&amp;rsquo;s signature pull test.">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Pull-Up Mastery: First Rep to Chest-to-Bar.</h4>
+  <p>The Forge&rsquo;s signature pull test.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1rMSM_oXj13leE00g4rJLEQeIEpUI94j4" data-title="Pull-Up Mastery: First Rep to Chest-to-Bar.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1rMSM_oXj13leE00g4rJLEQeIEpUI94j4" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="training" data-search="push-ups that build serious muscle. the most accessible move, done right.">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Push-Ups That Build Serious Muscle.</h4>
+  <p>The most accessible move, done right.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="18MV4RdzKWjOyRONs8NxgaT6EshKdL06Z" data-title="Push-Ups That Build Serious Muscle.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=18MV4RdzKWjOyRONs8NxgaT6EshKdL06Z" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="training" data-search="kettlebells, clubbells &amp;amp; odd objects. the home-training toolkit.">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Kettlebells, Clubbells &amp; Odd Objects.</h4>
+  <p>The home-training toolkit.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1Q5YzPv5Xw-WSz0mr95dWRvD6K_nvKP2Z" data-title="Kettlebells, Clubbells &amp;amp; Odd Objects.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1Q5YzPv5Xw-WSz0mr95dWRvD6K_nvKP2Z" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="training" data-search="breathing &amp;amp; bracing for heavy lifts (3-step). safe lifting is the foundation.">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Breathing &amp; Bracing for Heavy Lifts (3-Step).</h4>
+  <p>Safe lifting is the foundation.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1oC3agDkmZTh-p7ofGQc0EpZkwnwsDAx8" data-title="Breathing &amp;amp; Bracing for Heavy Lifts (3-Step).">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1oC3agDkmZTh-p7ofGQc0EpZkwnwsDAx8" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="training" data-search="the complete calisthenics 5-level progression. beginner to master ladder; hand balance at the top end.">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>The Complete Calisthenics 5-Level Progression.</h4>
+  <p>Beginner to master ladder; hand balance at the top end.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1pH6C3p4wUbd9pZommaxY5X4pS_89kVdF" data-title="The Complete Calisthenics 5-Level Progression.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1pH6C3p4wUbd9pZommaxY5X4pS_89kVdF" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="training" data-search="hybrid training: calisthenics + weights. bridges bodyweight phases to barbell work.">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Hybrid Training: Calisthenics + Weights.</h4>
+  <p>Bridges bodyweight phases to barbell work.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1c1d2abVP3Pupfdp2oRxqnDnGx6uMpWA_" data-title="Hybrid Training: Calisthenics + Weights.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1c1d2abVP3Pupfdp2oRxqnDnGx6uMpWA_" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="training" data-search="calisthenics &amp;times; kettlebells: the killer combo. the exact hybrid the forge hybrid page is built on.">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Calisthenics &times; Kettlebells: The Killer Combo.</h4>
+  <p>The exact hybrid the Forge Hybrid page is built on.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1TsJW8ohM4GbWbrUTVNqa-ikWhz_oxsd4" data-title="Calisthenics &amp;times; Kettlebells: The Killer Combo.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1TsJW8ohM4GbWbrUTVNqa-ikWhz_oxsd4" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="training" data-search="loaded carries: the most functional exercise. carrying, dragging, holding.">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Loaded Carries: The Most Functional Exercise.</h4>
+  <p>Carrying, dragging, holding.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1m5LpPRJ-3ru8vm-owpFgAjdcnpGBxdAO" data-title="Loaded Carries: The Most Functional Exercise.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1m5LpPRJ-3ru8vm-owpFgAjdcnpGBxdAO" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="training" data-search="rotational strength. punches, throws and carries are all rotational.">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Rotational Strength.</h4>
+  <p>Punches, throws and carries are all rotational.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="18VDbs2t3KMnbLI2x_t_MVttccW0i7bZd" data-title="Rotational Strength.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=18VDbs2t3KMnbLI2x_t_MVttccW0i7bZd" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="training" data-search="isometric training for awesome power. joint-friendly static strength for the holds combat demands.">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Isometric Training for Awesome Power.</h4>
+  <p>Joint-friendly static strength for the holds combat demands.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1xuuDGAEED5Sw_C0jBgRfXioNZjiFqvaI" data-title="Isometric Training for Awesome Power.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1xuuDGAEED5Sw_C0jBgRfXioNZjiFqvaI" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="training" data-search="high-rep training for an athletic physique. tendon and joint resilience + muscle, without heavy loads.">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>High-Rep Training for an Athletic Physique.</h4>
+  <p>Tendon and joint resilience + muscle, without heavy loads.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="169kvIFL4-w6TjLagUpPZh6LvkUt_ZMTv" data-title="High-Rep Training for an Athletic Physique.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=169kvIFL4-w6TjLagUpPZh6LvkUt_ZMTv" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="training" data-search="weighted calisthenics: when &amp;amp; how to add weight. the bridge from bodyweight to loaded strength.">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Weighted Calisthenics: When &amp; How to Add Weight.</h4>
+  <p>The bridge from bodyweight to loaded strength.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1pHh-Q6bAenYfuSBFNgB0TSj0zh3ujXwl" data-title="Weighted Calisthenics: When &amp;amp; How to Add Weight.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1pHh-Q6bAenYfuSBFNgB0TSj0zh3ujXwl" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="training" data-search="getting stronger without getting bigger. relative strength (power-to-weight) for combat.">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Getting Stronger Without Getting Bigger.</h4>
+  <p>Relative strength (power-to-weight) for combat.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1TU5e1TvTi7NlC-xkGlDSXwH-bz2BxuzK" data-title="Getting Stronger Without Getting Bigger.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1TU5e1TvTi7NlC-xkGlDSXwH-bz2BxuzK" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="training" data-search="assess &amp;amp; fix your squat, deadlift &amp;amp; overhead lift. diagnostic form work for the forge&amp;rsquo;s form-cue cards.">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Assess &amp; Fix Your Squat, Deadlift &amp; Overhead Lift.</h4>
+  <p>Diagnostic form work for the Forge&rsquo;s form-cue cards.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1cYr-hYgs22ZBgMp2y7iMiqDxITpM2Aax" data-title="Assess &amp;amp; Fix Your Squat, Deadlift &amp;amp; Overhead Lift.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1cYr-hYgs22ZBgMp2y7iMiqDxITpM2Aax" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="training" data-search="strength endurance &amp;amp; work capacity. combat is repeated efforts, not one max lift.">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Strength Endurance &amp; Work Capacity.</h4>
+  <p>Combat is repeated efforts, not one max lift.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1b7k1ykKAQSu-pfJJy1igVbAY43APc3C7" data-title="Strength Endurance &amp;amp; Work Capacity.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1b7k1ykKAQSu-pfJJy1igVbAY43APc3C7" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="training" data-search="vo2 max &amp;amp; stamina. the single best marker of combat readiness.">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>VO2 Max &amp; Stamina.</h4>
+  <p>The single best marker of combat readiness.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="12y3xbZ4NvEk0a5RLtfrEDYWj_pM2-x6I" data-title="VO2 Max &amp;amp; Stamina.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=12y3xbZ4NvEk0a5RLtfrEDYWj_pM2-x6I" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="training" data-search="sprinting for a ripped, powerful physique. the fastest way to build explosive conditioning.">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Sprinting for a Ripped, Powerful Physique.</h4>
+  <p>The fastest way to build explosive conditioning.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1hCEpWXK1pxJaJMQHE8FTbgwdCCW2o2KW" data-title="Sprinting for a Ripped, Powerful Physique.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1hCEpWXK1pxJaJMQHE8FTbgwdCCW2o2KW" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="training" data-search="rucking: walking, upgraded. low-impact conditioning that builds the workhorse base.">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Rucking: Walking, Upgraded.</h4>
+  <p>Low-impact conditioning that builds the workhorse base.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1-rZP5Kpv4gmoPKxT8aAqZweeiyK1lLhe" data-title="Rucking: Walking, Upgraded.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1-rZP5Kpv4gmoPKxT8aAqZweeiyK1lLhe" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="training" data-search="muscle-up mastery: from first pull to clean rep. the forge&amp;rsquo;s signature advanced skill; the transition is where people fail.">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Muscle-Up Mastery: From First Pull to Clean Rep.</h4>
+  <p>The Forge&rsquo;s signature advanced skill; the transition is where people fail.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1_TVAO11KIf89tr6rMumQzKRaWlVScgBo" data-title="Muscle-Up Mastery: From First Pull to Clean Rep.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1_TVAO11KIf89tr6rMumQzKRaWlVScgBo" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="training" data-search="handstand: from wall to freestanding. the most visible body-control skill; wall to freestanding in four steps.">
+  <div class="card-top"><span class="pill wave">Wave 2</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Handstand: From Wall to Freestanding.</h4>
+  <p>The most visible body-control skill; wall to freestanding in four steps.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" disabled="disabled">View PDF</button></span></div>
+</article>
+<article class="card" data-pillar="training" data-search="jump rope: the fighter&amp;rsquo;s conditioning tool. the cheapest portable conditioning tool &amp;mdash; a $10 rope, five minutes.">
+  <div class="card-top"><span class="pill wave">Wave 2</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Jump Rope: The Fighter&rsquo;s Conditioning Tool.</h4>
+  <p>The cheapest portable conditioning tool &mdash; a $10 rope, five minutes.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" disabled="disabled">View PDF</button></span></div>
+</article>
+<article class="card" data-pillar="training" data-search="rope climbing at home: grip, pull and real-world capability. a rope on a bar or a branch: full pulling workout, grip, l-sit core.">
+  <div class="card-top"><span class="pill wave">Wave 2</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Rope Climbing at Home: Grip, Pull and Real-World Capability.</h4>
+  <p>A rope on a bar or a branch: full pulling workout, grip, L-sit core.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" disabled="disabled">View PDF</button></span></div>
+</article>
+<article class="card" data-pillar="training" data-search="ring training: the hanging home gym. rows, dips, levers, muscle-ups on a pair of rings.">
+  <div class="card-top"><span class="pill wave">Wave 2</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Ring Training: The Hanging Home Gym.</h4>
+  <p>Rows, dips, levers, muscle-ups on a pair of rings.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" disabled="disabled">View PDF</button></span></div>
+</article>
+<article class="card" data-pillar="training" data-search="single-leg strength: the pistol squat path. a 10-step progression to a testable goal.">
+  <div class="card-top"><span class="pill wave">Wave 2</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Single-Leg Strength: The Pistol Squat Path.</h4>
+  <p>A 10-step progression to a testable goal.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" disabled="disabled">View PDF</button></span></div>
+</article>
+<article class="card" data-pillar="training" data-search="sled &amp;amp; car push: the strongman&amp;rsquo;s conditioning. concentric-only, so it can be trained hard and often.">
+  <div class="card-top"><span class="pill wave">Wave 2</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Sled &amp; Car Push: The Strongman&rsquo;s Conditioning.</h4>
+  <p>Concentric-only, so it can be trained hard and often.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" disabled="disabled">View PDF</button></span></div>
+</article>
+</div>
+<h3>Kong Nutrition <span class="n">&mdash; 8 guides &middot; Eating for performance</span></h3>
+<div class="grid" data-pillar-grid="nutrition">
+<article class="card" data-pillar="nutrition" data-search="eating for performance, muscle &amp;amp; longevity. evidence-first eating; the nutrition template.">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Eating for Performance, Muscle &amp; Longevity.</h4>
+  <p>Evidence-first eating; the Nutrition template.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1ZtUWC2raHUoxTFUQ-oqxMd2qFvfDeBCL" data-title="Eating for Performance, Muscle &amp;amp; Longevity.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1ZtUWC2raHUoxTFUQ-oqxMd2qFvfDeBCL" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="nutrition" data-search="the martial-artist&amp;rsquo;s plate: eating for training days. a performance-eating template, not just a cut/bulk split.">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>The Martial-Artist&rsquo;s Plate: Eating for Training Days.</h4>
+  <p>A performance-eating template, not just a cut/bulk split.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1zTnuLLB580NDbw1fC0utmvutwMch8e2d" data-title="The Martial-Artist&amp;rsquo;s Plate: Eating for Training Days.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1zTnuLLB580NDbw1fC0utmvutwMch8e2d" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="nutrition" data-search="weight loss without counting calories. sustainable cutting for readers who hate tracking.">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Weight Loss Without Counting Calories.</h4>
+  <p>Sustainable cutting for readers who hate tracking.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1mC5xnA65dwc0Un19CGySv9aqxxFSgPWM" data-title="Weight Loss Without Counting Calories.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1mC5xnA65dwc0Un19CGySv9aqxxFSgPWM" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="nutrition" data-search="meal prep &amp;amp; eating on a budget. practical weekly prep; the nutrition pages made usable.">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Meal Prep &amp; Eating on a Budget.</h4>
+  <p>Practical weekly prep; the Nutrition pages made usable.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1o7iXQS1vQvY49O6fppOhd0xuER1EOj1R" data-title="Meal Prep &amp;amp; Eating on a Budget.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1o7iXQS1vQvY49O6fppOhd0xuER1EOj1R" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="nutrition" data-search="protein: how much, when, from what. the protein cheat sheet, expanded into a full guide.">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Protein: How Much, When, From What.</h4>
+  <p>The protein cheat sheet, expanded into a full guide.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="13rZauLZeW85Nua6IckfxZOFrJWmP1Gas" data-title="Protein: How Much, When, From What.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=13rZauLZeW85Nua6IckfxZOFrJWmP1Gas" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="nutrition" data-search="hydration &amp;amp; electrolytes for performance. water, salt, sweat &amp;mdash; the cheapest performance lever.">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Hydration &amp; Electrolytes for Performance.</h4>
+  <p>Water, salt, sweat &mdash; the cheapest performance lever.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1J9W3xyuQHWnN3dp0UNW5qXL04cD0vGGM" data-title="Hydration &amp;amp; Electrolytes for Performance.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1J9W3xyuQHWnN3dp0UNW5qXL04cD0vGGM" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="nutrition" data-search="supplements for performance: what actually works. the stack, compared honestly.">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Supplements for Performance: What Actually Works.</h4>
+  <p>The stack, compared honestly.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="13HZEV4yibz6NUoWJ1aD6DRmMV2HhdUPS" data-title="Supplements for Performance: What Actually Works.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=13HZEV4yibz6NUoWJ1aD6DRmMV2HhdUPS" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="nutrition" data-search="caffeine &amp;amp; the nervous system. the mechanism behind the pre-workout, not just the products.">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Caffeine &amp; the Nervous System.</h4>
+  <p>The mechanism behind the pre-workout, not just the products.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1PqzPQf-Ecg499rCQM9hKHdzMot0Er_-W" data-title="Caffeine &amp;amp; the Nervous System.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1PqzPQf-Ecg499rCQM9hKHdzMot0Er_-W" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+</div>
+<h3>Kong Combat <span class="n">&mdash; 21 guides &middot; Self-defence, situations, awareness</span></h3>
+<div class="grid" data-pillar-grid="combat">
+<article class="card" data-pillar="combat" data-search="street self-defence fundamentals. stance, striking, escape.">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Street Self-Defence Fundamentals.</h4>
+  <p>Stance, striking, escape.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1C1KLUDGqPMxYLvptTethFn_nqLwDJKyA" data-title="Street Self-Defence Fundamentals.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1C1KLUDGqPMxYLvptTethFn_nqLwDJKyA" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="combat" data-search="awareness &amp;amp; avoidance first. the forge&amp;rsquo;s avoid-first rule, made concrete.">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Awareness &amp; Avoidance First.</h4>
+  <p>The Forge&rsquo;s avoid-first rule, made concrete.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1NIi7Reo3QNvBPQXsti21V22T70E6lfgD" data-title="Awareness &amp;amp; Avoidance First.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1NIi7Reo3QNvBPQXsti21V22T70E6lfgD" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="combat" data-search="breakfalls &amp;amp; falling safely. the single most practical combat skill.">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Breakfalls &amp; Falling Safely.</h4>
+  <p>The single most practical combat skill.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="13jopjhEjakdO6PBi8Yr2XoC6_wObVbRt" data-title="Breakfalls &amp;amp; Falling Safely.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=13jopjhEjakdO6PBi8Yr2XoC6_wObVbRt" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="combat" data-search="shadow boxing for cardio &amp;amp; fluidity. zero-equipment combat conditioning.">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Shadow Boxing for Cardio &amp; Fluidity.</h4>
+  <p>Zero-equipment combat conditioning.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1AoEEROFGktPhGmNbim9S_V6uZoFRNwqK" data-title="Shadow Boxing for Cardio &amp;amp; Fluidity.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1AoEEROFGktPhGmNbim9S_V6uZoFRNwqK" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="combat" data-search="simple techniques that work under stress. must work for untrained people under adrenaline.">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Simple Techniques That Work Under Stress.</h4>
+  <p>Must work for untrained people under adrenaline.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1Rt2N9yulu4TwlTR9VQdhHBALmEIJt70X" data-title="Simple Techniques That Work Under Stress.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1Rt2N9yulu4TwlTR9VQdhHBALmEIJt70X" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="combat" data-search="reality-based self-defence: what actually works. skeptical testing; no fantasy techniques.">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Reality-Based Self-Defence: What Actually Works.</h4>
+  <p>Skeptical testing; no fantasy techniques.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="15QMgCUg1kMLeVyiJiy1Ty7YSuDvbNlWM" data-title="Reality-Based Self-Defence: What Actually Works.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=15QMgCUg1kMLeVyiJiy1Ty7YSuDvbNlWM" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="combat" data-search="striking power &amp;amp; speed. power generation: hips, relaxation, kinetic linking.">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Striking Power &amp; Speed.</h4>
+  <p>Power generation: hips, relaxation, kinetic linking.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1DwN31YmQ6ArGp1r06BJZgVeQ0gwtMfRH" data-title="Striking Power &amp;amp; Speed.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1DwN31YmQ6ArGp1r06BJZgVeQ0gwtMfRH" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="combat" data-search="kicking fundamentals. a full kicking module.">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Kicking Fundamentals.</h4>
+  <p>A full kicking module.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1NL-uZzsvyRb1K0FZDy_x4xFZDMZ6cruO" data-title="Kicking Fundamentals.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1NL-uZzsvyRb1K0FZDy_x4xFZDMZ6cruO" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="combat" data-search="footwork &amp;amp; agility for fighters. movement wins fights.">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Footwork &amp; Agility for Fighters.</h4>
+  <p>Movement wins fights.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1Dj-imz57UIqbDfT-wQlVNkCU9E9pxCu3" data-title="Footwork &amp;amp; Agility for Fighters.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1Dj-imz57UIqbDfT-wQlVNkCU9E9pxCu3" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="combat" data-search="solo martial arts training from home. solo drills for readers with no club.">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Solo Martial Arts Training From Home.</h4>
+  <p>Solo drills for readers with no club.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1JOU9zADDTOuptavlOKDpWKZftwCGN1a6" data-title="Solo Martial Arts Training From Home.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1JOU9zADDTOuptavlOKDpWKZftwCGN1a6" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="combat" data-search="reflexes &amp;amp; reactions. see it first, move first.">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Reflexes &amp; Reactions.</h4>
+  <p>See it first, move first.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1r-5_fKZtMgCf0KpcXnYJdHgKO3P4VjZy" data-title="Reflexes &amp;amp; Reactions.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1r-5_fKZtMgCf0KpcXnYJdHgKO3P4VjZy" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="combat" data-search="heavy bag training. the bridge from shadow boxing to real impact.">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Heavy Bag Training.</h4>
+  <p>The bridge from shadow boxing to real impact.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="12ek7jgkEw9_8cOdkcPqkAuKYfaX8vTCV" data-title="Heavy Bag Training.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=12ek7jgkEw9_8cOdkcPqkAuKYfaX8vTCV" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="combat" data-search="grip &amp;amp; forearm strength. grip decides grabs, holds, escapes and carries.">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Grip &amp; Forearm Strength.</h4>
+  <p>Grip decides grabs, holds, escapes and carries.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1JG-kwBfoWahkCcITgQYHdGwVO4H6gSTf" data-title="Grip &amp;amp; Forearm Strength.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1JG-kwBfoWahkCcITgQYHdGwVO4H6gSTf" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="combat" data-search="see it first: real encounters &amp;amp; decisions under pressure. learn from real footage; rehearse situations before they happen.">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>See It First: Real Encounters &amp; Decisions Under Pressure.</h4>
+  <p>Learn from real footage; rehearse situations before they happen.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1_Kbb4GcwMO1BCU8n1WiRN5xFM_peMSsn" data-title="See It First: Real Encounters &amp;amp; Decisions Under Pressure.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1_Kbb4GcwMO1BCU8n1WiRN5xFM_peMSsn" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="combat" data-search="de-escalation &amp;amp; the law. when force is lawful, what to say and do after.">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>De-Escalation &amp; the Law.</h4>
+  <p>When force is lawful, what to say and do after.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="13yTf1NUKj5H0zhWq4OJlYuqph8lqOKGg" data-title="De-Escalation &amp;amp; the Law.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=13yTf1NUKj5H0zhWq4OJlYuqph8lqOKGg" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="combat" data-search="the 7 combat situations: printable cards. grab, choke, ground, home, street, followed, grabbed from behind &amp;mdash; as pocket cards.">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>The 7 Combat Situations: Printable Cards.</h4>
+  <p>Grab, choke, ground, home, street, followed, grabbed from behind &mdash; as pocket cards.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="130Q6eN8P8FHzK7qGSTYfGKbvN0_qD09w" data-title="The 7 Combat Situations: Printable Cards.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=130Q6eN8P8FHzK7qGSTYfGKbvN0_qD09w" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="combat" data-search="first aid after an incident. bleeding, concussion signs, when to call 000.">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>First Aid After an Incident.</h4>
+  <p>Bleeding, concussion signs, when to call 000.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1UmCRqJLGs26d-gqpjpkdXZw3DedOTu0h" data-title="First Aid After an Incident.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1UmCRqJLGs26d-gqpjpkdXZw3DedOTu0h" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="combat" data-search="training for a crisis: general preparedness. fitness as insurance.">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Training for a Crisis: General Preparedness.</h4>
+  <p>Fitness as insurance.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1cLbjTsInEw3ge9rrWdxR2RnJxmk_7T_Y" data-title="Training for a Crisis: General Preparedness.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1cLbjTsInEw3ge9rrWdxR2RnJxmk_7T_Y" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="combat" data-search="grappling for self-defence: clinch, takedown defence &amp;amp; getting up. the missing third of combat &amp;mdash; clinch, takedown defence, get up and leave.">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Grappling for Self-Defence: Clinch, Takedown Defence &amp; Getting Up.</h4>
+  <p>The missing third of combat &mdash; clinch, takedown defence, get up and leave.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1SPov05nfoDFG8oWFkeko5_OiGJ1luKJt" data-title="Grappling for Self-Defence: Clinch, Takedown Defence &amp;amp; Getting Up.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1SPov05nfoDFG8oWFkeko5_OiGJ1luKJt" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="combat" data-search="train your eyes: vision, peripheral vision &amp;amp; seeing trouble first. the input side of reaction &amp;mdash; peripheral vision, tracking, accommodation.">
+  <div class="card-top"><span class="pill wave">Wave 2</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Train Your Eyes: Vision, Peripheral Vision &amp; Seeing Trouble First.</h4>
+  <p>The input side of reaction &mdash; peripheral vision, tracking, accommodation.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" disabled="disabled">View PDF</button></span></div>
+</article>
+<article class="card" data-pillar="combat" data-search="women&amp;rsquo;s self-defence: awareness, boundaries &amp;amp; escape. the situations women actually face, escape-first.">
+  <div class="card-top"><span class="pill wave">Wave 2</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Women&rsquo;s Self-Defence: Awareness, Boundaries &amp; Escape.</h4>
+  <p>The situations women actually face, escape-first.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" disabled="disabled">View PDF</button></span></div>
+</article>
+</div>
+<h3>Mind & Recovery <span class="n">&mdash; 19 guides &middot; Sleep, brain, discipline, injury prevention</span></h3>
+<div class="grid" data-pillar-grid="mind">
+<article class="card" data-pillar="mind" data-search="sleep: the complete guide. the forge&amp;rsquo;s biggest recovery lever.">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">5 pages &middot; A4</span></div>
+  <h4>Sleep: The Complete Guide.</h4>
+  <p>The Forge&rsquo;s biggest recovery lever.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1LL9BXYGqIhPHOo5fFnqW64yprvP532DI" data-title="Sleep: The Complete Guide.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1LL9BXYGqIhPHOo5fFnqW64yprvP532DI" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="mind" data-search="the daily mobility routine: big 5 + follow-along flow. a daily 5&amp;ndash;15 minute mobility habit.">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>The Daily Mobility Routine: Big 5 + Follow-Along Flow.</h4>
+  <p>A daily 5&ndash;15 minute mobility habit.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1cOpchy6sepWU6tmymxG71fli0QxoAzMH" data-title="The Daily Mobility Routine: Big 5 + Follow-Along Flow.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1cOpchy6sepWU6tmymxG71fli0QxoAzMH" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="mind" data-search="tendon training &amp;amp; joint resilience. tendons are the bottleneck for older readers.">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Tendon Training &amp; Joint Resilience.</h4>
+  <p>Tendons are the bottleneck for older readers.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1hGAIWWqNcgmXvg6UOdeHuR4uGgLbwqbP" data-title="Tendon Training &amp;amp; Joint Resilience.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1hGAIWWqNcgmXvg6UOdeHuR4uGgLbwqbP" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="mind" data-search="bulletproof shoulders, neck, knees &amp;amp; elbows. injury prevention for every training program.">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Bulletproof Shoulders, Neck, Knees &amp; Elbows.</h4>
+  <p>Injury prevention for every Training program.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="10fSZjJKQBBOaT-80H7TLTmHCnqvqQ2yU" data-title="Bulletproof Shoulders, Neck, Knees &amp;amp; Elbows.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=10fSZjJKQBBOaT-80H7TLTmHCnqvqQ2yU" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="mind" data-search="training through injury &amp;amp; returning after time away. the &amp;ldquo;keep training around an injury&amp;rdquo; protocol.">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Training Through Injury &amp; Returning After Time Away.</h4>
+  <p>The &ldquo;keep training around an injury&rdquo; protocol.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1rgf1tn1rlZYiI0i2vjNnMNgIy1jCXEyv" data-title="Training Through Injury &amp;amp; Returning After Time Away.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1rgf1tn1rlZYiI0i2vjNnMNgIy1jCXEyv" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="mind" data-search="ground movement: animal moves, crawls &amp;amp; locomotion. mobility + coordination; the ground skills combat situations needs.">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Ground Movement: Animal Moves, Crawls &amp; Locomotion.</h4>
+  <p>Mobility + coordination; the ground skills Combat Situations needs.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="17FEf4EufUa0fmjIfOSu9_FVbH4ot-1_2" data-title="Ground Movement: Animal Moves, Crawls &amp;amp; Locomotion.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=17FEf4EufUa0fmjIfOSu9_FVbH4ot-1_2" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="mind" data-search="jumps, landings &amp;amp; agility. power + landing skill; the escape-and-evade side of self-defence.">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Jumps, Landings &amp; Agility.</h4>
+  <p>Power + landing skill; the escape-and-evade side of self-defence.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1c8Gt-xHV5Hl7D0cVle1GEyeV358ADSXz" data-title="Jumps, Landings &amp;amp; Agility.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1c8Gt-xHV5Hl7D0cVle1GEyeV358ADSXz" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="mind" data-search="natural movement: the 13 movnat skills. walk, run, crawl, climb, lift, carry, throw, catch, grapple, strike.">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Natural Movement: The 13 MovNat Skills.</h4>
+  <p>Walk, run, crawl, climb, lift, carry, throw, catch, grapple, strike.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="10AE0FfRZc_uocLCSNMRffngwcz6ftg6i" data-title="Natural Movement: The 13 MovNat Skills.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=10AE0FfRZc_uocLCSNMRffngwcz6ftg6i" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="mind" data-search="brain training &amp;amp; neuroplasticity. train the brain like a muscle.">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Brain Training &amp; Neuroplasticity.</h4>
+  <p>Train the brain like a muscle.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="14GxxBZ7XFKAz7w9CLXtuwazIH-Lxb-aK" data-title="Brain Training &amp;amp; Neuroplasticity.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=14GxxBZ7XFKAz7w9CLXtuwazIH-Lxb-aK" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="mind" data-search="mental toughness, discipline &amp;amp; the warrior attitude. composure under pressure + the streak mindset + training as becoming.">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Mental Toughness, Discipline &amp; The Warrior Attitude.</h4>
+  <p>Composure under pressure + the streak mindset + training as becoming.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1ZAokLKwpUus9Jg7zxB2jy8cAMhU2Iezf" data-title="Mental Toughness, Discipline &amp;amp; The Warrior Attitude.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1ZAokLKwpUus9Jg7zxB2jy8cAMhU2Iezf" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="mind" data-search="cold showers &amp;amp; recovery habits. recovery + resilience, cheap and daily.">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Cold Showers &amp; Recovery Habits.</h4>
+  <p>Recovery + resilience, cheap and daily.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1yVfXLN6Wewgd2zgzIrQa-UMmcVtzW4Hz" data-title="Cold Showers &amp;amp; Recovery Habits.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1yVfXLN6Wewgd2zgzIrQa-UMmcVtzW4Hz" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="mind" data-search="home gym for $100: start here. removes the &amp;ldquo;no gym&amp;rdquo; barrier.">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Home Gym for $100: Start Here.</h4>
+  <p>Removes the &ldquo;no gym&rdquo; barrier.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1C-Qoi87ULfHkejt9MmmrYujF1b70zCQP" data-title="Home Gym for $100: Start Here.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1C-Qoi87ULfHkejt9MmmrYujF1b70zCQP" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="mind" data-search="the forge log &amp;amp; lock-in workbook. the printable 30-day log + the 30-day challenge as one workbook.">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>The Forge Log &amp; Lock-In Workbook.</h4>
+  <p>The printable 30-day log + the 30-day challenge as one workbook.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1SxU9xthInaDpgNFDqEtmQWHxPAPfjSvo" data-title="The Forge Log &amp;amp; Lock-In Workbook.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1SxU9xthInaDpgNFDqEtmQWHxPAPfjSvo" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="mind" data-search="women&amp;rsquo;s strength training: every body. strength, iron, pelvic floor, menopause, training through the cycle.">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Women&rsquo;s Strength Training: Every Body.</h4>
+  <p>Strength, iron, pelvic floor, menopause, training through the cycle.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1LqUc3FbJG_IenE55MgNEQ0wl9dK2FHhP" data-title="Women&amp;rsquo;s Strength Training: Every Body.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1LqUc3FbJG_IenE55MgNEQ0wl9dK2FHhP" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="mind" data-search="breathwork for combat calm: box breathing, the physiological sigh &amp;amp; co2 tolerance. composure under pressure &amp;mdash; the cheapest, most portable tool there is.">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Breathwork for Combat Calm: Box Breathing, the Physiological Sigh &amp; CO2 Tolerance.</h4>
+  <p>Composure under pressure &mdash; the cheapest, most portable tool there is.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1PctS5sx-5T_xzMlq4HdSC1-a0kUTUK3q" data-title="Breathwork for Combat Calm: Box Breathing, the Physiological Sigh &amp;amp; CO2 Tolerance.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1PctS5sx-5T_xzMlq4HdSC1-a0kUTUK3q" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="mind" data-search="train after 40: strong, mobile, unbreakable. an age-specific training philosophy, not a watered-down young-athlete program.">
+  <div class="card-top"><span class="pill wave">Wave 2</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Train After 40: Strong, Mobile, Unbreakable.</h4>
+  <p>An age-specific training philosophy, not a watered-down young-athlete program.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" disabled="disabled">View PDF</button></span></div>
+</article>
+<article class="card" data-pillar="mind" data-search="foot &amp;amp; ankle strength: the foundation everything stands on. intrinsic foot muscles, arches, barefoot progression.">
+  <div class="card-top"><span class="pill wave">Wave 2</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Foot &amp; Ankle Strength: The Foundation Everything Stands On.</h4>
+  <p>Intrinsic foot muscles, arches, barefoot progression.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" disabled="disabled">View PDF</button></span></div>
+</article>
+<article class="card" data-pillar="mind" data-search="sauna &amp;amp; deliberate heat exposure: the other half of recovery. the other half of the cold-shower recovery pair.">
+  <div class="card-top"><span class="pill wave">Wave 2</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Sauna &amp; Deliberate Heat Exposure: The Other Half of Recovery.</h4>
+  <p>The other half of the cold-shower recovery pair.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" disabled="disabled">View PDF</button></span></div>
+</article>
+<article class="card" data-pillar="mind" data-search="desk-job reset: undo 8 hours of sitting. a 15-minute daily routine plus workday habits.">
+  <div class="card-top"><span class="pill wave">Wave 2</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Desk-Job Reset: Undo 8 Hours of Sitting.</h4>
+  <p>A 15-minute daily routine plus workday habits.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" disabled="disabled">View PDF</button></span></div>
+</article>
+</div>
+<h3>Flagship: Train Like… <span class="n">&mdash; 17 guides &middot; The most shareable thing in the library</span></h3>
+<div class="grid" data-pillar-grid="flagship">
+<article class="card" data-pillar="flagship" data-search="train like batman. strength + combat + detective discipline.">
+  <div class="card-top"><span class="pill flag">Flagship</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Train Like Batman.</h4>
+  <p>Strength + combat + detective discipline.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" disabled="disabled">View PDF</button></span></div>
+</article>
+<article class="card" data-pillar="flagship" data-search="train like bruce lee. speed, isometrics, &amp;ldquo;be water.&amp;rdquo;">
+  <div class="card-top"><span class="pill flag">Flagship</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Train Like Bruce Lee.</h4>
+  <p>Speed, isometrics, &ldquo;be water.&rdquo;</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" disabled="disabled">View PDF</button></span></div>
+</article>
+<article class="card" data-pillar="flagship" data-search="train like goku. saiyan work capacity + gravity training.">
+  <div class="card-top"><span class="pill flag">Flagship</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Train Like Goku.</h4>
+  <p>Saiyan work capacity + gravity training.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" disabled="disabled">View PDF</button></span></div>
+</article>
+<article class="card" data-pillar="flagship" data-search="train like baki. grappling, toughness, the underground fighter.">
+  <div class="card-top"><span class="pill flag">Flagship</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Train Like Baki.</h4>
+  <p>Grappling, toughness, the underground fighter.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" disabled="disabled">View PDF</button></span></div>
+</article>
+<article class="card" data-pillar="flagship" data-search="train like the witcher. sword, monster-hunting conditioning, the signs.">
+  <div class="card-top"><span class="pill flag">Flagship</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Train Like The Witcher.</h4>
+  <p>Sword, monster-hunting conditioning, the Signs.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" disabled="disabled">View PDF</button></span></div>
+</article>
+<article class="card" data-pillar="flagship" data-search="train like saitama. the most searched anime workout on the internet &amp;mdash; 100 push-ups, 100 sit-ups, 100 squats, 10 km run, fixed honestly.">
+  <div class="card-top"><span class="pill flag">Flagship</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Train Like Saitama.</h4>
+  <p>The most searched anime workout on the internet &mdash; 100 push-ups, 100 sit-ups, 100 squats, 10 km run, fixed honestly.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" disabled="disabled">View PDF</button></span></div>
+</article>
+<article class="card" data-pillar="flagship" data-search="train like guts. the black swordsman &amp;mdash; old-time strongman strength, swinging a giant sword.">
+  <div class="card-top"><span class="pill flag">Flagship</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Train Like Guts.</h4>
+  <p>The Black Swordsman &mdash; old-time strongman strength, swinging a giant sword.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" disabled="disabled">View PDF</button></span></div>
+</article>
+<article class="card" data-pillar="flagship" data-search="train like kratos. the ghost of sparta &amp;mdash; powerbuilding plus logs, sandbags, carries and car pushes.">
+  <div class="card-top"><span class="pill flag">Flagship</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Train Like Kratos.</h4>
+  <p>The Ghost of Sparta &mdash; powerbuilding plus logs, sandbags, carries and car pushes.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" disabled="disabled">View PDF</button></span></div>
+</article>
+<article class="card" data-pillar="flagship" data-search="train like john wick. the tactical athlete &amp;mdash; grappling, throws, work capacity. no firearms.">
+  <div class="card-top"><span class="pill flag">Flagship</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Train Like John Wick.</h4>
+  <p>The tactical athlete &mdash; grappling, throws, work capacity. No firearms.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" disabled="disabled">View PDF</button></span></div>
+</article>
+<article class="card" data-pillar="flagship" data-search="train like sung jin-woo. keep levelling up, infinitely &amp;mdash; the daily quest as a progression system.">
+  <div class="card-top"><span class="pill flag">Flagship</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Train Like Sung Jin-Woo.</h4>
+  <p>Keep levelling up, infinitely &mdash; the daily quest as a progression system.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" disabled="disabled">View PDF</button></span></div>
+</article>
+<article class="card" data-pillar="flagship" data-search="train like rocky balboa. roadwork, bag rounds, farm strength &amp;mdash; the training montage itself.">
+  <div class="card-top"><span class="pill flag">Flagship</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Train Like Rocky Balboa.</h4>
+  <p>Roadwork, bag rounds, farm strength &mdash; the training montage itself.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" disabled="disabled">View PDF</button></span></div>
+</article>
+<article class="card" data-pillar="flagship" data-search="train like solid snake. become invisible through movement &amp;mdash; stealth as a trainable physical skill.">
+  <div class="card-top"><span class="pill flag">Flagship</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Train Like Solid Snake.</h4>
+  <p>Become invisible through movement &mdash; stealth as a trainable physical skill.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" disabled="disabled">View PDF</button></span></div>
+</article>
+<article class="card" data-pillar="flagship" data-search="train like ezio. parkour, climbing, the leap of faith &amp;mdash; the official ubisoft program.">
+  <div class="card-top"><span class="pill flag">Flagship</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Train Like Ezio.</h4>
+  <p>Parkour, climbing, the leap of faith &mdash; the official Ubisoft program.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" disabled="disabled">View PDF</button></span></div>
+</article>
+<article class="card" data-pillar="flagship" data-search="train like toji fushiguro. be athletic to look athletic &amp;mdash; do a sport, don&amp;rsquo;t chase a v-taper.">
+  <div class="card-top"><span class="pill flag">Flagship</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Train Like Toji Fushiguro.</h4>
+  <p>Be athletic to look athletic &mdash; do a sport, don&rsquo;t chase a V-taper.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" disabled="disabled">View PDF</button></span></div>
+</article>
+<article class="card" data-pillar="flagship" data-search="train like tanjiro kamado. breath, sword, mountain &amp;mdash; uphill sprints, total concentration breathing, carries.">
+  <div class="card-top"><span class="pill flag">Flagship</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Train Like Tanjiro Kamado.</h4>
+  <p>Breath, sword, mountain &mdash; uphill sprints, Total Concentration Breathing, carries.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" disabled="disabled">View PDF</button></span></div>
+</article>
+<article class="card" data-pillar="flagship" data-search="train like captain america. the tactical athlete, supersoldier &amp;mdash; work capacity + functional strength.">
+  <div class="card-top"><span class="pill flag">Flagship</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Train Like Captain America.</h4>
+  <p>The tactical athlete, supersoldier &mdash; work capacity + functional strength.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" disabled="disabled">View PDF</button></span></div>
+</article>
+<article class="card" data-pillar="flagship" data-search="train like spider-man. relative strength, proprioception, spider-sense &amp;mdash; strength per kilo of bodyweight.">
+  <div class="card-top"><span class="pill flag">Flagship</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Train Like Spider-Man.</h4>
+  <p>Relative strength, proprioception, spider-sense &mdash; strength per kilo of bodyweight.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" disabled="disabled">View PDF</button></span></div>
+</article>
+</div>
+  <div class="how"><b>How it works.</b> Tap <b>View PDF</b> to read a guide right here, before you download anything. Tap <b>Download</b> to take the printable PDF with you. One new PDF lands every month &mdash; the monthly Forge drop &mdash; and when it lands, its tag flips to <b>Available</b> here.</div>
+  <p class="foot">The Forge Library &middot; House of Kong &middot; Project D Lab &middot; 92 guides &middot; one shelf, built to be kept.</p>
+  <div class="viewer" id="hok-lib2-viewer" role="dialog" aria-label="PDF viewer">
+    <div class="viewer-box">
+      <div class="viewer-head"><h4 id="hok-lib2-viewer-title">Guide</h4><a class="dl2" id="hok-lib2-viewer-dl" href="#" target="_blank" rel="noopener">Download</a><button type="button" class="viewer-x" id="hok-lib2-viewer-x" aria-label="Close">&#10005;</button></div>
+      <iframe id="hok-lib2-viewer-frame" title="PDF viewer" src="about:blank"></iframe>
+      <div class="viewer-foot">Free &middot; A4 printable &middot; By Neal Lloyd &middot; Tap Download to take it with you.</div>
+    </div>
+  </div>
+</div>
+<script>(function(){var root=document.getElementById('hok-lib2');if(!root)return;var search=document.getElementById('hok-lib2-search'),count=document.getElementById('hok-lib2-count'),viewer=document.getElementById('hok-lib2-viewer'),frame=document.getElementById('hok-lib2-viewer-frame'),vtitle=document.getElementById('hok-lib2-viewer-title'),vdl=document.getElementById('hok-lib2-viewer-dl'),vx=document.getElementById('hok-lib2-viewer-x');var filter='all';function apply(){var q=(search.value||'').toLowerCase().trim();var shown=0,total=0;var cards=root.querySelectorAll('.card');for(var i=0;i<cards.length;i++){var c=cards[i];total++;var okP=(filter==='all'||c.getAttribute('data-pillar')===filter);var okQ=(q===''||c.getAttribute('data-search').indexOf(q)!==-1);var show=okP&&okQ;if(show){c.classList.remove('hidden');shown++;}else{c.classList.add('hidden');}}count.textContent='Showing '+shown+' of '+total+' guides';var grids=root.querySelectorAll('.grid');for(var g=0;g<grids.length;g++){var any=false;var cs=grids[g].querySelectorAll('.card');for(var j=0;j<cs.length;j++){if(!cs[j].classList.contains('hidden'))any=true;}grids[g].style.display=any?'':'none';var h=grids[g].previousElementSibling;if(h&&h.tagName==='H3')h.style.display=any?'':'none';}}var chips=root.querySelectorAll('.chip');for(var k=0;k<chips.length;k++){chips[k].addEventListener('click',function(){filter=this.getAttribute('data-filter');for(var m=0;m<chips.length;m++)chips[m].classList.remove('on');this.classList.add('on');apply();});}search.addEventListener('input',apply);function openViewer(id,title){vtitle.textContent=title;frame.src='https://drive.google.com/file/d/'+id+'/preview';vdl.href='https://drive.google.com/uc?export=download&id='+id;viewer.classList.add('open');document.body.style.overflow='hidden';}function closeViewer(){viewer.classList.remove('open');frame.src='about:blank';document.body.style.overflow='';}var btns=root.querySelectorAll('.view');for(var b=0;b<btns.length;b++){if(btns[b].disabled)continue;btns[b].addEventListener('click',function(){openViewer(this.getAttribute('data-id'),this.getAttribute('data-title'));});}vx.addEventListener('click',closeViewer);viewer.addEventListener('click',function(e){if(e.target===viewer)closeViewer();});document.addEventListener('keydown',function(e){if(e.key==='Escape')closeViewer();});apply();})();</script>
