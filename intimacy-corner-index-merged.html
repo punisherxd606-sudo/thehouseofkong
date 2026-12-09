@@ -1,0 +1,255 @@
+<!-- ============================================================
+  THE INTIMACY CORNER — MERGED INDEX PAGE (Project D Lab)
+  Dee's OWN live attraction page, kept as the base, with the
+  missing C18 features added in: the ten arcs, the five
+  Corner's Rules, the twelve side doors, and the floating bubble.
+
+  DO NOT paste the C18 file (intimacy-corner-index-page.html)
+  over the live page — C18 is a different arcs-map design and
+  would wipe Dee's page. THIS file is the merge: her page first,
+  C18's features added after Past episodes.
+
+  PASTE: Blogger > Pages > "The Intimacy Corner" > Edit > HTML
+  view > replace all > paste this file > Update. Title stays
+  "The Intimacy Corner", slug stays /p/the-intimacy-corner.html.
+  C18's auto-filled Latest list was deliberately NOT brought
+  over — her "Past episodes" already lists episodes from the
+  same feed, so a second list would duplicate it.
+  ============================================================ -->
+<!-- THE INTIMACY CORNER | INDEX | projectdlab.blogspot.com | House of Kong -->
+<!-- Blogger: Pages > The Intimacy Corner > HTML view > replace all > paste > Update. Feed label: THE INTIMACY CORNER (uppercase, exact). -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,500;1,700&family=Caveat:wght@700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap');
+#tic-root{all:initial;display:block}
+#tic{display:block;max-width:940px;margin:0 auto;background:#12040a;color:#fbeef0;font-family:'Source Serif 4',Georgia,serif;font-size:18px;line-height:1.65;overflow:hidden}
+#tic *,#tic *::before,#tic *::after{box-sizing:border-box}
+#tic a{text-decoration:none;color:inherit}
+#tic .hero{position:relative;height:560px;height:min(82vh,640px);min-height:420px;background:#12040a url("https://raw.githubusercontent.com/danceknightxd/intimatecorner/main/IMG_6277.jpeg") center/cover no-repeat}
+#tic .hero video{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+#tic .shade{position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(transparent 60%,#12040a),radial-gradient(ellipse at center,rgba(10,2,6,.32),rgba(10,2,6,.7))}
+#tic .mid{position:absolute;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 12px}
+#tic h1{margin:0;padding:0;font-family:'Playfair Display',Georgia,serif;font-weight:800;text-transform:uppercase;letter-spacing:.12em;line-height:1.05;font-size:clamp(28px,5.4vw,50px);color:#ff1f3a;-webkit-text-stroke:4px rgba(10,2,6,.9);paint-order:stroke fill;text-shadow:0 0 14px rgba(255,31,58,.5),0 2px 5px rgba(0,0,0,.95)}
+#tic .hand{position:relative;display:inline-block;margin-top:14px;font-family:'Caveat',cursive;font-size:clamp(34px,8vw,70px);line-height:1;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.85);padding:0 .1em;cursor:pointer}
+#tic .hand .txt{display:inline-block;clip-path:inset(-20% 100% -20% 0);animation:ticwrite 5.2s ease-in-out infinite}
+#tic .hand svg{position:absolute;left:0;bottom:-.18em;width:100%;height:.35em;overflow:visible}
+#tic .hand path{fill:none;stroke:#ff1f3a;stroke-width:4;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;animation:ticunder 5.2s ease-in-out infinite}
+@keyframes ticwrite{0%{clip-path:inset(-20% 100% -20% 0);opacity:1}45%,88%{clip-path:inset(-20% 0 -20% 0);opacity:1}95%{clip-path:inset(-20% 0 -20% 0);opacity:0}96%,100%{clip-path:inset(-20% 100% -20% 0);opacity:0}}
+@keyframes ticunder{0%,40%{stroke-dashoffset:420;opacity:1}62%,88%{stroke-dashoffset:0;opacity:1}95%{stroke-dashoffset:0;opacity:0}100%{stroke-dashoffset:420;opacity:0}}
+#tic .ticker{overflow:hidden;white-space:nowrap;padding:8px 0;border-top:1px solid rgba(255,31,58,.35);border-bottom:1px solid rgba(255,31,58,.35)}
+#tic .tickin{display:inline-block;font-family:'Caveat',cursive;font-size:24px;color:#ff8c9a;animation:tictick 40s linear infinite}
+@keyframes tictick{to{transform:translateX(-50%)}}
+#tic .zone{padding:44px 22px 56px;background:radial-gradient(ellipse 70% 30% at 50% 0,rgba(255,31,58,.14),transparent),#12040a}
+#tic .label{display:flex;align-items:center;gap:14px;margin:0 0 20px;font-family:'Caveat',cursive;font-size:32px;line-height:1;color:#fff}
+#tic .label::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#ff1f3a,transparent)}
+#tic .feat{display:flex;flex-wrap:wrap;margin-bottom:28px;background:#220a14;border:1px solid rgba(255,31,58,.4);border-radius:6px;overflow:hidden;box-shadow:0 0 34px rgba(255,31,58,.18)}
+#tic .pic{position:relative;display:block;background:linear-gradient(135deg,#5c0b1e,#220a14);overflow:hidden}
+#tic .pic img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;margin:0;padding:0;border:0;transition:transform .6s}
+#tic a:hover .pic img{transform:scale(1.06)}
+#tic .feat .pic{flex:1 1 340px;min-height:300px}
+#tic .feat .body{display:block;flex:1 1 300px;padding:30px 26px}
+#tic .tag{display:inline-block;background:#ff1f3a;color:#fff;border-radius:20px;padding:2px 13px;font-size:13px;font-weight:600}
+#tic .ft{display:block;margin:14px 0 10px;font-family:'Playfair Display',Georgia,serif;font-weight:800;font-size:clamp(25px,4vw,36px);line-height:1.15}
+#tic .fs{display:block;margin-bottom:16px;color:rgba(251,238,240,.72);font-style:italic}
+#tic .meta{display:block;font-size:13px;color:rgba(251,238,240,.5)}
+#tic .go{display:block;margin-top:12px;font-family:'Caveat',cursive;font-size:30px;color:#ff5266}
+#tic .tools{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:48px}
+#tic button{font-family:'Source Serif 4',Georgia,serif;font-size:15px;line-height:1.2;padding:10px 18px;margin:0;background:transparent;color:#ffd5da;border:1px solid rgba(255,31,58,.6);border-radius:24px;cursor:pointer}
+#tic button:hover,#tic button.act{background:#ff1f3a;color:#fff}
+#tic button:disabled{opacity:.3;cursor:default;background:transparent}
+#tic input{display:block;width:100%;margin:0 0 22px;padding:12px 18px;font-family:'Source Serif 4',Georgia,serif;font-size:16px;color:#fbeef0;background:#220a14;border:1px solid rgba(255,31,58,.35);border-radius:28px;outline:none}
+#tic input:focus{border-color:#ff1f3a}
+#tic .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:26px 18px}
+#tic .card{display:block;padding:10px 10px 14px;background:#fff6f4;color:#2a0a13;border-radius:3px;box-shadow:0 10px 24px rgba(0,0,0,.5);transform:rotate(-1.2deg);transition:transform .25s,box-shadow .25s}
+#tic .card:nth-child(even){transform:rotate(1.2deg)}
+#tic .card:hover{transform:rotate(0) translateY(-6px);box-shadow:0 14px 32px rgba(255,31,58,.4)}
+#tic .card .pic{height:180px}
+#tic .card .no{display:block;margin-top:8px;font-family:'Caveat',cursive;font-size:25px;line-height:1.1;color:#d70f2a}
+#tic .card .ct{display:block;margin:2px 0 6px;font-family:'Playfair Display',Georgia,serif;font-weight:800;font-size:19px;line-height:1.25}
+#tic .card .cs{display:block;margin-bottom:8px;font-size:14px;line-height:1.5;color:#5b3a42}
+#tic .card .meta{color:#8d6a72}
+#tic .pg{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:36px}
+#tic .load{grid-column:1/-1;text-align:center;font-style:italic;color:rgba(251,238,240,.6)}
+#tic .foot{padding:30px 20px;text-align:center;background:#080104;font-size:13px;color:rgba(251,238,240,.45)}
+#tic .foot b{display:block;font-family:'Playfair Display',Georgia,serif;font-size:18px;letter-spacing:.14em;text-transform:uppercase;color:#ff1f3a}
+@media(max-width:600px){#tic .zone{padding:34px 16px 44px}#tic .hero{height:70vh}}
+@media(prefers-reduced-motion:reduce){#tic .hand .txt{animation:none;clip-path:none}#tic .hand path{animation:none;stroke-dashoffset:0}#tic .tickin{animation:none}}
+</style>
+
+<style>
+/* --- ADDED: arcs, rules, side doors (from C18) + floating bubble ---
+   Styled to this page's own dark design (background #12040a, red #ff1f3a,
+   Playfair Display / Caveat / Source Serif 4) so the sections belong here.
+   The bubble keeps its wine/brass look from the posts. */
+#tic .tic-note{font-style:italic;color:rgba(251,238,240,.72);margin:0 0 8px}
+#tic .tic-arcs{list-style:none;margin:18px 0 8px;padding:0;counter-reset:arc}
+#tic .tic-arcs li{counter-increment:arc;position:relative;padding:12px 0 12px 52px;border-top:1px solid rgba(255,31,58,.35);font-size:17px;line-height:1.55;color:#fbeef0}
+#tic .tic-arcs li:last-child{border-bottom:1px solid rgba(255,31,58,.35)}
+#tic .tic-arcs li:before{content:counter(arc,decimal-leading-zero);position:absolute;left:0;top:12px;font-family:'Playfair Display',Georgia,serif;font-weight:800;font-size:20px;color:#ff1f3a}
+#tic .tic-arcs li b{font-family:'Playfair Display',Georgia,serif}
+#tic .tic-arcs li .opens{display:block;font-size:15px;color:rgba(251,238,240,.6);font-style:italic;margin-top:2px}
+#tic .tic-rules{list-style:none;margin:18px 0 8px;padding:0;counter-reset:rule}
+#tic .tic-rules li{counter-increment:rule;position:relative;padding:12px 0 12px 52px;border-top:1px solid rgba(255,31,58,.35);font-size:17px;line-height:1.55;color:#fbeef0}
+#tic .tic-rules li:last-child{border-bottom:1px solid rgba(255,31,58,.35)}
+#tic .tic-rules li:before{content:counter(rule);position:absolute;left:0;top:10px;width:32px;height:32px;border-radius:50%;background:#ff1f3a;color:#fff;text-align:center;line-height:32px;font-family:'Playfair Display',Georgia,serif;font-weight:800}
+#tic .tic-rules li b{font-family:'Playfair Display',Georgia,serif}
+#tic .tic-doors{list-style:none;margin:14px 0 8px;padding:0}
+#tic .tic-doors li{padding:9px 0 9px 26px;border-top:1px solid rgba(255,31,58,.35);font-size:16px;line-height:1.5;position:relative;color:#fbeef0}
+#tic .tic-doors li:last-child{border-bottom:1px solid rgba(255,31,58,.35)}
+#tic .tic-doors li:before{content:"\2014";position:absolute;left:0;top:9px;color:#ff1f3a;font-family:'Playfair Display',Georgia,serif}
+#tic .tic-doors li b{font-family:'Playfair Display',Georgia,serif}
+#tic .tic-sect{margin-top:44px}
+.hokb{position:fixed;right:16px;bottom:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:2147483647;font-family:'Source Serif 4',Georgia,serif}
+.hokb .bub{display:block;width:64px;height:64px;border-radius:50%;background:#4a0e1b;color:#c9a24a;font-family:'Bodoni Moda',Georgia,serif;font-weight:700;font-size:22px;line-height:58px;text-align:center;border:3px solid #b8923f;box-shadow:0 6px 18px rgba(74,14,27,.35);cursor:pointer;padding:0}
+.hokb .panel{display:none;position:absolute;right:0;bottom:76px;width:260px;background:#faf6ee;border:1px solid #e2d6bd;border-top:4px solid #4a0e1b;box-shadow:0 10px 28px rgba(0,0,0,.25);padding:14px 16px;font-size:15px;line-height:1.45}
+.hokb.open .panel{display:block}
+.hokb .panel b{font-family:'Bodoni Moda',Georgia,serif;color:#4a0e1b}
+.hokb .panel a{color:#4a0e1b}
+@media(min-width:1100px){.hokb{right:28px;bottom:232px}}@media(min-width:601px) and (max-width:1099px){.hokb{bottom:96px}}
+@media(max-width:600px){.hokb{right:16px;left:auto;transform:none;bottom:96px}.hokb .bub{width:56px;height:56px;line-height:50px;font-size:19px}.hokb .panel{right:0;left:auto;transform:none;bottom:68px;width:230px;max-width:80vw}}
+</style>
+
+<div id="tic-root"><div id="tic">
+<div class="hero">
+<video id="tic-v" muted loop playsinline autoplay preload="auto" poster="https://raw.githubusercontent.com/danceknightxd/intimatecorner/main/IMG_6277.jpeg" aria-hidden="true"><source src="https://raw.githubusercontent.com/danceknightxd/intimatecorner/main/generated_video%20(6)_clean.mp4" type="video/mp4"></video>
+<div class="shade"></div>
+<div class="mid"><h1>The Intimacy Corner</h1>
+<div class="hand" id="tic-enter" role="button" tabindex="0"><span class="txt">Click here</span><svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 12 C 40 4, 80 18, 120 9 S 180 7, 196 11"/></svg></div></div>
+</div>
+<div class="ticker" aria-hidden="true"><span class="tickin" id="tic-tick"></span></div>
+<div class="zone">
+<div class="label" id="tic-latest">Tonight's episode</div>
+<div id="tic-feat"><p class="load">Dimming the lights...</p></div>
+<div class="tools"><button type="button" id="tic-first">Start from episode 1</button><button type="button" id="tic-random">Surprise me</button></div>
+<div class="label" id="tic-past">Past episodes</div>
+<input id="tic-q" type="search" placeholder="Search past episodes" aria-label="Search past episodes">
+<button type="button" id="tic-sort">Newest first</button>
+<div style="height:24px"></div>
+<div class="grid" id="tic-grid"><p class="load">Gathering the episodes...</p></div>
+<div id="tic-pg"></div>
+<div class="label tic-sect">The arcs</div>
+<p class="tic-note">Ten arcs on the map today. Each one is a room of its own &mdash; read them in order, or start wherever your life is right now. The map grows as the Corner grows: when one arc closes, the next one opens. The Corner doesn&rsquo;t end.</p>
+<ol class="tic-arcs">
+      <li><b>The Foundations</b> — How it actually works.<span class="opens">Opens with: The anatomy they never taught you · Arousal, explained · Desire isn't a switch</span></li>
+      <li><b>Hormones</b> — The chemistry underneath it all.<span class="opens">Opens with: Testosterone, plainly · Estrogen and desire · Cortisol is the anti-aphrodisiac</span></li>
+      <li><b>Desire</b> — Wanting, and wanting to want.<span class="opens">Opens with: Mismatched desire · Low libido: the checklist · Responsive desire</span></li>
+      <li><b>Function &amp; Problems</b> — When it doesn't work, and what to do.<span class="opens">Opens with: Erectile difficulty · Premature ejaculation · Delayed ejaculation and anorgasmia</span></li>
+      <li><b>Communication &amp; Consent</b> — The conversation is the foreplay.<span class="opens">Opens with: How to talk about sex without it becoming a fight · Consent is a conversation, not a contract · Asking for what you want</span></li>
+      <li><b>Intimacy &amp; Connection</b> — Closeness that isn't sex.<span class="opens">Opens with: Intimacy isn't sex (and sex isn't always intimacy) · Non-sexual touch · Aftercare</span></li>
+      <li><b>Body, Fitness &amp; Sex</b> — The body you bring to bed.<span class="opens">Opens with: Strength training and testosterone · Cardio and blood flow · The pelvic floor workout</span></li>
+      <li><b>Sleep, Stress &amp; Recovery</b> — Desire needs a rested body.<span class="opens">Opens with: The sleep-libido link · Stress and the bedroom · The wind-down</span></li>
+      <li><b>Age, Stages &amp; Safety</b> — Every decade, every body.<span class="opens">Opens with: Sex in your 20s · Sex in your 30s · Sex in your 40s</span></li>
+      <li><b>Myths, Mindset &amp; Mastery</b> — Everything you were told, retired.<span class="opens">Opens with: Ten sex myths, retired with evidence · Porn literacy · The comparison trap</span></li>
+    </ol>
+<div class="label tic-sect">The Corner&rsquo;s Rules</div>
+<p class="tic-note">Five rules, on every post, no exceptions.</p>
+<ol class="tic-rules">
+      <li><b>Educational, frank, not graphic.</b> Health, communication, confidence, what works. No erotica, no explicit detail, ever.</li>
+      <li><b>Every claim carries its receipt.</b> A named study under any factual claim — or the line is labelled opinion, or a personal rule.</li>
+      <li><b>Nothing here is a diagnosis.</b> Wherever a symptom is discussed, the post says so: see a doctor.</li>
+      <li><b>Both readers, always.</b> Her world and his world, in every post. Nobody is the audience. Everybody is in the room.</li>
+      <li><b>Consent and kindness are non-negotiable.</b> No is a full sentence. No shame, ever, for anyone.</li>
+    </ol>
+<div class="label tic-sect">Side doors</div>
+<p class="tic-note">Some ideas don&rsquo;t fit inside an arc, so they branch off on their own. Twelve side doors so far &mdash; each one grows out of a post in the arcs above, and each one goes deeper.</p>
+<ul class="tic-doors">
+      <li><b>The mental load is desire's invisible killer</b> — "She's too tired" is usually not about sleep. It's the inventory.</li>
+      <li><b>The roommate phase</b> — When lovers become co-managers, and the way back.</li>
+      <li><b>Solo sex, without the shame</b> — The most normal thing nobody admits to, and what it teaches you about your own wiring.</li>
+      <li><b>Good enough sex</b> — The research-backed idea that takes the pressure off — and why it works better than chasing perfect.</li>
+      <li><b>Desire needs distance</b> — Closeness and desire pull in opposite directions. The paradox, and how couples hold both.</li>
+      <li><b>Humour in the bedroom</b> — Laughing together is the most underrated aphrodisiac there is.</li>
+      <li><b>Body image for men</b> — His side of it: the quiet comparison, the gym mirror, the performance it feeds.</li>
+      <li><b>Intimacy after conflict</b> — The fight, the silence, and the way back to each other.</li>
+      <li><b>Desire after illness or injury</b> — When the body changes the rules mid-game.</li>
+      <li><b>"She's too tired": a translation guide</b> — What the sentence means, what it doesn't, and the response that actually helps.</li>
+      <li><b>Grief and desire</b> — The subject no series ever covers, and the one some readers need most.</li>
+      <li><b>Compatibility vs chemistry</b> — Sparks fade; fit is built. Which one you're actually missing.</li>
+    </ul>
+
+</div>
+<div class="foot"><b>The Intimacy Corner</b>ProjectDLab &bull; A House of Kong exclusive &bull; Copyright 2026</div>
+</div></div>
+
+<script>
+(function(){
+  var BLOG='https://projectdlab.blogspot.com', LABEL='THE INTIMACY CORNER', PER_PAGE=12;
+  var raw=[], eps=[], page=1, query='', newest=true;
+  function $(id){return document.getElementById(id);}
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  function clip(s,n){return s.length>n?s.substring(0,n).replace(/\s+\S*$/,'')+'...':s;}
+  function fmt(iso){return new Date(iso).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});}
+  function parse(e,i){
+    var html=e.content?e.content.$t:(e.summary?e.summary.$t:''), text='', stand='', img='', url='#';
+    (e.link||[]).forEach(function(l){if(l.rel==='alternate')url=l.href;});
+    try{
+      var d=new DOMParser().parseFromString(html,'text/html');
+      [].forEach.call(d.querySelectorAll('style,script'),function(n){n.parentNode.removeChild(n);});
+      var st=d.querySelector('.stand'), im=d.querySelector('img');
+      text=(d.body.textContent||'').replace(/\s+/g,' ').trim();
+      stand=st?st.textContent.trim():text;
+      if(im) img=im.getAttribute('src')||'';
+    }catch(x){}
+    if(!img&&e.media$thumbnail) img=e.media$thumbnail.url.replace(/\/s72(-[^\/]*)?\//,'/s800/').replace(/=s72[^\/]*$/,'=s800');
+    return {n:i+1,title:(e.title&&e.title.$t)||'Untitled',url:url,date:e.published.$t,stand:stand,img:img,mins:Math.max(1,Math.round(text.split(' ').length/200))};
+  }
+  function pic(p){return '<span class="pic">'+(p.img?'<img src="'+esc(p.img)+'" alt="" loading="lazy">':'')+'</span>';}
+  function meta(p){return '<span class="meta">'+fmt(p.date)+' &bull; '+p.mins+' min read</span>';}
+  function featured(p){
+    $('tic-feat').innerHTML='<a class="feat" href="'+esc(p.url)+'">'+pic(p)+'<span class="body"><span class="tag">Latest &bull; Episode '+p.n+'</span><span class="ft">'+esc(p.title)+'</span><span class="fs">'+esc(clip(p.stand,180))+'</span>'+meta(p)+'<span class="go">Come closer &rarr;</span></span></a>';
+  }
+  function render(){
+    var list=eps.slice(0,-1).filter(function(p){return (p.title+' '+p.stand).toLowerCase().indexOf(query)>-1;});
+    if(newest) list.reverse();
+    var pages=Math.ceil(list.length/PER_PAGE);
+    page=Math.max(1,Math.min(page,pages||1));
+    $('tic-grid').innerHTML=list.slice((page-1)*PER_PAGE,page*PER_PAGE).map(function(p){
+      return '<a class="card" href="'+esc(p.url)+'">'+pic(p)+'<span class="no">Episode '+p.n+'</span><span class="ct">'+esc(p.title)+'</span><span class="cs">'+esc(clip(p.stand,100))+'</span>'+meta(p)+'</a>';
+    }).join('')||'<p class="load">'+(query?'No episodes match that search.':'Past episodes will appear here as new ones land.')+'</p>';
+    var h='';
+    if(pages>1){
+      h='<div class="pg"><button type="button" data-p="'+(page-1)+'"'+(page===1?' disabled':'')+'>Prev</button>';
+      for(var i=1;i<=pages;i++){h+='<button type="button" data-p="'+i+'"'+(i===page?' class="act"':'')+'>'+i+'</button>';}
+      h+='<button type="button" data-p="'+(page+1)+'"'+(page===pages?' disabled':'')+'>Next</button></div>';
+    }
+    $('tic-pg').innerHTML=h;
+  }
+  function scrollTo_(id){$(id).scrollIntoView({behavior:'smooth',block:'start'});}
+  function done(){
+    if(!raw.length){$('tic-feat').innerHTML='<p class="load">The first episode is on its way.</p>';render();return;}
+    raw.sort(function(a,b){return new Date(a.published.$t)-new Date(b.published.$t);});
+    eps=raw.map(parse);
+    featured(eps[eps.length-1]);render();
+  }
+  function fail(){$('tic-feat').innerHTML='<p class="load">Could not open the episodes. Please refresh.</p>';$('tic-grid').innerHTML='';}
+  function load(start){
+    var s=document.createElement('script');
+    s.src=BLOG+'/feeds/posts/default/-/'+encodeURIComponent(LABEL)+'?alt=json&callback=ticFeed&max-results=150&start-index='+start;
+    s.onerror=function(){if(raw.length)done();else fail();};
+    document.body.appendChild(s);
+  }
+  window.ticFeed=function(data){
+    var f=data.feed||{}, got=f.entry||[], total=f.openSearch$totalResults?+f.openSearch$totalResults.$t:0;
+    raw=raw.concat(got);
+    if(got.length&&raw.length<total) load(raw.length+1); else done();
+  };
+  $('tic-pg').addEventListener('click',function(ev){var n=ev.target.getAttribute('data-p');if(n){page=+n;render();scrollTo_('tic-past');}});
+  $('tic-q').addEventListener('input',function(){query=this.value.toLowerCase().trim();page=1;render();});
+  $('tic-q').addEventListener('keydown',function(ev){if(ev.key==='Enter')ev.preventDefault();});
+  $('tic-sort').addEventListener('click',function(){newest=!newest;this.textContent=newest?'Newest first':'Oldest first';page=1;render();});
+  $('tic-first').addEventListener('click',function(){if(eps.length)window.location.href=eps[0].url;});
+  $('tic-random').addEventListener('click',function(){if(eps.length)window.location.href=eps[Math.floor(Math.random()*eps.length)].url;});
+  $('tic-enter').addEventListener('click',function(){scrollTo_('tic-latest');});
+  $('tic-enter').addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();scrollTo_('tic-latest');}});
+  var heart=' '+String.fromCharCode(9829)+' ';
+  var words=['slow down','say what you mean','stay a while','listen closely','come closer'].join(heart)+heart;
+  $('tic-tick').textContent=new Array(9).join(words);
+  var v=$('tic-v'); v.muted=true;
+  function play(){var p=v.play();if(p&&p.catch)p.catch(function(){});}
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();}
+  else{play();v.addEventListener('canplay',play);window.addEventListener('touchstart',play,{once:true,passive:true});}
+  load(1);
+})();
+</script>
+
+<div class="hokb" id="hokb"><button class="bub" aria-label="About The Intimacy Corner" onclick="document.getElementById('hokb').classList.toggle('open')">IC</button><div class="panel"><b>New to the Corner?</b><br>Ten arcs and counting, two pairs of eyes. Start at Day 0, or browse the whole series under the label.<br><br><a href="https://projectdlab.blogspot.com/search/label/THE%20INTIMACY%20CORNER">Browse THE INTIMACY CORNER &rarr;</a></div></div>
+<script>(function(){var b=document.getElementById('hokb');if(b&&b.parentNode!==document.body)document.body.appendChild(b);})();</script>
