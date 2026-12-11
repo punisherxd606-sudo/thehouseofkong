@@ -1,0 +1,275 @@
+<!-- ============================================================
+  THE STUDY LIBRARY — EMDEXTER RESOURCES PAGE
+  Paste this whole block into a Blogger static page on EMDEXTER
+  titled exactly "EMDEXTER Resources" (slug /p/emdexter-resources.html).
+  25 in all: 20 guides (6 pages A4) + 5 tool sheets (1 page A4).
+  Drive links wired Sat 12 Dec 2026 from Dee's EMDEXTER Library
+  Drive folder (24 of 25 files found; negotiate-your-raise.pdf was
+  not in the Career folder, so its card is marked Coming soon with
+  a disabled button and no link — wire it when Dee uploads it).
+  The lightbox lift is included (viewer moves to a direct child of
+  <body> on load). Jump button uses class "jump", never "view".
+  ============================================================ -->
+<style>
+.hok-study{--wine:#4a0e1b;--brass:#b8923f;--gold:#e6b94a;--paper:#fffdf6;--card:#ffffff;--ink:#221a17;--mute:#6b5f58;--rule:#e8ddc2;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-top:5px solid var(--wine);border-radius:18px;padding:30px 28px 24px;margin:28px 0 0;position:relative;z-index:2147483647}
+.hok-study .view,.hok-study .jump,.hok-study .chip,.hok-study .search{position:relative;z-index:2147483647}
+.hok-study h2{font-size:32px;line-height:1.1;margin:0 0 6px;color:var(--wine)}
+.hok-study .kick{font-style:italic;font-size:15px;color:var(--brass);margin:0 0 4px;letter-spacing:.04em}
+.hok-study .lede{font-size:18px;font-style:italic;color:var(--mute);line-height:1.55;margin:10px 0 16px;max-width:660px}
+.hok-study .stats{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+.hok-study .stat{background:#fff;border:1px solid var(--rule);border-radius:999px;padding:7px 14px;font-size:14px;color:var(--wine)}
+.hok-study .stat b{color:var(--wine)}
+.hok-study .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 8px}
+.hok-study .search{flex:1;min-width:220px;padding:11px 14px;font-size:16px;font-family:Georgia,serif;border:1px solid var(--rule);border-radius:999px;background:#fff;color:var(--ink);outline:none}
+.hok-study .search:focus{border-color:var(--brass)}
+.hok-study .chip{border:1px solid var(--brass);background:#fff;color:var(--wine);border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer;font-family:Georgia,serif}
+.hok-study .chip.on{background:var(--wine);color:#f3e6c8;border-color:var(--wine)}
+.hok-study .count{font-size:14px;color:var(--mute);margin:6px 0 0}
+.hok-study h3{font-size:22px;margin:28px 0 12px;color:var(--wine)}
+.hok-study h3 .n{font-size:14px;color:var(--mute);font-weight:400}
+.hok-study .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:700px){.hok-study .grid{grid-template-columns:1fr} .hok-study{padding:22px 16px}}
+.hok-study .card{background:var(--card);border:1px solid var(--rule);border-top:3px solid var(--brass);border-radius:14px;padding:18px 18px 14px;box-shadow:0 2px 10px rgba(74,14,27,.06);display:flex;flex-direction:column}
+.hok-study .card.hidden{display:none}
+.hok-study .card-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.hok-study .pill{font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;background:var(--brass);color:var(--wine)}
+.hok-study .pill.wave{background:#fff;border:1px solid var(--brass);color:var(--wine)}
+.hok-study .pill.flag{background:var(--wine);color:#f3e6c8}
+.hok-study .pages{font-size:12px;color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
+.hok-study .card h4{font-size:19px;line-height:1.3;margin:0 0 6px;color:var(--wine)}
+.hok-study .card p{font-size:16px;line-height:1.55;color:#3a322e;margin:0 0 14px;flex:1}
+.hok-study .card-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--rule);padding-top:12px}
+.hok-study .byline{font-size:13px;font-style:italic;color:var(--mute)}
+.hok-study .actions{display:flex;gap:8px}
+.hok-study .view{background:linear-gradient(180deg,#f6e27a,#d4af37 55%,#a67c00);color:#2a0a12;font-weight:700;font-size:14px;border:1px solid #fff3b0;border-radius:999px;padding:9px 16px;cursor:pointer;font-family:Georgia,serif}
+.hok-study .view:disabled{background:#eee;color:#999;border-color:#ddd;cursor:not-allowed}
+.hok-study .dl2{display:inline-block;border:1px solid var(--wine);color:var(--wine);font-weight:700;font-size:14px;border-radius:999px;padding:8px 16px;text-decoration:none}
+.hok-study .dl2:hover{background:var(--wine);color:#f3e6c8}
+.hok-study .how{background:#fff;border:1px solid var(--rule);border-top:3px solid var(--brass);border-radius:12px;padding:16px 18px;margin:18px 0 0;font-size:16px;line-height:1.6}
+.hok-study .how b{color:var(--wine)}
+.hok-study .foot{font-size:14px;color:var(--mute);margin:18px 0 0;text-align:center}
+#hok-study-viewer{--wine:#4a0e1b;--brass:#b8923f;--rule:#e8ddc2;--mute:#6b5f58;display:none;position:fixed;inset:0;z-index:2147483647;background:rgba(10,5,5,.78);padding:20px;box-sizing:border-box}
+#hok-study-viewer.open{display:flex;align-items:center;justify-content:center}
+#hok-study-viewer .viewer-box{background:#fffdf6;border-radius:16px;width:min(920px,94vw);height:min(86vh,860px);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+#hok-study-viewer .viewer-head{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--rule)}
+#hok-study-viewer .viewer-head h4{font-size:18px;color:var(--wine);margin:0;flex:1}
+#hok-study-viewer .viewer-head .dl2{flex-shrink:0}
+#hok-study-viewer .viewer-x{background:none;border:0;font-size:24px;line-height:1;color:var(--mute);cursor:pointer;padding:4px 8px}
+#hok-study-viewer iframe{flex:1;width:100%;border:0;background:#fff}
+#hok-study-viewer .viewer-foot{padding:10px 18px;font-size:13px;color:var(--mute);border-top:1px solid var(--rule);text-align:center}
+
+.hok-study .jump{display:inline-block;margin:0 0 18px;background:linear-gradient(180deg,#f6e27a,#d4af37 55%,#a67c00);color:#2a0a12;font-weight:700;font-size:15px;border:1px solid #fff3b0;border-radius:999px;padding:10px 18px;text-decoration:none;font-family:Georgia,serif}
+.hok-study .note{background:#fff;border:1px solid var(--rule);border-left:4px solid var(--brass);border-radius:10px;padding:12px 16px;font-size:15px;line-height:1.55;margin:0 0 18px}
+.hok-study .coming{font-size:16px;line-height:1.6;color:var(--mute);margin:0 0 8px}
+.hok-study-tools{font-family:Georgia,'Times New Roman',serif;color:#221a17;background:#fffdf6;border:1px solid #e8ddc2;border-top:5px solid #4a0e1b;border-radius:18px;padding:30px 28px 24px;margin:28px 0 0}
+.hok-study-tools h2{font-size:28px;color:#4a0e1b;margin:0 0 6px}
+.hok-study-tools .lede{font-size:17px;font-style:italic;color:#6b5f58;line-height:1.55;margin:8px 0 18px;max-width:660px}
+.hok-study-tools .tgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+@media(max-width:700px){.hok-study-tools .tgrid{grid-template-columns:1fr}}
+.hok-study-tools .tool{background:#fff;border:1px solid #e8ddc2;border-top:3px solid #b8923f;border-radius:14px;padding:18px;display:flex;flex-direction:column}
+.hok-study-tools .tool h4{font-size:19px;color:#4a0e1b;margin:0 0 6px}
+.hok-study-tools .tool p{font-size:15px;line-height:1.55;color:#3a322e;margin:0 0 14px;flex:1}
+.hok-study-tools .tool .row{display:flex;gap:8px;align-items:center}
+.hok-study-tools .print{background:linear-gradient(180deg,#f6e27a,#d4af37 55%,#a67c00);color:#2a0a12;font-weight:700;font-size:14px;border:1px solid #fff3b0;border-radius:999px;padding:9px 16px;cursor:pointer;font-family:Georgia,serif}
+.hok-study-tools .back{color:#4a0e1b;font-size:14px}
+</style>
+
+<div class="hok-study" id="hok-study">
+  <p class="kick">House of Kong &middot; The Study</p>
+  <h2>The Study Library</h2>
+  <p class="lede">Twenty PDF guides and five one-page tool sheets. One shelf, built to be kept. Read one here first, then take it with you &mdash; every guide is plain English, with the method, the evidence, a &ldquo;do this&rdquo; checklist and a progress log.</p>
+  <div class="stats"><span class="stat"><b>24</b> available now</span><span class="stat"><b>25</b> guides and sheets in all</span><span class="stat"><b>20 guides</b> &middot; 6 pages each</span><span class="stat"><b>5 tool sheets</b> &middot; 1 page each</span><span class="stat">Free &middot; By Neal Lloyd</span></div>
+  <a class="jump" href="#hok-study-tools">Jump to Tools &darr;</a>
+  <div class="tools"><input class="search" id="hok-study-search" type="text" placeholder="Search the Library&hellip; try &lsquo;prompts&rsquo;, &lsquo;focus&rsquo;, &lsquo;money&rsquo;" aria-label="Search the Library" /><button type="button" class="chip on" data-filter="all">All</button><button type="button" class="chip" data-filter="ai">AI</button><button type="button" class="chip" data-filter="focus">Focus</button><button type="button" class="chip" data-filter="money">Money</button><button type="button" class="chip" data-filter="career">Career</button><button type="button" class="chip" data-filter="sheets">Tool Sheets</button><button type="button" class="chip" data-filter="flagship">Flagship</button></div>
+  <p class="count" id="hok-study-count">Showing 25 of 25 guides and sheets</p>
+<h3>AI <span class="n">&mdash; 5 guides &middot; Prompts, practice, tools, agents, careers</span></h3>
+<div class="grid" data-pillar-grid="ai">
+<article class="card" data-pillar="ai" data-search="ai in practice workbook prompts workflows worked week writing research planning practice log">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>AI in Practice Workbook.</h4>
+  <p>A worked week of AI-assisted writing, research and planning — prompt frames you can copy, and a daily practice log.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="16c-UqRKuQeOsKMKUu4xRMAITHO9DSpG6" data-title="AI in Practice Workbook">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=16c-UqRKuQeOsKMKUu4xRMAITHO9DSpG6" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="ai" data-search="prompt library copy paste prompts writing research planning coding">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>The Prompt Library.</h4>
+  <p>Copy-paste prompts sorted by job — writing, research, planning, coding — each with when to use it and how to make it yours.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1nYaljA7PCxmJqG-y2NlDeDtxNmhHGdUg" data-title="The Prompt Library">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1nYaljA7PCxmJqG-y2NlDeDtxNmhHGdUg" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="ai" data-search="which ai for what comparison writing research coding images tools">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Which AI for What.</h4>
+  <p>One clear comparison — writing vs research vs coding vs images — and what each tool is actually good at. Check current pricing.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1t1R_yFIESaFQVReJz-oDDRGyNaPi-z4o" data-title="Which AI for What">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1t1R_yFIESaFQVReJz-oDDRGyNaPi-z4o" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="ai" data-search="ai and your career jobs change skills hold up learn next">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>AI and Your Career.</h4>
+  <p>Which jobs change, which skills hold up, what to learn next. Honest, no hype, no invented numbers.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1-64KNlSlrszVXR3STg1QwDDGzgGMwVlF" data-title="AI and Your Career">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1-64KNlSlrszVXR3STg1QwDDGzgGMwVlF" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="ai" data-search="build first ai agent no code automation claude cowork n8n zapier delegate">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Build Your First AI Agent — No Code Needed.</h4>
+  <p>Delegate one boring job to a no-code AI agent — Claude Cowork, n8n or Zapier Agents — with a step-by-step build and guardrails.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1SvCWR0IAE2ujwragUdSBWVZaBsChvS_s" data-title="Build Your First AI Agent — No Code Needed">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1SvCWR0IAE2ujwragUdSBWVZaBsChvS_s" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+</div>
+<h3>Focus <span class="n">&mdash; 7 guides &middot; Attention, deep work, learning</span></h3>
+<div class="grid" data-pillar-grid="focus">
+<article class="card" data-pillar="focus" data-search="90 minute focus block planner deep work single task interruptions">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>The 90-Minute Focus Block.</h4>
+  <p>The focus-block method as a printable planner — setup ritual, single-task rule, interruptions, and a week of blank planners.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1dd-7p7QMB2_Mr6G_4eUHayjbQNrbrd9b" data-title="The 90-Minute Focus Block">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1dd-7p7QMB2_Mr6G_4eUHayjbQNrbrd9b" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="focus" data-search="attention audit week tracking where attention goes leaks logging">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>The Attention Audit.</h4>
+  <p>A week tracking where your attention actually goes — daily logging tables, the three biggest leaks, and a second-week re-audit.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1M7rfiSjs8giHwBgPbMzFQSX2W-umOKBF" data-title="The Attention Audit">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1M7rfiSjs8giHwBgPbMzFQSX2W-umOKBF" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="focus" data-search="learn anything faster retrieval spacing interleaving deliberate practice study memory">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Learn Anything Faster.</h4>
+  <p>How learning actually sticks — retrieval practice, spacing, interleaving and deliberate practice, with a study plan you can run.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1QVIbw7x_FKrnhTtLgCYEiX6EKp9FyEnR" data-title="Learn Anything Faster">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1QVIbw7x_FKrnhTtLgCYEiX6EKp9FyEnR" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="focus" data-search="30 day digital declutter cal newport phone social media attention reset">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>The 30-Day Digital Declutter.</h4>
+  <p>Cal Newport&#x27;s declutter updated for short-form video and AI — a 30-day reset for your phone, feeds and attention.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1EjSNCMz4L4cyMwicPwxbxv8KAq8gbl4w" data-title="The 30-Day Digital Declutter">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1EjSNCMz4L4cyMwicPwxbxv8KAq8gbl4w" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="focus" data-search="12 week year goals planning quarter weekly score execution">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>The 12-Week Year.</h4>
+  <p>Moran and Lennington&#x27;s 12-week system — plan in quarters, score the week, and pair it with The Weekly Review.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1P4qrmAFOySx5awSMsGtgkoF0Tdp6ClMC" data-title="The 12-Week Year">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1P4qrmAFOySx5awSMsGtgkoF0Tdp6ClMC" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="focus" data-search="stop procrastinating delay if then plans motivation habits">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Stop Procrastinating.</h4>
+  <p>Why you put it off and what actually moves you — if-then plans, task design and honest evidence on what helps.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="17dt-aJDanoWM8TJDvNycZQ08Xtn9FvZ9" data-title="Stop Procrastinating">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=17dt-aJDanoWM8TJDvNycZQ08Xtn9FvZ9" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="focus" data-search="morning protocol routine light exercise planning focus huberman">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>The Morning Protocol.</h4>
+  <p>A morning that sets the day up — light, movement, planning and focus, without the hype or the 4am club.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1UPGmwC6wAzvJ8sFV1vDkMOyaaEoFzk_M" data-title="The Morning Protocol">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1UPGmwC6wAzvJ8sFV1vDkMOyaaEoFzk_M" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+</div>
+<h3>Money <span class="n">&mdash; 3 guides &middot; The basics, super and investing, in plain English</span></h3>
+<div class="grid" data-pillar-grid="money">
+<article class="card" data-pillar="money" data-search="money basics first 1000 saving investing maths emergency buffer">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Money Basics: The First $1,000.</h4>
+  <p>Saving and investing basics in plain English, with the maths shown. General education, not financial advice.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1stbCnIu5diMsRFtbpsROTuWrXtJ24L2X" data-title="Money Basics: The First $1,000">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1stbCnIu5diMsRFtbpsROTuWrXtJ24L2X" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="money" data-search="super sorted australia superannuation fees guarantee retirement">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Your Super, Sorted.</h4>
+  <p>Australian super in plain English — the 12% guarantee, fees, investment options and the five mistakes that shrink a balance. General education, not financial advice.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1zewr11VGfszje034L49sP9UQ4RyJuYgV" data-title="Your Super, Sorted">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1zewr11VGfszje034L49sP9UQ4RyJuYgV" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="money" data-search="invest index funds etf australia beginner fees diversification">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Invest in Index Funds — Australian Beginner&#x27;s Guide.</h4>
+  <p>Index funds and ETFs for Australian beginners — fees, diversification and how to start. General education, not financial advice.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1qHIPLCdQKdxvLQjgiLy2Mb71iD42lR3d" data-title="Invest in Index Funds — Australian Beginner&#x27;s Guide">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1qHIPLCdQKdxvLQjgiLy2Mb71iD42lR3d" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+</div>
+<h3>Career <span class="n">&mdash; 5 guides &middot; Decisions, reviews, handovers, speaking, negotiating</span></h3>
+<div class="grid" data-pillar-grid="career">
+<article class="card" data-pillar="career" data-search="decision log decide once reasons cost of waiting review date second guessing">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>The Decision Log.</h4>
+  <p>Decide once, write it down, stop second-guessing. The decision, the reasons, the cost of waiting, and a review date.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1gYOoTPJ8VNPma090nDvUVrSLBdz3ulGx" data-title="The Decision Log">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1gYOoTPJ8VNPma090nDvUVrSLBdz3ulGx" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="career" data-search="weekly review what shipped what did not what next template ritual">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>The Weekly Review.</h4>
+  <p>A one-page-a-week review ritual — what shipped, what didn&#x27;t, what next — with a 30-minute template and blank weekly sheets.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1XJhJy28UM-RToWkdMZf8wxeE8L88UH_H" data-title="The Weekly Review">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1XJhJy28UM-RToWkdMZf8wxeE8L88UH_H" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="career" data-search="knowledge transfer playbook handover shadow reverse shadow tribal knowledge">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>The Knowledge Transfer Playbook.</h4>
+  <p>Handing work over without it falling apart — shadow and reverse-shadow, the handover checklist, and capturing tribal knowledge.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1RFe2HC84iE3-6OTea6URhQo9R3wMtGBr" data-title="The Knowledge Transfer Playbook">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1RFe2HC84iE3-6OTea6URhQo9R3wMtGBr" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="career" data-search="speak so people listen communication presentation meetings clarity">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Speak So People Listen.</h4>
+  <p>Say it so it lands — structure, clarity and presence for meetings, presentations and hard conversations.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="19gD5-HNtesWh_lO_xbkwrigkmjyQm1qZ" data-title="Speak So People Listen">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=19gD5-HNtesWh_lO_xbkwrigkmjyQm1qZ" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="career" data-search="negotiate raise salary pay negotiation boss ask">
+  <div class="card-top"><span class="pill wave">Coming soon</span><span class="pages">6 pages &middot; A4</span></div>
+  <h4>Negotiate Your Raise.</h4>
+  <p>Prepare, anchor and ask — a practical raise negotiation playbook, with what the evidence does and doesn&#x27;t support.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" disabled data-title="Negotiate Your Raise">Coming soon</button></span></div>
+</article>
+</div>
+<h3>Tool Sheets <span class="n">&mdash; 5 one-page sheets &middot; Print, write, use every week</span></h3>
+<div class="grid" data-pillar-grid="sheets">
+<article class="card" data-pillar="sheets" data-search="daily plan sheet planner top three time blocks printable">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">1 page &middot; A4</span></div>
+  <h4>Daily Plan Sheet.</h4>
+  <p>A five-minute daily plan on one page — top three, time blocks and a shutdown check.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1sIDA1Dl8eCGKkRBnObBVq2ofjNWhDHwk" data-title="Daily Plan Sheet">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1sIDA1Dl8eCGKkRBnObBVq2ofjNWhDHwk" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="sheets" data-search="habit stack sheet tracker cue routine printable">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">1 page &middot; A4</span></div>
+  <h4>Habit Stack Sheet.</h4>
+  <p>Stack a new habit onto one you already have — cue, routine, reward, and a tracker. The 21-day myth, retired.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1BpRmc59VRclvM2cy8ljY0rWvbgiGf3Nd" data-title="Habit Stack Sheet">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1BpRmc59VRclvM2cy8ljY0rWvbgiGf3Nd" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="sheets" data-search="second brain para sheet notes organise projects areas resources archives">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">1 page &middot; A4</span></div>
+  <h4>Second Brain PARA Starter Sheet.</h4>
+  <p>Set up PARA — Projects, Areas, Resources, Archives — on one page, in whatever notes app you already use.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1334P0xTiyMi4kM_TvWXbe-VH2-W7N3Wb" data-title="Second Brain PARA Starter Sheet">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1334P0xTiyMi4kM_TvWXbe-VH2-W7N3Wb" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="sheets" data-search="side hustle starter sheet business idea first customer printable">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">1 page &middot; A4</span></div>
+  <h4>Side Hustle Starter Sheet.</h4>
+  <p>Test a side-hustle idea on one page — offer, first customer, costs and a 30-day log. No guaranteed income, just a clean test.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1KlBvG0FGMOjXCwi3QqTbfP6pEjz_DBi3" data-title="Side Hustle Starter Sheet">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1KlBvG0FGMOjXCwi3QqTbfP6pEjz_DBi3" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+<article class="card" data-pillar="sheets" data-search="sleep scorecard checklist night routine printable">
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">1 page &middot; A4</span></div>
+  <h4>Sleep Scorecard.</h4>
+  <p>A one-page sleep checklist — score last night, fix one lever tonight. The Forge Sleep guide owns the full science.</p>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="13HpTHDaiCw92ZLSWnpeWRgN9TCfsDAWH" data-title="Sleep Scorecard">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=13HpTHDaiCw92ZLSWnpeWRgN9TCfsDAWH" target="_blank" rel="noopener">Download</a></span></div>
+</article>
+</div>
+
+<h3>Flagship: The Study Collection <span class="n">&mdash; coming soon</span></h3>
+<p class="coming">The flagship shelf is being built. Nothing lives here yet &mdash; when the first flagship lands, it appears here with its own wine-coloured Flagship tag, and the Flagship chip above will show it. The guides and sheets above are the shelf for now.</p>
+<div class="grid" data-pillar-grid="flagship">
+</div>
+  <div class="how"><b>How it works.</b> Tap <b>View PDF</b> to read a guide right here, before you download anything. Tap <b>Download</b> to take the printable PDF with you. One new guide lands every month &mdash; and when it lands, it appears here.</div>
+  <p class="foot">The Study Library &middot; House of Kong &middot; EMDEXTER &middot; 25 guides and sheets &middot; one shelf, built to be kept.</p>
+  <div class="viewer" id="hok-study-viewer" role="dialog" aria-label="PDF viewer">
+    <div class="viewer-box">
+      <div class="viewer-head"><h4 id="hok-study-viewer-title">Guide</h4><a class="dl2" id="hok-study-viewer-dl" href="https://drive.google.com/" target="_blank" rel="noopener">Download</a><button type="button" class="viewer-x" id="hok-study-viewer-x" aria-label="Close">&#10005;</button></div>
+      <iframe id="hok-study-viewer-frame" title="PDF viewer" src="about:blank"></iframe>
+      <div class="viewer-foot">Free &middot; A4 printable &middot; By Neal Lloyd &middot; Tap Download to take it with you.</div>
+    </div>
+  </div>
+</div>
+
+<div class="hok-study-tools" id="hok-study-tools">
+  <h2>Printable Tools</h2>
+  <p class="lede">The three planners from the Library, ready to print and use every week. Open the guide above for the full method &mdash; these are the sheets you actually write on.</p>
+  <div class="tgrid">
+    <div class="tool"><h4>The 90-Minute Focus Block Planner</h4><p>One block, one task. The setup ritual, the interruption plan, and a week of blank planner tables.</p><div class="row"><button type="button" class="print" onclick="window.print();return false;">Print</button><a class="back" href="#hok-study">See it in the Library &uarr;</a></div></div>
+    <div class="tool"><h4>The Decision Log Sheet</h4><p>Decide once, write it down, stop second-guessing. Blank log tables for work, money and personal calls.</p><div class="row"><button type="button" class="print" onclick="window.print();return false;">Print</button><a class="back" href="#hok-study">See it in the Library &uarr;</a></div></div>
+    <div class="tool"><h4>The Weekly Review Sheet</h4><p>What shipped, what didn&rsquo;t, what next. A 30-minute weekly template and blank sheets for every week.</p><div class="row"><button type="button" class="print" onclick="window.print();return false;">Print</button><a class="back" href="#hok-study">See it in the Library &uarr;</a></div></div>
+  </div>
+</div>
+<script>(function(){var root=document.getElementById('hok-study');if(!root)return;var search=document.getElementById('hok-study-search'),count=document.getElementById('hok-study-count'),viewer=document.getElementById('hok-study-viewer'),frame=document.getElementById('hok-study-viewer-frame'),vtitle=document.getElementById('hok-study-viewer-title'),vdl=document.getElementById('hok-study-viewer-dl'),vx=document.getElementById('hok-study-viewer-x');var filter='all';if(viewer&&viewer.parentNode!==document.body)document.body.appendChild(viewer);function apply(){var q=(search.value||'').toLowerCase().trim();var shown=0,total=0;var cards=root.querySelectorAll('.card');for(var i=0;i<cards.length;i++){var c=cards[i];total++;var okP=(filter==='all'||c.getAttribute('data-pillar')===filter);var okQ=(q===''||c.getAttribute('data-search').indexOf(q)!==-1);var show=okP&&okQ;if(show){c.classList.remove('hidden');shown++;}else{c.classList.add('hidden');}}count.textContent='Showing '+shown+' of '+total+' guides and sheets';var grids=root.querySelectorAll('.grid');for(var g=0;g<grids.length;g++){var any=false;var cs=grids[g].querySelectorAll('.card');for(var j=0;j<cs.length;j++){if(!cs[j].classList.contains('hidden'))any=true;}grids[g].style.display=any?'':'none';var h=grids[g].previousElementSibling;if(h&&h.tagName==='H3')h.style.display=any?'':'none';}}var chips=root.querySelectorAll('.chip');for(var k=0;k<chips.length;k++){chips[k].addEventListener('click',function(){filter=this.getAttribute('data-filter');for(var m=0;m<chips.length;m++)chips[m].classList.remove('on');this.classList.add('on');apply();});}search.addEventListener('input',apply);function openViewer(id,title){vtitle.textContent=title;frame.src='https://drive.google.com/file/d/'+id+'/preview';vdl.href='https://drive.google.com/uc?export=download&id='+id;viewer.classList.add('open');document.body.style.overflow='hidden';}function closeViewer(){viewer.classList.remove('open');frame.src='about:blank';document.body.style.overflow='';}var btns=root.querySelectorAll('.view');for(var b=0;b<btns.length;b++){if(btns[b].disabled||!btns[b].getAttribute('data-id'))continue;btns[b].addEventListener('click',function(){openViewer(this.getAttribute('data-id'),this.getAttribute('data-title'));});}vx.addEventListener('click',closeViewer);viewer.addEventListener('click',function(e){if(e.target===viewer)closeViewer();});document.addEventListener('keydown',function(e){if(e.key==='Escape')closeViewer();});apply();})();</script>
