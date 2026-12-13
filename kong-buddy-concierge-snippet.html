@@ -1,0 +1,74 @@
+<!-- HOK CONCIERGE v1 - Kong Buddy proactive line. Paste above the closing body tag AFTER Kong Buddy (A7). Delete this whole block to remove. Reads hok-streak/hok-court read-only; writes only hok-concierge-shown. -->
+<style>
+#hok-concierge{position:fixed;left:16px;bottom:118px;z-index:9998;max-width:300px;background:#050506;color:#f2ead8;border:1px solid #b8923f;border-radius:16px;padding:12px 34px 12px 14px;font-family:Georgia,serif;font-size:14px;line-height:1.45;box-shadow:0 8px 28px rgba(0,0,0,.55),0 0 0 1px rgba(230,185,74,.15);opacity:0;transform:translateY(8px);transition:opacity .45s ease,transform .45s ease;cursor:pointer}
+#hok-concierge.hokc-show{opacity:1;transform:translateY(0)}
+#hok-concierge .hokc-k{color:#e6b94a;font-size:11px;letter-spacing:.14em;text-transform:uppercase;display:block;margin-bottom:3px}
+#hok-concierge .hokc-x{position:absolute;top:6px;right:8px;background:none;border:none;color:#b8a888;font-size:16px;line-height:1;cursor:pointer;padding:4px}
+@media(max-width:640px){#hok-concierge{bottom:104px;max-width:calc(100vw - 110px)}}
+@media(prefers-reduced-motion:reduce){#hok-concierge{transition:none;transform:none}}
+</style>
+<script>
+//<![CDATA[
+(function(){
+"use strict";
+var RANKS=[{min:7,name:"Squire",unlock:"calculators unlock"},{min:30,name:"Knight",unlock:"the King\u2019s Ledger unlocks"},{min:100,name:"Silverback",unlock:"Lock-In unlocks"},{min:365,name:"Kong",unlock:"the highest rank in the House"}];
+var BLOGS={
+ "emdexter.blogspot.com":{room:"The Study",lib:"25 free guides and sheets wait in the Study Library",libUrl:"https://emdexter.blogspot.com/p/emdexter-resources.html",begin:"https://emdexter.blogspot.com/p/begin-your-journey-here.html"},
+ "projectdlab.blogspot.com":{room:"The Forge",lib:"75 free guides wait in the Forge Library",libUrl:"https://projectdlab.blogspot.com/p/forge-resources.html",begin:"https://projectdlab.blogspot.com/p/begin-your-journey-here.html"},
+ "danceknightprime.blogspot.com":{room:"The Stage",lib:"Four Empires and House of Kong Thoughts are warm tonight",libUrl:"https://danceknightprime.blogspot.com/search/label/FOUR%20EMPIRES",begin:"https://danceknightprime.blogspot.com/p/begin-your-journey-here.html"}
+};
+function pad(n){return (n<10?"0":"")+n;}
+function dayStr(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
+function yesterdayStr(d){var y=new Date(d.getFullYear(),d.getMonth(),d.getDate()-1);return dayStr(y);}
+// Pure decision: state {streak:{count,lastDate}|null, courtCount:number}, blog config, today Date -> {line,url}|null
+function decide(state,blog,today){
+ var s=state.streak,count=s?s.count:0,last=s?s.lastDate:"";
+ var i,r;
+ for(i=0;i<RANKS.length;i++){r=RANKS[i];
+  if(count===r.min-1 && last===dayStr(today)){
+   return {line:"Day "+count+" \u2014 "+r.name+" tomorrow. One more day and "+r.unlock+".",url:blog.begin};}
+ }
+ if(count>=2 && last===yesterdayStr(today)){
+  return {line:"Day "+count+" streak is on the line. Read one post today and the crown stays lit.",url:blog.begin};}
+ if(state.courtCount>0){
+  return {line:"Your Court holds "+state.courtCount+" saved "+(state.courtCount===1?"post":"posts")+". One is waiting for tonight.",url:blog.begin.replace("begin-your-journey-here","my-court")};}
+ if(!s || count===0){
+  return {line:"Welcome to "+blog.room+". Start at Begin, read one post, light your streak.",url:blog.begin};}
+ return {line:"Day "+count+". "+blog.lib+" \u2014 take one.",url:blog.libUrl};
+}
+function get(k){try{return window.localStorage.getItem(k);}catch(e){return null;}}
+function readState(){
+ var streak=null,courtCount=0;
+ try{var s=JSON.parse(get("hok-streak")||"null");if(s && typeof s.count==="number"){streak={count:s.count,lastDate:s.lastDate||""};}}catch(e){}
+ try{var c=JSON.parse(get("hok-court")||"[]");if(c && c.length!==undefined){courtCount=c.length;}}catch(e){}
+ return {streak:streak,courtCount:courtCount};
+}
+window.HOKConcierge={decide:decide,BLOGS:BLOGS};
+function show(){
+ var host=window.location.hostname,blog=BLOGS[host];
+ if(!blog){return;}
+ var today=new Date(),todayKey=dayStr(today);
+ if(get("hok-concierge-shown")===todayKey){return;}
+ var pick=decide(readState(),blog,today);
+ if(!pick){return;}
+ try{window.localStorage.setItem("hok-concierge-shown",todayKey);}catch(e){}
+ var el=document.createElement("div");
+ el.id="hok-concierge";el.setAttribute("role","status");
+ var k=document.createElement("span");k.className="hokc-k";k.textContent="\u265b Kong Buddy";
+ var t=document.createElement("span");t.textContent=pick.line;
+ var x=document.createElement("button");x.className="hokc-x";x.setAttribute("aria-label","Dismiss");x.textContent="\u00d7";
+ el.appendChild(k);el.appendChild(t);el.appendChild(x);
+ document.body.appendChild(el);
+ var gone=false;
+ function dismiss(){if(gone){return;}gone=true;el.classList.remove("hokc-show");setTimeout(function(){if(el.parentNode){el.parentNode.removeChild(el);}},500);}
+ x.addEventListener("click",function(ev){ev.stopPropagation();dismiss();});
+ el.addEventListener("click",function(){window.location.href=pick.url;});
+ setTimeout(function(){el.classList.add("hokc-show");},60);
+ setTimeout(dismiss,12000);
+}
+if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",function(){setTimeout(show,1800);});}
+else{setTimeout(show,1800);}
+})();
+//]]>
+</script>
+<!-- /HOK CONCIERGE -->
