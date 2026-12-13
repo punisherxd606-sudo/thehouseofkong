@@ -4,13 +4,14 @@
   Resources page (/p/forge-resources.html). Paste this block
   IN PLACE OF the old .hok-lib section (delete the old one
   first — do not paste alongside it).
-  92 guides, 63 Available, each with a View (in-page PDF
+  92 guides, 75 Available, each with a View (in-page PDF
   viewer, Drive preview) + Download button. Coming-soon
   guides show View disabled. Light paper background, dark
   ink text, gold accents — built for readability.
   ============================================================ -->
 <style>
-.hok-lib2{--wine:#4a0e1b;--brass:#b8923f;--gold:#e6b94a;--paper:#fffdf6;--card:#ffffff;--ink:#221a17;--mute:#6b5f58;--rule:#e8ddc2;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-top:5px solid var(--wine);border-radius:18px;padding:30px 28px 24px;margin:28px 0 0}
+.hok-lib2{--wine:#4a0e1b;--brass:#b8923f;--gold:#e6b94a;--paper:#fffdf6;--card:#ffffff;--ink:#221a17;--mute:#6b5f58;--rule:#e8ddc2;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-top:5px solid var(--wine);border-radius:18px;padding:30px 28px 24px;margin:28px 0 0;position:relative;z-index:2147483647}
+.hok-lib2 .view,.hok-lib2 .jump,.hok-lib2 .chip,.hok-lib2 .search{position:relative;z-index:2147483647}
 .hok-lib2 h2{font-size:32px;line-height:1.1;margin:0 0 6px;color:var(--wine)}
 .hok-lib2 .kick{font-style:italic;font-size:15px;color:var(--brass);margin:0 0 4px;letter-spacing:.04em}
 .hok-lib2 .lede{font-size:18px;font-style:italic;color:var(--mute);line-height:1.55;margin:10px 0 16px;max-width:660px}
@@ -40,30 +41,32 @@
 .hok-lib2 .byline{font-size:13px;font-style:italic;color:var(--mute)}
 .hok-lib2 .actions{display:flex;gap:8px}
 .hok-lib2 .view{background:linear-gradient(180deg,#f6e27a,#d4af37 55%,#a67c00);color:#2a0a12;font-weight:700;font-size:14px;border:1px solid #fff3b0;border-radius:999px;padding:9px 16px;cursor:pointer;font-family:Georgia,serif}
+.hok-lib2 .jump{background:linear-gradient(180deg,#f6e27a,#d4af37 55%,#a67c00);color:#2a0a12;font-weight:700;font-size:14px;border:1px solid #fff3b0;border-radius:999px;padding:9px 16px;cursor:pointer;font-family:Georgia,serif;text-decoration:none;display:inline-block;margin:0 0 18px}
 .hok-lib2 .view:disabled{background:#eee;color:#999;border-color:#ddd;cursor:not-allowed}
 .hok-lib2 .dl2{display:inline-block;border:1px solid var(--wine);color:var(--wine);font-weight:700;font-size:14px;border-radius:999px;padding:8px 16px;text-decoration:none}
 .hok-lib2 .dl2:hover{background:var(--wine);color:#f3e6c8}
 .hok-lib2 .how{background:#fff;border:1px solid var(--rule);border-top:3px solid var(--brass);border-radius:12px;padding:16px 18px;margin:18px 0 0;font-size:16px;line-height:1.6}
 .hok-lib2 .how b{color:var(--wine)}
 .hok-lib2 .foot{font-size:14px;color:var(--mute);margin:18px 0 0;text-align:center}
-.hok-lib2 .viewer{display:none;position:fixed;inset:0;z-index:2147483647;background:rgba(10,5,5,.78);padding:20px;box-sizing:border-box}
-.hok-lib2 .viewer.open{display:flex;align-items:center;justify-content:center}
-.hok-lib2 .viewer-box{background:#fffdf6;border-radius:16px;width:min(920px,94vw);height:min(86vh,860px);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)}
-.hok-lib2 .viewer-head{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--rule)}
-.hok-lib2 .viewer-head h4{font-size:18px;color:var(--wine);margin:0;flex:1}
-.hok-lib2 .viewer-head .dl2{flex-shrink:0}
-.hok-lib2 .viewer-x{background:none;border:0;font-size:24px;line-height:1;color:var(--mute);cursor:pointer;padding:4px 8px}
-.hok-lib2 .viewer iframe{flex:1;width:100%;border:0;background:#fff}
-.hok-lib2 .viewer-foot{padding:10px 18px;font-size:13px;color:var(--mute);border-top:1px solid var(--rule);text-align:center}
+#hok-lib2-viewer{--wine:#4a0e1b;--brass:#b8923f;--rule:#e8ddc2;--mute:#6b5f58;display:none;position:fixed;inset:0;z-index:2147483647;background:rgba(10,5,5,.78);padding:20px;box-sizing:border-box}
+#hok-lib2-viewer.open{display:flex;align-items:center;justify-content:center}
+#hok-lib2-viewer .viewer-box{background:#fffdf6;border-radius:16px;width:min(920px,94vw);height:min(86vh,860px);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+#hok-lib2-viewer .viewer-head{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--rule)}
+#hok-lib2-viewer .viewer-head h4{font-size:18px;color:var(--wine);margin:0;flex:1}
+#hok-lib2-viewer .viewer-head .dl2{flex-shrink:0}
+#hok-lib2-viewer .viewer-x{background:none;border:0;font-size:24px;line-height:1;color:var(--mute);cursor:pointer;padding:4px 8px}
+#hok-lib2-viewer iframe{flex:1;width:100%;border:0;background:#fff}
+#hok-lib2-viewer .viewer-foot{padding:10px 18px;font-size:13px;color:var(--mute);border-top:1px solid var(--rule);text-align:center}
 </style>
 
 <div class="hok-lib2" id="hok-lib2">
   <p class="kick">House of Kong &middot; The Forge</p>
   <h2>The Forge Library</h2>
   <p class="lede">Ninety-two PDF guides. One shelf, built to be kept. Read one here first, then take it with you &mdash; every guide is plain English, with the method, the evidence, a &ldquo;do this&rdquo; checklist and a progress log.</p>
-  <div class="stats"><span class="stat"><b>63</b> available now</span><span class="stat"><b>92</b> guides in all</span><span class="stat"><b>6 pages</b> each &middot; A4 printable</span><span class="stat">Free &middot; By Neal Lloyd</span></div>
+  <div class="stats"><span class="stat"><b>75</b> available now</span><span class="stat"><b>92</b> guides in all</span><span class="stat"><b>6 pages</b> each &middot; A4 printable</span><span class="stat">Free &middot; By Neal Lloyd</span></div>
+  <a class="jump" href="#hok-tools">Jump to Tools &#8595;</a>
   <div class="tools"><input class="search" id="hok-lib2-search" type="text" placeholder="Search the Library&hellip; try &lsquo;grip&rsquo;, &lsquo;sleep&rsquo;, &lsquo;Batman&rsquo;" aria-label="Search the Library" /><button type="button" class="chip on" data-filter="all">All</button><button type="button" class="chip" data-filter="training">Training</button><button type="button" class="chip" data-filter="nutrition">Nutrition</button><button type="button" class="chip" data-filter="combat">Combat</button><button type="button" class="chip" data-filter="mind">Mind &amp; Recovery</button><button type="button" class="chip" data-filter="flagship">Flagship</button></div>
-  <p class="count" id="hok-lib2-count">Showing 92 of 92 guides &middot; 63 available now</p>
+  <p class="count" id="hok-lib2-count">Showing 92 of 92 guides &middot; 75 available now</p>
 <h3>Kong Training <span class="n">&mdash; 27 guides &middot; Strength, muscle, conditioning, movement</span></h3>
 <div class="grid" data-pillar-grid="training">
 <article class="card" data-pillar="training" data-search="the only 5 calisthenics exercises you need. the no-gym baseline: pull-ups, dips, rows, push-ups, muscle-up.">
@@ -193,40 +196,40 @@
   <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1_TVAO11KIf89tr6rMumQzKRaWlVScgBo" data-title="Muscle-Up Mastery: From First Pull to Clean Rep.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1_TVAO11KIf89tr6rMumQzKRaWlVScgBo" target="_blank" rel="noopener">Download</a></span></div>
 </article>
 <article class="card" data-pillar="training" data-search="handstand: from wall to freestanding. the most visible body-control skill; wall to freestanding in four steps.">
-  <div class="card-top"><span class="pill wave">Wave 2</span><span class="pages">6 pages &middot; A4</span></div>
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
   <h4>Handstand: From Wall to Freestanding.</h4>
   <p>The most visible body-control skill; wall to freestanding in four steps.</p>
-  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" disabled="disabled">View PDF</button></span></div>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1z2-3VecOG31x9NAdOJKvlIYnKIsidjPK" data-title="Handstand: From Wall to Freestanding.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1z2-3VecOG31x9NAdOJKvlIYnKIsidjPK" target="_blank" rel="noopener">Download</a></span></div>
 </article>
 <article class="card" data-pillar="training" data-search="jump rope: the fighter&amp;rsquo;s conditioning tool. the cheapest portable conditioning tool &amp;mdash; a $10 rope, five minutes.">
-  <div class="card-top"><span class="pill wave">Wave 2</span><span class="pages">6 pages &middot; A4</span></div>
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
   <h4>Jump Rope: The Fighter&rsquo;s Conditioning Tool.</h4>
   <p>The cheapest portable conditioning tool &mdash; a $10 rope, five minutes.</p>
-  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" disabled="disabled">View PDF</button></span></div>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1bKKW2kbFKEJwckRXMUApj1HOy_lM27MI" data-title="Jump Rope: The Fighter&rsquo;s Conditioning Tool.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1bKKW2kbFKEJwckRXMUApj1HOy_lM27MI" target="_blank" rel="noopener">Download</a></span></div>
 </article>
 <article class="card" data-pillar="training" data-search="rope climbing at home: grip, pull and real-world capability. a rope on a bar or a branch: full pulling workout, grip, l-sit core.">
-  <div class="card-top"><span class="pill wave">Wave 2</span><span class="pages">6 pages &middot; A4</span></div>
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
   <h4>Rope Climbing at Home: Grip, Pull and Real-World Capability.</h4>
   <p>A rope on a bar or a branch: full pulling workout, grip, L-sit core.</p>
-  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" disabled="disabled">View PDF</button></span></div>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1bFToNAqjR6FvCy9_GqmrYgQQVY6J7CVX" data-title="Rope Climbing at Home: Grip, Pull and Real-World Capability.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1bFToNAqjR6FvCy9_GqmrYgQQVY6J7CVX" target="_blank" rel="noopener">Download</a></span></div>
 </article>
 <article class="card" data-pillar="training" data-search="ring training: the hanging home gym. rows, dips, levers, muscle-ups on a pair of rings.">
-  <div class="card-top"><span class="pill wave">Wave 2</span><span class="pages">6 pages &middot; A4</span></div>
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
   <h4>Ring Training: The Hanging Home Gym.</h4>
   <p>Rows, dips, levers, muscle-ups on a pair of rings.</p>
-  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" disabled="disabled">View PDF</button></span></div>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1VZUyPuoKp7PdqTuFD03BFhpYqX7PIb6o" data-title="Ring Training: The Hanging Home Gym.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1VZUyPuoKp7PdqTuFD03BFhpYqX7PIb6o" target="_blank" rel="noopener">Download</a></span></div>
 </article>
 <article class="card" data-pillar="training" data-search="single-leg strength: the pistol squat path. a 10-step progression to a testable goal.">
-  <div class="card-top"><span class="pill wave">Wave 2</span><span class="pages">6 pages &middot; A4</span></div>
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
   <h4>Single-Leg Strength: The Pistol Squat Path.</h4>
   <p>A 10-step progression to a testable goal.</p>
-  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" disabled="disabled">View PDF</button></span></div>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1O1HsUrn7rcbQpnA-0Ti0hPfNU2Lw4NOv" data-title="Single-Leg Strength: The Pistol Squat Path.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1O1HsUrn7rcbQpnA-0Ti0hPfNU2Lw4NOv" target="_blank" rel="noopener">Download</a></span></div>
 </article>
 <article class="card" data-pillar="training" data-search="sled &amp;amp; car push: the strongman&amp;rsquo;s conditioning. concentric-only, so it can be trained hard and often.">
-  <div class="card-top"><span class="pill wave">Wave 2</span><span class="pages">6 pages &middot; A4</span></div>
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
   <h4>Sled &amp; Car Push: The Strongman&rsquo;s Conditioning.</h4>
   <p>Concentric-only, so it can be trained hard and often.</p>
-  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" disabled="disabled">View PDF</button></span></div>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1A2lZGfm5C6qnt-qWVpirulU1fPu0gENM" data-title="Sled &amp; Car Push: The Strongman&rsquo;s Conditioning.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1A2lZGfm5C6qnt-qWVpirulU1fPu0gENM" target="_blank" rel="noopener">Download</a></span></div>
 </article>
 </div>
 <h3>Kong Nutrition <span class="n">&mdash; 8 guides &middot; Eating for performance</span></h3>
@@ -397,16 +400,16 @@
   <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1SPov05nfoDFG8oWFkeko5_OiGJ1luKJt" data-title="Grappling for Self-Defence: Clinch, Takedown Defence &amp;amp; Getting Up.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1SPov05nfoDFG8oWFkeko5_OiGJ1luKJt" target="_blank" rel="noopener">Download</a></span></div>
 </article>
 <article class="card" data-pillar="combat" data-search="train your eyes: vision, peripheral vision &amp;amp; seeing trouble first. the input side of reaction &amp;mdash; peripheral vision, tracking, accommodation.">
-  <div class="card-top"><span class="pill wave">Wave 2</span><span class="pages">6 pages &middot; A4</span></div>
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
   <h4>Train Your Eyes: Vision, Peripheral Vision &amp; Seeing Trouble First.</h4>
   <p>The input side of reaction &mdash; peripheral vision, tracking, accommodation.</p>
-  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" disabled="disabled">View PDF</button></span></div>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1YnAkpEPHbXvnAxEAhPak4d2wEwJXWc3x" data-title="Train Your Eyes: Vision, Peripheral Vision &amp; Seeing Trouble First.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1YnAkpEPHbXvnAxEAhPak4d2wEwJXWc3x" target="_blank" rel="noopener">Download</a></span></div>
 </article>
 <article class="card" data-pillar="combat" data-search="women&amp;rsquo;s self-defence: awareness, boundaries &amp;amp; escape. the situations women actually face, escape-first.">
-  <div class="card-top"><span class="pill wave">Wave 2</span><span class="pages">6 pages &middot; A4</span></div>
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
   <h4>Women&rsquo;s Self-Defence: Awareness, Boundaries &amp; Escape.</h4>
   <p>The situations women actually face, escape-first.</p>
-  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" disabled="disabled">View PDF</button></span></div>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1SHPsbq_5zA5fTl6HHGjGUXQiHospnFHP" data-title="Women&rsquo;s Self-Defence: Awareness, Boundaries &amp; Escape.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1SHPsbq_5zA5fTl6HHGjGUXQiHospnFHP" target="_blank" rel="noopener">Download</a></span></div>
 </article>
 </div>
 <h3>Mind & Recovery <span class="n">&mdash; 19 guides &middot; Sleep, brain, discipline, injury prevention</span></h3>
@@ -502,28 +505,28 @@
   <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1PctS5sx-5T_xzMlq4HdSC1-a0kUTUK3q" data-title="Breathwork for Combat Calm: Box Breathing, the Physiological Sigh &amp;amp; CO2 Tolerance.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1PctS5sx-5T_xzMlq4HdSC1-a0kUTUK3q" target="_blank" rel="noopener">Download</a></span></div>
 </article>
 <article class="card" data-pillar="mind" data-search="train after 40: strong, mobile, unbreakable. an age-specific training philosophy, not a watered-down young-athlete program.">
-  <div class="card-top"><span class="pill wave">Wave 2</span><span class="pages">6 pages &middot; A4</span></div>
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
   <h4>Train After 40: Strong, Mobile, Unbreakable.</h4>
   <p>An age-specific training philosophy, not a watered-down young-athlete program.</p>
-  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" disabled="disabled">View PDF</button></span></div>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1h1WQLdyUVOp6uvn4FyDxV9y4iyBrMa_z" data-title="Train After 40: Strong, Mobile, Unbreakable.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1h1WQLdyUVOp6uvn4FyDxV9y4iyBrMa_z" target="_blank" rel="noopener">Download</a></span></div>
 </article>
 <article class="card" data-pillar="mind" data-search="foot &amp;amp; ankle strength: the foundation everything stands on. intrinsic foot muscles, arches, barefoot progression.">
-  <div class="card-top"><span class="pill wave">Wave 2</span><span class="pages">6 pages &middot; A4</span></div>
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
   <h4>Foot &amp; Ankle Strength: The Foundation Everything Stands On.</h4>
   <p>Intrinsic foot muscles, arches, barefoot progression.</p>
-  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" disabled="disabled">View PDF</button></span></div>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="10IydEKYzYC6QFms_cj5PPQsp8rmjgB43" data-title="Foot &amp; Ankle Strength: The Foundation Everything Stands On.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=10IydEKYzYC6QFms_cj5PPQsp8rmjgB43" target="_blank" rel="noopener">Download</a></span></div>
 </article>
 <article class="card" data-pillar="mind" data-search="sauna &amp;amp; deliberate heat exposure: the other half of recovery. the other half of the cold-shower recovery pair.">
-  <div class="card-top"><span class="pill wave">Wave 2</span><span class="pages">6 pages &middot; A4</span></div>
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
   <h4>Sauna &amp; Deliberate Heat Exposure: The Other Half of Recovery.</h4>
   <p>The other half of the cold-shower recovery pair.</p>
-  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" disabled="disabled">View PDF</button></span></div>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1UBwKCZNa6fP3x1RpqU8lvO3_PpaD2IBl" data-title="Sauna &amp; Deliberate Heat Exposure: The Other Half of Recovery.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1UBwKCZNa6fP3x1RpqU8lvO3_PpaD2IBl" target="_blank" rel="noopener">Download</a></span></div>
 </article>
 <article class="card" data-pillar="mind" data-search="desk-job reset: undo 8 hours of sitting. a 15-minute daily routine plus workday habits.">
-  <div class="card-top"><span class="pill wave">Wave 2</span><span class="pages">6 pages &middot; A4</span></div>
+  <div class="card-top"><span class="pill avail">Available</span><span class="pages">6 pages &middot; A4</span></div>
   <h4>Desk-Job Reset: Undo 8 Hours of Sitting.</h4>
   <p>A 15-minute daily routine plus workday habits.</p>
-  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" disabled="disabled">View PDF</button></span></div>
+  <div class="card-foot"><span class="byline">By Neal Lloyd</span><span class="actions"><button type="button" class="view" data-id="1Qk31lo3Brvl0SYE44MFeOQ3s7TCoge4e" data-title="Desk-Job Reset: Undo 8 Hours of Sitting.">View PDF</button><a class="dl2" href="https://drive.google.com/uc?export=download&amp;id=1Qk31lo3Brvl0SYE44MFeOQ3s7TCoge4e" target="_blank" rel="noopener">Download</a></span></div>
 </article>
 </div>
 <h3>Flagship: Train Like… <span class="n">&mdash; 17 guides &middot; The most shareable thing in the library</span></h3>
@@ -641,4 +644,4 @@
     </div>
   </div>
 </div>
-<script>(function(){var root=document.getElementById('hok-lib2');if(!root)return;var search=document.getElementById('hok-lib2-search'),count=document.getElementById('hok-lib2-count'),viewer=document.getElementById('hok-lib2-viewer'),frame=document.getElementById('hok-lib2-viewer-frame'),vtitle=document.getElementById('hok-lib2-viewer-title'),vdl=document.getElementById('hok-lib2-viewer-dl'),vx=document.getElementById('hok-lib2-viewer-x');var filter='all';function apply(){var q=(search.value||'').toLowerCase().trim();var shown=0,total=0;var cards=root.querySelectorAll('.card');for(var i=0;i<cards.length;i++){var c=cards[i];total++;var okP=(filter==='all'||c.getAttribute('data-pillar')===filter);var okQ=(q===''||c.getAttribute('data-search').indexOf(q)!==-1);var show=okP&&okQ;if(show){c.classList.remove('hidden');shown++;}else{c.classList.add('hidden');}}count.textContent='Showing '+shown+' of '+total+' guides';var grids=root.querySelectorAll('.grid');for(var g=0;g<grids.length;g++){var any=false;var cs=grids[g].querySelectorAll('.card');for(var j=0;j<cs.length;j++){if(!cs[j].classList.contains('hidden'))any=true;}grids[g].style.display=any?'':'none';var h=grids[g].previousElementSibling;if(h&&h.tagName==='H3')h.style.display=any?'':'none';}}var chips=root.querySelectorAll('.chip');for(var k=0;k<chips.length;k++){chips[k].addEventListener('click',function(){filter=this.getAttribute('data-filter');for(var m=0;m<chips.length;m++)chips[m].classList.remove('on');this.classList.add('on');apply();});}search.addEventListener('input',apply);function openViewer(id,title){vtitle.textContent=title;frame.src='https://drive.google.com/file/d/'+id+'/preview';vdl.href='https://drive.google.com/uc?export=download&id='+id;viewer.classList.add('open');document.body.style.overflow='hidden';}function closeViewer(){viewer.classList.remove('open');frame.src='about:blank';document.body.style.overflow='';}var btns=root.querySelectorAll('.view');for(var b=0;b<btns.length;b++){if(btns[b].disabled)continue;btns[b].addEventListener('click',function(){openViewer(this.getAttribute('data-id'),this.getAttribute('data-title'));});}vx.addEventListener('click',closeViewer);viewer.addEventListener('click',function(e){if(e.target===viewer)closeViewer();});document.addEventListener('keydown',function(e){if(e.key==='Escape')closeViewer();});apply();})();</script>
+<script>(function(){var root=document.getElementById('hok-lib2');if(!root)return;var search=document.getElementById('hok-lib2-search'),count=document.getElementById('hok-lib2-count'),viewer=document.getElementById('hok-lib2-viewer'),frame=document.getElementById('hok-lib2-viewer-frame'),vtitle=document.getElementById('hok-lib2-viewer-title'),vdl=document.getElementById('hok-lib2-viewer-dl'),vx=document.getElementById('hok-lib2-viewer-x');var filter='all';if(viewer&&viewer.parentNode!==document.body)document.body.appendChild(viewer);function apply(){var q=(search.value||'').toLowerCase().trim();var shown=0,total=0;var cards=root.querySelectorAll('.card');for(var i=0;i<cards.length;i++){var c=cards[i];total++;var okP=(filter==='all'||c.getAttribute('data-pillar')===filter);var okQ=(q===''||c.getAttribute('data-search').indexOf(q)!==-1);var show=okP&&okQ;if(show){c.classList.remove('hidden');shown++;}else{c.classList.add('hidden');}}count.textContent='Showing '+shown+' of '+total+' guides';var grids=root.querySelectorAll('.grid');for(var g=0;g<grids.length;g++){var any=false;var cs=grids[g].querySelectorAll('.card');for(var j=0;j<cs.length;j++){if(!cs[j].classList.contains('hidden'))any=true;}grids[g].style.display=any?'':'none';var h=grids[g].previousElementSibling;if(h&&h.tagName==='H3')h.style.display=any?'':'none';}}var chips=root.querySelectorAll('.chip');for(var k=0;k<chips.length;k++){chips[k].addEventListener('click',function(){filter=this.getAttribute('data-filter');for(var m=0;m<chips.length;m++)chips[m].classList.remove('on');this.classList.add('on');apply();});}search.addEventListener('input',apply);function openViewer(id,title){vtitle.textContent=title;frame.src='https://drive.google.com/file/d/'+id+'/preview';vdl.href='https://drive.google.com/uc?export=download&id='+id;viewer.classList.add('open');document.body.style.overflow='hidden';}function closeViewer(){viewer.classList.remove('open');frame.src='about:blank';document.body.style.overflow='';}var btns=root.querySelectorAll('.view');for(var b=0;b<btns.length;b++){if(btns[b].disabled||!btns[b].getAttribute('data-id'))continue;btns[b].addEventListener('click',function(){openViewer(this.getAttribute('data-id'),this.getAttribute('data-title'));});}vx.addEventListener('click',closeViewer);viewer.addEventListener('click',function(e){if(e.target===viewer)closeViewer();});document.addEventListener('keydown',function(e){if(e.key==='Escape')closeViewer();});apply();})();</script>
