@@ -1,4 +1,4 @@
-/*! House of Kong · Sources & Disclaimers widget · v1.1
+/*! House of Kong · Sources & Disclaimers widget · v1.2
  *
  * Usage on any Blogger page (put where the panel should appear):
  *   <div data-hok-sources="WHAT HAPPENS NEXT"></div>
@@ -28,7 +28,7 @@
     chunk: 25,                // posts per feed request
     pageSize: 8,              // rows shown before "show more"
     ttl: 6 * 3600 * 1000,     // cache lifetime in the reader's browser
-    cachePrefix: 'hoks1:'
+    cachePrefix: 'hoks2:'
   };
 
   var GRADES = {
@@ -38,9 +38,8 @@
   };
 
   var DISCLAIMERS = [
-    ['ℹ️', 'Informational only.', 'Content is for education and commentary. It is not financial, legal, medical or professional advice.'],
-    ['🕒', 'Accuracy.', 'Figures are correct at the time of publishing. Prices, filings and availability can change.'],
-    ['📣', 'Advertising.', 'This site may display advertising and may contain affiliate or partner links.'],
+    ['ℹ️', 'Informational only.', 'Content is for education and commentary. It is not financial, legal or professional advice.'],
+    ['🕒', 'Accuracy.', 'Figures were checked at the time of publishing. Prices, filings and availability can change.'],
     ['™', 'Trademarks.', 'Brand names and logos belong to their respective owners and are used for commentary and identification.']
   ];
 
@@ -54,6 +53,13 @@
   function safeUrl(u) { return /^https?:\/\//i.test(u) ? u : '#'; }
   function hostOf(u) {
     try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return ''; }
+  }
+  var GENERIC_LABEL = /^(read it|read|read more|click here|click|tap here|tap|here|link|source|sources|more|learn more|view|open|this|article|see here|check it out|full story)$/i;
+  function goodLabel(lab, url, title) {
+    lab = norm(lab); title = norm(title);
+    if ((!lab || lab.length < 3 || GENERIC_LABEL.test(lab)) && title && title.length >= 3 && !GENERIC_LABEL.test(title)) lab = title;
+    if (!lab || lab.length < 3 || GENERIC_LABEL.test(lab)) lab = hostOf(url);
+    return lab;
   }
   function lsGet(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode */ } }
@@ -88,10 +94,14 @@
       if (anchor.contains(n)) continue;
       if (/^H[1-6]$/.test(n.tagName)) break;                       // next section
       if (/^(P|DIV)$/.test(n.tagName) && /^◆/.test(norm(n.textContent))) break; // series footer marker
+      if (/^(P|DIV|H[1-6]|STRONG|B)$/.test(n.tagName) && /^related reading\b/i.test(norm(n.textContent))) break;
       if (n.tagName === 'UL' || n.tagName === 'OL') {
-        [].forEach.call(n.children, function (li) {
-          if (li.tagName === 'LI') { var e = parseEntry(li, graded); if (e) entries.push(e); }
-        });
+        for (var c = 0; c < n.children.length; c++) {
+          var li = n.children[c];
+          if (li.tagName !== 'LI') continue;
+          if (/^related reading\b/i.test(norm(li.textContent))) break;
+          var e = parseEntry(li, graded); if (e) entries.push(e);
+        }
         // skip over this list's descendants
         while (j + 1 < all.length && n.contains(all[j + 1])) j++;
       }
@@ -108,7 +118,7 @@
           var u = a.getAttribute('href');
           if (!/^https?:\/\//i.test(u) || seenU[u]) return;
           seenU[u] = 1;
-          var lab = norm(a.textContent) || hostOf(u);
+          var lab = goodLabel(a.textContent, u, a.getAttribute('title'));
           entries.push({ g: '', k: 'sec', t: lab, l: [{ label: lab, url: u, host: hostOf(u) }] });
         });
       });
@@ -136,7 +146,7 @@
       if (skipHost(h) || seen[u]) return;
       var lab = norm(a.textContent);
       if (!lab || a.querySelector('img') && lab.length < 2) return;   // image-only links are not citations
-      if (/^(click|tap|here|link|buy|shop|read more|more)\b/i.test(lab) && lab.length < 14) lab = h;
+      lab = goodLabel(lab, u, a.getAttribute('title'));
       seen[u] = 1;
       out.push({ g: '', k: 'link', t: lab, l: [{ label: lab, url: u, host: h }] });
     });
@@ -152,6 +162,7 @@
     var grade = '';
     var first = li.firstElementChild;
     var text = norm(li.textContent);
+    if (/^related reading\b/i.test(text)) return null;
     if (graded) {
       if (first && /^[ABC]$/.test(norm(first.textContent)) && first.tagName !== 'A') {
         grade = norm(first.textContent);
@@ -167,7 +178,7 @@
       var u = a.getAttribute('href');
       if (!/^https?:\/\//i.test(u) || seen[u]) return;
       seen[u] = 1;
-      links.push({ label: norm(a.textContent) || hostOf(u), url: u, host: hostOf(u) });
+      links.push({ label: goodLabel(a.textContent, u, a.getAttribute('title')), url: u, host: hostOf(u) });
     });
     // tidy: drop trailing link labels from the sentence ("… facility terms. Release copy")
     var guard = 0, changed = true;
@@ -216,6 +227,8 @@
     'position:relative;margin:40px auto;max-width:960px;border-radius:20px;padding:2px;font:14px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--txt);text-align:left;',
     'background:linear-gradient(120deg,var(--g),#6b5410 30%,var(--g2) 50%,#6b5410 70%,var(--g));background-size:300% 100%;animation:hoksShine 8s linear infinite;box-shadow:0 20px 60px -24px rgba(212,175,55,.4)}',
     '.hoks *{box-sizing:border-box}',
+    '.hoks button,.hoks input{text-transform:none;letter-spacing:normal;font-family:inherit}',
+    '.hoks button:focus-visible,.hoks input:focus-visible,.hoks a:focus-visible{outline:2px solid var(--g);outline-offset:2px}',
     '@keyframes hoksShine{to{background-position:300% 0}}@keyframes hoksSpin{to{transform:rotate(360deg)}}@keyframes hoksIn{from{opacity:0;transform:translateY(-6px)}}@keyframes hoksPulse{50%{opacity:.45}}',
     '.hoks details{background:radial-gradient(circle at 100% 0,#1d1a10 0,var(--ink) 55%);border-radius:18px;overflow:hidden}',
     '.hoks summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:16px;padding:20px 22px;-webkit-tap-highlight-color:transparent}',
@@ -226,7 +239,7 @@
     '.hoks-kick{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--g)}',
     '.hoks-title{font:800 clamp(20px,4.5vw,26px)/1.2 "Playfair Display",Georgia,serif;margin:2px 0;color:var(--txt)}',
     '.hoks-sub{font-size:13px;color:var(--mute)}',
-    '.hoks-tog{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--g);font-size:20px;transition:transform .35s,background .3s}',
+    '.hoks-tog{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--g);font-size:20px;transition:transform .35s,background .3s}',
     '.hoks details[open] .hoks-tog{transform:rotate(45deg);background:rgba(212,175,55,.12)}',
     '.hoks-body{padding:0 22px 22px;animation:hoksIn .4s ease}',
     '.hoks-h{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--g);margin:22px 0 10px;display:flex;align-items:center;gap:10px}',
@@ -246,13 +259,13 @@
     '.hoks-leg b{color:var(--txt)}',
     '.hoks-pubs{display:flex;flex-wrap:wrap;gap:8px}',
     '.hoks-pub,.hoks-chip,.hoks-more,.hoks-note{font:inherit;cursor:pointer}',
-    '.hoks-pub{display:inline-flex;gap:8px;align-items:center;padding:6px 12px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--txt);font-size:13px;font-weight:600;transition:.2s}',
+    '.hoks-pub{display:inline-flex;gap:8px;align-items:center;min-height:44px;padding:10px 14px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--txt);font-size:13px;font-weight:600;transition:.2s}',
     '.hoks-pub em{font-style:normal;font-size:11px;background:var(--g);color:var(--ink);border-radius:99px;padding:1px 7px;font-weight:800}',
     '.hoks-pub:hover,.hoks-pub[aria-pressed=true]{border-color:var(--g);background:#1d1a10;color:var(--g2)}',
     '.hoks-tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}',
-    '.hoks-q{flex:1;min-width:150px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--txt);font:14px Inter,sans-serif;outline:none}',
+    '.hoks-q{flex:1;min-width:150px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--txt);font:16px Inter,sans-serif;outline:none;min-height:44px;text-transform:none;letter-spacing:normal}',
     '.hoks-q:focus{border-color:var(--g)}',
-    '.hoks-chip{background:transparent;border:1px solid var(--line);color:var(--mute);border-radius:99px;padding:8px 12px;font-size:12px;font-weight:700}',
+    '.hoks-chip{background:transparent;border:1px solid var(--line);color:var(--mute);border-radius:99px;padding:10px 14px;min-height:44px;font-size:12px;font-weight:700}',
     '.hoks-chip[aria-pressed=true]{border-color:var(--g);color:var(--g2);background:rgba(212,175,55,.1)}',
     '.hoks-list{list-style:none;margin:0;padding:0}',
     '.hoks-row{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;margin:0 0 8px;background:var(--card);border:1px solid var(--line);border-radius:12px;transition:border-color .25s}',
@@ -260,14 +273,14 @@
     '.hoks-main{flex:1;min-width:0}',
     '.hoks-txt{margin:0;color:var(--txt);overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}',
     '.hoks-row.open .hoks-txt{display:block}',
-    '.hoks-note{background:none;border:0;color:var(--g2);padding:2px 0;font-size:12px;font-weight:600}',
+    '.hoks-note{background:none;border:0;color:var(--g2);padding:8px 0;min-height:44px;display:inline-flex;align-items:center;font-size:12px;font-weight:600}',
     '.hoks-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}',
-    '.hoks-links a{font-size:12px;font-weight:600;color:var(--g2);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:3px 10px}',
+    '.hoks-links a{font-size:12px;font-weight:600;color:var(--g2);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:8px 12px;min-height:44px;display:inline-flex;align-items:center}',
     '.hoks-links a:hover{border-color:var(--g)}',
     '.hoks-own{font-size:12px;color:var(--mute);margin-top:6px}',
     '.hoks-meta{font-size:12px;color:var(--mute);margin-top:6px}',
     '.hoks-meta a{color:var(--mute)}.hoks-meta a:hover{color:var(--g2)}',
-    '.hoks-more{width:100%;background:transparent;border:1px dashed var(--g);color:var(--g2);border-radius:12px;padding:11px;font-size:13px;font-weight:700}',
+    '.hoks-more{width:100%;background:transparent;border:1px dashed var(--g);color:var(--g2);border-radius:12px;padding:14px;min-height:44px;font-size:13px;font-weight:700}',
     '.hoks-more:hover{background:rgba(212,175,55,.08)}',
     '.hoks-msg{color:var(--mute);font-size:13px;padding:10px 2px}',
     '.hoks-msg a{color:var(--g2)}',
@@ -347,11 +360,11 @@
       if (!n) {
         sum.innerHTML = '';
         tools.hidden = true;
-        wrap.innerHTML = state.loaded
-          ? '<div class="hoks-msg">This series cites its references inside each article. Disclaimers for the whole site are below.</div>'
-          : '';
+        wrap.innerHTML = '';
+        if (state.loaded) { el.style.display = 'none'; el.setAttribute('aria-hidden', 'true'); }
         return;
       }
+      el.style.display = ''; el.removeAttribute('aria-hidden');
       // summary
       var cnt = { A: 0, B: 0, C: 0, Z: 0 }, hosts = {};
       rows.forEach(function (r) {
@@ -375,7 +388,10 @@
       state.graded = graded;
       root.querySelector('.hoks-gradekey').hidden = !graded;
       [].forEach.call(root.querySelectorAll('.hoks-chip'), function (c) { c.hidden = !graded; });
-      sub.textContent = n + (graded ? ' graded' : '') + ' source' + (n === 1 ? '' : 's') + ' across ' + state.issues + ' issue' + (state.issues === 1 ? '' : 's');
+      var gradedCount = cnt.A + cnt.B + cnt.C;
+      sub.textContent = graded
+        ? gradedCount + ' graded source' + (gradedCount === 1 ? '' : 's') + (cnt.Z ? ' + ' + cnt.Z + ' ungraded' : '') + ' across ' + state.issues + ' issue' + (state.issues === 1 ? '' : 's')
+        : n + ' source' + (n === 1 ? '' : 's') + ' across ' + state.issues + ' issue' + (state.issues === 1 ? '' : 's');
       paintList();
     }
 
@@ -454,7 +470,7 @@
               seen++; if (p.noContent) noContent++;
               if (p.entries) { posts.push(p); addPost(p); }
             });
-            start += CFG.chunk;
+            start += es.length; // Blogger may return a short chunk; never skip posts
             if (es.length && start <= total) {
               wrap.querySelector('.hoks-msg') && (wrap.querySelector('.hoks-msg').textContent = 'Reading issue ' + Math.min(start, total) + ' of ' + total + '…');
               render(); // progressive
@@ -468,7 +484,7 @@
             state.loading = false; state.loaded = false;
             if (cached) { useCache(); return; }
             sum.innerHTML = '';
-            wrap.innerHTML = '<div class="hoks-msg">The sources could not be loaded just now. You can read them in each issue under <b>Where These Numbers Come From</b>, or <a href="/search/label/' + encodeURIComponent(label) + '">browse the series</a>.</div>';
+            wrap.innerHTML = '<div class="hoks-msg">The sources could not be loaded just now. You can read them inside each article, or <a href="/search/label/' + encodeURIComponent(label) + '">browse the series</a>.</div>';
           });
         }
         next();
