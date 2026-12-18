@@ -1,0 +1,158 @@
+<!-- HOUSE OF KONG | PROJECTDLAB home intro + Who Am I | paste into the home-page intro HTML gadget -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@300;400;500;600&display=swap');
+#dlab-home{--ink:#0b0809;--coal:#150e0f;--ivory:#f3ebe0;--mute:#ab9d96;--gold:#c9482c;--lite:#f2b48a;--line:rgba(201,72,44,.32);--serif:'Cormorant Garamond',Georgia,serif;--sans:'Jost','Helvetica Neue',Arial,sans-serif;
+max-width:1100px;width:100%;margin:0 auto;background:var(--ink) !important;color:var(--ivory) !important;overflow:hidden;border:1px solid var(--line) !important;font:300 16px/1.75 var(--sans);text-align:left;box-sizing:border-box}
+#dlab-home *{box-sizing:border-box}
+#dlab-home h1,#dlab-home h2,#dlab-home h3{font-family:var(--serif);font-weight:600;line-height:1.1;margin:0;padding:0;border:0 !important;text-transform:none;letter-spacing:normal}
+#dlab-home p{margin:0 0 16px;padding:0}
+#dlab-home a{text-decoration:none;color:inherit !important}
+#dlab-home img{display:block;max-width:100%;margin:0;border:0 !important}
+#dlab-home ul,#dlab-home ol{list-style:none;margin:0;padding:0}
+#dlab-home li{list-style:none;margin:0;padding:0}
+#dlab-home .sec{padding:56px 6%;border-top:1px solid var(--line) !important}
+#dlab-home .kick{display:block;font-size:11px;font-weight:500;letter-spacing:.42em;text-transform:uppercase;color:var(--gold) !important;margin-bottom:16px}
+#dlab-home .mascot{display:block;width:310px;max-width:80%;margin:0 auto 34px;padding:10px;border:1px solid var(--gold) !important;box-shadow:0 24px 70px rgba(0,0,0,.7),0 0 60px rgba(201,72,44,.3) !important}
+#dlab-home .mascot img{width:100%;height:auto;aspect-ratio:1284/2282;object-fit:cover}
+#dlab-home .hero{border-top:0 !important;text-align:center;background:radial-gradient(ellipse 60% 70% at 50% 0%,rgba(201,72,44,.24),transparent 70%),var(--ink) !important;padding-top:84px}
+#dlab-home h1{font-size:clamp(30px,4.6vw,54px);color:var(--lite) !important;max-width:860px;margin:0 auto 22px}
+#dlab-home .sub{max-width:640px;margin:0 auto 30px;color:#dccfc4 !important;font-size:17px}
+#dlab-home .btn{display:inline-block;margin:6px 8px;padding:15px 30px;border:1px solid var(--gold) !important;color:var(--lite) !important;font-size:11.5px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;transition:background .3s,color .3s}
+#dlab-home .btn.main{background:var(--gold) !important;color:var(--ink) !important}
+#dlab-home .btn:hover{background:var(--lite) !important;color:var(--ink) !important}
+#dlab-home .by{margin-top:34px;font:italic 500 20px var(--serif);color:var(--gold) !important}
+#dlab-home .who{display:grid;grid-template-columns:1fr;gap:36px;align-items:start}
+#dlab-home .plate{text-align:center;max-width:240px;margin:0 auto}
+#dlab-home .crop{display:block;aspect-ratio:1/1.05;overflow:hidden;border:1px solid var(--line) !important;border-radius:999px 999px 0 0}
+#dlab-home .crop img{width:100%;height:100%;object-fit:cover;object-position:center}
+#dlab-home .plate b{display:block;margin-top:20px;font:600 30px/1 var(--serif);color:var(--lite) !important;letter-spacing:.06em}
+#dlab-home .plate span{display:block;margin-top:8px;font-size:10.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--mute) !important}
+#dlab-home h2{font-size:clamp(26px,3.4vw,38px);color:var(--ivory) !important;margin-bottom:24px}
+#dlab-home .lead{font:500 21px/1.55 var(--serif);color:#eadfd2 !important}
+#dlab-home .copy p{color:#d6c9bd !important}
+#dlab-home .pass{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));border:1px solid var(--line) !important;margin-top:34px}
+#dlab-home .pass div{padding:22px 20px;border-right:1px solid var(--line) !important;border-bottom:1px solid var(--line) !important;font:italic 500 21px/1.3 var(--serif);color:var(--ivory) !important}
+#dlab-home .pass b{display:block;font:600 11px var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--gold) !important;margin-bottom:6px;font-style:normal}
+#dlab-home .pass .home{grid-column:1/-1;background:var(--coal) !important;border-right:0 !important;font-size:22px;color:var(--lite) !important}
+#dlab-home .split{background:#140d0e !important}
+#dlab-home .quote{margin:34px 0;padding:6px 0 6px 26px;border-left:2px solid var(--gold) !important;font:italic 500 23px/1.4 var(--serif);color:var(--lite) !important}
+#dlab-home .twin{display:grid;grid-template-columns:1fr;gap:0;border:1px solid var(--line) !important;margin:8px 0 30px}
+#dlab-home .twin>div{padding:34px 30px}
+#dlab-home .twin>div+div{border-top:1px solid var(--line) !important;background:#0e0809 !important}
+#dlab-home .twin h3{font-size:30px;color:var(--lite) !important;margin-bottom:12px}
+#dlab-home .twin p{margin:0;color:#d6c9bd !important}
+#dlab-home .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-top:26px}
+#dlab-home .skills span{padding:16px 10px;text-align:center;border:1px solid var(--line) !important;font:600 20px var(--serif);color:var(--lite) !important}
+#dlab-home .sign{text-align:center;background:radial-gradient(ellipse 60% 80% at 50% 100%,rgba(201,72,44,.22),transparent 70%),var(--ink) !important}
+#dlab-home .sign .copy{max-width:700px;margin:0 auto}
+#dlab-home .welcome{font:italic 600 clamp(26px,3.6vw,40px)/1.2 var(--serif);color:var(--lite) !important;margin:34px 0 24px}
+#dlab-home .name{font:600 14px var(--sans);letter-spacing:.5em;color:var(--gold) !important}
+#dlab-home .name small{display:block;margin-top:8px;font-size:10px;letter-spacing:.34em;color:var(--mute) !important}
+#dlab-home .tags{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 40px}
+#dlab-home .tags span{padding:9px 18px;border:1px solid var(--line) !important;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--lite) !important}
+#dlab-home .reads{display:grid;grid-template-columns:1fr}
+#dlab-home .reads a{display:flex;gap:16px;align-items:baseline;padding:15px 4px;border-top:1px solid var(--line) !important;transition:padding .3s}
+#dlab-home .reads a:hover{padding-left:14px}
+#dlab-home .reads i{font:italic 500 19px var(--serif);color:var(--gold) !important}
+#dlab-home .reads span{font:600 20px/1.3 var(--serif);color:var(--ivory) !important}
+#dlab-home .streak{background:var(--coal) !important}
+#dlab-home .ladder{display:grid;grid-template-columns:repeat(2,1fr);margin:28px 0;border:1px solid var(--line) !important}
+#dlab-home .ladder div{padding:20px 10px;text-align:center;border-left:1px solid var(--line) !important;border-top:1px solid var(--line) !important;opacity:.5}
+#dlab-home .ladder div:nth-child(odd){border-left:0 !important}
+#dlab-home .ladder div:nth-child(-n+2){border-top:0 !important}
+#dlab-home .ladder div.on{opacity:1;background:rgba(201,72,44,.16) !important}
+#dlab-home .ladder b{display:block;font:600 24px var(--serif);color:var(--lite) !important}
+#dlab-home .ladder span{font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--mute) !important}
+#dlab-home .bar{height:4px;background:#2c1b18 !important;margin:0 0 20px}
+#dlab-home .bar i{display:block;height:100%;width:0;background:var(--gold) !important}
+#dlab-home .day{font:600 34px var(--serif);color:var(--lite) !important;margin:0 0 4px}
+#dlab-home .note{font-size:14px;color:var(--mute) !important}
+#dlab-home button.btn{background:none !important;cursor:pointer;font-family:var(--sans)}
+#dlab-home .foot{text-align:center;padding:60px 7%}
+#dlab-home *{text-shadow:none!important}
+#dlab-home .lg-rule{display:none!important}
+#dlab-home .lg-sec,#dlab-home .lg-side-h,#dlab-home .lg-ttl{padding:0!important;width:auto!important;float:none!important;position:static!important;letter-spacing:normal!important;display:block!important}
+#dlab-home .lg-tab,#dlab-home .lg-tab *{background:transparent!important;letter-spacing:normal!important;border-left:0!important;box-shadow:none!important}
+#dlab-home .lg-after{margin-top:0!important;clear:none!important}
+#dlab-home .lg-glass,#dlab-home .lg-tile,#dlab-home .lg-clear{border-radius:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#dlab-home h2.lg-sec{margin:0 0 24px!important}#dlab-home h3.lg-sec{margin:0 0 12px!important}
+</style>
+<div id="dlab-home">
+<section class="sec hero">
+<a class="mascot" href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj_Xz8JABQztN0Q6Mu12-YUpeO5cp-4bTfFISz8aKy17k2Z5TYmLWgsSpMQJLi9RSMnebsj8Vx5M7XruDFEn88lgq7eh6o1GY1LOB7HFDJQ60On2ug-iTHFyby0mc-KKmX4e17eO6UYrAYzchWLVabeGY_lTFu1CeeKnJ011aGit96MdDeJkm2crUi_pQ4/s2282/E62F8418-1689-4C7A-8A79-641E990A06E2.jpeg"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj_Xz8JABQztN0Q6Mu12-YUpeO5cp-4bTfFISz8aKy17k2Z5TYmLWgsSpMQJLi9RSMnebsj8Vx5M7XruDFEn88lgq7eh6o1GY1LOB7HFDJQ60On2ug-iTHFyby0mc-KKmX4e17eO6UYrAYzchWLVabeGY_lTFu1CeeKnJ011aGit96MdDeJkm2crUi_pQ4/w620-h1102/E62F8418-1689-4C7A-8A79-641E990A06E2.jpeg" alt="Neal Lloyd, Mega, Dance Knight" width="310" height="551"></a>
+<span class="kick">PROJECTDLAB &middot; House of Kong</span>
+<h1>Build the body. Sharpen the mind. Own the life.</h1>
+<p class="sub">The self-improvement lab of House of Kong: mindset, fitness, bodybuilding, combat, money, relationships and communication, tested in a real life and written up honestly. Built by Neal Lloyd (DK). Culture. Movement. Dominance.</p>
+<a class="btn main" id="dlab-latest-btn" href="https://projectdlab.blogspot.com/2026/11/my-8-week-results-what-i-eat-in-week-my.html">Read the latest experiment</a>
+<a class="btn" href="https://projectdlab.blogspot.com/p/begin-your-journey-here.html">New here? Start here</a>
+<div class="by">Neal Lloyd &middot; Mega &middot; Dance Knight</div>
+</section>
+
+<section class="sec who">
+<div class="plate"><span class="crop"><img src="https://drive.google.com/thumbnail?id=1U58_MwqxkezJakB8XzcATA8km2sMAlzt&amp;sz=w512" alt="PROJECTDLAB emblem"></span><b>NEAL LLOYD</b><span>House of Kong &middot; DanceKnight</span></div>
+<div class="copy"><span class="kick">Who is the lab technician?</span><h2>Inside the Bowl</h2>
+<p class="lead">My name is Neal Lloyd, though most people know me as Mega, or, if we&rsquo;ve crossed paths in the digital realm, Dance Knight. I live in the gap between alpha energy and introversion, and I&rsquo;ve stopped apologising for the contradiction. I see the world through a nerd&rsquo;s lens: curious, relentless, never satisfied with the surface answer. My mind is a search engine that doesn&rsquo;t power down. This lab is where the queries get run on a real body and a real life.</p>
+<div class="pass"><div><b>Technology</b>Captivates me.</div><div><b>Fashion</b>Inspires me.</div><div><b>Hip hop culture</b>Moves me.</div><div><b>Dance</b>Liberates me.</div><div><b>The gym</b>Transforms me.</div><div><b>Self-improvement</b>Drives me.</div><div class="home"><b>Gaming</b>My home, my sanctuary, my alternate universe where I truly come alive.</div></div>
+</div></section>
+
+<section class="sec split"><span class="kick">The off-switch</span><h2>Every lab needs a sanctuary.</h2>
+<div class="copy" style="max-width:760px"><p>Gaming is where I recover, and it&rsquo;s also where I think. I don&rsquo;t just play. I live in those worlds, break them down and study how they work. Open worlds, ranked ladders, story-driven adventures: each one lets me test a different version of myself before I try it in the real one. Discipline in the gym and obsession on the controller turn out to be the same muscle.</p></div>
+<div class="quote">Mistakes are just data points in the algorithm of becoming.</div>
+<div class="copy" style="max-width:760px"><p>I&rsquo;m on a mission to find the best version of myself, and I honestly don&rsquo;t know yet what it looks like. That&rsquo;s the point of a lab. I get things wrong, plenty, and I log every one. Each failure is a result, and each result tells me something about who I&rsquo;m meant to be.</p></div></section>
+
+<section class="sec"><span class="kick">The protocol</span><h2>Pushing pixels. Pushing weight. Same rule.</h2>
+<div class="copy" style="max-width:760px"><p>My digital art began as an extension of gaming, and I&rsquo;m completely self-taught. Hours of technique, experiments with style, pushing pixels until they become something beautiful. Every layer and every effect teaches me about the craft and about me. The gym works the same way: the rep you don&rsquo;t want to do is the one that counts. I carry the Mamba Mentality into all of it: relentless dedication, no settling, and the understanding that growth requires discomfort.</p></div></section>
+
+<section class="sec split"><span class="kick">A study in contrasts</span><h2>Loud mind. Quiet power.</h2>
+<div class="twin"><div><h3>Talk</h3><p>Ask me about the mechanics of a game, the storytelling inside a piece of digital art, or the culture a community builds around it, and I can go for hours. Enthusiasm is easy when the subject is real.</p></div><div><h3>Silence</h3><p>My silence is where the power lives. When I go quiet I&rsquo;m observing, processing, absorbing. Some people find that intensity unsettling. I treat it as the work happening.</p></div></div>
+<div class="copy" style="max-width:760px"><p>In gaming I found a community where an analytical mind and a creative spirit can share a room. I study design, respect the artistry and celebrate the innovation. What it gave back to me: patience, strategy, teamwork and resilience, the same four things every other room in this lab runs on.</p></div>
+<div class="skills"><span>Patience</span><span>Strategy</span><span>Teamwork</span><span>Resilience</span></div></section>
+
+<section class="sec sign"><div class="copy"><span class="kick">A massive heart</span><h2>Unfiltered. Uncensored. Raw and real.</h2>
+<p>I have a massive heart. It feels deeply and loves fiercely, and I want to share my world with you the way it is: my thoughts, my passions, my opinions, raw and real. I believe in authentic connection and in showing up exactly as I am, complexities included.</p><p>This is me: Neal Lloyd, Mega, Dance Knight. Perpetually curious, constantly evolving, unapologetically authentic. Whether I&rsquo;m perfecting a piece in Photoshop at 3 AM, grinding ranked matches until sunrise, or logging another training block for the lab, I&rsquo;m pushing boundaries, learning and growing.</p>
+<div class="welcome">Welcome to the lab&mdash;both digital and analog.</div>
+<div class="name">NEAL LLOYD<small>House of Kong &middot; DanceKnight</small></div></div></section>
+
+<section class="sec"><span class="kick">On the bench</span><h2>PROJECTDLAB</h2>
+<p class="copy" style="max-width:700px">The self-improvement lab of House of Kong, written by Neal Lloyd: a growing library on the body, the mind and the money.</p>
+<div class="tags"><span>Mindset</span><span>Fitness</span><span>Bodybuilding</span><span>Combat</span><span>Financial independence</span><span>Relationships</span><span>Communication</span><span>Mental health</span></div>
+<span class="kick">Featured reads</span>
+<ul class="reads"><li><a href="https://projectdlab.blogspot.com/2025/05/the-rejection-immunity-protocol.html"><i>01</i><span>The Rejection Immunity Protocol</span></a></li><li><a href="https://projectdlab.blogspot.com/2026/06/the-lie-you-were-sold-about-money.html"><i>02</i><span>The Lie You Were Sold About Money</span></a></li><li><a href="https://projectdlab.blogspot.com/2026/07/why-diets-fail-compliance-problem.html"><i>03</i><span>Why Diets Fail</span></a></li><li><a href="https://projectdlab.blogspot.com/2026/07/the-masculine-emotion-code-what-men.html"><i>04</i><span>The Masculine Emotion Code</span></a></li><li><a href="https://projectdlab.blogspot.com/2026/06/your-brain-is-not-broken-house-of-kong.html"><i>05</i><span>Your Brain Is Not Broken</span></a></li><li><a href="https://projectdlab.blogspot.com/2025/06/you-inc-ultimate-guide-to-building-your.html"><i>06</i><span>You, Inc.: Build Your Personal Brand</span></a></li><li><a href="https://projectdlab.blogspot.com/2026/07/buying-car-without-wrecking-your-net.html"><i>07</i><span>Buying a Car Without Wrecking Your Net Worth</span></a></li><li><a href="https://projectdlab.blogspot.com/2026/07/the-calorie-count-on-that-menu-board-is.html"><i>08</i><span>The Calorie Count on That Menu Board</span></a></li><li><a href="https://projectdlab.blogspot.com/2026/07/sports-drinks-are-not-for-you-water-was.html"><i>09</i><span>Sports Drinks Are Not for You</span></a></li><li><a href="https://projectdlab.blogspot.com/2026/07/the-gut-brain-highway-what-microbiome.html"><i>10</i><span>The Gut-Brain Highway</span></a></li><li><a href="https://projectdlab.blogspot.com/2026/07/the-vulnerability-paradox-why-showing.html"><i>11</i><span>The Vulnerability Paradox</span></a></li><li><a href="https://projectdlab.blogspot.com/2026/06/you-dont-belong-here-to-be-yourself-in.html"><i>12</i><span>You Don&rsquo;t Belong Here</span></a></li></ul>
+<p style="margin-top:34px"><a class="btn" href="https://projectdlab.blogspot.com/p/what-is-this.html">What is Project D Lab?</a></p></section>
+
+<section class="sec streak"><span class="kick">The King&rsquo;s Streak</span><h2>Read one post a day. Climb the ranks.</h2>
+<div class="ladder" id="dlab-ladder"><div data-n="7"><b>Squire</b><span>7 days</span></div><div data-n="30"><b>Knight</b><span>30 days</span></div><div data-n="100"><b>Silverback</b><span>100 days</span></div><div data-n="365"><b>Kong</b><span>365 days</span></div></div>
+<div class="bar"><i id="dlab-bar"></i></div>
+<p class="day" id="dlab-day">Day 0</p>
+<p class="note" id="dlab-note">One post to light the crown.</p>
+<p class="note">One Streak Freeze a month, earned by sharing, forgives a single missed day.</p>
+<button class="btn main" id="dlab-read" type="button">I read one today</button></section>
+</div>
+<script>
+//<![CDATA[
+(function(){
+function $(i){return document.getElementById(i)}
+var a=$("dlab-latest-btn");
+window.dlabLatestHome=function(d){try{d.feed.entry[0].link.forEach(function(l){if(l.rel==="alternate"&&a)a.href=l.href})}catch(e){}};
+var s=document.createElement("script");s.async=true;s.src="https://projectdlab.blogspot.com/feeds/posts/default?alt=json-in-script&max-results=1&callback=dlabLatestHome";document.head.appendChild(s);
+var K="hok_streak",st={n:0,last:""};
+try{var r=localStorage.getItem(K);if(r)st=JSON.parse(r)}catch(e){}
+function day(d){return Math.floor(d.getTime()/864e5-d.getTimezoneOffset()/1440)}
+function paint(){
+ var n=st.n,ranks=[7,30,100,365],names=["Squire","Knight","Silverback","Kong"],cur=0,nx=7,prev=0;
+ ranks.forEach(function(v,i){if(n>=v){cur=i+1}});
+ var kids=$("dlab-ladder").children;for(var i=0;i<kids.length;i++){kids[i].className=(i<cur)?"on":""}
+ nx=ranks[Math.min(cur,3)];prev=cur?ranks[cur-1]:0;
+ $("dlab-bar").style.width=Math.min(100,Math.round((n-prev)/(nx-prev)*100))+"%";
+ $("dlab-day").innerHTML="Day "+n+(cur?" &middot; "+names[cur-1]:"");
+ $("dlab-note").innerHTML=n?(cur===4?"You wear the crown.":(nx-n)+" more days to "+names[cur]+"."):"One post to light the crown.";
+}
+$("dlab-read").onclick=function(){
+ var t=day(new Date());
+ if(st.last){var l=parseInt(st.last,10);if(l===t){return}st.n=(t-l===1)?st.n+1:1}else{st.n=1}
+ st.last=String(t);try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}paint()
+};
+paint();
+})();
+//]]>
+</script>

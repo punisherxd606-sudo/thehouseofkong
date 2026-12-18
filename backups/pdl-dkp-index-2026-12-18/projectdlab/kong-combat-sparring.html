@@ -1,0 +1,542 @@
+<!-- ============================================================================
+HOUSE OF KONG — Kong Combat: Sparring (The Forge, Project D Lab)
+============================================================================
+HOW TO INSTALL:
+  1. Blogger → Project D Lab → Pages → New page.
+  2. Title it exactly "Kong Combat — Sparring".
+  3. In the page editor, switch to HTML view and paste this WHOLE file.
+  4. Publish. The page will live at:
+       https://projectdlab.blogspot.com/p/kong-combat-sparring.html
+HOW IT WORKS:
+  The bridge from learning moves to real training: your first sparring
+  session, what actually happens and what not to expect, etiquette,
+  safety gear, how to pick a gym, and an honest comparison of boxing,
+  Muay Thai, Brazilian jiu-jitsu and wrestling. Phase 1 is always open.
+  Phase 2 unlocks at Squire (7-day reading streak), Phase 3 at Knight
+  (30 days), and the Forge Master variation at Silverback (100 days),
+  all read from localStorage key hok-streak in this browser only. The
+  weekly rotation (Week A/B/C/D) follows the ISO week number. "Latest
+  in the Forge" reads the THE FORGE label feed live. Sparring here is
+  defensive and lawful throughout: avoid first, run first, reasonable
+  force only as a last resort, and a page is not a coach. Train with a
+  qualified instructor. See a doctor first if you have a condition.
+  Nothing here touches your posts. Your posts go out exactly as written.
+============================================================================= -->
+<style>
+  #hok-fg-sparring{font-family:Georgia,'Times New Roman',serif;color:#f2f2f2;
+    background:#121212;border:1px solid #3a3a3a;border-radius:14px;
+    overflow:hidden;margin:0 auto;max-width:860px}
+  #hok-fg-sparring *{box-sizing:border-box}
+  #hok-fg-sparring [hidden]{display:none !important}
+  .hok-fg-hero{position:relative;text-align:center;padding:2.8em 1.5em 2.2em;overflow:hidden;
+    background:radial-gradient(ellipse 75% 60% at 50% 26%,rgba(212,175,55,.17),transparent 70%)}
+  .hok-fg-crown{font-size:2.6em;line-height:1;color:#d4af37;
+    text-shadow:0 0 24px rgba(212,175,55,.8)}
+  .hok-fg-eyebrow{font-size:.82em;letter-spacing:.35em;color:#d4af37;text-transform:uppercase;
+    font-family:Arial,Helvetica,sans-serif;margin:1.4em 0 0}
+  .hok-fg-hero h1{margin:.2em 0 .15em;font-size:2.3em;letter-spacing:.08em;
+    color:#f5d76e;text-transform:uppercase;
+    background:linear-gradient(100deg,#8a6d1f,#f5d76e 40%,#fff2b0 50%,#f5d76e 60%,#8a6d1f);
+    background-size:200% 100%;-webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;animation:hok-fg-shimmer 6s ease-in-out infinite}
+  @keyframes hok-fg-shimmer{0%,100%{background-position:120% 0}50%{background-position:-20% 0}}
+  .hok-fg-tag{font-size:1.05em;color:#e6e6e6;font-style:italic}
+  .hok-fg-section{padding:2.2em 1.6em;border-top:1px solid #2e2e2e}
+  .hok-fg-section h2{text-align:center;margin:0 0 .3em;font-size:1.5em;
+    letter-spacing:.08em;color:#d4af37;text-transform:uppercase}
+  .hok-fg-sub{text-align:center;color:#bdbdbd;font-style:italic;margin:0 0 1.6em;font-size:.98em}
+  .hok-fg-intro{max-width:720px;margin:0 auto 1.6em;text-align:center;font-size:1.05em;
+    line-height:1.65;color:#e0e0e0}
+  .hok-fg-intro b{color:#f5d76e}
+  .hok-fg-panel{max-width:720px;margin:0 auto 1.2em;background:#1c1a17;border:1px solid #3a3a3a;
+    border-radius:10px;padding:1.2em 1.4em}
+  .hok-fg-panel h3{margin:0 0 .5em;color:#f5d76e;font-size:1.15em;letter-spacing:.05em;text-transform:uppercase}
+  .hok-fg-panel p{margin:.5em 0;font-family:Arial,Helvetica,sans-serif;font-size:.95em;line-height:1.65;color:#d8d8d8}
+  .hok-fg-panel p b{color:#f5d76e}
+  .hok-fg-panel ul{margin:.5em 0;padding-left:1.3em;font-family:Arial,Helvetica,sans-serif;
+    font-size:.95em;line-height:1.7;color:#d8d8d8}
+  .hok-fg-panel ul b{color:#f5d76e}
+  .hok-fg-safety{max-width:720px;margin:0 auto 1.2em;background:#1c1a17;border:1px solid #ff7a1a;
+    border-left:4px solid #ff7a1a;border-radius:10px;padding:1.2em 1.4em}
+  .hok-fg-safety h3{margin:0 0 .4em;color:#ff7a1a;font-size:1.1em;letter-spacing:.06em;text-transform:uppercase}
+  .hok-fg-safety p{margin:.5em 0;font-family:Arial,Helvetica,sans-serif;font-size:.95em;line-height:1.65;color:#d8d8d8}
+  .hok-fg-safety p b{color:#f5d76e}
+  .hok-fg-note{max-width:720px;margin:1.6em auto 0;font-family:Arial,Helvetica,sans-serif;
+    font-size:.88em;line-height:1.65;color:#bdbdbd;font-style:italic;text-align:center}
+  .hok-fg-note a{color:#f5d76e}
+  .hok-fg-links{margin-top:1.4em;display:flex;flex-wrap:wrap;justify-content:center;gap:.7em}
+  .hok-fg-links a,.hok-fg-links button{display:inline-block;padding:.7em 1.3em;border-radius:999px;text-decoration:none;
+    font-family:Arial,Helvetica,sans-serif;font-size:.92em;font-weight:700;min-height:44px;line-height:1.4;cursor:pointer}
+  .hok-fg-links a.gold,.hok-fg-links button.gold{background:#d4af37;color:#141414;border:1px solid #d4af37}
+  .hok-fg-links a.gold:hover,.hok-fg-links button.gold:hover{background:#f5d76e}
+  .hok-fg-links a.ghost{border:1px solid #d4af37;color:#f5d76e}
+  .hok-fg-links a.ghost:hover{background:#241f18}
+  .hok-fg-links button:disabled{opacity:.65;cursor:default}
+  /* ---- Phases: Phase 1 always open; 2, 3 and Forge Master unlock on streak ---- */
+  .hok-fg-phase{max-width:720px;margin:0 auto 1.2em;background:#1c1a17;border:1px solid #3a3a3a;
+    border-radius:10px;padding:1.2em 1.4em}
+  .hok-fg-phase[hidden]{display:none}
+  .hok-fg-phase-tag{display:inline-block;font-family:Arial,Helvetica,sans-serif;font-size:.75em;
+    font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#141414;
+    background:#d4af37;border-radius:999px;padding:.35em 1em;margin-bottom:.7em}
+  .hok-fg-phase-tag.ember{background:#ff7a1a;color:#141414}
+  .hok-fg-phase h3{margin:0 0 .5em;color:#f5d76e;font-size:1.2em;letter-spacing:.05em;text-transform:uppercase}
+  .hok-fg-phase p{margin:.5em 0;font-family:Arial,Helvetica,sans-serif;font-size:.95em;line-height:1.65;color:#d8d8d8}
+  .hok-fg-phase p b{color:#f5d76e}
+  .hok-fg-phase ul{margin:.5em 0;padding-left:1.3em;font-family:Arial,Helvetica,sans-serif;
+    font-size:.95em;line-height:1.7;color:#d8d8d8}
+  .hok-fg-phase ul b{color:#f5d76e}
+  .hok-fg-locked{max-width:720px;margin:0 auto 1.2em;padding:1.8em 1.4em;text-align:center;
+    border:1px solid #3a3a3a;border-radius:10px;
+    background:radial-gradient(ellipse 75% 60% at 50% 26%,rgba(212,175,55,.12),transparent 70%)}
+  .hok-fg-locked[hidden]{display:none}
+  .hok-fg-lock-crown{font-size:2em;line-height:1;color:#d4af37}
+  .hok-fg-lock-eyebrow{font-size:.78em;letter-spacing:.3em;color:#d4af37;text-transform:uppercase;
+    font-family:Arial,Helvetica,sans-serif;margin:1em 0 0}
+  .hok-fg-locked h3{margin:.3em 0 .5em;font-size:1.3em;letter-spacing:.06em;color:#f5d76e;text-transform:uppercase}
+  .hok-fg-lock-lede{max-width:560px;margin:0 auto 1.2em;font-size:1em;line-height:1.6;color:#e0e0e0}
+  .hok-fg-lock-lede b{color:#f5d76e}
+  .hok-fg-lockbar{max-width:420px;height:10px;margin:0 auto;background:#2c2c2c;border-radius:99px;
+    overflow:hidden;border:1px solid #3a3a3a}
+  .hok-fg-lockbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8a6d1f,#d4af37,#f5d76e)}
+  .hok-fg-lock-progress{font-family:Arial,Helvetica,sans-serif;font-size:1em;color:#f5d76e;margin:.8em 0 0}
+  .hok-fg-lock-note{max-width:560px;margin:1.2em auto 0;font-family:Arial,Helvetica,sans-serif;
+    font-size:.9em;line-height:1.6;color:#bdbdbd}
+  .hok-fg-lock-note b{color:#f5d76e}
+  /* ---- Weekly rotation ---- */
+  .hok-fg-week-banner{max-width:720px;margin:0 auto 1.4em;text-align:center;font-size:1.05em;
+    line-height:1.6;color:#f2f2f2}
+  .hok-fg-week-banner b{color:#f5d76e}
+  .hok-fg-week-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.9em;
+    max-width:720px;margin:0 auto}
+  .hok-fg-week-card{background:#1c1a17;border:1px solid #3a3a3a;border-radius:10px;padding:1.1em 1.2em;text-align:center}
+  .hok-fg-week-card h3{margin:0 0 .4em;color:#f5d76e;font-size:1.05em;letter-spacing:.06em;text-transform:uppercase}
+  .hok-fg-week-card p{margin:.4em 0 0;font-family:Arial,Helvetica,sans-serif;font-size:.9em;line-height:1.6;color:#d8d8d8}
+  .hok-fg-week-return{display:inline-block;margin-top:.7em;font-family:Arial,Helvetica,sans-serif;
+    font-size:.8em;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#bdbdbd}
+  .hok-fg-week-card.hok-fg-week-now{border:2px solid #ff7a1a;
+    box-shadow:0 0 24px rgba(255,122,26,.3)}
+  .hok-fg-week-card.hok-fg-week-now .hok-fg-week-return{color:#ff7a1a}
+  /* ---- Latest in the Forge ---- */
+  .hok-fg-latest-item{display:flex;flex-wrap:wrap;gap:.4em .8em;align-items:baseline;
+    max-width:720px;margin:0 auto;padding:.8em 0;border-top:1px solid #2c2c2c;
+    font-family:Arial,Helvetica,sans-serif}
+  .hok-fg-latest-item a{flex:1;color:#e8e8e8;text-decoration:none;font-size:1em;line-height:1.5}
+  .hok-fg-latest-item a:hover{color:#d4af37;text-decoration:underline}
+  .hok-fg-latest-date{color:#bdbdbd;font-size:.85em;white-space:nowrap}
+  .hok-fg-latest-empty{max-width:720px;margin:0 auto;padding:.8em 0;text-align:center;
+    font-family:Arial,Helvetica,sans-serif;font-size:.95em;color:#bdbdbd}
+  .hok-fg-latest-empty a{color:#f5d76e}
+  /* ---- What's next ---- */
+  .hok-fg-next{max-width:720px;margin:0 auto;background:radial-gradient(ellipse 80% 70% at 50% 20%,rgba(212,175,55,.2),transparent 70%),#1c1a17;
+    border:1px solid #d4af37;border-radius:12px;padding:1.8em 1.4em;text-align:center}
+  .hok-fg-next .hok-fg-crown{font-size:2em}
+  .hok-fg-next h2{margin:.2em 0 .3em;font-size:1.4em;letter-spacing:.08em;color:#f5d76e;text-transform:uppercase}
+  .hok-fg-next p{margin:.5em auto;max-width:560px;font-size:1.02em;line-height:1.65;color:#e0e0e0}
+  .hok-fg-next p b{color:#f5d76e}
+  .hok-fg-ties{max-width:720px;margin:1.6em auto 0;text-align:center;font-family:Arial,Helvetica,sans-serif;font-size:.92em;line-height:2;color:#bdbdbd}
+  .hok-fg-ties a{color:#f5d76e}
+  .hok-fg-foot{text-align:center;padding:1.6em;color:#8a8a8a;font-size:.85em;
+    font-family:Arial,Helvetica,sans-serif;border-top:1px solid #2e2e2e}
+  @media (max-width:640px){
+    .hok-fg-hero h1{font-size:1.8em}
+    .hok-fg-section{padding:1.8em 1em}
+    .hok-fg-week-grid{grid-template-columns:1fr}
+    .hok-fg-links a,.hok-fg-links button{width:100%;text-align:center}
+  }
+</style>
+<div id="hok-fg-sparring">
+  <div class="hok-fg-hero">
+    <div class="hok-fg-crown">♛</div>
+    <div class="hok-fg-eyebrow">Project D Lab · The Forge · Combat</div>
+    <h1>Kong Combat — Sparring</h1>
+    <div class="hok-fg-tag">You know the moves. Now learn to use them against someone who moves back — gently, on purpose, with a coach watching.</div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>The bridge</h2>
+    <p class="hok-fg-sub">Shadow work and bag work teach you the moves. Sparring teaches you timing.</p>
+    <p class="hok-fg-intro">A bag does not move, does not feint, and does not hit back. Sparring is where the moves from <a href="https://projectdlab.blogspot.com/p/kong-combat-basics.html" style="color:#f5d76e">Kong Combat — Basics</a> meet a real person — and it is nothing like a fight. <b>Good sparring is a conversation, not a contest.</b> You are both there to learn, and the best rounds are the ones where you both walk out better than you walked in.</p>
+    <div class="hok-fg-safety">
+      <h3>A page is not a coach</h3>
+      <p>Sparring is the one part of combat training that must happen <b>under a qualified instructor, in a proper gym, with a coach watching</b>. Never spar unsupervised, never spar with someone who will not control their power, and never spar through an injury. If you have a medical condition, an old injury, or you are pregnant, talk to a doctor before you start. No exceptions, no tough-guy act.</p>
+    </div>
+    <div class="hok-fg-panel">
+      <ul>
+        <li><b>Avoid first, run first.</b> Everything in the Forge is defensive and lawful. Sparring is training for the worst day, not a reason to go looking for one.</li>
+        <li><b>Reasonable force only, as a last resort.</b> The skill you are building is the ability to protect yourself and get away — not to win a fight.</li>
+        <li><b>No guarantees.</b> A technique that works in the gym can fail on a wet street, against a bigger person, or when adrenaline turns your hands to stone. Train for that.</li>
+        <li><b>Size and strength are real.</b> A heavier person hits harder — that is physics, not an opinion. Sparring teaches you structure, timing and distance, not how to overpower someone twice your size. Smaller people, and women especially: your advantage is speed, footwork and leaving early. Men: same rules. Ego is the trap that turns a training round into an injury.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>Sparring, in phases</h2>
+    <p class="hok-fg-sub">Phase 1 is yours today. The rest open as you keep showing up to read.</p>
+    <p class="hok-fg-intro">Your reading streak opens the next phase, and the streak lives in this browser only: read one House of Kong post a day and the door opens. No account, no app, no cross-device magic.</p>
+
+    <div class="hok-fg-phase">
+      <span class="hok-fg-phase-tag">Phase 1 · Open now</span>
+      <h3>Your first session</h3>
+      <p>Here is what actually happens on day one — and what does not.</p>
+      <div class="hok-fg-panel">
+        <h3>What actually happens</h3>
+        <ul>
+          <li><b>A warm-up, then drills.</b> Nobody throws you straight into rounds. Expect pad work, movement drills and light partner work first, with the coach watching every pair.</li>
+          <li><b>Light rounds, short rounds.</b> A first session is usually two or three rounds of two minutes, at a pace where you can still think. Many gyms start beginners on body-only sparring: no head contact at all while you learn distance and timing.</li>
+          <li><b>A partner who goes easy.</b> A good gym pairs a beginner with an experienced partner whose job is to make you better, not to beat you. They will move slowly, give you openings, and stop the moment you look lost.</li>
+          <li><b>The coach watching.</b> The coach is not a spectator. They stop rounds, correct footwork, pair people up, and pull anyone who goes too hard. If a coach is not watching, you are in the wrong gym.</li>
+          <li><b>You can stop any time.</b> Tap your head, step back, raise a hand — any of these ends the round. Nobody respectable will think less of you for it.</li>
+        </ul>
+      </div>
+      <div class="hok-fg-panel">
+        <h3>What to expect</h3>
+        <ul>
+          <li><b>To be tired fast.</b> Two minutes of sparring feels like ten minutes on the bag. Your breathing will go first, then your guard. That is normal, and it is the lesson: breathe, move, breathe.</li>
+          <li><b>To feel clumsy.</b> The jab you drilled perfectly on the bag will vanish the first time someone moves. It comes back with rounds, not with worry.</li>
+          <li><b>To get touched up.</b> A light tap on the shoulder, a glove on the forehead. It stings your pride more than your skin. It is how you learn what distance really is.</li>
+          <li><b>To enjoy it more than you expected.</b> Most people walk out of their first session grinning. There is nothing quite like a skill that works on a moving person.</li>
+        </ul>
+      </div>
+      <div class="hok-fg-panel">
+        <h3>What not to expect</h3>
+        <ul>
+          <li><b>Nobody is trying to hurt you on day one.</b> If anyone is, that is not sparring — that is bullying, and the coach should stop it immediately. If they do not, leave.</li>
+          <li><b>No knockouts, no blood, no war stories.</b> A gym where beginners get hurt is a gym with no future. The good ones keep it light, every session.</li>
+          <li><b>No need to be good.</b> You are there to learn, not to prove anything. The only expectation on day one is that you show up, listen, and go easy on your partner too.</li>
+        </ul>
+      </div>
+      <div class="hok-fg-panel">
+        <h3>Etiquette: the unwritten rules</h3>
+        <ul>
+          <li><b>Tap out early and often.</b> In grappling, tap the moment a hold is on. There is no prize for holding out, and there is a real price: a sore joint for weeks. Tap, reset, go again.</li>
+          <li><b>Control your power.</b> Sparring is not a power contest. Hit at the level you agreed — usually around 50 to 70 percent — and match your partner, not your ego.</li>
+          <li><b>Respect the tap.</b> The tap is sacred. Release immediately, every time, no exceptions. Anyone who holds on after a tap is someone you never train with again.</li>
+          <li><b>No ego.</b> Getting caught is not losing. It is feedback. The people who improve fastest are the ones who can be hit, smile, and ask what they did wrong.</li>
+          <li><b>Thank your partner.</b> Touch gloves before and after every round. They gave you their time and their body to practise on. Say thanks, and mean it.</li>
+          <li><b>Hygiene is respect.</b> Clean gear, washed hands, trimmed nails, no training when you are sick. Short nails protect your partner in grappling and your gloves in striking. Smelling fresh is part of the deal — your partner is close enough to know.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="hok-fg-phase" id="hok-fg-p2" hidden>
+      <span class="hok-fg-phase-tag">Phase 2 · Squire</span>
+      <h3>Gear up, and pick your gym</h3>
+      <p>The kit that keeps you safe, and how to choose the room you will train in.</p>
+      <div class="hok-fg-panel">
+        <h3>Safety gear</h3>
+        <ul>
+          <li><b>Mouthguard — non-negotiable.</b> A fitted mouthguard protects your teeth and jaw. Boil-and-bite is fine to start; a dentist-fitted one is the upgrade. No mouthguard, no sparring. No debate.</li>
+          <li><b>Gloves — 14 to 16 oz for sparring.</b> Sparring gloves are bigger and softer than bag gloves, because the padding protects your partner, not you. Sixteen ounces is the standard for most adults; fourteen if you are smaller. Never spar in bag gloves.</li>
+          <li><b>Hand wraps — every time.</b> Wraps support the small bones in your hands and keep your wrists straight. Learn to wrap properly from your coach, and wrap before every session, even a light one.</li>
+          <li><b>Shin guards.</b> For any kicking work. They protect both legs — yours and your partner's. Cheap ones slip; spend a little more and they stay put.</li>
+          <li><b>Headgear — helpful, with a catch.</b> Headgear protects against cuts and bruises, and it makes beginners braver. But it does not stop your brain moving inside your skull, and it can give false confidence: people with headgear on tend to take more hits, because it feels safe. Wear it for hard rounds if your coach asks, but never mistake it for armour.</li>
+        </ul>
+        <p>Buy the mouthguard first, the wraps second, the gloves third. Borrow the rest until you know you are staying.</p>
+      </div>
+      <div class="hok-fg-panel">
+        <h3>How to pick a gym</h3>
+        <ul>
+          <li><b>Take a trial class.</b> Every honest gym offers one. A gym that will not let you try before you pay is telling you something.</li>
+          <li><b>Watch how the coach treats beginners.</b> Are they patient? Do they correct form kindly? Or do beginners get ignored while the fighters get all the attention? The answer tells you everything about the culture.</li>
+          <li><b>Look at the culture.</b> Do people look after each other, or do they feed egos? Do the experienced members help the new ones, or do they use them as punchbags? The best gyms are the ones where the best person in the room is also the kindest.</li>
+          <li><b>Check the sparring intensity.</b> Ask how often they spar hard. The good gyms keep it mostly light — technical rounds, controlled pace, hard sparring rare and supervised. A gym that spars hard every session is a gym with a short roster and a long injury list.</li>
+          <li><b>Cost and location, honestly.</b> The best gym in the world is useless if it is an hour away and you cannot afford it. A good gym twenty minutes away that you will actually attend beats a famous one you visit twice. Check the contract, the cancellation terms, and whether the price matches what you saw in the trial.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="hok-fg-locked" id="hok-fg-p2-lock">
+      <div class="hok-fg-lock-crown">♛</div>
+      <div class="hok-fg-lock-eyebrow">Locked · Phase 2</div>
+      <h3>Gear up, and pick your gym</h3>
+      <p class="hok-fg-lock-lede">Behind this door: <b>the kit that keeps you safe</b> — mouthguard, gloves, wraps, shin guards and the truth about headgear — plus <b>how to pick a gym</b> worth your time. It opens at <b>Squire</b>, a 7-day reading streak.</p>
+      <div class="hok-fg-lockbar"><i id="hok-fg-p2-fill"></i></div>
+      <p class="hok-fg-lock-progress" id="hok-fg-p2-progress"></p>
+      <p class="hok-fg-lock-note">Read one post a day to build your streak. Your streak lives in <b>this browser only</b> — it does not follow you to another device, and clearing your browser data starts it over.</p>
+    </div>
+
+    <div class="hok-fg-phase" id="hok-fg-p3" hidden>
+      <span class="hok-fg-phase-tag">Phase 3 · Knight</span>
+      <h3>Choosing an art, and moving up</h3>
+      <p>Four honest options, and how sparring grows with you.</p>
+      <div class="hok-fg-panel">
+        <h3>Choosing an art</h3>
+        <p>No art is "the best". The best one is the one with a good gym near you that you will actually attend. Here is the honest comparison:</p>
+        <ul>
+          <li><b>Boxing — hands and footwork.</b> The fastest route to usable skill. You learn to punch, to move, to defend, and to stay calm under pressure, all in a few months of steady training. The trade-off: no kicks, no grappling, and it is the hardest on the hands.</li>
+          <li><b>Muay Thai — the full striking toolbox.</b> Hands, kicks, knees and elbows, plus the clinch. The most complete striking art there is, and brutally good conditioning. The trade-off: more to learn, so it takes longer to feel competent, and the shins will remind you of every session for the first month.</li>
+          <li><b>Brazilian jiu-jitsu — grappling and control.</b> No striking at all. You learn to control a bigger person on the ground, to escape bad positions, and to finish without hurting anyone. The long game: it takes years to get good, but it is the art where size matters least. The trade-off: slow progress, and no answer for a standing attacker until you are well into it.</li>
+          <li><b>Wrestling — takedowns, control, conditioning.</b> The base of every grappling art. You learn to stay on your feet, to take someone down safely, and to control them once you are there. The conditioning is the hardest of the four. The trade-off: fewer gyms teach it to adults, and it is the roughest on the body.</li>
+        </ul>
+        <p>Still stuck? Try a month of each. Your body will tell you which one it wants — and the gym you like best will tell you the rest.</p>
+      </div>
+      <div class="hok-fg-panel">
+        <h3>Sparring progression</h3>
+        <ul>
+          <li><b>Step one — positional sparring.</b> One job at a time: escape the corner, keep your guard up, land the jab and get out. Narrow the task and the skill grows fast.</li>
+          <li><b>Step two — light technical rounds.</b> Open sparring, but at half pace, with a rule: if you cannot explain what you were trying to do, you were going too hard.</li>
+          <li><b>Step three — open rounds, still controlled.</b> Three rounds, real pace, agreed power. This is most of sparring, for most people, for most of their training life. It is also the most useful.</li>
+          <li><b>Step four — hard rounds, rarely, supervised.</b> Only when your coach says you are ready, only with a trusted partner, only with full gear. Hard sparring is a test, not a habit. A few hard rounds a year is plenty — the brain you are protecting is the one you need for the rest of your life.</li>
+        </ul>
+        <p>If a round ever feels wrong — too fast, too hard, too angry — step out. The mat will still be there tomorrow.</p>
+      </div>
+    </div>
+    <div class="hok-fg-locked" id="hok-fg-p3-lock">
+      <div class="hok-fg-lock-crown">♛</div>
+      <div class="hok-fg-lock-eyebrow">Locked · Phase 3</div>
+      <h3>Choosing an art, and moving up</h3>
+      <p class="hok-fg-lock-lede">Behind this door: <b>an honest comparison of boxing, Muay Thai, Brazilian jiu-jitsu and wrestling</b> — and <b>how sparring grows with you</b>, from positional rounds to open rounds. It opens at <b>Knight</b>, a 30-day reading streak.</p>
+      <div class="hok-fg-lockbar"><i id="hok-fg-p3-fill"></i></div>
+      <p class="hok-fg-lock-progress" id="hok-fg-p3-progress"></p>
+      <p class="hok-fg-lock-note">Read one post a day to build your streak. Your streak lives in <b>this browser only</b> — it does not follow you to another device, and clearing your browser data starts it over.</p>
+    </div>
+
+    <div class="hok-fg-phase" id="hok-fg-fm" hidden>
+      <span class="hok-fg-phase-tag ember">Forge Master · Silverback</span>
+      <h3>The long game</h3>
+      <p>You have read a hundred days straight, so here is the truth about staying in it for years: sparring stops being about winning rounds and starts being about keeping the thing alive.</p>
+      <div class="hok-fg-panel">
+        <h3>Competing</h3>
+        <p>A competition is not a test of whether you are tough. It is a test of whether your training holds up when the lights are on and the other person really wants to win. If you want to compete, tell your coach early — they will plan your preparation, pick the right level, and be honest about whether you are ready. Win or lose, you will learn more in one bout than in a month of rounds.</p>
+      </div>
+      <div class="hok-fg-panel">
+        <h3>Coaching beginners</h3>
+        <p>The fastest way to deepen your own skill is to teach it. Being the easy partner for a beginner — moving slowly, giving openings, keeping them safe — is a skill in itself, and it is how the culture of a good gym gets passed on. You were a beginner once. Someone went easy on you. Pay it forward.</p>
+      </div>
+      <div class="hok-fg-panel">
+        <h3>Staying in it for years</h3>
+        <ul>
+          <li><b>Rest is training.</b> The body that recovers is the body that improves. Take rest days, sleep properly, and treat a niggle early instead of training through it until it becomes an injury.</li>
+          <li><b>Keep it mostly light.</b> The fighters with the longest careers are the ones who sparred light most of the time. Save the hard rounds for when they count.</li>
+          <li><b>Train the whole of you.</b> Strength work from <a href="https://projectdlab.blogspot.com/p/kong-training.html" style="color:#f5d76e">Kong Training</a> and food from <a href="https://projectdlab.blogspot.com/p/kong-nutrition.html" style="color:#f5d76e">Kong Nutrition</a> are what keep a sparring body working at forty, fifty and beyond.</li>
+          <li><b>Remember why you started.</b> Not to be the hardest person in the room. To be harder to hurt, calmer under pressure, and able to walk away from trouble. That is the whole of it.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="hok-fg-locked" id="hok-fg-fm-lock">
+      <div class="hok-fg-lock-crown">♛</div>
+      <div class="hok-fg-lock-eyebrow">Locked · Forge Master</div>
+      <h3>The long game</h3>
+      <p class="hok-fg-lock-lede">Behind this door: <b>competing, coaching beginners, and staying in it for years</b> — rest, light rounds, and remembering why you started. It opens at <b>Silverback</b>, a 100-day reading streak.</p>
+      <div class="hok-fg-lockbar"><i id="hok-fg-fm-fill"></i></div>
+      <p class="hok-fg-lock-progress" id="hok-fg-fm-progress"></p>
+      <p class="hok-fg-lock-note">Read one post a day to build your streak. Your streak lives in <b>this browser only</b> — it does not follow you to another device, and clearing your browser data starts it over.</p>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>This week&rsquo;s rotation</h2>
+    <p class="hok-fg-sub">The focus changes every week — the rules never do.</p>
+    <p class="hok-fg-week-banner" id="hok-fg-week-banner">The weekly rotation follows the calendar — one sparring focus live each week, the others on their way back.</p>
+    <div class="hok-fg-week-grid">
+      <div class="hok-fg-week-card" data-variant="0">
+        <h3>Week A</h3>
+        <p><b>Boxing focus.</b> Hands and footwork only. Jab, cross, move, guard. No kicks, no grappling — just the sweet science, light and technical.</p>
+        <span class="hok-fg-week-return" data-variant="0"></span>
+      </div>
+      <div class="hok-fg-week-card" data-variant="1">
+        <h3>Week B</h3>
+        <p><b>Muay Thai focus.</b> The full striking toolbox: hands, kicks, knees, elbows and the clinch. Keep the power low and the technique clean.</p>
+        <span class="hok-fg-week-return" data-variant="1"></span>
+      </div>
+      <div class="hok-fg-week-card" data-variant="2">
+        <h3>Week C</h3>
+        <p><b>Grappling focus.</b> Position before submission, control before anything. Tap early, reset, go again — the mat is where ego goes to die.</p>
+        <span class="hok-fg-week-return" data-variant="2"></span>
+      </div>
+      <div class="hok-fg-week-card" data-variant="3">
+        <h3>Week D</h3>
+        <p><b>Light technical sparring.</b> Open rounds at half pace. The rule for the week: if you cannot explain what you were trying to do, you were going too hard.</p>
+        <span class="hok-fg-week-return" data-variant="3"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>Latest in the Forge</h2>
+    <p class="hok-fg-sub">New Forge posts, fresh from the feed.</p>
+    <div id="hok-fg-latest-list">
+      <p class="hok-fg-latest-empty">Finding the latest Forge posts…</p>
+    </div>
+    <div class="hok-fg-links">
+      <a class="ghost" href="https://projectdlab.blogspot.com/search/label/THE%20FORGE">See all Forge posts →</a>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <div class="hok-fg-next">
+      <div class="hok-fg-crown">♛</div>
+      <h2>What&rsquo;s Next</h2>
+      <p>You know how sparring works and how to stay safe in it. Now learn the other half of combat: <b>what to do when trouble finds you outside the gym</b> — and what to do after it is over. And if you want the engine behind the skills, the Forge Hybrid puts the two together in one session.</p>
+      <div class="hok-fg-links">
+        <a class="gold" href="https://projectdlab.blogspot.com/p/kong-combat-situations.html">Kong Combat — Situations →</a>
+        <a class="ghost" href="https://projectdlab.blogspot.com/p/kong-combat-forge-hybrid.html">Kong Combat — Forge Hybrid</a>
+        <a class="ghost" href="https://projectdlab.blogspot.com/p/kong-combat-after-incident.html">Kong Combat — After an Incident</a>
+        <button type="button" class="gold" id="hok-fg-save">♛ Save this page in My Court</button>
+      </div>
+    </div>
+    <p class="hok-fg-ties">The Forge ties together:
+      <a href="https://projectdlab.blogspot.com/p/kong-training.html">Kong Training</a> ·
+      <a href="https://projectdlab.blogspot.com/p/kong-nutrition.html">Kong Nutrition</a> ·
+      <a href="https://projectdlab.blogspot.com/p/kong-combat_01261028937.html">Kong Combat</a> ·
+      <a href="https://projectdlab.blogspot.com/p/kong-combat-basics.html">Kong Combat — Basics</a> ·
+      <a href="https://projectdlab.blogspot.com/p/kong-strength-standard.html">Kong Strength Standard</a> ·
+      <a href="https://projectdlab.blogspot.com/p/the-kings-ledger.html">The King&rsquo;s Ledger</a> ·
+      <a href="https://projectdlab.blogspot.com/p/the-great-lock-in-30-day-challenge.html">The Great Lock-In</a> ·
+      <a href="https://projectdlab.blogspot.com/p/my-court.html">My Court</a>
+    </p>
+  </div>
+
+  <div class="hok-fg-foot">House of Kong · Project D Lab · Culture · Movement · Dominance · Est. July 2019</div>
+</div>
+<script>
+//<![CDATA[
+(function () {
+  /* ---- Streak reader: copied verbatim from the Kong Strength Calculators
+     page. Same localStorage key (hok-streak), same gap rule: a gap of
+     more than one missed day resets the count, unless a Streak Freeze
+     covers the missed day (the widget spends freezes; this page only
+     reads). ---- */
+  function streakCount() {
+    var s = { count: 0, lastDate: "" };
+    try {
+      var p = JSON.parse(localStorage.getItem("hok-streak") || "null");
+      if (p && typeof p.count === "number") s.count = Math.max(0, p.count);
+      if (p && typeof p.lastDate === "string") s.lastDate = p.lastDate;
+    } catch (e) { return 0; }
+    if (!s.lastDate) return 0;
+    var parts = s.lastDate.split("-");
+    if (parts.length !== 3) return 0;
+    var last = new Date(+parts[0], +parts[1] - 1, +parts[2]);
+    if (isNaN(last.getTime())) return 0;
+    var today = new Date();
+    var gap = Math.round((Date.UTC(today.getFullYear(), today.getMonth(), today.getDate())
+      - Date.UTC(last.getFullYear(), last.getMonth(), last.getDate())) / 86400000);
+    if (gap <= 1) return s.count;
+    if (gap === 2) {
+      var missed = new Date(last.getFullYear(), last.getMonth(), last.getDate() + 1);
+      var mk = "hok-streak-freeze-" + missed.getFullYear() + "-"
+        + (missed.getMonth() + 1 < 10 ? "0" : "") + (missed.getMonth() + 1);
+      try { return localStorage.getItem(mk) === "available" ? s.count : 0; }
+      catch (e) { return 0; }
+    }
+    return 0;
+  }
+  var STREAK = streakCount();
+  function gatePhase(contentId, lockId, fillId, progId, need, rank) {
+    var content = document.getElementById(contentId);
+    var lock = document.getElementById(lockId);
+    if (!content || !lock) return;
+    if (STREAK >= need) { content.hidden = false; lock.hidden = true; return; }
+    content.hidden = true; lock.hidden = false;
+    var fill = document.getElementById(fillId);
+    if (fill) fill.style.width = Math.min(100, Math.round(STREAK / need * 100)) + "%";
+    var prog = document.getElementById(progId);
+    if (prog) {
+      prog.textContent = STREAK <= 0
+        ? "You haven\u2019t started your streak yet. Read one post today, and day one begins."
+        : "You\u2019re on day " + STREAK + " \u2014 " + (need - STREAK) + " more day"
+          + ((need - STREAK) === 1 ? "" : "s") + " to " + rank + ".";
+    }
+  }
+  gatePhase("hok-fg-p2", "hok-fg-p2-lock", "hok-fg-p2-fill", "hok-fg-p2-progress", 7, "Squire");
+  gatePhase("hok-fg-p3", "hok-fg-p3-lock", "hok-fg-p3-fill", "hok-fg-p3-progress", 30, "Knight");
+  gatePhase("hok-fg-fm", "hok-fg-fm-lock", "hok-fg-fm-fill", "hok-fg-fm-progress", 100, "Silverback");
+
+  /* ---- Weekly rotation: ISO week number, variant = week % 4 ---- */
+  function isoWeek(d) {
+    var t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+    var day = t.getUTCDay() || 7;
+    t.setUTCDate(t.getUTCDate() + 4 - day);
+    var y0 = new Date(Date.UTC(t.getUTCFullYear(), 0, 1));
+    return Math.ceil((((t - y0) / 86400000) + 1) / 7);
+  }
+  var WEEK_N = isoWeek(new Date());
+  var VARIANT = WEEK_N % 4;
+  var VARIANT_NAMES = ["A", "B", "C", "D"];
+  var banner = document.getElementById("hok-fg-week-banner");
+  if (banner) {
+    banner.innerHTML = "This is ISO week <b>" + WEEK_N + "</b> \u2014 <b>Week "
+      + VARIANT_NAMES[VARIANT] + "</b> is live. The other three return on their own weeks, below.";
+  }
+  var cards = document.querySelectorAll(".hok-fg-week-card");
+  cards.forEach(function (card) {
+    var idx = parseInt(card.getAttribute("data-variant"), 10);
+    var ret = card.querySelector(".hok-fg-week-return");
+    if (isNaN(idx)) return;
+    if (idx === VARIANT) {
+      card.classList.add("hok-fg-week-now");
+      if (ret) ret.textContent = "\u2605 This week";
+    } else if (ret) {
+      var n = (idx - VARIANT + 4) % 4;
+      ret.textContent = "Returns in " + n + " week" + (n === 1 ? "" : "s");
+    }
+  });
+
+  /* ---- Latest in the Forge: JSONP label feed ---- */
+  function escapeHtml(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+  var FEED_DONE = false;
+  function feedFallback(slot) {
+    slot.innerHTML = '<p class="hok-fg-latest-empty">The Forge feed didn\u2019t load just now. '
+      + '<a href="https://projectdlab.blogspot.com/search/label/THE%20FORGE">Browse every Forge post \u2192</a></p>';
+  }
+  window.hokFgSparringLatest = function (data) {
+    FEED_DONE = true;
+    var slot = document.getElementById("hok-fg-latest-list");
+    if (!slot) return;
+    var entries = (data && data.feed && data.feed.entry) || [];
+    if (!entries.length) { feedFallback(slot); return; }
+    var html = "";
+    entries.slice(0, 3).forEach(function (e) {
+      var url = "";
+      (e.link || []).forEach(function (l) { if (l.rel === "alternate") url = l.href; });
+      var title = (e.title && e.title.$t) || "Untitled";
+      var date = "";
+      if (e.published && e.published.$t) {
+        var d = new Date(e.published.$t);
+        if (!isNaN(d.getTime())) date = d.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+      }
+      if (url) {
+        html += '<div class="hok-fg-latest-item"><a href="' + url + '">' + escapeHtml(title) + "</a>"
+          + (date ? '<span class="hok-fg-latest-date">' + escapeHtml(date) + "</span>" : "") + "</div>";
+      }
+    });
+    if (html) slot.innerHTML = html; else feedFallback(slot);
+  };
+  setTimeout(function () {
+    if (!FEED_DONE) {
+      var slot = document.getElementById("hok-fg-latest-list");
+      if (slot) feedFallback(slot);
+    }
+  }, 8000);
+
+  /* ---- Save this page in My Court (same hok-court shape as the
+     My Court page: newest first, max 50, deduped by URL). ---- */
+  function initSave() {
+    var btn = document.getElementById("hok-fg-save");
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      var list = [];
+      try { list = JSON.parse(localStorage.getItem("hok-court") || "[]") || []; } catch (e) { list = []; }
+      var url = location.href;
+      var exists = false;
+      for (var i = 0; i < list.length; i++) { if (list[i] && list[i].url === url) exists = true; }
+      if (!exists) {
+        list.unshift({ title: "Kong Combat \u2014 Sparring", url: url, blog: "Project D Lab", date: new Date().toISOString() });
+        if (list.length > 50) list.length = 50;
+        try { localStorage.setItem("hok-court", JSON.stringify(list)); } catch (e) {}
+        try { window.dispatchEvent(new CustomEvent("hok-court-changed")); } catch (e) {}
+      }
+      btn.textContent = "Saved in My Court \u265b";
+      btn.disabled = true;
+    });
+  }
+  initSave();
+})();
+//]]>
+</script>
+<script src="https://projectdlab.blogspot.com/feeds/posts/default/-/THE%20FORGE?alt=json-in-script&amp;max-results=3&amp;callback=hokFgSparringLatest"></script>

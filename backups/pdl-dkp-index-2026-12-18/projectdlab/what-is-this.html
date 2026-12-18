@@ -1,0 +1,106 @@
+<!-- HOUSE OF KONG | What is ProjectDLab (merged) | paste into the What Is This? page, HTML view -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@300;400;500;600&display=swap');
+#hok-what{--ink:#0a0908;--coal:#12100d;--ivory:#f1eadc;--mute:#aaa091;--gold:#3ec6d6;--lite:#c9f3f7;--line:rgba(62,198,214,.28);--serif:'Cormorant Garamond',Georgia,serif;--cin:'Cinzel','Cormorant Garamond',Georgia,serif;--sans:'Jost','Helvetica Neue',Arial,sans-serif;
+max-width:1000px;width:100%;margin:0 auto;background:var(--ink) !important;color:var(--ivory) !important;overflow:hidden;border:1px solid var(--line) !important;font:300 16px/1.75 var(--sans);text-align:left;box-sizing:border-box}
+#hok-what *{box-sizing:border-box}
+#hok-what h1,#hok-what h2,#hok-what h3{font-family:var(--cin);font-weight:500;line-height:1.2;margin:0;padding:0;border:0 !important;text-align:center;text-transform:uppercase!important;letter-spacing:.14em!important}
+#hok-what p{margin:0 0 16px;padding:0}
+#hok-what a{text-decoration:none;color:inherit !important}
+#hok-what img{display:block;max-width:100%;margin:0;border:0 !important}
+#hok-what ul{list-style:none;margin:0;padding:0}
+#hok-what li{list-style:none;margin:0;padding:0}
+#hok-what .sec{padding:52px 6%;border-top:1px solid var(--line) !important}
+#hok-what .hero{border-top:0 !important;text-align:center;padding-top:56px;background:radial-gradient(ellipse 70% 60% at 50% 0%,rgba(62,198,214,.22),transparent 70%),var(--ink) !important}
+#hok-what .mascot{display:block;width:310px;max-width:80%;margin:0 auto 34px;padding:10px;border:1px solid var(--gold) !important;box-shadow:0 24px 70px rgba(0,0,0,.7),0 0 60px rgba(62,198,214,.28) !important}
+#hok-what .mascot img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+#hok-what .kick{display:block;text-align:center;font:500 11px var(--sans);letter-spacing:.42em;text-transform:uppercase;color:var(--gold) !important;margin-bottom:16px}
+#hok-what h1{font-size:clamp(26px,4.2vw,44px);color:var(--lite) !important;margin-bottom:16px}
+#hok-what h2{font-size:clamp(22px,3.2vw,32px);color:var(--lite) !important;margin-bottom:14px}
+#hok-what h3{font-size:clamp(17px,2.4vw,22px);color:var(--lite) !important;margin-bottom:18px}
+#hok-what .orn{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 0 28px;color:var(--gold) !important}
+#hok-what .orn:before,#hok-what .orn:after{content:"";width:70px;height:1px;background:var(--gold) !important}
+#hok-what .sub{font:italic 500 23px/1.4 var(--serif);color:var(--ivory) !important;text-align:center;margin:0 auto 22px;max-width:620px}
+#hok-what .lead{font:600 22px/1.5 var(--serif);color:var(--lite) !important;text-align:center;max-width:660px;margin:0 auto 18px}
+#hok-what .copy{max-width:680px;margin:0 auto;color:#d6cdbd !important}
+#hok-what .copy p{text-align:left}
+#hok-what .copy strong{color:var(--lite) !important;font-weight:500}
+#hok-what .quote{margin:30px auto 0;max-width:620px;text-align:center;font:italic 600 26px/1.35 var(--serif);color:var(--lite) !important;padding:22px 0;border-top:1px solid var(--line) !important;border-bottom:1px solid var(--line) !important}
+#hok-what .gate{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));border:1px solid var(--line) !important}
+#hok-what .gate li{padding:26px 24px;border-right:1px solid var(--line) !important;border-bottom:1px solid var(--line) !important}
+#hok-what .gate b{display:block;font:600 23px/1.2 var(--serif);color:var(--lite) !important;margin-bottom:6px}
+#hok-what .gate span{font-size:15px;color:#c9c0b0 !important}
+#hok-what .alt{background:var(--coal) !important}
+#hok-what .desk li{display:block;padding:18px 4px;border-top:1px solid var(--line) !important}
+#hok-what .desk b{display:block;font:600 24px/1.2 var(--serif);color:var(--lite) !important}
+#hok-what .desk a:hover{text-decoration:underline}
+#hok-what .desk span{font-size:15px;color:var(--mute) !important}
+#hok-what .warn{margin:26px auto 0;max-width:620px;padding:22px 26px;border:1px solid var(--line) !important;background:#0e0c09 !important;font:italic 500 19px/1.5 var(--serif);color:#d6cdbd !important;text-align:center}
+#hok-what .cta{text-align:center;background:radial-gradient(ellipse 60% 80% at 50% 100%,rgba(62,198,214,.2),transparent 70%),var(--ink) !important}
+#hok-what .ready{font:italic 600 clamp(24px,3.4vw,34px)/1.3 var(--serif);color:var(--lite) !important;margin:0 0 8px;text-align:center}
+#hok-what .btn{display:inline-block;margin:18px 8px 6px;padding:15px 30px;border:1px solid var(--gold) !important;color:var(--lite) !important;font:500 11.5px var(--sans);letter-spacing:.28em;text-transform:uppercase}
+#hok-what .btn.main{background:var(--gold) !important;color:var(--ink) !important}
+#hok-what .name{margin-top:38px;font:600 14px var(--sans);letter-spacing:.5em;color:var(--gold) !important}
+#hok-what .name small{display:block;margin-top:8px;font-size:10px;letter-spacing:.3em;color:var(--mute) !important}
+#hok-what *{text-shadow:none!important}
+#hok-what .lg-rule{display:none!important}
+#hok-what .lg-sec,#hok-what .lg-side-h,#hok-what .lg-ttl{padding:0!important;width:auto!important;float:none!important;position:static!important;letter-spacing:.14em!important;display:block!important;background:transparent!important;border-left:0!important}
+#hok-what .lg-tab,#hok-what .lg-tab *{background:transparent!important;border-left:0!important;box-shadow:none!important}
+#hok-what .lg-after{margin-top:0!important;clear:none!important}
+#hok-what .lg-glass,#hok-what .lg-tile,#hok-what .lg-clear{border-radius:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#hok-what h1.lg-sec{margin:0 0 16px!important}#hok-what h2.lg-sec{margin:0 0 14px!important}#hok-what h3.lg-sec{margin:0 0 18px!important}
+#hok-what .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));border:1px solid var(--line)}
+#hok-what .cards div{padding:24px 24px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);font-size:15px;color:#d2c9b8}
+#hok-what .cards b{display:block;font:600 22px/1.25 var(--serif);color:var(--lite);margin-bottom:6px}
+#hok-what .cards em{font-style:normal}
+#hok-what .emo{font-size:26px;display:block;margin-bottom:8px}
+</style>
+<div id="hok-what">
+<section class="sec hero">
+<a class="mascot" href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgHqwKQL6cYLBlEhuWfJUgEXveg6oqEMYprg2J2Av-6VBjPTh__Yq1wDywYuYu1Fmk5ejldj2WjeGqWX_tB4WB6BQQhXuq0nKC6zPifWzekH7nbZhQfyO0dLBX3x_7kcO4u7bkRN_mQ31-spAAQb4I7l2nSAaP2GltP0W4auI52c2sIJ7SQ4ICNU5vTEYo/s1024/IMG_2170.jpg"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgHqwKQL6cYLBlEhuWfJUgEXveg6oqEMYprg2J2Av-6VBjPTh__Yq1wDywYuYu1Fmk5ejldj2WjeGqWX_tB4WB6BQQhXuq0nKC6zPifWzekH7nbZhQfyO0dLBX3x_7kcO4u7bkRN_mQ31-spAAQb4I7l2nSAaP2GltP0W4auI52c2sIJ7SQ4ICNU5vTEYo/w620-h620/IMG_2170.jpg" alt="ProjectDLab mascot" width="310" height="310"></a>
+<span class="kick">What is this?</span>
+<h1>Welcome to ProjectDLab</h1>
+<div class="orn"><span>&#9819;</span></div>
+<p class="sub"><em>Where inspiration meets perspiration (and occasionally procrastination)</em></p>
+<p class="sub" style="font-size:19px">The self-improvement lab of the House of Kong: training, mindset, money and the habits that hold them together. Pick one thing you want to change, read one post on it, and judge us on that.</p>
+</section>
+
+<section class="sec">
+<h2>Who We Are</h2>
+<div class="orn"><span>&#9819;</span></div>
+<p class="lead">Ever find yourself doom-scrolling at 2 AM, wondering where your motivation went?</p>
+<div class="copy"><p>Yeah, us too. That&rsquo;s exactly why ProjectDLab exists.</p>
+<p>We&rsquo;re part of the House of Kong platform &ndash; think of us as your favorite corner of the internet where big dreams meet bigger biceps, and personal growth happens one rep (and one revelation) at a time.</p></div>
+</section>
+
+<section class="sec alt">
+<h3>What We&rsquo;re About</h3>
+<div class="cards"><div><b>Stuck in a creative rut?</b>We&rsquo;ve got ideas that&rsquo;ll make your brain do backflips.</div><div><b>Need some serious inspiration?</b>Consider us your personal hype squad, minus the pom-poms (but with way better content).</div><div><b>Feeling unmotivated?</b>We&rsquo;ll help you find that fire again &ndash; and keep it burning.</div></div>
+</section>
+
+<section class="sec">
+<h2>Your One-Stop Destination For:</h2>
+<div class="orn"><span>&#9819;</span></div>
+<div class="cards"><div><span class="emo">&#129354;</span><b>Combat Sports &amp; UFC</b>All the latest fights, techniques, and fighter breakdowns (because sometimes you need to channel your inner warrior)</div><div><span class="emo">&#128170;</span><b>Bodybuilding &amp; Fitness</b>From beginner gains to advanced training, we cover it all (no judgment if you&rsquo;re still figuring out which end of the dumbbell to hold)</div><div><span class="emo">&#129504;</span><b>Personal Development</b>Level up your mindset, habits, and life (warning: side effects may include actually achieving your goals)</div><div><span class="emo">&#128640;</span><b>Self-Improvement</b>Because the best project you&rsquo;ll ever work on is yourself</div></div>
+</section>
+
+<section class="sec alt">
+<h3>Why Hang With Us?</h3>
+<div class="copy"><p>Simple. We get it. Life&rsquo;s complicated, motivation is fickle, and sometimes you just need someone to remind you that you&rsquo;re capable of more than you think.</p>
+<p>Whether you&rsquo;re here to get pumped up for your next workout, learn something new, or just escape the everyday grind &ndash; welcome home.</p></div>
+<div class="quote">Bored? Come hang out. Inspired? Even better.</div>
+</section>
+
+<section class="sec">
+<h3>Where to start</h3>
+<ul class="desk"><li><b><a href="https://projectdlab.blogspot.com/search/label/PROJECT%20FITNESS">Project Fitness</a></b><span>Train with a plan: workouts, routines and gym know-how.</span></li><li><b><a href="https://projectdlab.blogspot.com/search/label/BODY%20BUILDING">Bodybuilding</a></b><span>Build the physique on purpose.</span></li><li><b><a href="https://projectdlab.blogspot.com/search/label/COMBAT">Combat</a></b><span>Fighting arts, conditioning and mental toughness.</span></li><li><b><a href="https://projectdlab.blogspot.com/search/label/CHANGE%20YOUR%20MINDSET">Change Your Mindset</a></b><span>Your brain is the OS. Upgrade it.</span></li><li><b><a href="https://projectdlab.blogspot.com/search/label/NUTRITION%20CORNER">Nutrition Corner</a></b><span>Food as fuel, and food as joy.</span></li><li><b><a href="https://projectdlab.blogspot.com/search/label/WEALTH%20CREATION">Wealth &amp; Independence</a></b><span>Turn what you&rsquo;re good at into something that pays.</span></li><li><b><a href="https://projectdlab.blogspot.com/search/label/MENTAL%20HEALTH">Mental Health</a></b><span>Look after the operating system.</span></li><li><b><a href="https://projectdlab.blogspot.com/p/the-great-lock-in-30-day-challenge.html">The Great Lock-In</a></b><span>A 30-day challenge for turning &ldquo;someday&rdquo; into day one.</span></li></ul>
+<p class="sub" style="font-size:19px;margin-top:26px">Not sure which room fits you? <a href="https://projectdlab.blogspot.com/p/find-your-room.html" style="text-decoration:underline">Find your room</a>.</p>
+</section>
+
+<section class="sec cta">
+<p class="ready">Ready to turn your &ldquo;someday&rdquo; into &ldquo;day one&rdquo;?</p>
+<p class="sub" style="margin-bottom:0">Let&rsquo;s get to work.</p>
+<a class="btn main" href="https://projectdlab.blogspot.com/p/begin-your-journey-here.html">Start here</a><a class="btn" href="https://projectdlab.blogspot.com/">Enter ProjectDLab</a>
+<div class="name">NEAL LLOYD<small>House of Kong &middot; Neal Lloyd &middot; DanceKnight</small></div>
+</section>
+</div>

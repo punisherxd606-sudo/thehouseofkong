@@ -1,0 +1,441 @@
+<!-- ============================================================================
+HOUSE OF KONG — The Great Lock In (30-day challenge)
+============================================================================
+HOW TO INSTALL (on Project D Lab only):
+  1. Blogger → Pages → New page. Title it "The Great Lock In".
+  2. In the page editor, switch to HTML view and paste this WHOLE file.
+  3. Publish. The page will live at:
+       https://projectdlab.blogspot.com/p/the-great-lock-in-30-day-challenge.html
+  ENTRIES: the "Enter the Lock-In" button links to the Google Form
+  (FORM_URL in the script below — the form link was pasted in on
+  2 Dec 2026, so the button goes straight to the form). If the form
+  ever moves, replace FORM_URL with the new link.
+  Each day is ticked off and stored in this browser only (one
+  localStorage key per day: hok-quest-YYYY-MM-DD, plus the start date in
+  hok-lockin-start). Nothing here touches your posts. Your posts go out
+  exactly as written.
+  LOCKED 2 Dec 2026 (Dee's decision): this page opens at Silverback —
+  a 100-day reading streak (localStorage key hok-streak, the same key
+  the King's Streak widget uses). Below 100 days the reader sees a
+  locked room: the rank it takes, how many days they have, and what
+  waits behind the door. The lock is the reader's browser only — it
+  does not follow them across devices, and clearing browser data starts
+  the streak over. A locked view does NOT start the 30-day clock: the
+  start date is only stamped once the door is open. When it opens, the
+  Enter section carries the reader's rank: "Entered as a Silverback"
+  at 100 days, "Entered as a Kong" at 365 (rank-ladder addition 2,
+  built with the lock).
+============================================================================= -->
+<style>
+  #hok-lockin{font-family:Georgia,'Times New Roman',serif;color:#f2f2f2;
+    background:#121212;border:1px solid #3a3a3a;border-radius:14px;
+    overflow:hidden;margin:0 auto;max-width:980px}
+  #hok-lockin *{box-sizing:border-box}
+  .hok-li-hero{position:relative;text-align:center;padding:2.8em 1.5em 2.2em;overflow:hidden;
+    background:radial-gradient(ellipse 75% 60% at 50% 26%,rgba(212,175,55,.17),transparent 70%)}
+  .hok-li-crown{font-size:2.6em;line-height:1;color:#d4af37;
+    text-shadow:0 0 24px rgba(212,175,55,.8)}
+  .hok-li-eyebrow{font-size:.82em;letter-spacing:.35em;color:#d4af37;text-transform:uppercase;
+    font-family:Arial,Helvetica,sans-serif;margin:1.4em 0 0}
+  .hok-li-hero h1{margin:.2em 0 .15em;font-size:2.3em;letter-spacing:.08em;
+    color:#f5d76e;text-transform:uppercase;
+    background:linear-gradient(100deg,#8a6d1f,#f5d76e 40%,#fff2b0 50%,#f5d76e 60%,#8a6d1f);
+    background-size:200% 100%;-webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;animation:hok-li-shimmer 6s ease-in-out infinite}
+  @keyframes hok-li-shimmer{0%,100%{background-position:120% 0}50%{background-position:-20% 0}}
+  .hok-li-tag{font-size:1.05em;color:#e6e6e6;font-style:italic}
+  .hok-li-mission{max-width:640px;margin:1.2em auto 0;font-size:1.1em;line-height:1.6;color:#f2f2f2}
+  .hok-li-mission b{color:#f5d76e}
+  .hok-li-section{padding:2.2em 1.6em;border-top:1px solid #2e2e2e}
+  .hok-li-section h2{text-align:center;margin:0 0 .3em;font-size:1.5em;
+    letter-spacing:.08em;color:#d4af37;text-transform:uppercase}
+  .hok-li-sub{text-align:center;color:#bdbdbd;font-style:italic;margin:0 0 1.6em;font-size:.98em}
+  .hok-li-progress{max-width:720px;margin:0 auto 1.6em;text-align:center}
+  .hok-li-progress .hok-li-dayline{font-family:Arial,Helvetica,sans-serif;font-size:1.05em;
+    color:#f5d76e;margin-bottom:.6em}
+  .hok-li-bar{height:14px;background:#2c2c2c;border-radius:99px;overflow:hidden;
+    border:1px solid #3a3a3a}
+  .hok-li-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8a6d1f,#d4af37,#f5d76e);
+    transition:width .4s ease}
+  .hok-li-quest{max-width:720px;margin:0 auto 1.6em;text-align:center;background:#1c1a17;
+    border:1px solid #d4af37;border-radius:10px;padding:1em 1.2em}
+  .hok-li-quest .hok-li-qlabel{font-family:Arial,Helvetica,sans-serif;font-size:.8em;
+    letter-spacing:.28em;text-transform:uppercase;color:#d4af37}
+  .hok-li-quest .hok-li-qtext{font-size:1.15em;color:#f5d76e;margin-top:.35em;line-height:1.5}
+  .hok-li-rules{max-width:720px;margin:0 auto;display:grid;gap:.9em}
+  .hok-li-rule{background:#1c1a17;border:1px solid #3a3a3a;border-radius:10px;padding:1.1em 1.2em}
+  .hok-li-rule b{display:block;color:#f5d76e;font-size:1.05em;margin-bottom:.3em}
+  .hok-li-rule p{margin:0;color:#d8d8d8;font-size:.96em;line-height:1.6;font-family:Arial,Helvetica,sans-serif}
+  .hok-li-week{max-width:760px;margin:0 auto 1.8em}
+  .hok-li-week h3{margin:0 0 .2em;font-size:1.25em;color:#f5d76e;letter-spacing:.05em}
+  .hok-li-week .hok-li-weeksub{font-family:Arial,Helvetica,sans-serif;font-size:.9em;
+    color:#bdbdbd;font-style:italic;margin:0 0 .9em}
+  .hok-li-day{display:flex;gap:.9em;align-items:flex-start;background:#1c1a17;
+    border:1px solid #3a3a3a;border-radius:10px;padding:.9em 1em;margin-bottom:.6em;cursor:pointer}
+  .hok-li-day:hover{border-color:#d4af37}
+  .hok-li-day.done{border-color:#d4af37;background:rgba(212,175,55,.10)}
+  .hok-li-day.today{box-shadow:0 0 0 1px #d4af37}
+  .hok-li-day input{margin-top:.25em;width:20px;height:20px;accent-color:#d4af37;cursor:pointer;flex:none}
+  .hok-li-day .hok-li-dnum{font-family:Arial,Helvetica,sans-serif;font-weight:700;color:#d4af37;
+    min-width:52px;padding-top:.1em}
+  .hok-li-day.done .hok-li-dnum{color:#f5d76e}
+  .hok-li-day b{display:block;color:#f2f2f2;font-size:1.02em}
+  .hok-li-day.done b{color:#f5d76e}
+  .hok-li-day span{font-family:Arial,Helvetica,sans-serif;font-size:.92em;line-height:1.55;color:#c9c9c9}
+  .hok-li-enter{text-align:center}
+  .hok-li-enter .hok-li-btn{display:inline-block;padding:.85em 2em;border-radius:999px;
+    background:#d4af37;color:#141414;font-weight:700;text-decoration:none;border:0;cursor:pointer;
+    font-family:Arial,Helvetica,sans-serif;font-size:1em}
+  .hok-li-enter .hok-li-btn:hover{background:#f5d76e}
+  .hok-li-enter .hok-li-btn.soon{background:#1c1a17;border:1px solid #d4af37;color:#f5d76e;cursor:default}
+  .hok-li-enter p{font-family:Arial,Helvetica,sans-serif;font-size:.92em;line-height:1.65;color:#bdbdbd;
+    max-width:620px;margin:1em auto 0}
+  .hok-li-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:.7em;margin-top:1.6em}
+  .hok-li-actions button{padding:.7em 1.3em;border-radius:999px;cursor:pointer;
+    font-family:Arial,Helvetica,sans-serif;font-size:.92em;font-weight:700}
+  .hok-li-restart{background:none;border:1px solid #d4af37;color:#f5d76e}
+  .hok-li-restart:hover{background:#241f18}
+  .hok-li-note{max-width:720px;margin:1.6em auto 0;font-family:Arial,Helvetica,sans-serif;
+    font-size:.88em;line-height:1.65;color:#bdbdbd;font-style:italic;text-align:center}
+  .hok-li-links{margin-top:1.4em;display:flex;flex-wrap:wrap;justify-content:center;gap:.7em}
+  .hok-li-links a{display:inline-block;padding:.7em 1.3em;border-radius:999px;text-decoration:none;
+    font-family:Arial,Helvetica,sans-serif;font-size:.92em;font-weight:700}
+  .hok-li-links a.gold{background:#d4af37;color:#141414}
+  .hok-li-links a.gold:hover{background:#f5d76e}
+  .hok-li-links a.ghost{border:1px solid #d4af37;color:#f5d76e}
+  .hok-li-links a.ghost:hover{background:#241f18}
+  .hok-li-foot{text-align:center;padding:1.6em;color:#8a8a8a;font-size:.85em;
+    font-family:Arial,Helvetica,sans-serif;border-top:1px solid #2e2e2e}
+  /* ---- Rank lock: below Silverback (100-day streak) the sections hide
+     and the locked room below shows instead. The crest in the Enter
+     section reads the reader's rank once the door is open. ---- */
+  #hok-lockin.hok-locked .hok-li-section{display:none}
+  .hok-li-crest{text-align:center;font-size:1.25em;letter-spacing:.1em;color:#f5d76e;
+    text-transform:uppercase;margin:0 auto 1.2em}
+  .hok-li-crest[hidden]{display:none}
+  .hok-li-lock{padding:2.4em 1.6em 2.6em;text-align:center;border-top:1px solid #2e2e2e;
+    background:radial-gradient(ellipse 75% 60% at 50% 26%,rgba(212,175,55,.12),transparent 70%)}
+  .hok-li-lock[hidden]{display:none}
+  .hok-li-lock-crown{font-size:2.2em;line-height:1;color:#d4af37}
+  .hok-li-lock-eyebrow{font-size:.82em;letter-spacing:.35em;color:#d4af37;text-transform:uppercase;
+    font-family:Arial,Helvetica,sans-serif;margin:1em 0 0}
+  .hok-li-lock h2{margin:.3em 0 .5em;font-size:1.7em;letter-spacing:.08em;color:#f5d76e;
+    text-transform:uppercase}
+  .hok-li-lock-lede{max-width:620px;margin:0 auto 1.4em;font-size:1.08em;line-height:1.65;color:#f2f2f2}
+  .hok-li-lock-lede b{color:#f5d76e}
+  .hok-li-lockbar{max-width:420px;height:10px;margin:0 auto;background:#2c2c2c;border-radius:99px;
+    overflow:hidden;border:1px solid #3a3a3a}
+  .hok-li-lockbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8a6d1f,#d4af37,#f5d76e)}
+  .hok-li-lock-progress{font-family:Arial,Helvetica,sans-serif;font-size:1em;color:#f5d76e;
+    margin:.8em 0 0}
+  .hok-li-lock-note{max-width:620px;margin:1.4em auto 0;font-family:Arial,Helvetica,sans-serif;
+    font-size:.92em;line-height:1.65;color:#bdbdbd}
+  .hok-li-lock-note b{color:#f5d76e}
+  @media (max-width:600px){.hok-li-hero h1{font-size:1.8em}
+    .hok-li-section{padding:1.8em 1em}.hok-li-day .hok-li-dnum{min-width:44px}}
+</style>
+<div id="hok-lockin">
+  <div class="hok-li-hero">
+    <div class="hok-li-crown">♛</div>
+    <div class="hok-li-eyebrow">Project D Lab · The Becoming Room</div>
+    <h1>The Great Lock In</h1>
+    <div class="hok-li-tag">Thirty days. No noise. One crown at the end.</div>
+    <p class="hok-li-mission">This is not a challenge you watch. <b>It is a challenge you lock into.</b> Thirty days — long enough to change a habit, short enough to finish — four weeks, one task a day: train, read, focus, repeat. Tick each day off below, and when all thirty are done, enter through the form at the bottom. The House crowns finishers in the Trophy Room as <b>Lock-In Champions</b> — a new tier, earned, never bought.</p>
+  </div>
+
+  <div class="hok-li-lock" id="hok-li-lock" hidden>
+    <div class="hok-li-lock-crown">♛</div>
+    <div class="hok-li-lock-eyebrow">Locked room</div>
+    <h2>This room opens at Silverback</h2>
+    <p class="hok-li-lock-lede">Behind this door is The Great Lock-In — thirty days with no noise.
+      Four weeks, one task a day, and the House crowns finishers in the Trophy Room as
+      <b>Lock-In Champions</b>. It opens after <b>100 days of showing up</b>: read one House of Kong
+      post a day, a hundred days in a row, and the door opens. A hundred days earns the right to
+      lock in.</p>
+    <div class="hok-li-lockbar"><i id="hok-li-lockbar-fill"></i></div>
+    <p class="hok-li-lock-progress" id="hok-li-lock-progress"></p>
+    <p class="hok-li-lock-note">When the door opens, your entry carries your rank —
+      &ldquo;Entered as a Silverback&rdquo;, or &ldquo;Entered as a Kong&rdquo; at 365 days. And entries
+      themselves open when the entry form is ready — check back.</p>
+    <p class="hok-li-lock-note">Your streak lives in this browser only. It doesn&rsquo;t follow you
+      to another device, and clearing your browser data starts it over. That&rsquo;s the deal with
+      every rank in the House — a velvet rope, not a vault.</p>
+    <div class="hok-li-links">
+      <a class="gold" href="https://projectdlab.blogspot.com/">Read today&rsquo;s post →</a>
+      <a class="ghost" href="https://projectdlab.blogspot.com/p/begin-your-journey-here.html">Start Here — Project D Lab</a>
+    </div>
+  </div>
+
+  <div class="hok-li-section">
+    <h2>Your Progress</h2>
+    <p class="hok-li-sub">Day one starts the day you press start. The crown is on day thirty.</p>
+    <div class="hok-li-progress">
+      <div class="hok-li-dayline" id="hok-li-dayline">Day 1 of 30 — 29 days to the Crown</div>
+      <div class="hok-li-bar"><i id="hok-li-bar"></i></div>
+    </div>
+    <div class="hok-li-quest">
+      <div class="hok-li-qlabel">Today&rsquo;s quest</div>
+      <div class="hok-li-qtext" id="hok-li-quest">—</div>
+    </div>
+    <div class="hok-li-actions">
+      <button type="button" class="hok-li-restart" id="hok-li-restart">Restart my 30 days</button>
+    </div>
+  </div>
+
+  <div class="hok-li-section">
+    <h2>The Rules</h2>
+    <p class="hok-li-sub">Simple enough to fit on a crown. Hard enough to mean something.</p>
+    <div class="hok-li-rules">
+      <div class="hok-li-rule"><b>1 · One day, one task</b><p>Each day has a single task. Do it, tick it. The task is the whole job — no extra credit, no skipping ahead. Tomorrow cannot be ticked early.</p></div>
+      <div class="hok-li-rule"><b>2 · Miss a day, keep going</b><p>A missed day is a missed day — it stays empty. You do not start over, and you do not lie about it. The ledger remembers; so do you. Finishers are judged on honest days, not perfect ones.</p></div>
+      <div class="hok-li-rule"><b>3 · No noise</b><p>Thirty days of less scrolling, less complaining, less starting over. If it does not serve the Lock-In, it waits until day thirty-one.</p></div>
+      <div class="hok-li-rule"><b>4 · Prove it to enter</b><p>To be crowned, enter through the form below with your finished checklist. Winners are crowned in the Trophy Room as a brand-new tier: <b>Lock-In Champions</b>. The House picks them by hand — like every other trophy.</p></div>
+    </div>
+  </div>
+
+  <div class="hok-li-section" id="hok-li-weeks">
+    <h2>The Thirty Days</h2>
+    <p class="hok-li-sub">Four weeks. Each one earns the next.</p>
+    <!-- Days render here. -->
+  </div>
+
+  <div class="hok-li-section">
+    <h2>Enter the Lock-In</h2>
+    <p class="hok-li-sub">Finished all thirty days? Step forward and claim it.</p>
+    <div class="hok-li-crest" id="hok-li-crest" hidden></div>
+    <div class="hok-li-enter">
+      <a class="hok-li-btn" id="hok-li-enter" href="#">Enter the Lock-In →</a>
+      <p id="hok-li-enter-note">Entries are made through a Google Form. Finish your thirty days, tick them all off, then enter with your name and your checklist. <b>Winners are crowned in the Trophy Room as Lock-In Champions</b> — a new tier, earned, never bought.</p>
+    </div>
+    <p class="hok-li-note">Your ticks are saved in this browser only — one key per day, nothing sent anywhere. If you clear your browser data or switch devices, your checklist starts empty. Print your ledger from The King&rsquo;s Ledger page if you want a paper record: it is the same daily-quest habit, kept side by side.</p>
+    <div class="hok-li-links">
+      <a class="gold" href="https://projectdlab.blogspot.com/p/the-kings-ledger.html">♛ Track it in The King&rsquo;s Ledger →</a>
+      <a class="ghost" href="https://projectdlab.blogspot.com/p/trophy-room.html">The Trophy Room</a>
+      <a class="ghost" href="https://projectdlab.blogspot.com/p/begin-your-journey-here.html">Start Here — Project D Lab</a>
+    </div>
+  </div>
+
+  <div class="hok-li-foot">House of Kong · Project D Lab · Culture · Movement · Dominance · Est. July 2019</div>
+</div>
+<script>
+(function () {
+  /* >>> ENTRIES: Dee \u2014 create your Google Form, then replace the value
+     below with its address. Until you do, the "Enter the Lock-In" button
+     honestly says entries open soon instead of linking anywhere broken. */
+  var FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSf--EwImKKzqDbTNT9Sv9IhYDpM93dzGDNBtoQVNSRVnInmmg/viewform?usp=sharing&ouid=111779191203194673741";
+  var START_KEY = "hok-lockin-start";
+  var TOTAL = 30;
+  /* ---- Rank lock (added 2 Dec 2026, Dee's decision) ----
+     This page opens at Silverback: a 100-day reading streak, read from
+     the same localStorage key (hok-streak) the King's Streak widget
+     uses, with the same gap rule \u2014 a gap of more than one missed day
+     resets the count, unless a Streak Freeze covers the missed day (the
+     widget spends freezes; this page only reads). Below 100 days the
+     sections stay hidden and the locked room above shows instead, and
+     nothing else in this script runs \u2014 in particular the 30-day clock
+     is NOT started by a locked view: the start date is only stamped
+     once the door is open. When it opens, the Enter section carries
+     the reader's rank ("Entered as a Silverback" at 100, "Entered as
+     a Kong" at 365). */
+  var LOCK_MIN = 100, LOCK_RANK = "Silverback";
+  function streakCount() {
+    var s = { count: 0, lastDate: "" };
+    try {
+      var p = JSON.parse(localStorage.getItem("hok-streak") || "null");
+      if (p && typeof p.count === "number") s.count = Math.max(0, p.count);
+      if (p && typeof p.lastDate === "string") s.lastDate = p.lastDate;
+    } catch (e) { return 0; }
+    if (!s.lastDate) return 0;
+    var parts = s.lastDate.split("-");
+    if (parts.length !== 3) return 0;
+    var last = new Date(+parts[0], +parts[1] - 1, +parts[2]);
+    if (isNaN(last.getTime())) return 0;
+    var today = new Date();
+    var gap = Math.round((Date.UTC(today.getFullYear(), today.getMonth(), today.getDate())
+      - Date.UTC(last.getFullYear(), last.getMonth(), last.getDate())) / 86400000);
+    if (gap <= 1) return s.count;
+    if (gap === 2) {
+      var missed = new Date(last.getFullYear(), last.getMonth(), last.getDate() + 1);
+      var mk = "hok-streak-freeze-" + missed.getFullYear() + "-"
+        + (missed.getMonth() + 1 < 10 ? "0" : "") + (missed.getMonth() + 1);
+      try { return localStorage.getItem(mk) === "available" ? s.count : 0; }
+      catch (e) { return 0; }
+    }
+    return 0;
+  }
+  var STREAK_N = streakCount();
+  var UNLOCKED = STREAK_N >= LOCK_MIN;
+  var root = document.getElementById("hok-lockin");
+  if (UNLOCKED) {
+    if (root) root.classList.remove("hok-locked");
+    var crest = document.getElementById("hok-li-crest");
+    if (crest) {
+      crest.textContent = STREAK_N >= 365 ? "\u265b Entered as a Kong \u2014 365-day streak \u265b"
+        : "\u265b Entered as a Silverback \u2014 100-day streak \u265b";
+      crest.hidden = false;
+    }
+  } else {
+    if (root) root.classList.add("hok-locked");
+    var panel = document.getElementById("hok-li-lock");
+    if (panel) {
+      panel.hidden = false;
+      var fill = document.getElementById("hok-li-lockbar-fill");
+      if (fill) fill.style.width = Math.min(100, Math.round(STREAK_N / LOCK_MIN * 100)) + "%";
+      var prog = document.getElementById("hok-li-lock-progress");
+      if (prog) {
+        prog.textContent = STREAK_N <= 0
+          ? "You haven't started your streak yet. Read one post today, and day one begins."
+          : "You're on day " + STREAK_N + " \u2014 " + (LOCK_MIN - STREAK_N) + " more day"
+            + ((LOCK_MIN - STREAK_N) === 1 ? "" : "s") + " to " + LOCK_RANK + ".";
+      }
+    }
+    return;
+  }
+  /* One task per day, in four themed weeks. */
+  var WEEKS = [
+    { name: "Week 1 \u2014 Foundation", sub: "Days 1\u20137. Build the floor before you build the house.",
+      days: [
+        ["Lay the first stone", "20 push-ups, 10 pages read, 10-minute walk. All three, today."],
+        ["Own the morning", "Up at the same time as yesterday. No phone for the first hour."],
+        ["Move on purpose", "Train for 30 minutes \u2014 gym, run, bodyweight, anything with intent."],
+        ["Read to the end", "Read one House of Kong post all the way through. Write one line about it."],
+        ["Water before coffee", "A full glass of water before your first coffee. Then 7 more across the day."],
+        ["The honest hour", "One hour with no scrolling. Spend it on the thing you keep avoiding."],
+        ["Rest like it matters", "In bed 30 minutes earlier. Sleep is the steroid nobody wants to take."]
+      ] },
+    { name: "Week 2 \u2014 Push", sub: "Days 8\u201314. The novelty is gone. This is where it starts counting.",
+      days: [
+        ["Add one more", "Whatever you did last week, add one more: one rep, one page, one minute."],
+        ["Train hungry", "Train before your biggest meal. Earn the plate."],
+        ["Learn one skill", "Spend 30 minutes on a skill that pays. One lesson, one note, one rep."],
+        ["The long walk", "A 30-minute walk, no headphones. Let your head catch up with you."],
+        ["Cook like a king", "Cook one real meal from scratch. No delivery, no shortcuts."],
+        ["The temper test", "One full day without losing your temper. Notice what tests it."],
+        ["Review the week", "Look at days 1\u201314. What held? What slipped? Write it down, one line each."]
+      ] },
+    { name: "Week 3 \u2014 Sharpen", sub: "Days 15\u201321. Less effort, more edge. Precision week.",
+      days: [
+        ["Cut one noise", "Delete or mute one app, feed or habit that steals your attention."],
+        ["The deep hour", "Ninety minutes on one task. Phone in another room."],
+        ["Stretch the body", "Ten minutes of stretching or mobility. The body you ignore is the one that quits."],
+        ["Money minute", "Check one number that matters \u2014 spending, saving, a price \u2014 and write it down."],
+        ["Teach it back", "Explain something you learned this week to another person, out loud."],
+        ["The hard conversation", "Say the thing you have been avoiding saying. Kindly, and today."],
+        ["Prove the streak", "Every habit, every box, one day. No gaps today. This is the test."]
+      ] },
+    { name: "Week 4 \u2014 Crown", sub: "Days 22\u201330. Nine days to the throne. Finish like a king.",
+      days: [
+        ["Train like it is day one", "Full session, full effort. Remember why you started."],
+        ["Read the Crown Jewel", "Read the best post in the House \u2014 the Crown Jewel in the Trophy Room \u2014 and sit with it."],
+        ["The cold morning", "Cold shower, early start, no excuses. Comfort is the enemy of the crown."],
+        ["Build in public", "Share one thing from your Lock-In \u2014 a photo, a line, a lesson. Let the House see it."],
+        ["The focus test", "One task, two hours, zero interruptions. This is what the crown is made of."],
+        ["Thank the room", "Message one person who helped you get here. Kings remember who carried them."],
+        ["The last push", "Your hardest training day of the thirty. Leave nothing in the tank."],
+        ["Write the story", "Write down what changed in thirty days \u2014 in your body, your head, your days."],
+        ["Day 30 \u2014 The Crown", "Every habit, one last time. Then enter below. You did not watch the Lock-In. You locked in."]
+      ] }
+  ];
+  function dayKey(d) {
+    return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+  }
+  function parseKey(k) {
+    var p = k.split("-");
+    return new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
+  }
+  function today() { var d = new Date(); d.setHours(0, 0, 0, 0); return d; }
+  function questKey(date) { return "hok-quest-" + dayKey(date); }
+  function getStart() {
+    try {
+      var raw = localStorage.getItem(START_KEY);
+      if (raw) return parseKey(raw);
+    } catch (e) { /* private mode */ }
+    var t = today();
+    try { localStorage.setItem(START_KEY, dayKey(t)); } catch (e) { /* ignore */ }
+    return t;
+  }
+  function isDone(date) {
+    try { return localStorage.getItem(questKey(date)) === "1"; } catch (e) { return false; }
+  }
+  function setDone(date, done) {
+    try {
+      if (done) localStorage.setItem(questKey(date), "1");
+      else localStorage.removeItem(questKey(date));
+    } catch (e) { /* private mode: ticks still show, they just won't persist */ }
+  }
+  var start = getStart();
+  function dayDate(n) { var d = new Date(start); d.setDate(start.getDate() + (n - 1)); return d; }
+  function currentDay() {
+    var diff = Math.floor((today() - start) / 86400000) + 1;
+    if (diff < 1) return 1;
+    if (diff > TOTAL) return TOTAL;
+    return diff;
+  }
+  function doneCount() {
+    var n = 0;
+    for (var i = 1; i <= TOTAL; i++) { if (isDone(dayDate(i))) n++; }
+    return n;
+  }
+  function render() {
+    var done = doneCount(), cur = currentDay();
+    var remaining = TOTAL - done;
+    document.getElementById("hok-li-dayline").textContent =
+      "Day " + cur + " of 30 \u2014 " + done + " day" + (done === 1 ? "" : "s") + " done, "
+      + remaining + " day" + (remaining === 1 ? "" : "s") + " to the Crown";
+    document.getElementById("hok-li-bar").style.width = Math.round(done / TOTAL * 100) + "%";
+    var todayTask = null, n = 0;
+    WEEKS.forEach(function (w) { w.days.forEach(function (d) { n++; if (n === cur) todayTask = d; }); });
+    document.getElementById("hok-li-quest").textContent =
+      "Day " + cur + ": " + todayTask[0] + " \u2014 " + todayTask[1];
+    var html = "", dayNum = 0;
+    WEEKS.forEach(function (w) {
+      html += '<div class="hok-li-week"><h3>' + w.name + '</h3><p class="hok-li-weeksub">' + w.sub + "</p>";
+      w.days.forEach(function (d) {
+        dayNum++;
+        var date = dayDate(dayNum);
+        var isToday = dayNum === cur;
+        var checked = isDone(date);
+        html += '<label class="hok-li-day' + (checked ? " done" : "") + (isToday ? " today" : "") + '">'
+          + '<input type="checkbox" data-day="' + dayNum + '"' + (checked ? " checked" : "") + ">"
+          + '<span class="hok-li-dnum">Day ' + dayNum + "</span>"
+          + '<span><b>' + d[0] + (isToday ? " \u2014 today" : "") + "</b><span>" + d[1] + "</span></span>"
+          + "</label>";
+      });
+      html += "</div>";
+    });
+    document.getElementById("hok-li-weeks").innerHTML =
+      '<h2>The Thirty Days</h2><p class="hok-li-sub">Four weeks. Each one earns the next.</p>' + html;
+    document.querySelectorAll("#hok-li-weeks input[type=checkbox]").forEach(function (box) {
+      box.addEventListener("change", function () {
+        setDone(dayDate(parseInt(box.getAttribute("data-day"), 10)), box.checked);
+        render();
+      });
+    });
+    var enter = document.getElementById("hok-li-enter");
+    var note = document.getElementById("hok-li-enter-note");
+    if (!FORM_URL || FORM_URL === "PASTE_YOUR_GOOGLE_FORM_URL_HERE") {
+      enter.textContent = "Entries open soon \u2014 check back";
+      enter.classList.add("soon");
+      enter.removeAttribute("href");
+      note.innerHTML = "<b>Entries open soon.</b> The entry form is being prepared \u2014 check back here. "
+        + "Keep ticking your days off meanwhile: your checklist is saved in this browser. "
+        + "<b>Winners are crowned in the Trophy Room as Lock-In Champions</b> \u2014 a new tier, earned, never bought.";
+    } else {
+      enter.setAttribute("href", FORM_URL);
+      enter.setAttribute("target", "_blank");
+      enter.setAttribute("rel", "noopener");
+    }
+  }
+  document.getElementById("hok-li-restart").addEventListener("click", function () {
+    if (window.confirm("Restart your 30 days from today? This erases every tick in this browser.")) {
+      for (var i = 1; i <= TOTAL; i++) {
+        try { localStorage.removeItem(questKey(dayDate(i))); } catch (e) { /* ignore */ }
+      }
+      try { localStorage.setItem(START_KEY, dayKey(today())); } catch (e) { /* ignore */ }
+      start = today();
+      render();
+    }
+  });
+  render();
+})();
+</script>

@@ -1,0 +1,596 @@
+<!-- ============================================================================
+HOUSE OF KONG — Kong Combat: Situations (Project D Lab · The Forge)
+============================================================================
+HOW TO INSTALL (on Project D Lab only):
+  1. Blogger → Pages → New page. Title it "Kong Combat — Situations".
+  2. In the page editor, switch to HTML view and paste this WHOLE file.
+  3. Publish. The page will live at:
+       https://projectdlab.blogspot.com/p/kong-combat-situations.html
+
+HOW IT WORKS
+  Seven situations — grab, choke, ground, home, street, followed, grabbed from behind — and every one
+  follows the same order: avoid first, de-escalate, run first, the
+  physical answer only as a last resort, lawful reasonable force under
+  the law where you live, then after: leave, report, tell someone. This
+  page is not fight promotion: it is about getting home. The honest
+  line runs through it: a page is not a coach — train with a qualified
+  instructor, and practise escapes slowly with a trusted partner, under
+  a coach. RETURN READERS: Phase 1 (grab + choke) is always open.
+  Phase 2 (ground) opens at Squire, a 7 day reading streak. Phase 3
+  (home + street) opens at Knight, a 30 day streak. The Forge Master
+  variation opens at Silverback, a 100 day streak. The streak is read
+  from localStorage key hok-streak, the same key and gap rule the
+  Strength Calculators page uses, and lives in this browser only. The
+  weekly scenario rotates on the ISO week number (Week A/B/C/D).
+  "Latest in the Forge" reads the THE FORGE label feed live. The
+  "What's next" card points back to Kong Combat Basics (sharpen) and
+  the Lock-In, with the Ledger as the place to log training.
+  Nothing here touches your posts. Your posts go out exactly as written.
+============================================================================= -->
+<style>
+  #hok-fg-situations{font-family:Georgia,'Times New Roman',serif;color:#f2f2f2;
+    background:#121212;border:1px solid #3a3a3a;border-radius:14px;
+    overflow:hidden;margin:0 auto;max-width:860px}
+  #hok-fg-situations *{box-sizing:border-box}
+  #hok-fg-situations [hidden]{display:none !important}
+  .hok-fg-hero{position:relative;text-align:center;padding:2.8em 1.5em 2.2em;overflow:hidden;
+    background:radial-gradient(ellipse 75% 60% at 50% 26%,rgba(212,175,55,.17),transparent 70%)}
+  .hok-fg-crown{font-size:2.6em;line-height:1;color:#d4af37;
+    text-shadow:0 0 24px rgba(212,175,55,.8)}
+  .hok-fg-eyebrow{font-size:.82em;letter-spacing:.35em;color:#d4af37;text-transform:uppercase;
+    font-family:Arial,Helvetica,sans-serif;margin:1.4em 0 0}
+  .hok-fg-hero h1{margin:.2em 0 .15em;font-size:2.3em;letter-spacing:.08em;
+    color:#f5d76e;text-transform:uppercase;
+    background:linear-gradient(100deg,#8a6d1f,#f5d76e 40%,#fff2b0 50%,#f5d76e 60%,#8a6d1f);
+    background-size:200% 100%;-webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;animation:hok-fg-shimmer 6s ease-in-out infinite}
+  @keyframes hok-fg-shimmer{0%,100%{background-position:120% 0}50%{background-position:-20% 0}}
+  .hok-fg-tag{font-size:1.05em;color:#e6e6e6;font-style:italic}
+  .hok-fg-section{padding:2.2em 1.6em;border-top:1px solid #2e2e2e}
+  .hok-fg-section h2{text-align:center;margin:0 0 .3em;font-size:1.5em;
+    letter-spacing:.08em;color:#d4af37;text-transform:uppercase}
+  .hok-fg-sub{text-align:center;color:#bdbdbd;font-style:italic;margin:0 0 1.6em;font-size:.98em}
+  .hok-fg-intro{max-width:720px;margin:0 auto 1.6em;text-align:center;font-size:1.05em;
+    line-height:1.65;color:#e0e0e0}
+  .hok-fg-intro b{color:#f5d76e}
+  .hok-fg-panel{max-width:720px;margin:0 auto 1em;background:#1c1a17;border:1px solid #3a3a3a;
+    border-radius:10px;padding:1.2em 1.4em}
+  .hok-fg-panel h3{margin:0 0 .4em;color:#f5d76e;font-size:1.15em;letter-spacing:.05em;text-transform:uppercase}
+  .hok-fg-panel p{margin:.5em 0;font-size:1em;line-height:1.65;color:#e0e0e0}
+  .hok-fg-panel p b{color:#f5d76e}
+  .hok-fg-panel ul{margin:.5em 0 .2em;padding-left:1.3em;line-height:1.7;color:#e0e0e0}
+  .hok-fg-panel ul b{color:#f5d76e}
+  .hok-fg-panel ol{margin:.5em 0 .2em;padding-left:1.4em;line-height:1.7;color:#e0e0e0}
+  .hok-fg-panel ol b{color:#f5d76e}
+  .hok-fg-safety{max-width:720px;margin:0 auto;background:#1c1a17;border:1px solid #ff7a1a;
+    border-left:4px solid #ff7a1a;border-radius:10px;padding:1.2em 1.4em}
+  .hok-fg-safety h3{margin:0 0 .4em;color:#ff7a1a;font-size:1.1em;letter-spacing:.06em;text-transform:uppercase}
+  .hok-fg-safety p{margin:.5em 0;font-size:1em;line-height:1.65;color:#e0e0e0}
+  .hok-fg-safety p b{color:#f5d76e}
+  .hok-fg-phase{max-width:720px;margin:0 auto 1.1em;background:#1c1a17;border:1px solid #3a3a3a;
+    border-radius:10px;padding:1.2em 1.4em}
+  .hok-fg-phase.open{border-color:#d4af37}
+  .hok-fg-phase-tag{display:inline-block;font-family:Arial,Helvetica,sans-serif;font-size:.75em;
+    font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#141414;
+    background:#d4af37;border-radius:999px;padding:.35em 1em}
+  .hok-fg-phase-tag.ember{background:#ff7a1a;color:#141414}
+  .hok-fg-phase h3{margin:.6em 0 .2em;color:#f5d76e;font-size:1.2em;letter-spacing:.05em;text-transform:uppercase}
+  .hok-fg-phase-need{font-family:Arial,Helvetica,sans-serif;font-size:.88em;color:#bdbdbd;margin:0 0 .8em}
+  .hok-fg-phase-body p{margin:.5em 0;font-size:1em;line-height:1.65;color:#e0e0e0}
+  .hok-fg-phase-body p b{color:#f5d76e}
+  .hok-fg-phase-body ul{margin:.5em 0 .2em;padding-left:1.3em;line-height:1.7;color:#e0e0e0}
+  .hok-fg-phase-body ul b{color:#f5d76e}
+  .hok-fg-phase-lock{text-align:center;padding:.6em 0 .2em}
+  .hok-fg-lock-crown{font-size:2em;line-height:1;color:#d4af37}
+  .hok-fg-phase-lock h4{margin:.4em 0;font-size:1.15em;letter-spacing:.06em;color:#f5d76e;text-transform:uppercase}
+  .hok-fg-phase-lock p{font-size:1em;line-height:1.6;color:#e0e0e0}
+  .hok-fg-lockbar{max-width:420px;height:10px;margin:1em auto 0;background:#2c2c2c;border-radius:99px;
+    overflow:hidden;border:1px solid #3a3a3a}
+  .hok-fg-lockbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8a6d1f,#d4af37,#f5d76e)}
+  .hok-fg-lock-progress{font-family:Arial,Helvetica,sans-serif;font-size:1em;color:#f5d76e;margin:.8em 0 0}
+  .hok-fg-lock-note{font-family:Arial,Helvetica,sans-serif;font-size:.9em;color:#bdbdbd;font-style:italic}
+  .hok-fg-week-now{max-width:720px;margin:0 auto 1.1em;background:#1c1a17;border:1px solid #ff7a1a;
+    border-radius:10px;padding:1.3em 1.4em;text-align:center}
+  .hok-fg-week-tag{font-family:Arial,Helvetica,sans-serif;font-size:.75em;font-weight:700;
+    letter-spacing:.22em;text-transform:uppercase;color:#ff7a1a}
+  .hok-fg-week-now h3{margin:.5em 0 .3em;color:#f5d76e;font-size:1.25em;letter-spacing:.05em;text-transform:uppercase}
+  .hok-fg-week-now p{margin:.4em 0;font-size:1.02em;line-height:1.65;color:#e0e0e0}
+  .hok-fg-week-list{max-width:720px;margin:0 auto;padding:0;list-style:none}
+  .hok-fg-week-list li{background:#1c1a17;border:1px solid #3a3a3a;border-radius:10px;
+    padding:.9em 1.2em;margin-bottom:.7em;font-size:.98em;line-height:1.6;color:#d8d8d8}
+  .hok-fg-week-list li b{color:#f5d76e}
+  .hok-fg-week-list li.thisweek{border-color:#ff7a1a}
+  .hok-fg-week-when{display:block;font-family:Arial,Helvetica,sans-serif;font-size:.85em;color:#bdbdbd;margin-top:.3em}
+  .hok-fg-week-when.now{color:#ff7a1a;font-weight:700}
+  .hok-fg-sit{max-width:720px;margin:0 auto 1em;background:#1c1a17;border:1px solid #3a3a3a;
+    border-radius:10px;padding:1.2em 1.4em}
+  .hok-fg-sit h3{margin:0 0 .5em;color:#f5d76e;font-size:1.15em;letter-spacing:.05em;text-transform:uppercase}
+  .hok-fg-sit ul{margin:.4em 0 .2em;padding-left:1.3em;line-height:1.7;color:#e0e0e0}
+  .hok-fg-sit ul b{color:#f5d76e}
+  .hok-fg-clip{max-width:720px;margin:0 auto 1.6em}
+  .hok-fg-clip h3{margin:0 0 .3em;color:#f5d76e;font-size:1.1em;text-align:center}
+  .hok-fg-clip p{margin:.3em 0 .8em;text-align:center;color:#bdbdbd;font-style:italic;font-size:.95em}
+  .hok-fg-thumb{display:block;margin-bottom:14px}
+  .hok-fg-thumb img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid #3a3a3a}
+  .hok-fg-embed{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;max-width:100%;margin:0}
+  .hok-fg-embed iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
+  .hok-fg-latest{max-width:720px;margin:0 auto;text-align:center}
+  .hok-fg-latest-item{margin:.6em 0;font-size:1.05em}
+  .hok-fg-latest-item a{color:#f5d76e;text-decoration:underline;text-underline-offset:3px}
+  .hok-fg-latest-all{margin-top:1em;font-family:Arial,Helvetica,sans-serif;font-size:.92em}
+  .hok-fg-latest-all a{color:#d4af37}
+  .hok-fg-latest-empty{color:#bdbdbd;font-style:italic;text-align:center;padding:.5em 0}
+  .hok-fg-next{max-width:720px;margin:0 auto;text-align:center;
+    background:radial-gradient(ellipse 80% 70% at 50% 20%,rgba(212,175,55,.16),transparent 70%);
+    border:1px solid #d4af37;border-radius:12px;padding:1.8em 1.4em}
+  .hok-fg-next h2{margin:.2em 0 .3em;font-size:1.4em;letter-spacing:.08em;color:#f5d76e;text-transform:uppercase}
+  .hok-fg-next p{margin:.5em auto 1.2em;max-width:560px;font-size:1.02em;line-height:1.65;color:#e0e0e0}
+  .hok-fg-links{display:flex;flex-wrap:wrap;justify-content:center;gap:.7em}
+  .hok-fg-links a,.hok-fg-links button{display:inline-block;padding:.8em 1.5em;border-radius:999px;text-decoration:none;
+    font-family:Arial,Helvetica,sans-serif;font-size:.95em;font-weight:700;min-height:44px;line-height:1.3;cursor:pointer}
+  .hok-fg-links a.gold,.hok-fg-links button.gold{background:#d4af37;color:#141414;border:1px solid #d4af37}
+  .hok-fg-links a.gold:hover,.hok-fg-links button.gold:hover{background:#f5d76e}
+  .hok-fg-links a.ghost{background:transparent;border:1px solid #d4af37;color:#f5d76e}
+  .hok-fg-links a.ghost:hover{background:#241f18}
+  .hok-fg-links button:disabled{opacity:.65;cursor:default}
+  .hok-fg-ties{max-width:720px;margin:1.6em auto 0;text-align:center;font-family:Arial,Helvetica,sans-serif;font-size:.92em;line-height:2;color:#bdbdbd}
+  .hok-fg-ties a{color:#f5d76e}
+  .hok-fg-foot{text-align:center;padding:1.6em;color:#8a8a8a;font-size:.85em;
+    font-family:Arial,Helvetica,sans-serif;border-top:1px solid #2e2e2e}
+  @media (max-width:640px){
+    .hok-fg-hero h1{font-size:1.8em}
+    .hok-fg-section{padding:1.8em 1em}
+    .hok-fg-section h2{font-size:1.3em}
+    .hok-fg-links a,.hok-fg-links button{width:100%;text-align:center}
+  }
+</style>
+<div id="hok-fg-situations">
+  <div class="hok-fg-hero">
+    <div class="hok-fg-crown">♛</div>
+    <div class="hok-fg-eyebrow">Project D Lab · The Forge</div>
+    <h1>Kong Combat — Situations</h1>
+    <div class="hok-fg-tag">The best fight is the one you walked away from. This page is about getting home.</div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>The Order, Every Time</h2>
+    <p class="hok-fg-sub">Seven situations, one order. It never changes.</p>
+    <p class="hok-fg-intro">Whatever happens — a grab, a choke, the ground, home, the street, being followed, grabbed from behind — the order is the same. Learn the order before you learn anything else.</p>
+    <div class="hok-fg-safety">
+      <h3>A page is not a coach</h3>
+      <p>Nothing here replaces a <b>qualified instructor</b> and real practice with a trusted partner, under a coach. A choke is the one technique on this page where getting it wrong in practice can genuinely hurt someone — including you — so practise escapes slowly, gently, and only where a coach can see you. If you have a medical condition, an old neck injury, or you are pregnant, talk to a doctor before you start.</p>
+    </div>
+    <div class="hok-fg-panel">
+      <ol>
+        <li><b>Avoid.</b> Don’t be there. Cross the street, take the long way, leave the room. Avoidance is not cowardice — it is the whole point.</li>
+        <li><b>De-escalate.</b> Hands visible, voice low and calm, no insults, no challenges. Give them a way out that doesn’t cost them their pride.</li>
+        <li><b>Run.</b> The moment there is an exit, take it. Run toward people, light and noise. Speed beats pride every time.</li>
+        <li><b>Physical, only as a last resort.</b> If you cannot avoid, talk down, or run — and only then — do enough to create space and leave. Reasonable force under the law where you live, nothing more, and never to punish.</li>
+        <li><b>After: leave, report, tell someone.</b> Get somewhere safe, call the police, tell someone you trust. Write down what happened while it’s fresh. Get checked by a doctor even if you feel fine — adrenaline hides injuries.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>Your Training, in Phases</h2>
+    <p class="hok-fg-sub">Phase 1 is open now. The rest open as you show up.</p>
+    <p class="hok-fg-intro">The Forge rewards readers who return. Phase 1 is yours today. Phase 2 opens at <b>Squire — 7 days</b> of reading a post a day. Phase 3 opens at <b>Knight — 30 days</b>. The Forge Master variation opens at <b>Silverback — 100 days</b>. Your streak lives in this browser only.</p>
+
+    <div class="hok-fg-phase" data-min="0" data-rank="">
+      <span class="hok-fg-phase-tag">Phase 1 · Open now</span>
+      <h3>Grab + Choke</h3>
+      <p class="hok-fg-phase-need">No rank needed — start here.</p>
+      <div class="hok-fg-phase-body">
+        <p>Two grabs you’ll hear about most: the wrist grab and the choke. The answer to both is the same shape — protect yourself first, break their structure, create space, leave.</p>
+        <ul>
+          <li><b>Wrist grab.</b> Don’t pull straight back against their grip — that’s their strongest direction. Turn your wrist toward the gap between their thumb and fingers, where the grip is weakest, and step away as you turn. The escape is an angle, not a tug-of-war.</li>
+          <li><b>Choke.</b> Chin down immediately — protect your airway before anything else. Hands inside, forearms between their arms and your neck. Use your body weight and structure to break the grip, not your arms. The moment there’s space, leave.</li>
+          <li><b>The rule for both.</b> The escape is not the end — it’s the beginning of the run. Every escape you practise should finish with you moving away, fast.</li>
+        </ul>
+        <p>Practise slowly, with a trusted partner, and only under a qualified instructor. A choke is the one technique on this page where getting it wrong in practice can genuinely hurt someone — including you.</p>
+      </div>
+    </div>
+
+    <div class="hok-fg-phase" data-min="7" data-rank="Squire">
+      <span class="hok-fg-phase-tag">Phase 2 · Squire</span>
+      <h3>The Ground</h3>
+      <p class="hok-fg-phase-need">Opens at Squire — 7 days of showing up.</p>
+      <div class="hok-fg-phase-body">
+        <p>The ground is the worst place in a fight: you can’t run from it, and everything about it favours the heavier person. The whole of Phase 2 is one idea — get up.</p>
+        <ul>
+          <li><b>Protect your head.</b> Chin tucked, hands up, elbows in. The head is the target; everything else can wait.</li>
+          <li><b>Don’t stay there.</b> No technique on the ground matters more than getting to your feet. Create a frame, create space, stand up, leave.</li>
+          <li><b>Never trade.</b> The ground is not the place to settle anything. If you can get up, get up. If you can’t get up yet, protect and wait for the opening — then get up.</li>
+        </ul>
+        <p>Size, said plainly: on the ground, weight is everything, and technique only buys you time. That’s not a reason to give up — it’s the reason the goal is always the exit, never the win.</p>
+      </div>
+      <div class="hok-fg-phase-lock" hidden>
+        <div class="hok-fg-lock-crown">♛</div>
+        <h4>Locked — opens at Squire</h4>
+        <p>Phase 2 is the ground: protecting your head, and the one idea that matters down there — get up. It opens after <b>7 days of showing up</b>.</p>
+        <div class="hok-fg-lockbar"><i class="hok-fg-lock-fill"></i></div>
+        <p class="hok-fg-lock-progress"></p>
+        <p class="hok-fg-lock-note">Read one post a day to build your streak. Your streak lives in this browser only.</p>
+      </div>
+    </div>
+
+    <div class="hok-fg-phase" data-min="30" data-rank="Knight">
+      <span class="hok-fg-phase-tag">Phase 3 · Knight</span>
+      <h3>Home + Street</h3>
+      <p class="hok-fg-phase-need">Opens at Knight — 30 days of showing up.</p>
+      <div class="hok-fg-phase-body">
+        <p>Two places, two different problems. Home is about the building; the street is about you.</p>
+        <ul>
+          <li><b>Home.</b> Lock the doors — even when you’re in. Know your exits and your safe room. If someone is inside, leave if you can and call for help from outside. Property is never worth your safety; let them take it.</li>
+          <li><b>Street.</b> Stay where there are people and light. Headphones out, phone away, eyes up — awareness is the cheapest defence there is. If someone follows you, cross the street, go into a shop, ask a stranger for help. Being rude is fine. Being hurt is not.</li>
+          <li><b>The car.</b> Lock the doors the moment you get in. If someone approaches, drive away — even if it means leaving the parking spot in a hurry.</li>
+        </ul>
+        <p>None of this is about living afraid. It’s about making the boring choices — the lit street, the locked door — that mean you never need the exciting ones.</p>
+      </div>
+      <div class="hok-fg-phase-lock" hidden>
+        <div class="hok-fg-lock-crown">♛</div>
+        <h4>Locked — opens at Knight</h4>
+        <p>Phase 3 is home and street: locks and safe rooms, lit streets and awareness. It opens after <b>30 days of showing up</b>.</p>
+        <div class="hok-fg-lockbar"><i class="hok-fg-lock-fill"></i></div>
+        <p class="hok-fg-lock-progress"></p>
+        <p class="hok-fg-lock-note">Read one post a day to build your streak. Your streak lives in this browser only.</p>
+      </div>
+    </div>
+
+    <div class="hok-fg-phase" data-min="100" data-rank="Silverback">
+      <span class="hok-fg-phase-tag ember">Forge Master · Silverback</span>
+      <h3>The Forge Master Variation</h3>
+      <p class="hok-fg-phase-need">Opens at Silverback — 100 days of showing up.</p>
+      <div class="hok-fg-phase-body">
+        <p>The variation is decision training, not technique: rehearse the order until it’s boring. Walk your own street and name the exits. Walk your own home and name the safe room. Say the de-escalation words out loud — calm voice, hands visible — so the first time you say them isn’t the time you need them.</p>
+        <p>The test of a Forge Master isn’t a move. It’s that avoidance has become a habit, and leaving has become automatic.</p>
+      </div>
+      <div class="hok-fg-phase-lock" hidden>
+        <div class="hok-fg-lock-crown">♛</div>
+        <h4>Locked — opens at Silverback</h4>
+        <p>The Forge Master variation is decision training: the order, rehearsed until it’s automatic. It opens after <b>100 days of showing up</b>.</p>
+        <div class="hok-fg-lockbar"><i class="hok-fg-lock-fill"></i></div>
+        <p class="hok-fg-lock-progress"></p>
+        <p class="hok-fg-lock-note">Read one post a day to build your streak. Your streak lives in this browser only.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>This Week’s Scenario</h2>
+    <p class="hok-fg-sub">One scenario a week, four in rotation.</p>
+    <p class="hok-fg-intro">The Forge rotates its scenarios every week, so the page is never the same twice. This week’s scenario is below — the other three return in the weeks after.</p>
+    <div class="hok-fg-week-now" id="hok-fg-week-now">
+      <p>This week’s scenario loads with the page — it rotates every Monday.</p>
+    </div>
+    <ul class="hok-fg-week-list" id="hok-fg-week-list">
+      <li data-week-idx="0"><b>Week A — The grab.</b> Practise the wrist-grab release slowly, with a trusted partner, under a coach. Slow is the point — speed comes after the shape is right. Every rep finishes with you stepping away.<span class="hok-fg-week-when">Rotates weekly</span></li>
+      <li data-week-idx="1"><b>Week B — The choke.</b> The first two seconds: chin down, hands inside, base your stance. Drill the first two seconds only. If the first two seconds are right, the rest has a chance.<span class="hok-fg-week-when">Rotates weekly</span></li>
+      <li data-week-idx="2"><b>Week C — The ground.</b> Getting up from the floor, fast. From your back, from your side, from your knees — frame, space, feet, leave. Ten reps, no rushing, no partner needed.<span class="hok-fg-week-when">Rotates weekly</span></li>
+      <li data-week-idx="3"><b>Week D — The street.</b> An awareness walk: take your normal route and count the exits, the lit stretches, the blind corners. Notice where you’d go if you had to. That’s the whole drill.<span class="hok-fg-week-when">Rotates weekly</span></li>
+    </ul>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>The Seven Situations, in Full</h2>
+    <p class="hok-fg-sub">Same order, every time: avoid, de-escalate, run — the physical answer only as a last resort.</p>
+
+    <div class="hok-fg-sit">
+      <h3>1 · Grab</h3>
+      <ul>
+        <li><b>Avoid.</b> Don’t let a stranger close the distance. A hand on your wrist starts with someone too close.</li>
+        <li><b>De-escalate.</b> Calm voice, clear words: “Let go.” Hands visible.</li>
+        <li><b>Run.</b> The moment the grip loosens, go — toward people.</li>
+        <li><b>Only if you must.</b> Turn toward the gap between thumb and fingers, step away, create space.</li>
+        <li><b>After.</b> Leave, report it, tell someone.</li>
+      </ul>
+    </div>
+
+    <div class="hok-fg-sit">
+      <h3>2 · Choke</h3>
+      <ul>
+        <li><b>Avoid.</b> Distance is the only reliable defence against a choke.</li>
+        <li><b>De-escalate.</b> If it’s already happening, talking is over — protect your airway first.</li>
+        <li><b>Run.</b> The instant there’s space, take it.</li>
+        <li><b>Only if you must.</b> Chin down, hands inside, break the structure with your body, not your arms.</li>
+        <li><b>After.</b> Get checked by a doctor. A choke can injure the neck and throat even when you feel fine.</li>
+      </ul>
+    </div>
+
+    <div class="hok-fg-sit">
+      <h3>3 · Ground</h3>
+      <ul>
+        <li><b>Avoid.</b> Stay on your feet. Balance and footwork are what keep you there.</li>
+        <li><b>De-escalate.</b> On the ground, words are secondary — protect your head first.</li>
+        <li><b>Run.</b> Getting up IS the run. Feet first, then distance.</li>
+        <li><b>Only if you must.</b> Frame, create space, stand up. Never stay to trade.</li>
+        <li><b>After.</b> Leave, report, tell someone — and get checked over.</li>
+      </ul>
+    </div>
+
+    <div class="hok-fg-sit">
+      <h3>4 · Home</h3>
+      <ul>
+        <li><b>Avoid.</b> Locks, lights, knowing who’s at the door before you open it.</li>
+        <li><b>De-escalate.</b> Through a locked door, you can talk safely. Never open it to argue.</li>
+        <li><b>Run.</b> Leave the house if you can — out the back, over the fence, whatever it takes.</li>
+        <li><b>Only if you must.</b> A safe room with a locked door and a phone beats any confrontation.</li>
+        <li><b>After.</b> Call the police first, then someone you trust. Don’t tidy up before they arrive.</li>
+      </ul>
+    </div>
+
+    <div class="hok-fg-sit">
+      <h3>5 · Street</h3>
+      <ul>
+        <li><b>Avoid.</b> Lit streets, people around, no shortcuts through the dark.</li>
+        <li><b>De-escalate.</b> Hands visible, voice low, give them the out.</li>
+        <li><b>Run.</b> Toward the lights, the people, the open shop.</li>
+        <li><b>Only if you must.</b> Enough to create space — then run.</li>
+        <li><b>After.</b> Report it. What happened to you could happen to the next person on that street.</li>
+      </ul>
+    </div>
+
+    <div class="hok-fg-sit">
+      <h3>6 · Followed</h3>
+      <ul>
+        <li><b>Avoid.</b> Notice early. If the same person is still behind you after two turns, assume it is deliberate. Cross the street, change direction, go where people are.</li>
+        <li><b>De-escalate.</b> Do not stop to confront them. Call someone you trust — a real call, or a loud pretended one: &ldquo;I&rsquo;m on this street, nearly at the shop.&rdquo; Let them hear that someone knows where you are.</li>
+        <li><b>Run.</b> Into a shop, a cafe, a lit doorway — anywhere with people. Ask the staff for help. Being rude is fine. Being hurt is not.</li>
+        <li><b>Only if you must.</b> If they close in, the same rules as the street: enough to create space, then run toward people.</li>
+        <li><b>After.</b> Report it. Note what they looked like, where it started, where it ended. Tell someone. What happened to you could happen to the next person on that street.</li>
+      </ul>
+    </div>
+
+    <div class="hok-fg-sit">
+      <h3>7 · Grabbed from Behind</h3>
+      <ul>
+        <li><b>Avoid.</b> The defence is earlier than the grab — ears open, no headphones on a quiet street, eyes up. Most grabs from behind start with someone you never noticed.</li>
+        <li><b>De-escalate.</b> Talking is hard when you cannot see them. A loud voice is the tool: &ldquo;Let go of me!&rdquo; — loud, so other people hear it. Noise is your ally.</li>
+        <li><b>Run.</b> The moment their grip loosens — even slightly — move. Drop your weight, step to the side, get an arm free, then run toward people and light.</li>
+        <li><b>Only if you must.</b> If your arms are pinned, use your weight, not your arms: drop low, stamp a foot, drive an elbow back. One sharp movement to create space — then leave. Never stay to finish it.</li>
+        <li><b>After.</b> Leave, report it, tell someone — and get checked by a doctor, even if you feel fine. Adrenaline hides injuries.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>Size and Strength, Said Plainly</h2>
+    <p class="hok-fg-sub">The part most self-defence pages skip.</p>
+    <div class="hok-fg-panel">
+      <p>Men are, on average, bigger and stronger than women — more upper-body strength, more grip strength, more weight. That’s a fact, not a judgement, and pretending otherwise gets people hurt. If you’re smaller, your plan cannot be to out-muscle someone bigger. Your plan is: see it early, leave early, and if you can’t leave, use structure and angles to create space — then leave.</p>
+      <p>And if you’re the bigger person: your advantage is also your trap. Strength makes it tempting to stay and settle things. Don’t. The law where you live judges what was reasonable, not what felt fair in the moment — and “I could have walked away” is the sentence that decides it.</p>
+      <p>For everyone: fitness helps, but it is not the point. The point is the decision made ten seconds before anything physical happens — the street you chose, the door you locked, the exit you noticed.</p>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>Watch and Learn</h2>
+    <p class="hok-fg-sub">Three guides from people who teach this for a living. Watch first, then drill — slowly, with a coach.</p>
+    <div class="hok-fg-clip">
+      <h3>How to Escape a Front Choke Hold | Self-Defense</h3>
+      <p>Howcast — the choke escape from Phase 1: chin down, hands inside, create space, leave.</p>
+      <a class="hok-fg-thumb" href="https://www.youtube.com/watch?v=ppeGR2w8SLM" target="_blank" rel="noopener">
+        <img src="https://i.ytimg.com/vi/ppeGR2w8SLM/hq720.jpg" alt="How to Escape a Front Choke Hold | Self-Defense" />
+      </a>
+      <div class="hok-fg-embed">
+        <iframe src="https://www.youtube.com/embed/ppeGR2w8SLM" title="How to Escape a Front Choke Hold | Self-Defense" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+    </div>
+    <div class="hok-fg-clip">
+      <h3>3 Most Common Wrist Grabs &amp; How to Escape</h3>
+      <p>Kevin Goat Self Defense — the three wrist grabs from Phase 1, and the angle that beats the grip.</p>
+      <a class="hok-fg-thumb" href="https://www.youtube.com/watch?v=PUt1BImdwgw" target="_blank" rel="noopener">
+        <img src="https://i.ytimg.com/vi/PUt1BImdwgw/hq720.jpg" alt="3 Most Common Wrist Grabs &amp; How to Escape" />
+      </a>
+      <div class="hok-fg-embed">
+        <iframe src="https://www.youtube.com/embed/PUt1BImdwgw" title="3 Most Common Wrist Grabs &amp; How to Escape" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+    </div>
+    <div class="hok-fg-clip">
+      <h3>Self Defense Technical Get Up: How To Stand Up Safely</h3>
+      <p>Budo Brothers — the technical get-up from Phase 2: how to stand up safely from the ground.</p>
+      <a class="hok-fg-thumb" href="https://www.youtube.com/watch?v=PzSq1Y7ZKHI" target="_blank" rel="noopener">
+        <img src="https://i.ytimg.com/vi/PzSq1Y7ZKHI/hq720.jpg" alt="Self Defense Technical Get Up: How To Stand Up Safely" />
+      </a>
+      <div class="hok-fg-embed">
+        <iframe src="https://www.youtube.com/embed/PzSq1Y7ZKHI" title="Self Defense Technical Get Up: How To Stand Up Safely" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>Latest in the Forge</h2>
+    <p class="hok-fg-sub">New Forge posts, as they land.</p>
+    <div class="hok-fg-latest" id="hok-fg-latest">
+      <p class="hok-fg-latest-item"><a href="https://projectdlab.blogspot.com/search/label/THE%20FORGE">Browse everything in The Forge →</a></p>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <div class="hok-fg-next">
+      <div class="hok-fg-crown">♛</div>
+      <h2>What’s Next</h2>
+      <p>Situations are the why. Basics are the how. Go back and sharpen the moves — stance, footwork, jab, cross — so the escape, if you ever need it, is something your body already knows. And the showing up itself is a skill: thirty days of it is the Lock-In.</p>
+      <div class="hok-fg-links">
+        <a class="gold" href="https://projectdlab.blogspot.com/p/kong-combat-basics.html">Sharpen the Basics →</a>
+        <a class="gold" href="https://projectdlab.blogspot.com/p/the-great-lock-in-30-day-challenge.html">Take the 30-day Lock-In</a>
+        <a class="ghost" href="https://projectdlab.blogspot.com/p/the-kings-ledger.html">Log training in the King’s Ledger</a>
+        <button type="button" class="gold" id="hok-fg-save">♛ Save this page in My Court</button>
+      </div>
+    </div>
+    <p class="hok-fg-ties">The Forge ties together:
+      <a href="https://projectdlab.blogspot.com/p/kong-training.html">Kong Training</a> ·
+      <a href="https://projectdlab.blogspot.com/p/kong-nutrition.html">Kong Nutrition</a> ·
+      <a href="https://projectdlab.blogspot.com/p/kong-strength-standard.html">Kong Strength Standard</a> ·
+      <a href="https://projectdlab.blogspot.com/p/the-kings-ledger.html">The King’s Ledger</a> ·
+      <a href="https://projectdlab.blogspot.com/p/the-great-lock-in-30-day-challenge.html">The Great Lock-In</a> ·
+      <a href="https://projectdlab.blogspot.com/p/my-court.html">My Court</a>
+    </p>
+  </div>
+
+  <div class="hok-fg-foot">House of Kong · Project D Lab · Culture · Movement · Dominance · Est. July 2019</div>
+</div>
+<script>
+//<![CDATA[
+(function () {
+  /* ---- Streak: same key (hok-streak) and same gap rule as the
+     Strength Calculators page and the King\u2019s Streak widget. ---- */
+  function streakCount() {
+    var s = { count: 0, lastDate: "" };
+    try {
+      var p = JSON.parse(localStorage.getItem("hok-streak") || "null");
+      if (p && typeof p.count === "number") s.count = Math.max(0, p.count);
+      if (p && typeof p.lastDate === "string") s.lastDate = p.lastDate;
+    } catch (e) { return 0; }
+    if (!s.lastDate) return 0;
+    var parts = s.lastDate.split("-");
+    if (parts.length !== 3) return 0;
+    var last = new Date(+parts[0], +parts[1] - 1, +parts[2]);
+    if (isNaN(last.getTime())) return 0;
+    var today = new Date();
+    var gap = Math.round((Date.UTC(today.getFullYear(), today.getMonth(), today.getDate())
+      - Date.UTC(last.getFullYear(), last.getMonth(), last.getDate())) / 86400000);
+    if (gap <= 1) return s.count;
+    if (gap === 2) {
+      var missed = new Date(last.getFullYear(), last.getMonth(), last.getDate() + 1);
+      var mk = "hok-streak-freeze-" + missed.getFullYear() + "-"
+        + (missed.getMonth() + 1 < 10 ? "0" : "") + (missed.getMonth() + 1);
+      try { return localStorage.getItem(mk) === "available" ? s.count : 0; }
+      catch (e) { return 0; }
+    }
+    return 0;
+  }
+  var STREAK_N = streakCount();
+  function escapeHtml(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+  /* ---- Phased plans: Phase 1 always open; Phase 2 at Squire (7),
+     Phase 3 at Knight (30), Forge Master at Silverback (100). ---- */
+  function initPhases() {
+    var phases = document.querySelectorAll(".hok-fg-phase");
+    for (var i = 0; i < phases.length; i++) {
+      var el = phases[i];
+      var min = parseInt(el.getAttribute("data-min") || "0", 10);
+      var rank = el.getAttribute("data-rank") || "";
+      var body = el.querySelector(".hok-fg-phase-body");
+      var lock = el.querySelector(".hok-fg-phase-lock");
+      if (!body) continue;
+      if (STREAK_N >= min) {
+        body.hidden = false;
+        if (lock) lock.hidden = true;
+        el.classList.add("open");
+      } else {
+        body.hidden = true;
+        if (lock) {
+          lock.hidden = false;
+          var fill = lock.querySelector(".hok-fg-lock-fill");
+          if (fill) fill.style.width = Math.min(100, Math.round(STREAK_N / min * 100)) + "%";
+          var prog = lock.querySelector(".hok-fg-lock-progress");
+          if (prog) {
+            prog.textContent = STREAK_N <= 0
+              ? "You haven\u2019t started your streak yet. Read one post today, and day one begins."
+              : "You\u2019re on day " + STREAK_N + " \u2014 " + (min - STREAK_N) + " more day"
+                + ((min - STREAK_N) === 1 ? "" : "s") + " to " + rank + ".";
+          }
+        }
+      }
+    }
+  }
+  /* ---- Weekly rotation: ISO week number, variant = week % 4 ---- */
+  function isoWeek(d) {
+    var t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+    var day = t.getUTCDay() || 7;
+    t.setUTCDate(t.getUTCDate() + 4 - day);
+    var yearStart = new Date(Date.UTC(t.getUTCFullYear(), 0, 1));
+    return Math.ceil((((t - yearStart) / 86400000) + 1) / 7);
+  }
+  var ROT = [
+    { letter: "A", title: "Week A \u2014 The grab",
+      body: "Practise the wrist-grab release slowly, with a trusted partner, under a coach. Slow is the point \u2014 speed comes after the shape is right. Every rep finishes with you stepping away." },
+    { letter: "B", title: "Week B \u2014 The choke",
+      body: "The first two seconds: chin down, hands inside, base your stance. Drill the first two seconds only. If the first two seconds are right, the rest has a chance." },
+    { letter: "C", title: "Week C \u2014 The ground",
+      body: "Getting up from the floor, fast. From your back, from your side, from your knees \u2014 frame, space, feet, leave. Ten reps, no rushing, no partner needed." },
+    { letter: "D", title: "Week D \u2014 The street",
+      body: "An awareness walk: take your normal route and count the exits, the lit stretches, the blind corners. Notice where you\u2019d go if you had to. That\u2019s the whole drill." }
+  ];
+  function initWeek() {
+    var week = isoWeek(new Date());
+    var cur = week % 4;
+    var now = document.getElementById("hok-fg-week-now");
+    if (now) {
+      var r = ROT[cur];
+      now.innerHTML = '<div class="hok-fg-week-tag">This week \u00b7 Week ' + week + " \u00b7 Week " + r.letter + "</div>"
+        + "<h3>" + r.title + "</h3><p>" + r.body + "</p>";
+    }
+    var items = document.querySelectorAll("#hok-fg-week-list li");
+    for (var i = 0; i < items.length; i++) {
+      var li = items[i];
+      var idx = parseInt(li.getAttribute("data-week-idx") || "0", 10);
+      var when = li.querySelector(".hok-fg-week-when");
+      if (!when) continue;
+      if (idx === cur) {
+        li.classList.add("thisweek");
+        when.textContent = "This week \u2014 Week " + week;
+        when.classList.add("now");
+      } else {
+        var ahead = (idx - cur + 4) % 4;
+        when.textContent = "Returns Week " + (week + ahead) + " \u2014 in " + ahead
+          + (ahead === 1 ? " week" : " weeks");
+      }
+    }
+  }
+  /* ---- Latest in the Forge (JSONP label feed). The callback must
+     exist before the feed script tag below runs, so it is assigned
+     here at parse time, not inside init. On failure or an empty
+     feed the static fallback link in the HTML stays put. ---- */
+  window.hokFgSituationsLatest = function (data) {
+    var slot = document.getElementById("hok-fg-latest");
+    if (!slot) return;
+    var entries = (data && data.feed && data.feed.entry) || [];
+    if (!entries.length) {
+      slot.innerHTML = '<p class="hok-fg-latest-empty">Nothing under THE FORGE yet \u2014 the first monthly drop lands here. ' +
+        '<a href="https://projectdlab.blogspot.com/search/label/THE%20FORGE">Browse the label \u2192</a></p>';
+      return;
+    }
+    var html = "";
+    for (var i = 0; i < entries.length && i < 3; i++) {
+      var e = entries[i], url = "";
+      var links = e.link || [];
+      for (var j = 0; j < links.length; j++) { if (links[j].rel === "alternate") url = links[j].href; }
+      var title = (e.title && e.title.$t) || "";
+      if (url && title) html += '<p class="hok-fg-latest-item"><a href="' + url + '">' + escapeHtml(title) + "</a></p>";
+    }
+    if (!html) return;
+    html += '<p class="hok-fg-latest-all"><a href="https://projectdlab.blogspot.com/search/label/THE%20FORGE">See everything in The Forge \u2192</a></p>';
+    slot.innerHTML = html;
+  };
+  /* ---- Save this page in My Court (same hok-court shape as the
+     My Court page: newest first, max 50, deduped by URL). ---- */
+  function initSave() {
+    var btn = document.getElementById("hok-fg-save");
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      var list = [];
+      try { list = JSON.parse(localStorage.getItem("hok-court") || "[]") || []; } catch (e) { list = []; }
+      var url = location.href;
+      var exists = false;
+      for (var i = 0; i < list.length; i++) { if (list[i] && list[i].url === url) exists = true; }
+      if (!exists) {
+        list.unshift({ title: "Kong Combat \u2014 Situations", url: url, blog: "Project D Lab", date: new Date().toISOString() });
+        if (list.length > 50) list.length = 50;
+        try { localStorage.setItem("hok-court", JSON.stringify(list)); } catch (e) {}
+        try { window.dispatchEvent(new CustomEvent("hok-court-changed")); } catch (e) {}
+      }
+      btn.textContent = "Saved in My Court \u265b";
+      btn.disabled = true;
+    });
+  }
+  function init() { initPhases(); initWeek(); initSave(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+//]]>
+</script>
+<script src="https://projectdlab.blogspot.com/feeds/posts/default/-/THE%20FORGE?alt=json-in-script&amp;max-results=3&amp;callback=hokFgSituationsLatest"></script>

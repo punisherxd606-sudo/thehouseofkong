@@ -1,0 +1,281 @@
+<!-- PROJECT DLAB VAULT — paste into Blogger Page HTML editor -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+#dlab-vault,#dlab-vault *,#dlab-vault *::before,#dlab-vault *::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+#dlab-vault{background:#111;color:#ccc;font-family:'Open Sans',sans-serif;font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased;width:100%;max-width:100%;overflow-x:hidden;display:block;}
+#dlab-vault a{color:inherit;text-decoration:none;}
+
+/* BAR */
+#dv-bar{background:#1a1a1a;border-bottom:3px solid #c8a96e;display:flex;align-items:center;justify-content:space-between;padding:0 1.2rem;height:46px;}
+#dv-bar-logo{font-family:'Oswald',sans-serif;font-weight:700;font-size:1rem;letter-spacing:.18em;text-transform:uppercase;color:#fff;}
+#dv-bar-logo span{color:#c8a96e;}
+#dv-bar-btn{font-family:'Oswald',sans-serif;font-weight:600;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:#111 !important;background:#c8a96e;padding:.38rem .9rem;border-radius:1px;}
+
+/* HERO */
+#dv-hero{background:#0d0d0d;border-bottom:1px solid #222;padding:2.4rem 1.4rem 2rem;text-align:center;position:relative;overflow:hidden;}
+#dv-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 0%,rgba(200,169,110,.07) 0%,transparent 70%);pointer-events:none;}
+#dv-hero-img-wrap{display:flex;justify-content:center;margin-bottom:1.4rem;}
+#dv-hero-img{width:130px;height:130px;border-radius:50%;border:3px solid #c8a96e;box-shadow:0 0 0 6px rgba(200,169,110,.12),0 8px 40px rgba(0,0,0,.6);display:block;position:relative;z-index:1;}
+#dv-hero-eyebrow{font-family:'Oswald',sans-serif;font-weight:400;font-size:.6rem;letter-spacing:.35em;text-transform:uppercase;color:#c8a96e;margin-bottom:.8rem;display:flex;align-items:center;justify-content:center;gap:.8rem;position:relative;z-index:1;}
+#dv-hero-eyebrow::before,#dv-hero-eyebrow::after{content:'';display:block;width:2rem;height:1px;background:#c8a96e;flex-shrink:0;}
+#dv-hero-title{font-family:'Oswald',sans-serif;font-weight:700;font-size:clamp(2.4rem,12vw,4rem);text-transform:uppercase;letter-spacing:.04em;color:#fff;line-height:1;margin-bottom:.5rem;position:relative;z-index:1;}
+#dv-hero-title span{color:#c8a96e;}
+#dv-hero-sub{font-family:'Oswald',sans-serif;font-weight:300;font-size:clamp(.9rem,4vw,1.3rem);text-transform:uppercase;letter-spacing:.12em;color:#666;margin-bottom:1.4rem;position:relative;z-index:1;}
+#dv-hero-body{font-size:.88rem;color:#777;line-height:1.8;max-width:520px;margin:0 auto 1.8rem;position:relative;z-index:1;}
+#dv-hero-body strong{color:#888;font-weight:600;}
+#dv-hero-btns{display:flex;flex-direction:column;gap:.6rem;position:relative;z-index:1;}
+.dv-btn-primary{font-family:'Oswald',sans-serif;font-weight:600;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:#111 !important;background:#c8a96e;padding:.95rem 1.4rem;border-radius:1px;display:flex;align-items:center;justify-content:space-between;}
+.dv-btn-ghost{font-family:'Oswald',sans-serif;font-weight:500;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:#444 !important;border-top:1px solid #222;padding:.85rem 0;display:flex;align-items:center;justify-content:space-between;}
+
+/* STATS */
+#dv-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#222;border-top:1px solid #222;border-bottom:1px solid #222;}
+.dv-stat{background:#161616;padding:1.2rem .6rem;text-align:center;}
+.dv-stat-n{font-family:'Oswald',sans-serif;font-weight:700;font-size:1.8rem;color:#c8a96e;line-height:1;display:block;margin-bottom:.3rem;transition:color .3s;}
+.dv-stat-n.dv-updated{color:#e8d090;}
+.dv-stat-l{font-family:'Oswald',sans-serif;font-weight:300;font-size:.52rem;letter-spacing:.14em;text-transform:uppercase;color:#555;display:block;}
+
+/* DIVIDER */
+.dv-divider{height:1px;background:#1c1c1c;border:none;margin:0;display:block;}
+
+/* SECTION */
+.dv-section{padding:2.2rem 1.4rem;display:block;}
+.dv-dark{background:#0d0d0d;}
+.dv-alt{background:#151515;}
+
+/* LABEL */
+.dv-label{font-family:'Oswald',sans-serif;font-weight:500;font-size:.56rem;letter-spacing:.32em;text-transform:uppercase;color:#c8a96e;margin-bottom:.4rem;display:flex;align-items:center;gap:.5rem;}
+.dv-label::before{content:'';display:block;width:1.8rem;height:1px;background:currentColor;flex-shrink:0;}
+.dv-label.dv-grey{color:#888;}
+.dv-label.dv-red{color:#c0392b;}
+
+/* H2 */
+.dv-h2{font-family:'Oswald',sans-serif;font-weight:700;font-size:clamp(1.5rem,6.5vw,2rem);text-transform:uppercase;letter-spacing:.04em;color:#fff;line-height:1;margin-bottom:.5rem;}
+.dv-gold{color:#c8a96e;}
+.dv-grey-c{color:#888;}
+.dv-red-c{color:#c0392b;}
+.dv-section-desc{font-size:.84rem;color:#777;line-height:1.75;margin-bottom:1.6rem;}
+
+/* LIVE BADGE */
+.dv-live{display:inline-flex;align-items:center;gap:.4rem;font-family:'Oswald',sans-serif;font-weight:500;font-size:.52rem;letter-spacing:.2em;text-transform:uppercase;color:#c8a96e;border:1px solid rgba(200,169,110,.25);background:rgba(200,169,110,.06);border-radius:1px;padding:.22rem .55rem;margin-bottom:.9rem;margin-top:.2rem;}
+.dv-live::before{content:'';width:5px;height:5px;border-radius:50%;background:currentColor;flex-shrink:0;animation:dvblink 1.8s ease-in-out infinite;}
+.dv-live.dv-grey{color:#888;border-color:rgba(136,136,136,.25);background:rgba(136,136,136,.05);}
+.dv-live.dv-red{color:#c0392b;border-color:rgba(192,57,43,.25);background:rgba(192,57,43,.05);}
+@keyframes dvblink{0%,100%{opacity:1;}50%{opacity:.2;}}
+
+/* PILLAR */
+.dv-pillar{border:1px solid #222;border-radius:2px;overflow:hidden;background:#181818;}
+.dv-pillar.dv-pgold{border-top:3px solid #c8a96e;}
+.dv-pillar.dv-pgrey{border-top:3px solid #888;}
+.dv-pillar.dv-pred{border-top:3px solid #c0392b;}
+.dv-pillar-head{padding:1.4rem;border-bottom:1px solid #1e1e1e;}
+.dv-pillar-tag{font-family:'Oswald',sans-serif;font-weight:500;font-size:.55rem;letter-spacing:.25em;text-transform:uppercase;margin-bottom:.6rem;display:flex;align-items:center;gap:.4rem;}
+.dv-pgold .dv-pillar-tag{color:#c8a96e;}
+.dv-pgrey .dv-pillar-tag{color:#888;}
+.dv-pred  .dv-pillar-tag{color:#c0392b;}
+.dv-pillar-title{font-family:'Oswald',sans-serif;font-weight:700;font-size:clamp(1.2rem,5vw,1.6rem);text-transform:uppercase;color:#fff;line-height:1.05;margin-bottom:.6rem;}
+.dv-pillar-desc{font-size:.84rem;color:#666;line-height:1.7;}
+
+/* POST LIST */
+.dv-list{display:flex;flex-direction:column;gap:1px;background:#222;margin:1.2rem;margin-bottom:0;border-radius:1px;}
+.dv-row{background:#111;padding:.95rem 1.1rem;display:flex;align-items:center;justify-content:space-between;gap:.8rem;text-decoration:none !important;min-height:54px;opacity:0;transform:translateY(5px);transition:opacity .28s ease,transform .28s ease,background .15s;}
+.dv-row.dv-show{opacity:1;transform:translateY(0);}
+.dv-row:active{background:#1a1a1a;}
+.dv-row-info{flex:1;min-width:0;}
+.dv-row-label{font-family:'Oswald',sans-serif;font-weight:500;font-size:.55rem;letter-spacing:.18em;text-transform:uppercase;display:block;margin-bottom:.12rem;}
+.dv-pgold .dv-row-label{color:#c8a96e;}
+.dv-pgrey .dv-row-label{color:#888;}
+.dv-pred  .dv-row-label{color:#c0392b;}
+.dv-row-title{font-family:'Oswald',sans-serif;font-weight:600;font-size:.88rem;text-transform:uppercase;color:#ddd;line-height:1.2;letter-spacing:.02em;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.dv-row-arrow{font-family:'Oswald',sans-serif;font-weight:700;font-size:.95rem;flex-shrink:0;}
+.dv-pgold .dv-row-arrow{color:#c8a96e;}
+.dv-pgrey .dv-row-arrow{color:#888;}
+.dv-pred  .dv-row-arrow{color:#c0392b;}
+.dv-arc-gold{background:rgba(200,169,110,.05);}
+.dv-arc-grey{background:rgba(136,136,136,.04);}
+.dv-arc-red{background:rgba(192,57,43,.05);}
+.dv-arc-gold .dv-row-label,.dv-arc-gold .dv-row-title,.dv-arc-gold .dv-row-arrow{color:#c8a96e !important;}
+.dv-arc-grey .dv-row-label,.dv-arc-grey .dv-row-title,.dv-arc-grey .dv-row-arrow{color:#888 !important;}
+.dv-arc-red  .dv-row-label,.dv-arc-red  .dv-row-title,.dv-arc-red  .dv-row-arrow{color:#c0392b !important;}
+
+/* CTA */
+.dv-cta{margin:1.2rem;margin-top:.9rem;font-family:'Oswald',sans-serif;font-weight:600;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;padding:.95rem 1.2rem;border-radius:1px;text-decoration:none !important;display:flex;align-items:center;justify-content:space-between;}
+.dv-pgold .dv-cta{background:#c8a96e;color:#111 !important;}
+.dv-pgrey .dv-cta{background:#888;color:#111 !important;}
+.dv-pred  .dv-cta{background:#c0392b;color:#fff !important;}
+
+/* LOADER */
+.dv-loader{display:flex;align-items:center;gap:.6rem;padding:1.3rem 1.1rem;}
+.dv-dot{width:5px;height:5px;border-radius:50%;animation:dvpulse 1.2s ease-in-out infinite;}
+.dv-pgold .dv-dot{background:#c8a96e;}
+.dv-pgrey .dv-dot{background:#888;}
+.dv-pred  .dv-dot{background:#c0392b;}
+.dv-dot:nth-child(2){animation-delay:.2s;}
+.dv-dot:nth-child(3){animation-delay:.4s;}
+@keyframes dvpulse{0%,80%,100%{opacity:.15;transform:scale(.8);}40%{opacity:1;transform:scale(1);}}
+.dv-loader-text{font-family:'Oswald',sans-serif;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:#555;}
+
+/* PATHS */
+.dv-paths{display:flex;flex-direction:column;gap:1px;background:#1e1e1e;border-radius:2px;overflow:hidden;border:1px solid #1e1e1e;}
+.dv-path{background:#141414;padding:1.15rem 1.4rem;display:flex;align-items:center;gap:1rem;text-decoration:none !important;min-height:62px;border-left:3px solid var(--pc,#c8a96e);}
+.dv-path:active{background:#1c1c1c;}
+.dv-path-icon{font-size:1.3rem;flex-shrink:0;line-height:1;}
+.dv-path-info{flex:1;min-width:0;}
+.dv-path-label{font-family:'Oswald',sans-serif;font-weight:400;font-size:.54rem;letter-spacing:.25em;text-transform:uppercase;color:var(--pc,#c8a96e);display:block;margin-bottom:.12rem;}
+.dv-path-title{font-family:'Oswald',sans-serif;font-weight:700;font-size:.92rem;text-transform:uppercase;color:#fff;letter-spacing:.03em;line-height:1.15;display:block;}
+.dv-path-arrow{font-family:'Oswald',sans-serif;font-weight:700;font-size:.95rem;color:var(--pc,#c8a96e);flex-shrink:0;}
+
+/* COMING */
+.dv-coming{display:flex;flex-direction:column;gap:1px;background:#1e1e1e;border:1px solid #1e1e1e;border-radius:2px;overflow:hidden;}
+.dv-coming-card{background:#141414;padding:1.3rem;border-left:3px solid var(--cc,#c8a96e);}
+.dv-coming-badge{font-family:'Oswald',sans-serif;font-weight:400;font-size:.52rem;letter-spacing:.2em;text-transform:uppercase;color:#666;display:block;margin-bottom:.45rem;}
+.dv-coming-title{font-family:'Oswald',sans-serif;font-weight:700;font-size:.95rem;text-transform:uppercase;color:rgba(255,255,255,.4);letter-spacing:.03em;line-height:1.1;display:block;margin-bottom:.45rem;}
+.dv-coming-desc{font-size:.8rem;color:#666;line-height:1.6;display:block;margin-bottom:.5rem;}
+.dv-coming-tags{font-family:'Oswald',sans-serif;font-weight:500;font-size:.56rem;letter-spacing:.2em;text-transform:uppercase;color:var(--cc,#c8a96e);opacity:.6;display:block;}
+
+/* MANIFESTO */
+.dv-manifesto{border-left:4px solid #c8a96e;padding:1.8rem 1.4rem;background:#141414;}
+.dv-manifesto-text{font-family:'Oswald',sans-serif;font-weight:700;font-size:clamp(1.1rem,5vw,1.5rem);text-transform:uppercase;letter-spacing:.03em;color:#fff;line-height:1.3;margin-bottom:1rem;}
+.dv-manifesto-author{font-family:'Oswald',sans-serif;font-weight:300;font-size:.6rem;letter-spacing:.25em;text-transform:uppercase;color:#555;}
+
+/* FOOTER */
+.dv-footer{background:#1a1a1a;border-top:3px solid #c8a96e;padding:2rem 1.4rem;}
+.dv-footer-logo{font-family:'Oswald',sans-serif;font-weight:700;font-size:1.6rem;letter-spacing:.12em;text-transform:uppercase;color:#fff;display:block;margin-bottom:.4rem;}
+.dv-footer-logo span{color:#c8a96e;}
+.dv-footer-desc{font-size:.8rem;color:#666;line-height:1.6;margin-bottom:1.6rem;}
+.dv-footer-col{font-family:'Oswald',sans-serif;font-weight:500;font-size:.58rem;letter-spacing:.28em;text-transform:uppercase;color:#c8a96e;display:block;margin-bottom:.7rem;}
+.dv-footer-links{list-style:none;margin-bottom:1.4rem;}
+.dv-footer-links li a{font-family:'Oswald',sans-serif;font-weight:300;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:#777 !important;text-decoration:none !important;display:flex;align-items:center;gap:.5rem;padding:.6rem 0;border-bottom:1px solid #1e1e1e;}
+.dv-footer-links li a::before{content:'92';color:#c8a96e;font-size:.7rem;flex-shrink:0;}
+.dv-footer-bottom{background:#0d0d0d;border-top:1px solid #1a1a1a;padding:.9rem 1.4rem;text-align:center;}
+.dv-footer-copy{font-family:'Oswald',sans-serif;font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:#444;display:block;line-height:1.9;}
+.dv-feed-error{padding:.9rem 1.1rem;font-family:'Oswald',sans-serif;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:#666;}
+</style>
+
+<div id="dlab-vault">
+  <!-- filled by JS below -->
+</div>
+
+<script>
+(function(){
+
+var IMG = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/7QCEUGhvdG9zaG9wIDMuMAA4QklNBAQAAAAAAGgcAigAYkZCTUQwYTAwMGFkMTAxMDAwMGYxMDMwMDAwZmMwNjAwMDAzZDA4MDAwMDljMDkwMDAwNzgwZDAwMDA4ZjE0MDAwMGU4MTQwMDAwNmExNjAwMDA1ZDE3MDAwMGI3MWUwMDAwAP/bAIQABQYGCwgLCwsLCw0LCwsNDg4NDQ4ODw0ODg4NDxAQEBEREBAQEA8TEhMPEBETFBQTERMWFhYTFhUVFhkWGRYWEgEFBQUKBwoICQkICwgKCAsKCgkJCgoMCQoJCgkMDQsKCwsKCw0MCwsICwsMDAwNDQwMDQoLCg0MDQ0MExQTExOc/8IAEQgAlgCWAwEiAAIRAQMRAf/EAJwAAAEFAQEBAAAAAAAAAAAAAAcCAwQFBgABCBAAAgICAgMAAwEAAwAAAAAAAQIAAwQRBRIQEyEUICIxFSMwEQABAwEEBwYFAgYDAAAAAAABAAIRIQMSMVEQIkFhcYHwIDKRobHRBBNCweFS8QUwYnKSsiMzghIAAQMCBQQDAQEBAAAAAAAAAQARITFBUWFxgZEQobHwwdHh8SAw/9oADAMBAAIBAwEAAAEnee93ec2ttfK6ApL0gRlNt2T2OU61rso6J0rP/Qpyked73vnkSYG/eJGN02Z84nJS2w7EVDtaqZCqJ8G0j46qschFfsKG4bmR7WBnJzvhz0I5iMuE94OlN+MkEkGjdQXhqTRk16R0NSqGwkQZ9ND9aFd7EuH4GowG6idlo0irlt1DKm7GDrJOf00S1QVKN2TXDIqCf6Ada9GJOGKWiPZ10XOTX8iuE1ZUcig19sgavb2Za0o6pthmXURkLR50LZ45DMg2Z17Nx5urJI5nOMkQZEwZrg5lJpGUKzuKGohx59+1Hbmwq2sJFTOqq6jXNX5T2MVXdCjvblpW4DRUFzEnbT8at5BzHkuIhrei8j4Fh/J2L1ZHse1vS3E1uT2dHZ02HuKx/umUrrafdmThluYTo2YjGZSxTG2Q5kM2m/HxBfe3QH+iQ1FZw+hp7BiYcQfvM7HTRUqottD71Vk2qm0rGgZc3o70OBZclmQI6lpxrFarOy2IxYE5YfSThkTcalsNslsbeP7KxxVg12EZv6KS0j2x2zPuM1BGHkR7OVdgzMRHtIzqXEW9qUmnIuTJoyegk6hvmveZEplyvqgm5uIilj+/fpG/dT7ldT54zTqr1qkRinP94ckjWTUtw5vd4nhiThj6kncMe7ibwy7uJqBr3cQxu7yV3U3Md74SR213ektQy71BN9GPdxN9GPdxNGXd3f/aAAgBAQABBQL9ksV/1w88Xv8ArdatS4WR708N5yG614D+txauszMHXG5JbByGV6qsCz12+0d/05fJ7vxSdcfw1o2G3L7/AEjkld1xGEvzPZMc7s7FDjci6yll9hq63ltTtvxk3epChtsUdQx1CPgogAmfX7KVvFOPRp5fUaDijcvX+tTt1n53tfLyzurMeVP2nJ3bbha/ZbGIgaajDZts0cgepMU/LsfsrOAbW2G3NzC6mWD7ShBRvXXlWbHF0eqmMNlK45+GzUy3nJ9Zj7gQAPZWI1g0W3C0xskVnIUdsFZyT7CJ+Rd4X6ZbaFj2al7hpl/0hUiLTCFhnaWVlPGFeDKtoc2+cLTqLaG8IQoszUUVWG45jzr2l9Tda+NMbIxqJkWo8ZRAJ22G8cY7OuYd2e1sdMS5mYTJxrK3qfc7+pL7O0wbfXG5uyXcja4qoNsswfQv0ztEHslv+qJXT+Ji1k7JZxhdu3aN1eZaCt7LILZRZpm47/tfGrrUXelXyGc1jYsTRqt9Zb+m4/A7Wc5kbAfpBlz8xpich8umVZ2ioWgxOsqH9XZoU2W2em/YhlJ1L2+mYypVMe3rXfabrK6Pe1lBpimp56mWZKbC0LLrqwy5G5i4itLMxVb86uXZKdWnb453E/2nDNh5B+lafZx2GBXyHwkjdTFZk1ixcoOCw1MGkWurosOWQWyrGhYeN+MJAW7ets3ILtWu2rDdMr4WAJAMImf/AKw7jGbqMM9m5Sn1v3h+xa9wY25+HMSjq+WzIO+5VZ1lWT6zc3sj1GKp8czV9tpNTj5MA6XMr99ToV8GARMWx4cO/Tu1Z3EMFoISuY9IL1YNS+OVI6ZuALZkVFJVboNbuXNvx+K8rw+pBemZeUQTX1LsJ1VhVRZdK+PsSU4q1jxl0CyWJ2nKI3tH8n2Rm3MX+Ji5OmovuZsrKtD137jQTExe545Cg9e28sN+M3FFks4kk3cYwZsB641x0piZjhbleKYOIDpVxCoaaRUP/HUtrFi2cL8t4tWT/jKYyhgOF+ga/f8A/9oACAEDAQE/AVdw3oCSArWxLN4zUJjJ54IiOxZsmpwwUNFcaUzEJtIeBUOiF8UTAyOK+XqA7yrKhruVrZmGbmx5mPJFsaWta1onGFYgmoXyrow2eiFRWgT3trrBXhmrKLVoAMkDJW7LphPbdDczXQ9heYaCYpuVgwWYiKnEz5L4t91oTnb502FsbMyFbWgti2Bx4lW7JJ3UHLRYfEcs1eB918bZ4HGdvBTpCabkHmE63LkVYAnBWLhMGvXqv4g/Va0bJnrPSFZtrVEXgSeskRBQDdocOAlB0BMbdcINCKHraviREVnPRdQszki2BkhF3qE4E7OuSBG0HxQbepmmeiJklFqa3kjdGCDpxwRpGBBr1l6q0uhjTngOClNdBlMdE7xCBQpj0UWlfLNAmPDTVG03JzpjdQdlrlfOaZaFmB7P/9oACAECAQE/AVfqRlipgEqytg+m0bFmMkTHAIHQ0Sira0iQMYlfPN4We0nWnCqNQWziMV8GxnzXk94d3ht64L53/I7gPL91aCeas8Xbz156MBx0fFfEuLy1nW8oAC0AnDHeUHmWV7y+IF10g181ZWZMG67mI9YQaclVjzIgOw5Ypjryc6dFkZl5IqZE4nIcY3Kxsy58ux3bPyrOyBczbdQaNgUaLWzDxB/ZWLLl4HoIZ6LWy55RRWXw8Vx9irF2sRtUTptHRJyVnrV/V6IWauq1tGs723AbStciW6o4a3svh3B7ztLR4IaHFfEukXRtTrT5cDIfurO0kBXd48UGXirVxuOzwX8PoXgiJwOgvATrZuastcl2IVu1xd1JzVmQABerlPupOaYYKNV8qIjZXQ+0jCqa60eataPPzQZC71cCOufog8lxGWOkK8nyaDnwWFAE3OKolFARz7JUIjs//9oACAEBAQY/Au0bpBumDuPZew0IOrvHaLnGAFfiJc6m4dp5wN0wr0ca1hTNE5rDrQSOLVrUcpb3nUCDslc/pvdm6O7Z/wCys52yfE6d6qg492Ydunb4poYJk/ZVp+pQKASm3t/por5q+RqG9LR1vTHzQtuxujsOd4cdiZZ7XGvP8IAYCnZeN0jlVNM36U9k8Gl6eW31UGu9TyH3TxvN3Q3crB433hvhUKjQGfSzWdx/ZPtT9Pq78drFXMnkq6FJgf3ZKKRuCwcuGiFwWCvO2BGcbQyeH7pubtY8/wAdvCufHJCp5UWs5reJqjDp4BYHxWAWAVWA+SlvddXxU7kGZ1P2TWjCY5DHtE+GizDQDI73D2UXjyoOxQDmFVt05fcaPlvw+k71CLuQ64J1odlB91GiSQOKkV9FfPd+kKCgBtTWgTDQPdXnavH2Ud45lS3w0OlV5cNLpwb91dH0+qDburtO2fZTEDjoguv76/dBvjXYhdUq1fEljZHiisVvVXVy0wBxPDTJxi8eJ2K9icVLmxx6lV7uz87VAEotNY+6a7L06qrs4aAfHeDmnsb3Z8ioPAGFqtqKZear2WzWNY5U/KbZDifsh4+yrHEUK77lWTvkfeFeGLfMbR1t0QKkYcFrmOFUE+hF2n9++eI8E759X2sfLZFQEGjENF/j2cA92008BKNocXV5bETmevJUx+ywB4hQQWHMVCprNzAUzEYoveTd3Jpa2C2l0fVxRlo5UQfW7kdvBFhiGWhI64rGXOq4zVaognstv4bdw6yTR+vyaET+qnjj5K9NdyxlZcFAKunA9SqucQc1vVeYz3I/0UHHqgRusaDOJF4+a1mtP/kLLsdShDRhUk04BOngOGKaBs9dqhpaKYD9lrjwP4VD46S07AS3/KVO1TMGfRAYjbuV4YOrp91/22Y5n2XeB/y9kJtGNjj6QFWoO0eKnKp4qQr1/leHmu8z/ILDz0ttNnd9Siw7FxKJ2jyG1ADGeGKr2NVpQv2kVirpiUWzMY5eGjJREb9EReClrcdDBtL20V0UtB3Dm0bOXorpEERKIzog3h5aRNJV2zbetPqJ2D7eqAebOXd1gk+ATwW953Q2xwV4FTAUjZs62KGhXXDgsK6Wk/S5v+wWMZHaFLowFR14qVJ0XrvNfMebxGG7ejcDjNShelr2iORRv6wd1RUwXFPx1evRXQIGJcdvL3V7dHY5g+Gi9dJdu+6FesggNjk4lphqu7FhT1RayWkiBCALYpjGO8lVEoGYca9BNPeiZ8KKBnP8stOBVHVVnZgwGTJ2lDVq2PJQcCjrxrU4e/8AI//aAAgBAQIBPyHq3RlUKjJdixTJuhhNiEoUDHI7j/XdTI4AYk2RH0AGAjDU49SoMVQdDiSw4zaO6ISSGoEWsODLHZEBEUzCKIJQKwGNGfNkNwgyDtPdGeZAarOHdtFqycYgid08IGTxExyH/wAmMS1kTqdqbFEEq7mI7dCWQTHdPh8ghh5hYlgFtjOUY48JakOD62zRoYoEGqlopWEaA5uq5j3NBAItRq6uWKLEKhQpAjIDbndNssyhqDb6IoKjaGCKBUUApPTE0BsxR3IY5GJ5/WW6DQAA0EBNFQX+Uxeb6oZhgmGk8r8kJ8QgquTczmKbSjHGGBIuLBOTmTzmWYwJ0sWb4QjJgvVsAYLViwzKG0DzE2Jp7dPMkImTJM9X/I2QAshgwwIohx5tgnwAy9booAm6E+Q8D47ijidEe1ugQzsE4XtZDKmR6XlAACDOx0MJ+ImjYwwGyL5YlycaIjDaoD2RNHNQmoIBiGtcp9KCKSksAIzdBQx98LHI/UZQRIL7P2N5U4XgghnFOQ2mPvZEOKZoC58BsmuQ30jw6aWO5VwowgFMB7ZorRijYCHMEi4g8Pk2pCAzwCRwxljylGnb80d6oNgO1yA7ByiF8lU5AEhvlSXIQAPsgcrg9wDdUnAtgufpMnfwUczsqyjAe+8lAAQKCmnSsNighhxwTB2TQjj4YXVIQhxgsmKtQnCEORgEMyQTnXurdwcDCa6wE4lxt0Wwg4CDTI3RLoc+1RDAwaFG7OL7YhHJvHuR2QJWzeP08oxiQOTIidEuQEbo1I0XpyPwCo54EM+JJMkcOhtQKecomwQ5aTqBAeUJaGwlkUpibFWoB7h+hsFRPYKbQipEOmxQIBn40PYoEyRJbYAjv4QMgWQTFxgAtewbSg2yrV6yFJkQGtLkUcY8p6ol3HhmROgYt/po1UrcGTjOnGEGrBXKyM05ICC9jCZZ2E8XTCytFKoG6eak6fqxzsSFv3wmBFnQYWNFjKb9rALOwVjBOINFAtPjZA5RBsk3EmO6KSRIuAfb6JoGNAMkaEYZWTgZBnNmT4AE0kEUsIfSo0UWC9iAGnB3HyRS5ZGYsmARVDYgCIuEIgEQmIBLO0wzewuUOXJTATm8seEF0AESNQ0q2OxIU+mU8tVOQw8KYxTyNUlDdgNKKKA93Ynge7B5Qy8HHyTWJ/YI/U1Rg5z9HsVpPc03ByULNoWJ5bYAEFzCpLPcZ/KIh+jCpOh2RSceISc0UZVz8puBmtYgyAgxAEPFLM9WaoBoBW6vQYZIFw9u6e7n+J0HohS9zTiwG2qCOREkgNQBqZyVJYIYWeJRmYWg/EeBWMDAcdgq8B4M4IXrtDmhIMkoQX2r8I7Bq4WDItxE5AvnHPIIRIQgWg4zThy+6tVEsDyKM4ktUO8o2Mt2GJWBCs5J1Y+GTkDY+yZDsfVJgHqBaM08ABLlgK/iJyc0GgMV2ScRYPMDPaU/CpwFAVD421SUJtkqbk+AhzBN7vg3QFCVId6oCQQDRA3FiX39oMZgsaa6ogKQxSxeNhQWAlDjoYwvugAAYAj+8JoUiAQ403M5OAKdQYiiDQwFAPkRrKiJCdJuQ8AKAB+9nVhPkfYRLXfoqhl6d2n0iwwwiAamhD4lAEnuWkWbv4RZM2ZaX8DZBt8CgO+J80ZMCObgJ4ILxwN8laruntZ7o3qzBjECAZzWDymS4IMvAPs/KLSiSNHYua15Qy/BiiSNDYQBcmCHVuDwj7Z4AvBLcpCB5EdEDxKfcEPBqzARfdizC+A6OUjvyCPxNBBdmAc5C50T8l4nI8ocEkKwQBRxIY9+jNBDnJ2RapJnEOKvuJURBNknaCg3sqZAKsHMAE0dZsIEsEPrJEyAZkET6Kbwi2KwZAtgAAGScYUR0mZ/Dtuml2h+EYGrgjBkjgg/RQHIrjonYF2aBAWAZmQin1aCxAO8YSjrjQklDKzjS+Ta6hAzkH4lGB2s++WRKwUEPdwBQ5Xac7c0RGCFAoMDWcRbSqOLTjBLauxChSAEpawW55ITMxqXeAzxLGQwiUhY12fHWCjmEmMNyzB8wnJ56jMje/cKHFTIIowoEWEo2kEZuh5gNxr5QjoKrjhm4COFmwFwByTI9kOChAqBSgQKkVGSUZMdRT3VBlxvKcaow83ESCDgBkDAymmJlHsEbX0SAFqmpp3RSc/PUaCoYZDg1Bd3LFE0G+aoQWgiCO4aBqA9bHVBQuVhBLIHLakwBW3Nv8QsuQfpkyg5nJgGxgE/L8YYZAylzQDEoS8CjyJlZwSoNTkp+TlBjJNMTV5e2VFAAmcEC4tdI5GSTJO8UU4kPBu+eITyIgcRAeWY1EbhkNwYOwRyLkqzckWJJ/5CvV0EQEDTIy4KD3IjuW8QAMUWUcWPCcnJ4RcOEAg1zYo6E9QIDwgdBzFxsObFMAMP9//aAAwDAQICAgMCAAAQc2rUi1koyi95KqPE2dNoMK0R+58aYAS7msvweh9JtUUEBom4nifGuKZ7LPLJH3E2IRMEkD+MQwHH0R7J5ljnxg+nwAgwAihBwggg/9oACAEDAgE/EEWgnyjKjvqmAuQOYRkVJRjThqiwA4v2TFgJLsthJRGOGcONP8BYRiP6OghEFghIOAbBY8DdEbheuBsnnEEGjfLKucADqrbZ0UQ4gt6ITfpBXToRjOBg8sM8U/5gEyBiNEXDQcdzBc8qJyA/CCZ3X8OjY7FfUpmbY/Ga0nVBzQWlujFIyAhvQS9Sqg6s7YGpidnUEgl2GWPsIpqW5+o2q4c2r6Ahfxi7Ql0VSE0SkEXIwTj0XTYotwCznygyz69ChR3tR3Ke4KrAbBn6KQJa4tkmSQC1Y5TOEWGWjh36gqxLQiQ3gNg6umyuyuGT5F06CWcX+EWqMcgJCA6JZU8nnoCNkNJ+XhMQuUAZv8EVNeYCYlZfhGIBUmWQ4uYUt046L5mGf0pJInN27QjbzNgowsg1cdnD+FTd3tCZTOvSQQFiLjv2VekE0PfsgEvvqUx1WlMAVQbp5iR2BKygq0uL5TTdVMVMkWa1jAV/yYOLHGVTlCfonyByv/n/2gAIAQICAT8QQcFrPch24RcEsCeE7OArOctjogXLBdj7p8STBI1vjA8oBdrFjqz+D0dZCT0FaQbwxkN5RMMRPakx5xyCkNAfWCkB7D2yUXu73urFql7TTwVEPO26DIvBF44B8KUAtJdgvjOSkNT48L30eepWCKmXBDwdQyo2NBmZDAoYSnkPqHQUuOfdf8RFHNiRkCfUhm50cqfCz+oX6Q56MhOCmS7gRKxhr6B/lOQejtp0SbKOMlGI7R+upEq4UUPfnoSdGXQaAZRMx6O5OjPvt028JDP9ZDodTaN0A43Quj2rN1HAEKalcv8ANnQ5/n//2gAIAQECAT8QITJuhn6D4FAIRVAKjwbHqMmATghrG+Spq1PJo47QmTJkyZMXC5NSGiuoD4TXzVpi0nkY0hHowf3smYAtj0G7JCWiZnZmooeqE7gCMsASoahUrqvID6LkJ6xLWqFJpLQI1GzZMVagwpPx/Cp5DBxQeY4Mj2Kf5wij+0rKB8MHb8IdMczVOCIgDAwH6qAJJLBTEdEMxIC4IsRJQRE32ewlsLEnQheONYCk1xgOAHJWTiQoekc9inwPg/QtkLGzdim/cw4Z0Jh0bmXa54VKAorZHQWGZ0Z5aBfeGMCIMTBnAI7ATsb0Gpojkwoubo6BkcnWSOsOREqhA3j8CQ0u2AkDIsZHZj6Mi2sPxQKG8EI6veGO7BBFgtFUlgTY/ROgxFfd1c6Mt3w0I2hCcd98lTkGgzMdSs4gOZXw7Kx47r79ijIarwHxN/oBE5n7E5bD5QWeoqPNBgcWiU7MAFZyJ5RdIHPpB/1d0A7wqsRTDEu6HcBtw6IqSYgdrFGItW2BEDV+6lAw67tOIxKGAhx6xTPGDQax1F0Ep3NDUQjMc7NdVuOI1LUGpLJ6ROAV2C1UFj/mHLpYrAt+ULjP4jKRgmdTqKQhsZMpz8nnRqtlAiRoGsBl9wjcdupGu5ZbU/k1lo3hcukNC69Q59xTPyDyjhNSvHnwbM3Q0QCBL5DRACSVfIiF9DQLuTJ7qHTj3kBAGAAGABgNh0GyvADPNAHn8CKYlTu5F0ni6ctnZVCCaOcT5Ap20U7DQm4cBJT8wakCzd4k6Jgcgqvc01EM1QhcdoJh4/WytGNwccy9YOAvkdAZMeRBLadALNBt049gbot9KqgQ/nVLwRujkzRiJqGHBgGDGIluUGMnCO5ilFSJp8yBphP46iPoIg4hiN/hCngC7miK3gnvXLdwjDT+gpwuStG0IRfZjhgbogAROGoD8IVgF8gv4AqgVrsD8CFNOlr4MJttCS9xSfhDNnPqkILoBW0uBwVBnCZAo9zxPiYYrE1YrIKx9miyxAfkXMo/SwcMkNG31gO0qsRAL7lPfpMT2A5Tcwj8l79lfg9RTOiUAqzsJwDgXd0b+bBoyN+4TsBlSlgx7SLFPuH1DZT1kiaWGOoGrWAOciLi0FNDQqAHJFhOrNMZmGIEqhyim2gdgYtFYtxIRDtzjJB4QOnhjWflZA1zrfAAiBu+O5jKEfJFjqQunPBSHM4mud9UPQHvuPSgi0D32siqnZfmaoNs1BUYBo69AP7BCCRd6MyfRKy75EnXci99hVCJytnEnIsiptcTUXxsfGGKcjjsq/xQnPlpFyGtJsgkMrRe4cHQ2xoRZwWfqsOmbbib2X6MqQwJNJ2iNk/whZYQzixX7gor0pRobIiyCWZwXznEDwIzGC6bS2emC+j2NAy/oc7qsjRog6FFcxB70EOnfFMYzwbgjNerlyBulGNHhKgbqNLJV5k+grxjXdOBKQPG4LkHSMoTiywDdRFHkW6jqoAG5FD8OUWYkT6E7kBReoT9e65UPfc1V4ByGCMm5xE2ACQ5BAL3jsYEBcIYGbE38ZqiATzGbsjVGOX21YI122fTL9pjl3I2ILMBDJbFitWDiw7Q7wy0VrrLDNiKAieUoMDoCXW4qEbDs8iN8WGBxgQJMYsbkom0QGvPj8KqwDheL7E4ECyUkCYKSeiqbYJ3XTs6kZnZU3Dso2C4ZgIGVRaKFabFA8CfgR4XCNOYVt6l4eUKleS6IIfbQCtpZWIYmBAA/ZoVSnrICe60MCnJpgmcIBGYI1AwVqB9z4Bikz9lm+WVd0xsywdhOnb1DfCBeKYk8YzP86wnE8kKAKEMBfsxVhsAN1EYcwiWkGx4JFXa4TsRcV/o8bocH8h8AUUVy+y3IFMo+kDgoQ9MZOX1XwHCUFlKJEcAIELultLBdCL3c7oQZVtiTwQ+DEoAlwipqrnrlh/BKn14lbUviQtWnxeRUoDlc/dU4vPz/sCoFzI3yhYC6La6hjoyWRmA46HqOY3pRyvo6E2l/wBVCsA5zcZhGCIT3FdrHi6ay4Vg9mmOKYbAMy1cErBzPCeVuBEPQdsVLpe6j/qnoo6h4vOhCqf0wTQ0cILq3JZoZiwBed74eIOURJ9GHeqYgRlf75aMMyhOGnhh/wCqHF0KAAMAwFAisvz8SouamGKPSz24NwWu1wwFqgojfyKoShxZ7HEYgEn8kLoQEOyUOsuURcOb5VW1n+2GeAGamHqISOZlRYAhfitXTp8xGcAgn6Q+L0R8x7dWnCnRnwr/ACF8BOkf+AtKymlB9gd8g1qepQxEh2zUAcV6DmQYmUATmBwWR6Jrm6CosgGAsWwBloZQCi+9QLBq4TYQX0QowMTFMCq2iT6B0QiaK1Ci4Dk6BUi+glhs5zQN2nYdFI1Ql+McAF90XR86CJGYtVhATN/g/wCGTBIy7GUU5c7o1dZAZLm0CimDLt1W4y1AXulSnTMwyAiwymFGCLQxoc00ajEu6DZR2iEw4FQMEABQAP8Af//Z';
+var B   = 'https://projectdlab.blogspot.com';
+var MAX = 5;
+
+var COMING = [
+  {color:'#c8a96e',badge:'Active Series · Ongoing',title:'The Citadel — Daily Entries Continue',desc:'The chronicle keeps going. Every entry adds to something bigger than any single post.',tags:'Identity · Mindset · The Daily Build'},
+  {color:'#c0392b',badge:'Expanding Series · In Development',title:'TED Talk — New Subjects Coming',desc:'The lens turns next to business, psychology of money, and the builders who changed the culture.',tags:'Culture · Business · Psychology'},
+  {color:'#27ae60',badge:'New Series · Planned',title:'The Relationship Thesis',desc:'The Thoughts series turns its lens on human connection. The series nobody expected.',tags:'Relationships · Social Dynamics · Connection'},
+  {color:'#e84118',badge:'Standalone Pilot · Soon',title:'The Algorithm Isn’t Your Friend',desc:'How social media actively works against everything this platform stands for.',tags:'Technology · Attention · Digital Life'}
+];
+
+/* ── HELPERS ── */
+function e(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function url(entry){var l=entry.link||[];for(var i=0;i<l.length;i++){if(l[i].rel==='alternate')return l[i].href;}return B;}
+function date(entry){var r=(entry.published&&entry.published.$t)||'';if(!r)return'';return new Date(r).toLocaleDateString('en-GB',{day:'numeric',month:'short'});}
+function loader(){return '<div class="dv-loader"><span class="dv-dot"></span><span class="dv-dot"></span><span class="dv-dot"></span><span class="dv-loader-text">Loading…</span></div>';}
+
+/* ── SHELL ── */
+function shell(){
+  var coming = COMING.map(function(c){
+    return '<div class="dv-coming-card" style="--cc:'+c.color+'"><span class="dv-coming-badge">'+c.badge+'</span><span class="dv-coming-title">'+c.title+'</span><span class="dv-coming-desc">'+c.desc+'</span><span class="dv-coming-tags">→ '+c.tags+'</span></div>';
+  }).join('');
+
+  return ''
+  /* BAR */
+  +'<div id="dv-bar"><a href="'+B+'" id="dv-bar-logo">PROJECT <span>DLAB</span></a><a href="'+B+'" id="dv-bar-btn">Enter The DLab →</a></div>'
+  /* HERO */
+  +'<div id="dv-hero">'
+  +'<div id="dv-hero-img-wrap"><img src="'+IMG+'" id="dv-hero-img" alt="House of Kong" width="130" height="130"></div>'
+  +'<div id="dv-hero-eyebrow">Project DLab &middot; House of Kong &middot; Neal Lloyd</div>'
+  +'<h1 id="dv-hero-title">PROJECT <span>DLAB</span></h1>'
+  +'<div id="dv-hero-sub">Where Inspiration Meets Perspiration</div>'
+  +'<p id="dv-hero-body"><strong>Your corner of the internet where big dreams meet bigger biceps.</strong> Combat sports. Bodybuilding. Personal development. Self-improvement. Your hype squad &mdash; minus the pom-poms, with way better content. Part of the House of Kong platform. Built by Neal Lloyd.</p>'
+  +'<div id="dv-hero-btns"><a href="#dv-citadel" class="dv-btn-primary">Enter The Citadel <span>→</span></a><a href="#dv-start" class="dv-btn-ghost">New here? Start here <span>↓</span></a></div>'
+  +'</div>'
+  /* STATS */
+  +'<div id="dv-stats"><div class="dv-stat"><span class="dv-stat-n" id="dvs-c">—</span><span class="dv-stat-l">Citadel Posts</span></div><div class="dv-stat"><span class="dv-stat-n" id="dvs-t">—</span><span class="dv-stat-l">TED Talk Posts</span></div><div class="dv-stat"><span class="dv-stat-n" id="dvs-h">—</span><span class="dv-stat-l">Thoughts Posts</span></div><div class="dv-stat"><span class="dv-stat-n">3</span><span class="dv-stat-l">Core Pillars</span></div></div>'
+  /* CITADEL */
+  +'<div class="dv-section dv-dark" id="dv-citadel"><div class="dv-label">Pillar I</div><h2 class="dv-h2">House of Kong <span class="dv-gold">Citadel</span></h2><div class="dv-live">Live Feed</div><p class="dv-section-desc">The flagship daily chronicle. Built entry by entry &mdash; no days off, no permission asked.</p><div class="dv-pillar dv-pgold"><div class="dv-pillar-head"><div class="dv-pillar-tag">Active Daily Universe</div><div class="dv-pillar-title">Built Every Day.<br>No Days Off.</div><p class="dv-pillar-desc">Long-form deep dives into mindset, identity, and what it costs to build something that matters.</p></div><div class="dv-list" id="dvl-c">'+loader()+'</div><a href="'+B+'/search/label/HOUSE%20OF%20KONG%20CITADEL" class="dv-cta" id="dvc-c">Browse All Citadel Posts <span>→</span></a></div></div>'
+  +'<hr class="dv-divider">'
+  /* THOUGHTS */
+  +'<div class="dv-section dv-alt" id="dv-thoughts"><div class="dv-label dv-grey">Pillar II</div><h2 class="dv-h2">House of Kong <span class="dv-grey-c">Thoughts</span></h2><div class="dv-live dv-grey">Live Feed</div><p class="dv-section-desc">Raw opinion. Unfiltered commentary. No algorithm chasing, no sugarcoating.</p><div class="dv-pillar dv-pgrey"><div class="dv-pillar-head"><div class="dv-pillar-tag">Unfiltered Voice</div><div class="dv-pillar-title">No Filter.<br>No Filler.</div><p class="dv-pillar-desc">Real talk on hip-hop, identity, discipline, fashion, and everything in between.</p></div><div class="dv-list" id="dvl-h">'+loader()+'</div><a href="'+B+'/search/label/HOUSE%20OF%20KONG%20THOUGHTS" class="dv-cta" id="dvc-h">Browse All Thoughts Posts <span>→</span></a></div></div>'
+  +'<hr class="dv-divider">'
+  /* TED TALK */
+  +'<div class="dv-section dv-dark" id="dv-tedtalk"><div class="dv-label dv-red">Pillar III</div><h2 class="dv-h2">House of Kong <span class="dv-red-c">TED Talk</span></h2><div class="dv-live dv-red">Live Feed</div><p class="dv-section-desc">The big ideas. Essays at the intersection of culture, philosophy, and real talk.</p><div class="dv-pillar dv-pred"><div class="dv-pillar-head"><div class="dv-pillar-tag">Big Ideas Series</div><div class="dv-pillar-title">Ideas That Won&rsquo;t Let<br>You Stay The Same.</div><p class="dv-pillar-desc">Rigorous, unapologetic thinking on psychology, identity, culture, and human potential.</p></div><div class="dv-list" id="dvl-t">'+loader()+'</div><a href="'+B+'/search/label/HOUSE%20OF%20KONG%20TED%20TALK" class="dv-cta" id="dvc-t">Browse All TED Talk Posts <span>→</span></a></div></div>'
+  +'<hr class="dv-divider">'
+  /* START HERE */
+  +'<div class="dv-section dv-alt" id="dv-start"><div class="dv-label">New Here?</div><h2 class="dv-h2">Start <span class="dv-gold">Here</span></h2><p class="dv-section-desc">Choose who you are right now &mdash; we&rsquo;ll show you exactly where to go.</p><div class="dv-paths"><a href="'+B+'/search/label/HOUSE%20OF%20KONG%20CITADEL" class="dv-path" style="--pc:#c8a96e"><span class="dv-path-icon">&#x2654;</span><div class="dv-path-info"><span class="dv-path-label">Daily Fuel</span><span class="dv-path-title">The Citadel Path</span></div><span class="dv-path-arrow">→</span></a><a href="'+B+'/search/label/HOUSE%20OF%20KONG%20TED%20TALK" class="dv-path" style="--pc:#c0392b"><span class="dv-path-icon">&#x1F9E0;</span><div class="dv-path-info"><span class="dv-path-label">Think Differently</span><span class="dv-path-title">The TED Talk Path</span></div><span class="dv-path-arrow">→</span></a><a href="'+B+'/search/label/HOUSE%20OF%20KONG%20THOUGHTS" class="dv-path" style="--pc:#888"><span class="dv-path-icon">&#x1F399;</span><div class="dv-path-info"><span class="dv-path-label">Unfiltered Take</span><span class="dv-path-title">The Thoughts Path</span></div><span class="dv-path-arrow">→</span></a><a href="'+B+'" class="dv-path" id="dv-latest-path" style="--pc:#c8a96e"><span class="dv-path-icon">&#x1F4D6;</span><div class="dv-path-info"><span class="dv-path-label">Brand New?</span><span class="dv-path-title">Read The Latest Entry</span></div><span class="dv-path-arrow">→</span></a><a href="https://danceknightalpha.blogspot.com/" class="dv-path" style="--pc:#555"><span class="dv-path-icon">&#x1F464;</span><div class="dv-path-info"><span class="dv-path-label">Who Is Behind This?</span><span class="dv-path-title">About Neal Lloyd</span></div><span class="dv-path-arrow">→</span></a></div></div>'
+  +'<hr class="dv-divider">'
+  /* COMING SOON */
+  +'<div class="dv-section dv-dark" id="dv-coming"><div class="dv-label">What&rsquo;s Being Built</div><h2 class="dv-h2">The Next <span class="dv-gold">Chapter</span></h2><p class="dv-section-desc">The vault is growing. Here is what is coming next.</p><div class="dv-coming">'+coming+'</div></div>'
+  +'<hr class="dv-divider">'
+  /* MANIFESTO */
+  +'<div class="dv-section dv-alt"><div class="dv-manifesto"><div class="dv-manifesto-text">Stuck in a rut? We&rsquo;ve got ideas that&rsquo;ll make your brain do backflips.<br><br><span class="dv-gold">The best project you&rsquo;ll ever work on is yourself.</span><br><br>Ready to turn your &ldquo;someday&rdquo; into &ldquo;day one&rdquo;? Let&rsquo;s get to work.</div><div class="dv-manifesto-author">Neal Lloyd &middot; Project DLab &middot; House of Kong &middot; projectdlab.blogspot.com</div></div></div>'
+  /* FOOTER */
+  +'<div class="dv-footer"><span class="dv-footer-logo">PROJECT <span>DLAB</span></span><p class="dv-footer-desc">Part of the House of Kong platform. Combat sports, bodybuilding, personal development, self-improvement &mdash; three pillars, no filler.</p><span class="dv-footer-col">The Three Pillars</span><ul class="dv-footer-links"><li><a href="'+B+'/search/label/HOUSE%20OF%20KONG%20CITADEL">House of Kong &mdash; Citadel</a></li><li><a href="'+B+'/search/label/HOUSE%20OF%20KONG%20THOUGHTS">House of Kong &mdash; Thoughts</a></li><li><a href="'+B+'/search/label/HOUSE%20OF%20KONG%20TED%20TALK">House of Kong &mdash; TED Talk</a></li><li><a id="dv-footer-latest" href="'+B+'">Latest Post &mdash; Loading…</a></li><li><a href="https://danceknightalpha.blogspot.com/">About Neal Lloyd</a></li><li><a href="https://emdexter.blogspot.com/">EMDexter &mdash; The Full Universe</a></li></ul></div>'
+  +'<div class="dv-footer-bottom"><span class="dv-footer-copy">&copy; Project DLab &middot; House of Kong &middot; Neal Lloyd &middot; All Pillars Active</span><span class="dv-footer-copy">Built for people who refuse to stay the same</span></div>';
+}
+
+/* ── INJECT POSTS ── */
+function inject(listId,ctaId,statId,data,archiveUrl,label,arcCls){
+  var list=document.getElementById(listId);
+  if(!list)return;
+  var total=(data.feed&&data.feed.openSearch$totalResults&&data.feed.openSearch$totalResults.$t)?parseInt(data.feed.openSearch$totalResults.$t,10):'?';
+  var posts=(data.feed&&data.feed.entry)||[];
+  if(!posts.length){list.innerHTML='<div class="dv-feed-error">No posts found.</div>';return;}
+  var html='';
+  var lim=Math.min(posts.length,MAX);
+  for(var i=0;i<lim;i++){
+    var u=url(posts[i]);
+    var ti=(posts[i].title&&posts[i].title.$t)||'Untitled';
+    var lb=i===0?'Latest':(i===1?'Recent':date(posts[i]));
+    html+='<a href="'+e(u)+'" class="dv-row" style="transition-delay:'+(i*55)+'ms"><div class="dv-row-info"><span class="dv-row-label">'+e(lb)+'</span><span class="dv-row-title">'+e(ti)+'</span></div><span class="dv-row-arrow">→</span></a>';
+  }
+  html+='<a href="'+e(archiveUrl)+'" class="dv-row '+arcCls+'" style="transition-delay:'+((lim+1)*55)+'ms"><div class="dv-row-info"><span class="dv-row-label">All '+total+' Posts</span><span class="dv-row-title">Browse All '+e(label)+' →</span></div><span class="dv-row-arrow">→</span></a>';
+  list.innerHTML=html;
+  var stat=document.getElementById(statId);
+  if(stat&&total!=='?'){stat.textContent=total;stat.classList.add('dv-updated');setTimeout(function(){stat.classList.remove('dv-updated');},1200);}
+  var cta=document.getElementById(ctaId);
+  if(cta){cta.href=archiveUrl;}
+  setTimeout(function(){var rows=list.querySelectorAll('.dv-row');for(var r=0;r<rows.length;r++)rows[r].classList.add('dv-show');},30);
+}
+
+/* ── INJECT LATEST ── */
+function injectLatest(data){
+  var posts=(data.feed&&data.feed.entry)||[];
+  if(!posts.length)return;
+  var u=url(posts[0]);
+  var ti=(posts[0].title&&posts[0].title.$t)||'Latest Post';
+  var lp=document.getElementById('dv-latest-path');
+  if(lp){lp.href=u;var t=lp.querySelector('.dv-path-title');if(t)t.textContent=ti;}
+  var fl=document.getElementById('dv-footer-latest');
+  if(fl){fl.href=u;fl.textContent='Latest Post — '+ti;}
+}
+
+/* ── JSONP ── */
+var _n=0;
+function feed(url,cb){
+  var nm='_dvF'+(++_n);
+  window[nm]=function(d){try{cb(d);}catch(ex){}delete window[nm];var s=document.getElementById(nm);if(s)s.parentNode.removeChild(s);};
+  var sc=document.createElement('script');sc.id=nm;
+  sc.src=url+'&callback='+nm;
+  sc.onerror=function(){delete window[nm];var s=document.getElementById(nm);if(s)s.parentNode.removeChild(s);};
+  document.head.appendChild(sc);
+}
+
+/* ── BOOT ── */
+var vault=document.getElementById('dlab-vault');
+vault.innerHTML=shell();
+
+var base=B+'/feeds/posts/default';
+feed(base+'?alt=json-in-script&max-results=1',injectLatest);
+feed(base+'/-/HOUSE%20OF%20KONG%20CITADEL?alt=json-in-script&max-results='+MAX,function(d){inject('dvl-c','dvc-c','dvs-c',d,B+'/search/label/HOUSE%20OF%20KONG%20CITADEL','Citadel','dv-arc-gold');});
+feed(base+'/-/HOUSE%20OF%20KONG%20THOUGHTS?alt=json-in-script&max-results='+MAX,function(d){inject('dvl-h','dvc-h','dvs-h',d,B+'/search/label/HOUSE%20OF%20KONG%20THOUGHTS','Thoughts','dv-arc-grey');});
+feed(base+'/-/HOUSE%20OF%20KONG%20TED%20TALK?alt=json-in-script&max-results='+MAX,function(d){inject('dvl-t','dvc-t','dvs-t',d,B+'/search/label/HOUSE%20OF%20KONG%20TED%20TALK','TED Talk','dv-arc-red');});
+
+})();
+</script>

@@ -1,0 +1,388 @@
+
+<html lang="en">
+<head>
+<meta charset="UTF-8"></meta>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"></meta>
+<title>Kong University — Life & Growth Faculty</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Playfair+Display:ital,wght@0,400;0,600;1,400&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet"></link>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --black: #000000;
+  --gold: #c9a84c;
+  --gold-light: #e8c96b;
+  --white: #ffffff;
+  --border: rgba(201,168,76,0.25);
+}
+html { scroll-behavior: smooth; }
+
+.ku-wrap, .ku-wrap * { color: inherit; }
+.ku-wrap { background: #000000 !important; font-family: 'Playfair Display', Georgia, serif; color: #ffffff; overflow-x: hidden; }
+
+.ku-hero        { background: #000000 !important; position: relative; min-height: 96vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 80px 24px 100px; overflow: hidden; }
+.ku-manifesto   { background: #000000 !important; padding: 80px 24px; text-align: center; }
+.ku-banner      { background: #000000 !important; position: relative; overflow: hidden; }
+.ku-pillars     { background: #000000 !important; display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; }
+.ku-pillar      { background: #0a0a0a !important; padding: 48px 32px; position: relative; overflow: hidden; transition: background 0.3s; }
+.ku-pillar:hover { background: #0f0e00 !important; }
+.ku-pillar::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 2px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform 0.4s; }
+.ku-pillar:hover::before { transform: scaleX(1); }
+.ku-regal       { background: #000000 !important; display: flex; align-items: center; gap: 36px; padding: 64px 40px; max-width: 900px; margin: 0 auto; }
+.ku-courses     { background: #000000 !important; padding: 90px 24px; max-width: 1100px; margin: 0 auto; }
+.ku-free        { background: #040400 !important; position: relative; padding: 80px 24px; text-align: center; overflow: hidden; }
+.ku-enrol       { background: #000000 !important; padding: 100px 24px; text-align: center; max-width: 820px; margin: 0 auto; }
+.ku-footer-wrap { background: #000000 !important; border-top: 1px solid var(--border); }
+.ku-footer      { background: #000000 !important; padding: 40px 40px; max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+
+.ku-hero-glow {
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 80% 55% at 50% 40%, rgba(201,168,76,0.11) 0%, transparent 65%);
+}
+
+.ku-logo {
+  width: 150px; height: 150px; object-fit: cover; border-radius: 50%;
+  border: 2px solid var(--gold);
+  box-shadow: 0 0 40px rgba(201,168,76,0.4), 0 0 80px rgba(201,168,76,0.1);
+  margin-bottom: 28px; position: relative; z-index: 1;
+  animation: kuFadeDown 1s ease both;
+}
+.ku-eyebrow {
+  font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 6px;
+  color: var(--gold); text-transform: uppercase; margin-bottom: 16px;
+  position: relative; z-index: 1;
+  animation: kuFadeDown 1s 0.1s ease both; opacity: 0;
+}
+.ku-hero-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(64px, 13vw, 150px);
+  line-height: 0.88; letter-spacing: 8px; color: #ffffff;
+  position: relative; z-index: 1;
+  animation: kuFadeDown 1s 0.2s ease both; opacity: 0;
+}
+.ku-hero-title .ku-gold { color: var(--gold); display: block; }
+.ku-tagline {
+  font-family: 'Playfair Display', serif; font-style: italic;
+  font-size: clamp(15px, 2.2vw, 20px); color: rgba(255,255,255,0.6);
+  margin-top: 24px; max-width: 540px; line-height: 1.8;
+  position: relative; z-index: 1;
+  animation: kuFadeDown 1s 0.35s ease both; opacity: 0;
+}
+.ku-hero-cta {
+  margin-top: 44px; display: flex; gap: 16px; flex-wrap: wrap; justify-content: center;
+  position: relative; z-index: 1;
+  animation: kuFadeDown 1s 0.5s ease both; opacity: 0;
+}
+.ku-authored {
+  margin-top: 40px; font-family: 'Space Mono', monospace; font-size: 9px;
+  letter-spacing: 4px; color: rgba(255,255,255,0.22); text-transform: uppercase;
+  position: relative; z-index: 1;
+}
+.ku-authored span { color: var(--gold); }
+
+.ku-btn-gold {
+  background: var(--gold); color: #000000;
+  font-family: 'Bebas Neue', sans-serif; font-size: 19px; letter-spacing: 3px;
+  padding: 16px 44px; text-decoration: none; display: inline-block;
+  clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+}
+.ku-btn-gold:hover { background: var(--gold-light); transform: translateY(-3px); box-shadow: 0 12px 32px rgba(201,168,76,0.3); }
+.ku-btn-outline {
+  background: transparent; color: var(--gold);
+  font-family: 'Bebas Neue', sans-serif; font-size: 19px; letter-spacing: 3px;
+  padding: 15px 44px; border: 1px solid var(--gold);
+  text-decoration: none; display: inline-block;
+  transition: background 0.3s;
+}
+.ku-btn-outline:hover { background: rgba(201,168,76,0.1); }
+
+.ku-scroll {
+  position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 10px; z-index: 1;
+}
+.ku-scroll span { font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 4px; color: rgba(255,255,255,0.22); }
+.ku-scroll::after { content: ''; width: 1px; height: 44px; background: linear-gradient(to bottom, var(--gold), transparent); animation: kuPulse 2.2s infinite; }
+
+.ku-rule { width: 100%; height: 1px; background: linear-gradient(to right, transparent, var(--gold), transparent); background-color: #000000; }
+
+.ku-label { font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 5px; color: var(--gold); text-transform: uppercase; display: block; margin-bottom: 28px; }
+.ku-manifesto-text { font-size: clamp(20px, 3.5vw, 38px); line-height: 1.6; font-style: italic; color: rgba(255,255,255,0.88); max-width: 820px; margin: 0 auto; }
+.ku-manifesto-text strong { font-style: normal; color: var(--gold); font-weight: 600; }
+
+.ku-banner-img {
+  width: 100%; max-height: 460px; object-fit: cover; object-position: center 20%;
+  display: block; filter: brightness(0.7) contrast(1.05);
+}
+.ku-banner-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.15) 0%, transparent 35%, rgba(0,0,0,0.8) 100%);
+}
+.ku-banner-text {
+  position: absolute; bottom: 32px; left: 0; right: 0; text-align: center;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(36px, 7vw, 80px);
+  letter-spacing: 8px; color: #ffffff;
+  text-shadow: 0 2px 20px rgba(0,0,0,0.7);
+  padding: 0 20px; line-height: 1.1;
+}
+.ku-banner-text span { color: var(--gold); }
+
+.ku-pillars-wrap { background: #000000 !important; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.ku-pillar-num { font-family: 'Bebas Neue', sans-serif; font-size: 72px; color: rgba(201,168,76,0.1); line-height: 1; margin-bottom: 8px; }
+.ku-pillar-title { font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: 3px; color: var(--gold); margin-bottom: 12px; }
+.ku-pillar-body { font-size: 14px; line-height: 1.85; color: rgba(255,255,255,0.5); }
+
+.ku-regal-wrap { background: #000000 !important; }
+.ku-regal-img { width: 190px; height: 190px; object-fit: cover; flex-shrink: 0; border: 1px solid var(--border); box-shadow: 0 0 40px rgba(201,168,76,0.22); }
+.ku-regal-quote { font-size: clamp(15px, 2vw, 21px); font-style: italic; color: rgba(255,255,255,0.75); line-height: 1.8; margin-bottom: 18px; }
+.ku-regal-attr { font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 4px; color: var(--gold); text-transform: uppercase; }
+
+.ku-section-head { text-align: center; margin-bottom: 60px; }
+.ku-section-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(44px, 8vw, 86px); letter-spacing: 5px; line-height: 0.95; color: #ffffff; margin-bottom: 14px; }
+.ku-section-sub { font-size: 16px; color: rgba(255,255,255,0.42); font-style: italic; max-width: 460px; margin: 0 auto; line-height: 1.75; }
+
+/* 2x2 grid for 4 courses */
+.ku-course-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+
+.ku-card {
+  background: #080808 !important; border: 1px solid var(--border);
+  padding: 48px 36px 40px; position: relative; text-decoration: none; color: #ffffff !important;
+  display: flex; flex-direction: column; gap: 14px;
+  transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+  overflow: hidden;
+}
+.ku-card::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(201,168,76,0.07) 0%, transparent 55%);
+  opacity: 0; transition: opacity 0.4s;
+}
+.ku-card:hover { transform: translateY(-7px); border-color: var(--gold); box-shadow: 0 24px 60px rgba(201,168,76,0.15); }
+.ku-card:hover::before { opacity: 1; }
+.ku-free-tag { position: absolute; top: 18px; right: 18px; background: var(--gold); color: #000000; font-family: 'Bebas Neue', sans-serif; font-size: 13px; letter-spacing: 2px; padding: 3px 12px; clip-path: polygon(4px 0%, 100% 0%, calc(100% - 4px) 100%, 0% 100%); }
+.ku-card-icon { font-size: 42px; line-height: 1; }
+.ku-card-sem { font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 4px; color: var(--gold); text-transform: uppercase; }
+.ku-card-name { font-family: 'Bebas Neue', sans-serif; font-size: 44px; letter-spacing: 3px; line-height: 0.95; color: #ffffff; }
+.ku-card-desc { font-size: 14px; line-height: 1.85; color: rgba(255,255,255,0.52); flex-grow: 1; }
+.ku-card-link { display: flex; align-items: center; gap: 10px; font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 3px; color: var(--gold); text-transform: uppercase; margin-top: 10px; transition: gap 0.3s; }
+.ku-card:hover .ku-card-link { gap: 16px; }
+.ku-card-link::after { content: '\2192'; font-size: 15px; }
+
+.ku-free-ghost {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  font-family: 'Bebas Neue', sans-serif; font-size: clamp(100px, 22vw, 260px);
+  letter-spacing: 16px; color: transparent; -webkit-text-stroke: 1px rgba(201,168,76,0.07);
+  white-space: nowrap; pointer-events: none;
+}
+.ku-free-inner { position: relative; z-index: 1; max-width: 640px; margin: 0 auto; }
+.ku-free-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(34px, 6vw, 64px); letter-spacing: 5px; color: var(--gold); margin-bottom: 18px; }
+.ku-free-body { font-size: 18px; font-style: italic; color: rgba(255,255,255,0.58); line-height: 1.85; margin-bottom: 44px; max-width: 500px; margin-left: auto; margin-right: auto; }
+
+.ku-enrol-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(52px, 10vw, 108px); letter-spacing: 6px; line-height: 0.9; color: #ffffff; margin-bottom: 24px; }
+.ku-enrol-title span { color: var(--gold); }
+.ku-enrol-body { font-size: 17px; color: rgba(255,255,255,0.6); line-height: 1.85; margin-bottom: 48px; max-width: 540px; margin-left: auto; margin-right: auto; }
+.ku-enrol-links { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+.ku-pill {
+  background: transparent; border: 1px solid rgba(201,168,76,0.45); color: rgba(255,255,255,0.75) !important;
+  font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 3px;
+  padding: 13px 30px; text-decoration: none; display: inline-block;
+  transition: border-color 0.3s, color 0.3s, background 0.3s;
+}
+.ku-pill:hover { border-color: var(--gold); color: var(--gold) !important; background: rgba(201,168,76,0.07); }
+
+.ku-footer-brand { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 4px; color: var(--gold); }
+.ku-footer-copy { font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 3px; color: rgba(255,255,255,0.22); }
+.ku-footer-author { font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 3px; color: rgba(255,255,255,0.35); text-transform: uppercase; }
+.ku-footer-author span { color: var(--gold); letter-spacing: 2px; }
+
+@keyframes kuFadeDown {
+  from { opacity: 0; transform: translateY(-16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes kuPulse { 0%,100%{opacity:0.25;} 50%{opacity:0.85;} }
+
+@media (max-width: 700px) {
+  .ku-pillars { grid-template-columns: 1fr !important; }
+  .ku-course-grid { grid-template-columns: 1fr !important; }
+  .ku-regal { flex-direction: column !important; text-align: center !important; }
+  .ku-regal-img { width: 140px !important; height: 140px !important; }
+  .ku-footer { flex-direction: column !important; text-align: center !important; }
+  .ku-banner-text { font-size: 36px !important; letter-spacing: 4px !important; }
+}
+</style>
+</head>
+<body>
+<div class="ku-wrap">
+
+<!-- ═══ HERO ═══ -->
+<section class="ku-hero">
+  <div class="ku-hero-glow"></div>
+  <img alt="Kong — House of Kong Logo" class="ku-logo" src="https://blogger.googleusercontent.com/img/a/AVvXsEivA2dy8WGVf7PbPf49qE7KyTpmOntrnzNiBKHKhNc1-mmBTfNJ8RvTHDT-VYF8wSZqGahJnL8C_bFsrImi7P8wTxVEvtUWkF05AowIRvYPsGShR08uKL-S9nv9NSlxIkIJFfY64-7lw-ALPRyWZ3ApTuz1nQxq_st4z7utCuV8UZOdkukFasn-ApGS42M" />
+  <p class="ku-eyebrow">House of Kong &nbsp;·&nbsp; Life &amp; Growth Faculty &nbsp;·&nbsp; Est. 2024</p>
+  <h1 class="ku-hero-title">Kong<br /><span class="ku-gold">University</span></h1>
+  <p class="ku-tagline">Invest in the most important asset you will ever own — <em>yourself.</em> Master your mind, your body, your voice, and your future.</p>
+  <div class="ku-hero-cta">
+    <a class="ku-btn-gold" href="#courses">Enrol Now — It's Free</a>
+    <a class="ku-btn-outline" href="#manifesto">Our Philosophy</a>
+  </div>
+  <p class="ku-authored">Authored &amp; Created by &nbsp;<span>Neal Lloyd</span></p>
+  <div class="ku-scroll"><span>DISCOVER</span></div>
+</section>
+
+<div style="background: #000000 !important;"><div class="ku-rule"></div></div>
+
+<!-- ═══ MANIFESTO ═══ -->
+<div style="background: #000000 !important; width: 100%;">
+<section class="ku-manifesto" id="manifesto">
+  <span class="ku-label">Our Belief</span>
+  <p class="ku-manifesto-text">
+    The most powerful revolution begins <strong>within.</strong>
+    Before you can build an empire, you must build yourself.
+    Kong University's Life &amp; Growth Faculty exists to arm you with the tools to
+    <strong>master your mind, strengthen your body,</strong> and command every room you walk into.
+  </p>
+</section>
+</div>
+
+<div style="background: #000000 !important;"><div class="ku-rule"></div></div>
+
+<!-- ═══ BANNER ═══ -->
+<div style="background: #000000 !important; width: 100%;">
+<div class="ku-banner">
+  <img alt="Kong University Campus" class="ku-banner-img" src="https://blogger.googleusercontent.com/img/a/AVvXsEipZnR2jvXN8rxlpYSR0oaWLmG1ybvyh5yHmLYvDZd4pixGGyl9Gv1BzBJjrfAdjGP-k-gS2dAPfDC4vzAC1DVWIlrD5Lox3Mrd4s_5Edo1quEmkPsKMGMQgrCE7E2fhFsYC-RikWgrWv7iz0lmhRvgLngIdHJKzpzktA7DU5ckwok1I8C3XVG45a--z44" />
+  <div class="ku-banner-overlay"></div>
+  <div class="ku-banner-text">Build The <span>Best</span><br />Version Of You</div>
+</div>
+</div>
+
+<!-- ═══ PILLARS ═══ -->
+<div class="ku-pillars-wrap">
+<div class="ku-pillars">
+  <div class="ku-pillar">
+    <div class="ku-pillar-num">01</div>
+    <div class="ku-pillar-title">Mind</div>
+    <p class="ku-pillar-body">Mental health is not weakness — it is the foundation of every achievement. Protect it, strengthen it, and lead with it.</p>
+  </div>
+  <div class="ku-pillar">
+    <div class="ku-pillar-num">02</div>
+    <div class="ku-pillar-title">Body</div>
+    <p class="ku-pillar-body">A powerful body fuels a powerful life. Discipline in the gym translates to discipline in every arena that matters.</p>
+  </div>
+  <div class="ku-pillar">
+    <div class="ku-pillar-num">03</div>
+    <div class="ku-pillar-title">Voice</div>
+    <p class="ku-pillar-body">How you communicate determines how far you go. Master your words, own every conversation, and command respect.</p>
+  </div>
+</div>
+</div>
+
+<div style="background: #000000 !important;"><div class="ku-rule"></div></div>
+
+<!-- ═══ REGAL ═══ -->
+<div class="ku-regal-wrap">
+<div class="ku-regal">
+  <img alt="House of Kong" class="ku-regal-img" src="https://blogger.googleusercontent.com/img/a/AVvXsEgcvOYEZpRai6JP7clyrN5rQXh4WMZ_O5ZrVnLqwlkBYuButb9OAXtWNsgoUBH3R6wrCzXMMD2K82g_YeScB5vPM0g50r-2XYs8jqXsizeK8zuNNgR0aOLYj0Evt40JB-LUQV7PvpYz2SjvufV5x4Eh62fFfbbhLebaLEoWedmNm5xveaO0nQoHEtGRKJo" />
+  <div>
+    <p class="ku-regal-quote">"A king who neglects his mind, his body, and his voice is no king at all. True dominion starts from within — forge yourself first, then forge your world."</p>
+    <p class="ku-regal-attr">— House of Kong</p>
+  </div>
+</div>
+</div>
+
+<div style="background: #000000 !important;"><div class="ku-rule"></div></div>
+
+<!-- ═══ COURSES ═══ -->
+<div style="background: #000000 !important; width: 100%;">
+<section class="ku-courses" id="courses">
+  <div class="ku-section-head">
+    <span class="ku-label">Semester Enrolments Now Open</span>
+    <h2 class="ku-section-title">This Semester's<br />Courses</h2>
+    <p class="ku-section-sub">Four disciplines. One mission. Become the most powerful version of yourself — completely free.</p>
+  </div>
+  <div class="ku-course-grid">
+
+    <!-- MENTAL HEALTH -->
+    <a class="ku-card" href="https://projectdlab.blogspot.com/p/mental-health.html" rel="noopener" target="_blank">
+      <span class="ku-free-tag">FREE</span>
+      <div class="ku-card-icon">易</div>
+      <span class="ku-card-sem">Course 01 &nbsp;·&nbsp; Sem 1 2025</span>
+      <div class="ku-card-name">Mental<br />Health</div>
+      <p class="ku-card-desc">Your mind is your greatest weapon — or your greatest enemy. Learn to manage stress, build resilience, break destructive patterns, and cultivate the mental fortitude that separates champions from the crowd.</p>
+      <div class="ku-card-link">Enrol in Mental Health</div>
+    </a>
+
+    <!-- BODY BUILDING -->
+    <a class="ku-card" href="https://projectdlab.blogspot.com/p/body-building.html" rel="noopener" target="_blank">
+      <span class="ku-free-tag">FREE</span>
+      <div class="ku-card-icon"></div>
+      <span class="ku-card-sem">Course 02 &nbsp;·&nbsp; Sem 1 2025</span>
+      <div class="ku-card-name">Body<br />Building</div>
+      <p class="ku-card-desc">Sculpt the physique that reflects your ambition. From training fundamentals to nutrition science, progressive overload to recovery — build a body that commands attention and fuels unstoppable energy.</p>
+      <div class="ku-card-link">Enrol in Body Building</div>
+    </a>
+
+    <!-- COMMUNICATION -->
+    <a class="ku-card" href="https://projectdlab.blogspot.com/p/communication.html" rel="noopener" target="_blank">
+      <span class="ku-free-tag">FREE</span>
+      <div class="ku-card-icon"></div>
+      <span class="ku-card-sem">Course 03 &nbsp;·&nbsp; Sem 1 2025</span>
+      <div class="ku-card-name">Communi­cation</div>
+      <p class="ku-card-desc">The ability to connect, persuade, and inspire is the single most powerful skill in any room. Master verbal and non-verbal communication, public speaking, negotiation, and the art of making people truly listen.</p>
+      <div class="ku-card-link">Enrol in Communication</div>
+    </a>
+
+    <!-- SELF DEVELOPMENT -->
+    <a class="ku-card" href="https://projectdlab.blogspot.com/p/self-developement.html" rel="noopener" target="_blank">
+      <span class="ku-free-tag">FREE</span>
+      <div class="ku-card-icon"></div>
+      <span class="ku-card-sem">Course 04 &nbsp;·&nbsp; Sem 1 2025</span>
+      <div class="ku-card-name">Self Develop­ment</div>
+      <p class="ku-card-desc">Design the life you were built for. Goal setting, habit architecture, time mastery, identity transformation — this course is the blueprint for becoming who you were always meant to be.</p>
+      <div class="ku-card-link">Enrol in Self Development</div>
+    </a>
+
+  </div>
+</section>
+</div>
+
+<div style="background: #000000 !important;"><div class="ku-rule"></div></div>
+
+<!-- ═══ FREE PROMISE ═══ -->
+<div style="background: #040400 !important; width: 100%;">
+<section class="ku-free">
+  <div class="ku-free-ghost">FREE</div>
+  <div class="ku-free-inner">
+    <h3 class="ku-free-title">Zero Cost. Zero Barrier.<br />Infinite Growth.</h3>
+    <p class="ku-free-body">Every course at Kong University is completely free. No subscriptions. No hidden fees. No paywalls. The only investment required is your time and your drive.</p>
+    <a class="ku-btn-gold" href="#courses">Choose Your Course</a>
+  </div>
+</section>
+</div>
+
+<div style="background: #000000 !important;"><div class="ku-rule"></div></div>
+
+<!-- ═══ ENROL CTA ═══ -->
+<div style="background: #000000 !important; width: 100%;">
+<section class="ku-enrol">
+  <h2 class="ku-enrol-title">Your Best Self<br />Starts <span>Now</span></h2>
+  <p class="ku-enrol-body">Kong University exists for those who refuse to settle. Whether you're healing your mind, building your body, finding your voice, or rewriting your story — your transformation begins the moment you choose to start.</p>
+  <div class="ku-enrol-links">
+    <a class="ku-pill" href="https://projectdlab.blogspot.com/p/mental-health.html" target="_blank">Mental Health →</a>
+    <a class="ku-pill" href="https://projectdlab.blogspot.com/p/body-building.html" target="_blank">Body Building →</a>
+    <a class="ku-pill" href="https://projectdlab.blogspot.com/p/communication.html" target="_blank">Communication →</a>
+    <a class="ku-pill" href="https://projectdlab.blogspot.com/p/self-developement.html" target="_blank">Self Development →</a>
+  </div>
+</section>
+</div>
+
+<!-- ═══ FOOTER ═══ -->
+<div class="ku-footer-wrap">
+<footer class="ku-footer">
+  <div class="ku-footer-brand">Kong University</div>
+  <div class="ku-footer-copy">© 2025 House of Kong &nbsp;·&nbsp; All knowledge freely given</div>
+  <div class="ku-footer-author">Authored &amp; Created by &nbsp;<span>Neal Lloyd</span></div>
+</footer>
+</div>
+
+</div><!-- /ku-wrap -->
+</body>
+</html>

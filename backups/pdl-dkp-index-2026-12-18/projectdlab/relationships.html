@@ -1,0 +1,378 @@
+<!-- ============================================================
+     IN DEEP — RELATIONSHIPS INDEX  |  Neal Lloyd  |  House of Kong
+     Self Improvement Corner format and theme, Shadow DOM isolated
+     Paste this entire snippet into Blogger → HTML view
+     ============================================================ -->
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel:wght@400;600;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<div id="indp-host"></div>
+
+<script type="text/javascript">
+//<![CDATA[
+(function(){
+  'use strict';
+
+  var host = document.getElementById('indp-host');
+  if (!host || host.shadowRoot) return;
+  var shadow = host.attachShadow({mode: 'open'});
+
+  var BLOG_URL = 'https://projectdlab.blogspot.com';
+  var LABEL    = 'RELATIONSHIPS CORNER';
+  var PPG      = 16;
+  var BATCH    = 150;
+  var IMG      = 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiQHXt4xNLbBV8fyYQXXo9gVkCkF-Tune3kgz8KgJaI0lh1D_QfKEaItGBUlsn0lCB8pI48eEEPFmHCfNIJCcefX6-BJhcMjyRg3s_MkeY4aA7a2heKX7ujhgbJmB_bZ6I5Isl82MUK7_qeos22m87p0FMTtFbechWBQMYYH-kUzkU5MpYIPBQuAVZ1lRc';
+
+  /* Coming Soon cards. Each one hides itself once that day number is published. */
+  var SOON = [
+    {day:14, cat:'Emotional Intelligence',    title:'Jealousy — The Misread Signal', sub:'Jealousy is almost never about the thing it appears to be about. Here\'s what it\'s actually pointing at.'},
+    {day:15, cat:'Trust & Loyalty',           title:'The Loyalty Trap',              sub:'Staying loyal can be beautiful or destructive, depending on what you are actually loyal to.'},
+    {day:16, cat:'Independence & Togetherness', title:'Two People, One Direction',   sub:'How to stay yourself while building a shared life — without losing either.'}
+  ];
+
+  /* Filters: checked against the post's labels first, then its title. */
+  var TOPICS = [
+    ['money',    /money|financ|debt|income|spend/],
+    ['conflict', /conflict|fight|argu|apolog|resent|boundar/],
+    ['intimacy', /intima|sex|desire|touch|closeness|vulnerab/],
+    ['trust',    /trust|loyal|honest|betray|cheat|jealous|secret/],
+    ['love',     /love|romance|dating|marriage|partner|commitment|attraction/]
+  ];
+
+  var css = `
+:host{all:initial;display:block;}
+#root{
+  --bg:#0a0a0c; --bg2:#111116; --bg3:#18181f; --gold:#c9a84c; --gold-dim:#a88b3a;
+  --gold-glow:rgba(201,168,76,0.25); --text:#e8e4d9; --text-dim:#9a9588;
+  --border:rgba(201,168,76,0.18); --card:#121218;
+  font-family:'Cormorant Garamond',Georgia,serif; font-size:16px; color:var(--text);
+  background:var(--bg); line-height:1.55; max-width:1100px; margin:0 auto; padding:0 16px 60px;
+}
+*,*::before,*::after{box-sizing:border-box;}
+a{color:inherit;text-decoration:none;}
+img{max-width:100%;display:block;}
+h1{margin:0;font-weight:400;}
+
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:14px 4px;border-bottom:1px solid var(--border);}
+.topbar a{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.06em;}
+.topbar a span{color:var(--gold);}
+.topbar div{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-dim);}
+
+.hero{position:relative;text-align:center;padding:56px 20px 40px;overflow:hidden;}
+.glow{position:absolute;top:-80px;left:50%;transform:translateX(-50%);width:480px;height:320px;background:radial-gradient(ellipse,var(--gold-glow) 0%,transparent 70%);pointer-events:none;}
+.mascot{position:relative;z-index:1;margin:20px 0 30px;display:flex;flex-direction:column;align-items:center;}
+.pulse{width:190px;height:190px;border-radius:50%;border:1px solid rgba(201,168,76,.2);padding:8px;box-shadow:0 0 0 1px rgba(201,168,76,.06),0 0 70px rgba(201,168,76,.28),0 0 140px rgba(201,168,76,.08);position:relative;}
+.pulse::before,.pulse::after{content:'';position:absolute;top:50%;height:1px;width:50px;background:var(--gold);opacity:.4;}
+.pulse::before{left:-62px;} .pulse::after{right:-62px;}
+.mid{width:100%;height:100%;border-radius:50%;border:1px solid rgba(201,168,76,.4);padding:5px;}
+.ring{width:100%;height:100%;border-radius:50%;border:2px solid var(--gold);overflow:hidden;}
+.ring img{width:100%;height:100%;object-fit:cover;object-position:center 12%;}
+.mascot-label{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:.38em;color:#8a6f2e;text-transform:uppercase;margin-top:14px;}
+.eyebrow{position:relative;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.22em;color:var(--gold-dim);text-transform:uppercase;margin-bottom:10px;}
+.title{position:relative;font-family:'Bebas Neue',sans-serif;font-size:clamp(48px,9vw,80px);letter-spacing:.04em;line-height:1;margin-bottom:10px;}
+.title span{color:var(--gold);}
+.sub{font-family:'Cinzel',serif;font-size:15px;letter-spacing:.12em;color:var(--text-dim);text-transform:uppercase;margin-bottom:22px;}
+.divider{width:60px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:0 auto 22px;}
+.byline{display:inline-flex;align-items:center;gap:12px;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.1em;color:var(--text-dim);}
+.byline img{width:32px;height:32px;border-radius:50%;object-fit:cover;border:1px solid var(--border);}
+
+.ticker{overflow:hidden;white-space:nowrap;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:9px 0;margin-bottom:28px;}
+.ticker div{display:inline-block;animation:tick 50s linear infinite;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);}
+@keyframes tick{from{transform:translateX(100vw)}to{transform:translateX(-100%)}}
+
+.filters{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:0 0 36px;border-bottom:1px solid var(--border);margin-bottom:40px;}
+button{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;background:transparent;border:1px solid var(--border);color:var(--text-dim);padding:8px 16px;border-radius:2px;cursor:pointer;transition:all .2s;}
+button:hover:not(:disabled){border-color:var(--gold);color:var(--gold);}
+button.active,button.active:hover:not(:disabled){background:var(--gold);border-color:var(--gold);color:#0a0a0c;}
+button:disabled{opacity:.35;cursor:default;}
+
+.pillars{background:var(--bg2);border:1px solid var(--border);border-radius:4px;padding:32px 24px;margin-bottom:48px;}
+.heading{font-family:'Cinzel',serif;font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);}
+.pillars .heading{text-align:center;margin-bottom:28px;}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:20px;}
+.pillar{text-align:center;padding:12px 8px;}
+.pillar i{display:block;font-style:normal;font-size:22px;margin-bottom:8px;}
+.pillar b{display:block;font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:18px;letter-spacing:.06em;margin-bottom:6px;}
+.pillar span{display:block;font-size:13px;color:var(--text-dim);font-weight:300;line-height:1.4;}
+
+.label{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;}
+.status{font-family:'Space Mono',monospace;font-size:12px;color:var(--text-dim);padding:24px 0;text-align:center;}
+#featured{margin-bottom:48px;}
+.featured{display:grid;grid-template-columns:220px 1fr;background:var(--card);border:1px solid var(--border);border-radius:4px;overflow:hidden;transition:all .25s;}
+.featured:hover{border-color:var(--gold);box-shadow:0 0 30px var(--gold-glow);}
+.fimg{position:relative;background:var(--bg3);min-height:200px;}
+.fimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85;}
+.fbody{padding:28px 28px 24px;display:flex;flex-direction:column;justify-content:center;}
+.tag{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+.ftitle{font-family:'Cinzel',serif;font-size:22px;font-weight:600;line-height:1.3;margin-bottom:12px;}
+.fexcerpt{font-size:15px;color:var(--text-dim);font-weight:300;margin-bottom:16px;}
+.meta{font-family:'Space Mono',monospace;font-size:10px;color:var(--text-dim);margin-bottom:14px;}
+.read{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.1em;color:var(--gold);text-transform:uppercase;}
+
+.heading-row{margin-bottom:8px;}
+.info{font-family:'Space Mono',monospace;font-size:11px;color:var(--text-dim);margin-bottom:20px;}
+.info span{color:var(--gold);}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px;}
+.card{background:var(--card);border:1px solid var(--border);border-radius:4px;overflow:hidden;display:flex;flex-direction:column;transition:all .25s;}
+a.card:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 8px 28px rgba(0,0,0,.4);}
+.thumb{position:relative;height:140px;background:var(--bg3);overflow:hidden;}
+.thumb img{width:100%;height:100%;object-fit:cover;opacity:.75;}
+.thumb::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,var(--card) 0%,transparent 60%);}
+.badge{position:absolute;z-index:1;top:10px;left:10px;font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;background:rgba(10,10,12,.85);border:1px solid var(--border);color:var(--gold);padding:4px 8px;border-radius:2px;}
+.content{padding:16px 16px 18px;flex:1;display:flex;flex-direction:column;}
+.ptitle{font-family:'Cinzel',serif;font-size:15px;font-weight:600;line-height:1.35;margin-bottom:8px;}
+.excerpt{font-size:13px;color:var(--text-dim);font-weight:300;line-height:1.45;margin-bottom:12px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
+.pmeta{display:flex;justify-content:space-between;gap:8px;margin-top:auto;font-family:'Space Mono',monospace;font-size:10px;text-transform:uppercase;color:var(--text-dim);border-top:1px solid var(--border);padding-top:10px;}
+
+#pages{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:36px 0 48px;}
+#pages button{padding:8px 12px;min-width:36px;}
+#pages .dots{font-family:'Space Mono',monospace;color:var(--text-dim);padding:8px 4px;font-size:12px;}
+
+#soon{margin-bottom:48px;}
+#soon .heading{margin-bottom:20px;}
+#soon .card{border-style:dashed;opacity:.6;}
+
+.about{background:var(--bg2);border:1px solid var(--border);border-radius:4px;padding:40px 24px;text-align:center;margin-bottom:40px;}
+.about p{font-style:italic;font-size:18px;color:var(--text-dim);max-width:520px;margin:0 auto 18px;}
+.about div:last-child{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--text-dim);}
+
+.footer{text-align:center;padding:40px 0 20px;border-top:1px solid var(--border);}
+.footer img{width:56px;height:56px;border-radius:50%;object-fit:cover;margin:0 auto 16px;border:1px solid var(--border);}
+.brand{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:.06em;margin-bottom:6px;}
+.brand span{color:var(--gold);}
+.fsub{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.14em;color:var(--text-dim);text-transform:uppercase;}
+
+@media(max-width:680px){
+  .featured{grid-template-columns:1fr;}
+  .fimg{min-height:180px;}
+  .hero{padding:40px 12px 32px;}
+  .pgrid{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:420px){
+  .pgrid{grid-template-columns:1fr;}
+  .filters button{padding:7px 12px;font-size:10px;}
+}
+`;
+
+  function pillar(icon, name, desc) {
+    return '<div class="pillar"><i>' + icon + '</i><b>' + name + '</b><span>' + desc + '</span></div>';
+  }
+  var filterNames = [['all','All Posts'],['love','Love'],['money','Money'],['conflict','Conflict'],['intimacy','Intimacy'],['trust','Trust'],['general','Other']];
+
+  shadow.innerHTML = '<style>' + css + '</style>'
+    + '<div id="root">'
+    + '<div class="topbar"><a href="' + BLOG_URL + '/p/relationships.html">In <span>Deep</span></a><div>Neal Lloyd</div></div>'
+    + '<div class="hero"><div class="glow"></div>'
+      + '<div class="mascot"><div class="pulse"><div class="mid"><div class="ring"><img alt="In Deep" src="' + IMG + '=w600"></div></div></div>'
+      + '<div class="mascot-label">House of Kong / Neal Lloyd</div></div>'
+      + '<div class="eyebrow">Daily Series</div>'
+      + '<h1 class="title">In <span>Deep</span></h1>'
+      + '<div class="sub">The conversations relationships actually need — unfiltered</div>'
+      + '<div class="divider"></div>'
+      + '<div class="byline"><img alt="Neal Lloyd" src="' + IMG + '=s100">Authored by Neal Lloyd</div>'
+    + '</div>'
+    + '<div class="ticker"><div>In Deep ✦ Relationships Unfiltered ✦ By Neal Lloyd ✦ Daily Series ✦ Love · Money · Conflict · Intimacy · Trust ✦ The Conversations Relationships Actually Need ✦ In Deep ✦ Relationships Unfiltered ✦ By Neal Lloyd ✦ Daily Series ✦</div></div>'
+    + '<div class="filters">' + filterNames.map(function(f){
+        return '<button type="button" data-filter="' + f[0] + '"' + (f[0]==='all' ? ' class="active"' : '') + '>' + f[1] + '</button>';
+      }).join('') + '</div>'
+    + '<div class="pillars"><div class="heading">The Five Pillars of In Deep</div><div class="pgrid">'
+      + pillar('❤️','Love','What holds people together, and what only looks like it.')
+      + pillar('💰','Money','Spending, earning, and the tension underneath.')
+      + pillar('⚡','Conflict','How couples fight, repair, and move forward.')
+      + pillar('🔥','Intimacy','Closeness, desire, and being truly known.')
+      + pillar('🤝','Trust','Loyalty, honesty, and what breaks them.')
+    + '</div></div>'
+    + '<div id="featured"><div class="label">Latest &amp; Featured</div><div class="status">Loading featured post…</div></div>'
+    + '<div id="section"><div class="heading-row"><span class="heading">All Articles</span></div>'
+      + '<div class="info" id="info"></div><div class="status" id="status">Loading posts…</div><div class="grid" id="grid"></div></div>'
+    + '<div id="pages"></div>'
+    + '<div id="soon"></div>'
+    + '<div class="about"><div class="label">About In Deep</div><p>A daily running commentary on the relationships shaping modern life. No false comfort. No easy answers. No mercy for comfortable lies. New article every day.</p><div>Authored by Neal Lloyd · Published Daily</div></div>'
+    + '<div class="footer"><img alt="House of Kong" src="' + IMG + '=s100"><div class="brand">House of <span>Kong</span></div><div class="fsub">In Deep · Authored by Neal Lloyd</div></div>'
+    + '</div>';
+
+  var all = [], seen = {}, filtered = [], page = 1, cb = 0, failed = false;
+
+  function $(id) { return shadow.getElementById(id); }
+  function esc(s) {
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  function fmt(iso) {
+    return new Date(iso).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  }
+  function topicOf(labels, title) {
+    var sources = [labels.join(' ').toLowerCase(), title.toLowerCase()];
+    for (var s = 0; s < sources.length; s++) {
+      for (var i = 0; i < TOPICS.length; i++) {
+        if (TOPICS[i][1].test(sources[s])) return TOPICS[i][0];
+      }
+    }
+    return 'general';
+  }
+
+  function parse(entries) {
+    entries.forEach(function(e){
+      var raw = (e.title && e.title.$t) || 'Untitled';
+      var url = '#';
+      (e.link || []).forEach(function(l){ if (l.rel === 'alternate') url = l.href; });
+      var key = (e.id && e.id.$t) || url + raw;
+      if (seen[key]) return;
+      seen[key] = true;
+
+      var html = (e.content && e.content.$t) || (e.summary && e.summary.$t) || '';
+      /* DOMParser reads the post without running or loading anything in it */
+      var doc = new DOMParser().parseFromString(html, 'text/html');
+      Array.prototype.forEach.call(doc.querySelectorAll('style,script'), function(n){ n.parentNode.removeChild(n); });
+      var text = (doc.body.textContent || '').replace(/\s+/g,' ').trim();
+      var img = doc.querySelector('img[src]');
+      var thumb = e.media$thumbnail ? e.media$thumbnail.url.replace(/\/s\d+(-[a-z0-9-]+)?\//, '/s400/')
+                                    : (img ? img.getAttribute('src') : '');
+
+      var labels = (e.category || []).map(function(c){ return c.term; })
+        .filter(function(t){ return t !== LABEL; });
+      var m = raw.match(/Day\s*(\d+)/i);
+
+      all.push({
+        title: raw.replace(/^\s*Day\s*\d+\s*[\u2014\u2013:\-]\s*/i, ''),
+        day: m ? parseInt(m[1],10) : 0,
+        url: url,
+        iso: e.published.$t,
+        excerpt: text.length > 155 ? text.slice(0,155) + '…' : text,
+        thumb: thumb || IMG + '=s400',
+        cat: labels[0] || 'In Deep',
+        topic: topicOf(labels, raw)
+      });
+    });
+  }
+
+  function load(start) {
+    var name = 'indpFeed' + (++cb);
+    var s = document.createElement('script');
+    window[name] = function(data) {
+      var entries = (data.feed && data.feed.entry) || [];
+      var total = data.feed.openSearch$totalResults ? parseInt(data.feed.openSearch$totalResults.$t,10) : 0;
+      parse(entries);
+      if (s.parentNode) s.parentNode.removeChild(s);
+      delete window[name];
+      var next = start + entries.length;
+      if (entries.length && next <= total) load(next); else done();
+    };
+    s.onerror = function(){ failed = true; done(); };
+    s.src = BLOG_URL + '/feeds/posts/default/-/' + encodeURIComponent(LABEL)
+      + '?alt=json-in-script&max-results=' + BATCH + '&start-index=' + start
+      + '&orderby=published&callback=' + name;
+    document.body.appendChild(s);
+  }
+
+  function image(p, lazy) {
+    return '<img ' + (lazy ? 'loading="lazy" ' : '') + 'src="' + esc(p.thumb) + '" alt="' + esc(p.title) + '">';
+  }
+  function dayLabel(n) { return 'Day ' + (n < 10 ? '0' + n : n); }
+  function fallbacks(box) {
+    Array.prototype.forEach.call(box.querySelectorAll('img'), function(i){
+      i.onerror = function(){ i.onerror = null; i.src = IMG + '=s400'; };
+    });
+  }
+
+  function renderFeatured(p) {
+    $('featured').innerHTML = '<div class="label">Latest &amp; Featured</div>'
+      + '<a class="featured" href="' + esc(p.url) + '"><div class="fimg">' + image(p) + '</div>'
+      + '<div class="fbody"><div class="tag">' + dayLabel(p.day) + ' / ' + esc(p.cat) + '</div>'
+      + '<div class="ftitle">' + esc(p.title) + '</div>'
+      + '<div class="fexcerpt">' + esc(p.excerpt) + '</div>'
+      + '<div class="meta">Published ' + fmt(p.iso) + ' · Neal Lloyd</div>'
+      + '<span class="read">Read the full post →</span></div></a>';
+    fallbacks($('featured'));
+  }
+
+  function renderGrid() {
+    var total = Math.ceil(filtered.length / PPG);
+    var start = (page-1) * PPG;
+    var list = filtered.slice(start, start + PPG);
+
+    $('status').style.display = list.length ? 'none' : '';
+    $('status').textContent = list.length ? '' : 'No other posts in this category yet.';
+    $('info').innerHTML = list.length
+      ? 'Showing <span>' + (start+1) + '–' + (start+list.length) + '</span> of <span>' + filtered.length
+        + '</span> · Page <span>' + page + '</span> of <span>' + total + '</span>'
+      : '';
+
+    $('grid').innerHTML = list.map(function(p){
+      return '<a class="card" href="' + esc(p.url) + '">'
+        + '<div class="thumb">' + image(p, true) + '<span class="badge">' + dayLabel(p.day) + '</span></div>'
+        + '<div class="content"><div class="ptitle">' + esc(p.title) + '</div>'
+        + '<div class="excerpt">' + esc(p.excerpt) + '</div>'
+        + '<div class="pmeta"><span>' + fmt(p.iso) + '</span><span>' + esc(p.cat) + '</span></div></div></a>';
+    }).join('');
+    fallbacks($('grid'));
+    renderPages(total);
+  }
+
+  function renderPages(total) {
+    if (total <= 1) { $('pages').innerHTML = ''; return; }
+    function btn(n, text, off) {
+      return '<button type="button" data-page="' + n + '"' + (n === page && !text ? ' class="active"' : '')
+        + (off ? ' disabled' : '') + '>' + (text || n) + '</button>';
+    }
+    var html = btn(page-1, '← Prev', page === 1), last = 0;
+    for (var n = 1; n <= total; n++) {
+      if (total > 7 && n !== 1 && n !== total && Math.abs(n-page) > 2) continue;
+      if (n - last > 1) html += '<span class="dots">…</span>';
+      html += btn(n);
+      last = n;
+    }
+    $('pages').innerHTML = html + btn(page+1, 'Next →', page === total);
+  }
+
+  function renderSoon() {
+    var latest = all.reduce(function(max,p){ return Math.max(max, p.day); }, 0);
+    var list = SOON.filter(function(s){ return s.day > latest; });
+    $('soon').innerHTML = !list.length ? '' : '<div class="heading">Coming Soon</div><div class="grid">'
+      + list.map(function(s){
+          return '<div class="card"><div class="content"><div class="tag">' + dayLabel(s.day) + '</div>'
+            + '<div class="ptitle">' + esc(s.title) + '</div><div class="excerpt">' + esc(s.sub) + '</div>'
+            + '<div class="pmeta"><span>' + esc(s.cat) + '</span><span>Coming Soon</span></div></div></div>';
+        }).join('') + '</div>';
+  }
+
+  /* The newest post is featured, so the grid starts from the second newest */
+  function applyFilter(cat) {
+    page = 1;
+    filtered = all.slice(1).filter(function(p){ return cat === 'all' || p.topic === cat; });
+    renderGrid();
+  }
+
+  function done() {
+    if (!all.length) {
+      $('featured').innerHTML = '';
+      $('status').textContent = failed ? 'Could not load posts. Please refresh.' : 'No posts yet. Check back soon.';
+      if (!failed) renderSoon();
+      return;
+    }
+    all.sort(function(a,b){ return new Date(a.iso) - new Date(b.iso); });
+    all.forEach(function(p,i){ if (!p.day) p.day = i + 1; });
+    all.reverse();
+    renderFeatured(all[0]);
+    var active = shadow.querySelector('.filters .active');
+    applyFilter(active.getAttribute('data-filter'));
+    renderSoon();
+  }
+
+  shadow.querySelector('.filters').addEventListener('click', function(ev){
+    var b = ev.target.closest('button');
+    if (!b) return;
+    Array.prototype.forEach.call(this.children, function(x){ x.classList.toggle('active', x === b); });
+    if (all.length) applyFilter(b.getAttribute('data-filter'));
+  });
+
+  $('pages').addEventListener('click', function(ev){
+    var b = ev.target.closest('button');
+    if (!b || b.disabled) return;
+    page = parseInt(b.getAttribute('data-page'),10);
+    renderGrid();
+    $('section').scrollIntoView({behavior:'smooth', block:'start'});
+  });
+
+  load(1);
+})();
+//]]>
+</script>

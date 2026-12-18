@@ -1,0 +1,543 @@
+<!-- HOUSE OF KONG CITADEL | PREMIUM INDEX | Blogger Fragment | Neal Lloyd -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Space+Mono:wght@400;700&family=Cinzel:wght@400;600;900&display=swap" rel="stylesheet">
+
+<style>
+#hok{font-family:"Cormorant",Georgia,serif;font-size:17px;line-height:1.8;overflow-x:hidden;position:relative;width:100%;display:block;}
+#hok *{box-sizing:border-box;margin:0;padding:0;}
+#hok a{text-decoration:none;}
+#hok img{display:block;max-width:100%;}
+#hok-grain{position:fixed;inset:0;pointer-events:none;z-index:9000;opacity:0.18;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");}
+@keyframes scanline{0%{transform:translateY(-100%);}100%{transform:translateY(100vh);}}
+#hok-scan{position:absolute;left:0;right:0;height:2px;background:linear-gradient(to bottom,transparent,rgba(201,168,76,0.15),transparent);animation:scanline 8s linear infinite;pointer-events:none;z-index:3;}
+@keyframes crownGlow{
+  0%,100%{filter:drop-shadow(0 0 14px rgba(201,168,76,0.7)) drop-shadow(0 0 40px rgba(201,168,76,0.3));}
+  50%    {filter:drop-shadow(0 0 28px rgba(201,168,76,0.4)) drop-shadow(0 0 80px rgba(201,168,76,0.12));}}
+.hok-crown{animation:crownGlow 4s ease-in-out infinite;}
+@keyframes mascotAura{
+  0%,100%{box-shadow:0 0 0 4px rgba(201,168,76,0.25),0 0 0 8px rgba(201,168,76,0.08),0 0 60px rgba(201,168,76,0.25),0 20px 60px rgba(0,0,0,0.9);}
+  50%    {box-shadow:0 0 0 4px rgba(201,168,76,0.12),0 0 0 8px rgba(201,168,76,0.04),0 0 80px rgba(201,168,76,0.12),0 20px 60px rgba(0,0,0,0.9);}}
+.hok-mascot{animation:mascotAura 5s ease-in-out infinite;}
+@keyframes tickerMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+#hok-ticker-track{display:flex;width:max-content;animation:tickerMove 80s linear infinite;}
+@keyframes edgeSweep{from{width:0}to{width:100%}}
+.hok-feat-card:hover .hok-feat-edge,
+.hok-ep-card:hover   .hok-ep-edge{animation:edgeSweep 0.35s ease forwards;}
+.hok-feat-edge,.hok-ep-edge{position:absolute;top:0;left:0;height:2px;width:0;background:linear-gradient(to right,#c9a84c,#f0d878,#c9a84c);}
+#hok-head{display:block;text-align:center;position:relative;overflow:hidden;width:100%;}
+#hok-head::before{content:'';position:absolute;inset:0;pointer-events:none;
+  background-image:repeating-linear-gradient(0deg,transparent 0,transparent 39px,rgba(201,168,76,0.03) 39px,rgba(201,168,76,0.03) 40px),
+                   repeating-linear-gradient(90deg,transparent 0,transparent 79px,rgba(201,168,76,0.03) 79px,rgba(201,168,76,0.03) 80px);}
+#hok-head-fade{position:absolute;bottom:0;left:0;right:0;height:120px;pointer-events:none;background:linear-gradient(to bottom,transparent,#000);}
+.hok-head-inner{position:relative;z-index:2;padding:64px 40px 56px;}
+.hok-eyebrow{display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:20px;font-family:"Space Mono",monospace;font-size:8px;letter-spacing:0.5em;text-transform:uppercase;}
+.hok-eyebrow-line{flex:0 0 40px;height:1px;}
+.hok-mascot-wrap{display:flex;justify-content:center;margin-bottom:28px;}
+.hok-mascot{width:310px;height:310px;border-radius:50%;object-fit:cover;object-position:center top;border:1px solid rgba(201,168,76,0.5);}
+.hok-pretitle{font-family:"Cinzel",serif;font-size:clamp(11px,1.2vw,14px);letter-spacing:0.55em;text-transform:uppercase;margin-bottom:14px;display:block;}
+.hok-title{font-family:"Bebas Neue",cursive;font-size:clamp(64px,12vw,148px);letter-spacing:0.07em;line-height:0.85;display:block;margin-bottom:2px;}
+.hok-subtitle{font-family:"Cinzel",serif;font-size:clamp(18px,3vw,38px);letter-spacing:0.35em;text-transform:uppercase;display:block;margin-bottom:24px;}
+.hok-tagline{font-family:"Cormorant",serif;font-style:italic;font-weight:300;font-size:clamp(15px,1.8vw,20px);display:block;margin-bottom:12px;max-width:560px;margin-left:auto;margin-right:auto;}
+.hok-byline{font-family:"Space Mono",monospace;font-size:9px;letter-spacing:0.32em;text-transform:uppercase;display:block;}
+.hok-rule-wrap{display:flex;align-items:center;justify-content:center;gap:12px;margin:20px 0;}
+.hok-rule-line{flex:1;max-width:80px;height:1px;}
+#hok-ticker{display:block;padding:11px 0;overflow:hidden;white-space:nowrap;position:relative;z-index:10;width:100%;}
+.hok-ticker-seg{font-family:"Space Mono",monospace;font-size:8px;letter-spacing:0.26em;text-transform:uppercase;font-weight:700;white-space:nowrap;}
+#hok-body{display:block;max-width:1280px;margin:0 auto;padding:80px 56px 140px;}
+.hok-sh{display:flex;align-items:center;gap:20px;margin-bottom:28px;}
+.hok-sh-num{font-family:"Cinzel",serif;font-size:11px;letter-spacing:0.3em;flex-shrink:0;}
+.hok-sh-label{font-family:"Space Mono",monospace;font-size:8px;letter-spacing:0.45em;text-transform:uppercase;white-space:nowrap;}
+.hok-sh-rule{flex:1;height:1px;background:linear-gradient(to right,rgba(201,168,76,0.45),transparent);}
+.hok-sh-count{font-family:"Space Mono",monospace;font-size:8px;letter-spacing:0.15em;white-space:nowrap;}
+.hok-intro{display:block;font-family:"Cormorant",serif;font-style:italic;font-weight:300;font-size:clamp(19px,2.2vw,26px);line-height:1.6;max-width:700px;margin-bottom:52px;}
+.hok-status{display:inline-flex;align-items:center;gap:10px;padding:10px 18px;margin-bottom:40px;border:1px solid;}
+.hok-dot{width:5px;height:5px;border-radius:50%;animation:crownGlow 2s ease-in-out infinite;flex-shrink:0;}
+.hok-st-text{font-family:"Space Mono",monospace;font-size:8px;letter-spacing:0.26em;text-transform:uppercase;}
+.hok-st-num{font-family:"Space Mono",monospace;font-size:8px;letter-spacing:0.26em;text-transform:uppercase;font-weight:700;}
+.hok-api-err{display:none;padding:14px 22px;border-left:3px solid #c9a84c;margin-bottom:32px;font-family:"Space Mono",monospace;font-size:8px;letter-spacing:0.2em;text-transform:uppercase;}
+.hok-feat-card{display:block;position:relative;overflow:hidden;cursor:pointer;padding:0;margin-bottom:4px;transition:box-shadow 0.4s;}
+.hok-feat-card:hover{box-shadow:0 32px 120px rgba(201,168,76,0.07);}
+.hok-feat-body{padding:52px 60px 80px;position:relative;}
+.hok-feat-body::after{content:'';position:absolute;inset:0;pointer-events:none;
+  background-image:repeating-linear-gradient(90deg,transparent 0,transparent 99px,rgba(201,168,76,0.025) 99px,rgba(201,168,76,0.025) 100px);}
+.hok-feat-inner{position:relative;z-index:1;}
+.hok-feat-kicker{display:flex;align-items:center;gap:16px;margin-bottom:28px;}
+.hok-feat-pill{font-family:"Cinzel",serif;font-size:8px;letter-spacing:0.3em;text-transform:uppercase;padding:6px 14px;font-weight:600;display:inline-block;}
+.hok-feat-num{font-family:"Space Mono",monospace;font-size:8px;letter-spacing:0.3em;text-transform:uppercase;}
+.hok-feat-num-line{width:30px;height:1px;}
+.hok-feat-title{display:block;font-family:"Bebas Neue",cursive;font-size:clamp(40px,6vw,80px);letter-spacing:0.04em;line-height:0.9;margin-bottom:22px;}
+.hok-feat-dek{display:block;font-family:"Cormorant",serif;font-style:italic;font-weight:300;font-size:clamp(17px,2vw,22px);line-height:1.65;margin-bottom:32px;max-width:700px;}
+.hok-feat-meta{display:flex;align-items:center;flex-wrap:wrap;gap:0;}
+.hok-feat-mi{font-family:"Space Mono",monospace;font-size:8px;letter-spacing:0.2em;text-transform:uppercase;padding-right:22px;margin-right:22px;position:relative;}
+.hok-feat-mi:not(:last-child)::after{content:'';position:absolute;right:0;top:50%;transform:translateY(-50%);width:1px;height:10px;background:rgba(201,168,76,0.35);}
+.hok-feat-cta{position:absolute;bottom:52px;right:60px;z-index:2;display:flex;align-items:center;gap:12px;font-family:"Cinzel",serif;font-size:9px;letter-spacing:0.25em;text-transform:uppercase;transition:gap 0.25s,opacity 0.25s;opacity:0.5;}
+.hok-feat-card:hover .hok-feat-cta{gap:18px;opacity:1;}
+.hok-archive{display:block;margin-top:72px;}
+.hok-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:2px;}
+.hok-ep-card{display:block;position:relative;overflow:hidden;cursor:pointer;padding:30px 32px 26px;transition:box-shadow 0.3s;}
+.hok-ep-card:hover{box-shadow:0 8px 40px rgba(201,168,76,0.06);}
+.hok-ep-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px;}
+.hok-ep-num{font-family:"Cinzel",serif;font-size:10px;letter-spacing:0.3em;text-transform:uppercase;}
+.hok-ep-cat{font-family:"Space Mono",monospace;font-size:7px;letter-spacing:0.22em;text-transform:uppercase;padding:3px 8px;border:1px solid;}
+.hok-ep-title{display:block;font-family:"Bebas Neue",cursive;font-size:22px;letter-spacing:0.04em;line-height:1.1;margin-bottom:10px;}
+.hok-ep-dek{display:block;font-family:"Cormorant",serif;font-style:italic;font-weight:300;font-size:14px;line-height:1.55;margin-bottom:18px;}
+.hok-ep-foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;padding-top:14px;border-top:1px solid rgba(201,168,76,0.09);}
+.hok-ep-date{font-family:"Space Mono",monospace;font-size:7px;letter-spacing:0.18em;text-transform:uppercase;}
+.hok-ep-rt{font-family:"Space Mono",monospace;font-size:7px;}
+.hok-soon-sec{display:block;margin-top:72px;}
+.hok-soon-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:2px;}
+.hok-soon-card{padding:28px 30px 24px;opacity:0.45;}
+.hok-soon-tag{display:inline-block;font-family:"Cinzel",serif;font-size:8px;letter-spacing:0.3em;text-transform:uppercase;padding:4px 10px;border:1px solid rgba(201,168,76,0.3);margin-bottom:12px;}
+.hok-soon-title{display:block;font-family:"Bebas Neue",cursive;font-size:20px;letter-spacing:0.04em;line-height:1.1;margin-bottom:8px;}
+.hok-soon-sub{display:block;font-family:"Cormorant",serif;font-style:italic;font-weight:300;font-size:14px;line-height:1.5;margin-bottom:14px;}
+.hok-soon-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;}
+.hok-soon-cat{font-family:"Space Mono",monospace;font-size:7px;letter-spacing:0.2em;text-transform:uppercase;}
+.hok-soon-date{font-family:"Space Mono",monospace;font-size:7px;}
+.hok-empty{grid-column:1/-1;padding:80px 32px;text-align:center;}
+.hok-empty-icon{display:block;font-size:36px;margin-bottom:20px;opacity:0.2;}
+.hok-empty-lbl{display:block;font-family:"Cinzel",serif;font-size:9px;letter-spacing:0.4em;text-transform:uppercase;margin-bottom:10px;}
+.hok-empty-txt{display:block;font-family:"Cormorant",serif;font-style:italic;font-weight:300;font-size:17px;}
+.hok-author{display:flex;align-items:center;gap:36px;margin-top:88px;padding:44px 52px;position:relative;overflow:hidden;}
+.hok-author::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent 0%,#c9a84c 20%,#f0d878 50%,#c9a84c 80%,transparent 100%);}
+.hok-author::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(201,168,76,0.25),transparent);}
+.hok-author-img-ring{flex-shrink:0;width:100px;height:100px;border-radius:50%;overflow:hidden;border:1px solid rgba(201,168,76,0.6);box-shadow:0 0 0 6px rgba(201,168,76,0.07),0 0 0 7px rgba(201,168,76,0.12),0 12px 40px rgba(0,0,0,0.8),0 0 40px rgba(201,168,76,0.15);}
+.hok-author-img{width:100%;height:100%;object-fit:cover;object-position:center top;}
+.hok-author-body{flex:1;}
+.hok-author-role{display:block;font-family:"Cinzel",serif;font-size:8px;letter-spacing:0.45em;text-transform:uppercase;margin-bottom:8px;}
+.hok-author-name{display:block;font-family:"Bebas Neue",cursive;font-size:42px;letter-spacing:0.08em;line-height:1;margin-bottom:10px;}
+.hok-author-bio{display:block;font-family:"Cormorant",serif;font-style:italic;font-weight:300;font-size:16px;line-height:1.65;}
+.hok-author-sig{display:block;font-family:"Cinzel",serif;font-size:8px;letter-spacing:0.35em;text-transform:uppercase;margin-top:14px;}
+.hok-note{display:block;margin-top:56px;padding:64px 56px;position:relative;overflow:hidden;text-align:center;}
+.hok-note::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#c9a84c,#f0d878,#c9a84c,transparent);}
+.hok-note::after{content:attr(data-label);position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);font-family:"Cinzel",serif;font-size:120px;letter-spacing:0.1em;color:rgba(201,168,76,0.03);white-space:nowrap;pointer-events:none;}
+.hok-note-eyebrow{display:block;font-family:"Space Mono",monospace;font-size:8px;letter-spacing:0.55em;text-transform:uppercase;margin-bottom:20px;}
+.hok-note-crown{display:block;font-size:28px;margin-bottom:16px;}
+.hok-note-quote{display:block;font-family:"Cormorant",serif;font-style:italic;font-weight:300;font-size:clamp(20px,2.5vw,30px);line-height:1.55;max-width:680px;margin:0 auto 28px;}
+.hok-note-rule{width:60px;height:1px;margin:0 auto 24px;background:#c9a84c;opacity:0.3;}
+.hok-note-attr{font-family:"Cinzel",serif;font-size:9px;letter-spacing:0.4em;text-transform:uppercase;}
+#hok-pagination{display:none;align-items:center;justify-content:center;gap:6px;margin-top:56px;flex-wrap:wrap;}
+#hok-pagination.visible{display:flex;}
+.hok-pg-btn{font-family:"Cinzel",serif;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(201,168,76,0.22);cursor:pointer;transition:background 0.2s,border-color 0.2s;position:relative;overflow:hidden;}
+.hok-pg-btn::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(to right,transparent,#c9a84c,transparent);opacity:0;transition:opacity 0.2s;}
+.hok-pg-btn:hover::before,.hok-pg-btn.active::before{opacity:1;}
+.hok-pg-btn.wide{width:auto;padding:0 18px;font-size:9px;letter-spacing:0.28em;}
+.hok-pg-btn.disabled{opacity:0.25;cursor:default;pointer-events:none;}
+.hok-pg-ellipsis{font-family:"Space Mono",monospace;font-size:11px;display:inline-flex;align-items:center;justify-content:center;width:32px;height:42px;}
+.hok-pg-info{font-family:"Space Mono",monospace;font-size:8px;letter-spacing:0.22em;text-transform:uppercase;text-align:center;margin-top:18px;}
+#hok-foot{display:block;padding:56px 40px;text-align:center;position:relative;width:100%;}
+#hok-foot::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent 0%,rgba(201,168,76,0.5) 30%,rgba(240,216,120,0.7) 50%,rgba(201,168,76,0.5) 70%,transparent 100%);}
+.hok-foot-logo{font-family:"Cinzel",serif;font-size:clamp(11px,1.4vw,15px);letter-spacing:0.55em;text-transform:uppercase;display:block;margin-bottom:6px;}
+.hok-foot-title{font-family:"Bebas Neue",cursive;font-size:clamp(42px,6vw,72px);letter-spacing:0.1em;display:block;margin-bottom:12px;}
+.hok-foot-sub{font-family:"Cormorant",serif;font-style:italic;font-weight:300;font-size:16px;display:block;}
+.hok-foot-rule{width:60px;height:1px;margin:28px auto;background:#c9a84c;opacity:0.3;}
+.hok-foot-by{font-family:"Space Mono",monospace;font-size:8px;letter-spacing:0.32em;text-transform:uppercase;display:block;}
+.hok-foot-copy{display:block;font-family:"Space Mono",monospace;font-size:7px;letter-spacing:0.18em;margin-top:28px;}
+.hok-c{position:absolute;width:20px;height:20px;z-index:4;}
+.hok-c.tl{top:16px;left:16px;border-top:1px solid rgba(201,168,76,0.5);border-left:1px solid rgba(201,168,76,0.5);}
+.hok-c.tr{top:16px;right:16px;border-top:1px solid rgba(201,168,76,0.5);border-right:1px solid rgba(201,168,76,0.5);}
+.hok-c.bl{bottom:16px;left:16px;border-bottom:1px solid rgba(201,168,76,0.5);border-left:1px solid rgba(201,168,76,0.5);}
+.hok-c.br{bottom:16px;right:16px;border-bottom:1px solid rgba(201,168,76,0.5);border-right:1px solid rgba(201,168,76,0.5);}
+@media(max-width:760px){
+  .hok-head-inner{padding:48px 24px 48px;}
+  #hok-body{padding:48px 20px 100px;}
+  .hok-feat-body{padding:32px 24px 72px;}
+  .hok-feat-cta{bottom:28px;right:24px;}
+  .hok-grid,.hok-soon-grid{grid-template-columns:1fr;}
+  .hok-author{flex-direction:column;text-align:center;padding:36px 24px;}
+  .hok-note{padding:48px 24px;}
+  #hok-foot{padding:48px 24px;}
+  .hok-c{display:none;}
+  .hok-mascot{width:200px;height:200px;}
+}
+</style>
+
+<div id="hok" style="background-color: #000000!important; color: #ffffff!important; display: block; width: 100%;">
+<div aria-hidden="true" id="hok-grain"></div>
+<header id="hok-head" style="background-color: #000000!important; border-bottom: 1px solid rgba(201,168,76,0.35); color: #ffffff!important;">
+  <div aria-hidden="true" id="hok-scan"></div>
+  <div id="hok-head-fade"></div>
+  <div class="hok-c tl"></div><div class="hok-c tr"></div>
+  <div class="hok-c bl"></div><div class="hok-c br"></div>
+  <div class="hok-head-inner">
+    <div class="hok-mascot-wrap">
+      <img alt="House of Kong Citadel" class="hok-mascot" src="https://blogger.googleusercontent.com/img/a/AVvXsEjCr-D2u19gNzi5JgW3KzlNsaoppegq0JGn3LFuL8XW0NbmmBkAmXTbNBX265fo-ytsQD2XJ4xhLWRlNuIoG9C4A5tr0JyRXAs-F97EfONBEirHWMye0M9hgOymBMPqq8McWVtLI675cfoLbWQidH_lectrOwgBxq3dSXXf1SoF2ulUTrbEkVXmt1WnouI" style="border-radius: 50%; border: 1px solid rgba(201,168,76,0.55); height: 310px; object-fit: cover; object-position: center top; width: 310px;" />
+    </div>
+    <p class="hok-eyebrow" style="color: rgba(201,168,76,0.70)!important;">
+      <span class="hok-eyebrow-line" style="background: linear-gradient(to right,transparent,rgba(201,168,76,0.5));"></span>
+      projectdlab.blogspot.com
+      <span class="hok-eyebrow-line" style="background: linear-gradient(to left,transparent,rgba(201,168,76,0.5));"></span>
+    </p>
+    <div class="hok-rule-wrap">
+      <div class="hok-rule-line" style="background: linear-gradient(to right,transparent,rgba(201,168,76,0.4));"></div>
+      <span style="color: rgba(201,168,76,0.5); font-size: 9px;">◆</span>
+      <div class="hok-rule-line" style="background: linear-gradient(to left,transparent,rgba(201,168,76,0.4));"></div>
+    </div>
+    <span class="hok-pretitle" style="color: rgba(201,168,76,0.65)!important;">The Archive of</span>
+    <span class="hok-title" style="color: #ffffff!important;">HOUSE OF KONG</span>
+    <span class="hok-subtitle" style="color: #c9a84c!important;">CITADEL</span>
+    <div class="hok-rule-wrap">
+      <div class="hok-rule-line" style="background: linear-gradient(to right,transparent,rgba(201,168,76,0.35));"></div>
+      <span style="color: rgba(201,168,76,0.4); font-size: 9px;">◆</span>
+      <div class="hok-rule-line" style="background: linear-gradient(to left,transparent,rgba(201,168,76,0.35));"></div>
+    </div>
+    <span class="hok-tagline" style="color: rgba(255,255,255,0.52)!important;">Every dispatch from the Citadel — chronicled, catalogued, uncompromised.</span>
+    <span class="hok-byline" style="color: rgba(255,255,255,0.22)!important; margin-top: 8px;">Authored by <strong style="color: rgba(201,168,76,0.75)!important; font-weight: 400;">Neal Lloyd</strong></span>
+  </div>
+</header>
+<div aria-hidden="true" id="hok-ticker" style="background-color: #c9a84c!important; color: #000000!important;">
+  <div id="hok-ticker-track">
+    <span class="hok-ticker-seg" style="color: #000000!important;">◆&nbsp;&nbsp;HOUSE OF KONG CITADEL &nbsp;·&nbsp; AUTHORED BY NEAL LLOYD &nbsp;·&nbsp; PROJECTDLAB.BLOGSPOT.COM &nbsp;·&nbsp; THE CITADEL ARCHIVE &nbsp;·&nbsp; ALL DISPATCHES &nbsp;·&nbsp; PAST &nbsp;·&nbsp; PRESENT &nbsp;·&nbsp; FUTURE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+    <span aria-hidden="true" class="hok-ticker-seg" style="color: #000000!important;">◆&nbsp;&nbsp;HOUSE OF KONG CITADEL &nbsp;·&nbsp; AUTHORED BY NEAL LLOYD &nbsp;·&nbsp; PROJECTDLAB.BLOGSPOT.COM &nbsp;·&nbsp; THE CITADEL ARCHIVE &nbsp;·&nbsp; ALL DISPATCHES &nbsp;·&nbsp; PAST &nbsp;·&nbsp; PRESENT &nbsp;·&nbsp; FUTURE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+  </div>
+</div>
+<main id="hok-body" style="background-color: #000000!important; color: #ffffff!important;">
+  <div class="hok-sh" style="margin-bottom: 16px;">
+    <span class="hok-sh-num" style="color: rgba(201,168,76,0.45)!important;">I</span>
+    <span class="hok-sh-label" style="color: rgba(201,168,76,0.70)!important;">The Citadel Archive</span>
+    <div class="hok-sh-rule"></div>
+  </div>
+  <span class="hok-intro" style="color: rgba(255,255,255,0.52)!important;">Every post bearing the mark of the House of Kong Citadel — assembled here, updated automatically, and preserved in perpetuity.</span>
+  <div class="hok-status" style="background-color: #0a0a0a!important; border-color: rgba(201,168,76,0.20)!important;">
+    <div class="hok-dot" style="background-color: #c9a84c!important;"></div>
+    <span class="hok-st-text" style="color: rgba(255,255,255,0.32)!important;">Live Feed —&nbsp;</span>
+    <span class="hok-st-num" id="hokStatusCount" style="color: #c9a84c!important;">Loading…</span>
+  </div>
+  <div class="hok-api-err" id="hokApiError" style="background-color: #0a0a0a!important; color: rgba(255,255,255,0.48)!important;">⚠&nbsp;&nbsp;Could not reach the Citadel archives — check connection and refresh.</div>
+  <div id="hokFeaturedZone"></div>
+  <div class="hok-archive" id="hokArchiveSection" style="display: none;">
+    <div class="hok-sh">
+      <span class="hok-sh-num" style="color: rgba(201,168,76,0.45)!important;">II</span>
+      <span class="hok-sh-label" style="color: rgba(201,168,76,0.70)!important;">All Dispatches</span>
+      <div class="hok-sh-rule"></div>
+      <span class="hok-sh-count" id="hokArchiveCount" style="color: rgba(255,255,255,0.22)!important;"></span>
+    </div>
+    <div class="hok-grid" id="hokEpisodeGrid"></div>
+    <div id="hok-pagination" style="align-items: center; display: none; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 56px;"></div>
+    <p class="hok-pg-info" id="hok-pg-info" style="color: rgba(255,255,255,0.28)!important; display: none;"></p>
+  </div>
+  <div class="hok-soon-sec" id="hokComingSection" style="display: none;">
+    <div class="hok-sh">
+      <span class="hok-sh-num" style="color: rgba(201,168,76,0.45)!important;">III</span>
+      <span class="hok-sh-label" style="color: rgba(201,168,76,0.70)!important;">Coming Soon</span>
+      <div class="hok-sh-rule"></div>
+    </div>
+    <div class="hok-soon-grid" id="hokComingGrid"></div>
+  </div>
+  <div class="hok-author" style="background-color: #080808!important; border: 1px solid rgba(201,168,76,0.22); color: #ffffff!important;">
+    <div class="hok-author-img-ring">
+      <img alt="Neal Lloyd" class="hok-author-img" src="https://blogger.googleusercontent.com/img/a/AVvXsEjDFoolH33xqnoTts5eOTtNrowVBsWwthUhQ5LSgfxjaN286bVv66x5v47nofMCtG9x_VnV7v1DrbxCMV9G2Bl9SdbOH2lw3AjVmn24q0O7NpM1tAfiiu179u8OQka1QxkGhVdu17Fr6Vsb5J28WlCcf2ivsCo-nX4IMJTVTXVcd-FFGyWa8I4AAiXDkG0" />
+    </div>
+    <div class="hok-author-body">
+      <span class="hok-author-role" style="color: rgba(201,168,76,0.62)!important;">Author &nbsp;◆&nbsp; House of Kong Citadel</span>
+      <span class="hok-author-name" style="color: #ffffff!important;">Neal Lloyd</span>
+      <span class="hok-author-bio" style="color: rgba(255,255,255,0.48)!important;">Writer, chronicler, and architect of the Citadel. Every dispatch is permanent, deliberate, and without apology.</span>
+      <span class="hok-author-sig" style="color: rgba(201,168,76,0.45)!important;">projectdlab.blogspot.com</span>
+    </div>
+  </div>
+  <div class="hok-note" data-label="CITADEL" style="background-color: #080808!important; border: 1px solid rgba(201,168,76,0.18); color: #ffffff!important;">
+    <span class="hok-note-eyebrow" style="color: rgba(201,168,76,0.55)!important;">About the Archive</span>
+    <span aria-hidden="true" class="hok-note-crown" style="color: rgba(201,168,76,0.55)!important;">♔</span>
+    <span class="hok-note-quote" style="color: rgba(255,255,255,0.52)!important;">The Citadel is a seat of power, a place of record, and a point of departure. Every dispatch is a stone in its foundation — permanent, deliberate, and without apology.</span>
+    <div class="hok-note-rule"></div>
+    <span class="hok-note-attr" style="color: rgba(201,168,76,0.55)!important;">Authored by Neal Lloyd &nbsp;◆&nbsp; projectdlab.blogspot.com</span>
+  </div>
+</main>
+<footer id="hok-foot" style="background-color: #000000!important; color: #ffffff!important;">
+  <span class="hok-foot-logo" style="color: rgba(201,168,76,0.55)!important;">House of Kong</span>
+  <span class="hok-foot-title" style="color: #c9a84c!important;">CITADEL</span>
+  <span class="hok-foot-sub" style="color: rgba(255,255,255,0.25)!important;">The complete archive — past, present, and future</span>
+  <div class="hok-foot-rule"></div>
+  <span class="hok-foot-by" style="color: rgba(201,168,76,0.55)!important;">Authored by Neal Lloyd</span>
+  <span class="hok-foot-copy" style="color: rgba(255,255,255,0.18)!important;">© House of Kong Citadel &nbsp;◆&nbsp; projectdlab.blogspot.com &nbsp;◆&nbsp; All Dispatches Reserved</span>
+</footer>
+</div>
+
+<script>
+var BLOG_ID   = 'projectdlab.blogspot.com';
+var LABEL     = 'HOUSE OF KONG CITADEL';
+var MAX_POSTS = 50;
+var PER_PAGE  = 16;
+var COMING_SOON = [];
+var S = {
+  featCard : 'display:block;background-color:#0a0a0a!important;color:#ffffff!important;text-decoration:none;',
+  featTitle: 'display:block;color:#ffffff!important;',
+  featDek  : 'display:block;color:rgba(255,255,255,0.60)!important;',
+  featMiCat: 'color:#c9a84c!important;opacity:0.88;',
+  featMi   : 'color:rgba(255,255,255,0.40)!important;',
+  featPill : 'background-color:#c9a84c!important;color:#000000!important;',
+  featNum  : 'color:rgba(201,168,76,0.70)!important;',
+  featLine : 'background:rgba(201,168,76,0.35);',
+  featCta  : 'color:rgba(201,168,76,0.65)!important;',
+  featEmpty: 'display:block;background-color:#0a0a0a!important;color:rgba(255,255,255,0.30)!important;',
+  epCard   : 'display:block;background-color:#0c0c0c!important;color:#ffffff!important;text-decoration:none;border:1px solid rgba(201,168,76,0.12)!important;',
+  epNum    : 'color:#c9a84c!important;opacity:0.70;',
+  epCat    : 'color:rgba(201,168,76,0.50)!important;border-color:rgba(201,168,76,0.25)!important;',
+  epTitle  : 'display:block;color:rgba(255,255,255,0.90)!important;',
+  epDek    : 'display:block;color:rgba(255,255,255,0.40)!important;',
+  epDate   : 'color:rgba(255,255,255,0.30)!important;',
+  epRt     : 'color:rgba(255,255,255,0.20)!important;',
+  soonCard : 'background-color:#090909!important;color:#ffffff!important;border:1px dashed rgba(201,168,76,0.18)!important;',
+  soonTag  : 'color:#c9a84c!important;',
+  soonTitle: 'display:block;color:rgba(255,255,255,0.58)!important;',
+  soonSub  : 'display:block;color:rgba(255,255,255,0.28)!important;',
+  soonMeta : 'color:rgba(255,255,255,0.20)!important;',
+  pgBtn    : 'background-color:transparent!important;color:rgba(255,255,255,0.45)!important;border:1px solid rgba(201,168,76,0.22)!important;',
+  pgActive : 'background-color:rgba(201,168,76,0.12)!important;color:#c9a84c!important;border-color:#c9a84c!important;',
+  pgInfo   : 'color:rgba(255,255,255,0.28)!important;',
+  emptyBg  : 'grid-column:1/-1;background-color:#0c0c0c!important;color:#ffffff!important;border:1px dashed rgba(201,168,76,0.18)!important;',
+};
+function hkFormatDate(iso) {
+  var d = new Date(iso);
+  return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+}
+function hkReadTime(html) {
+  var text  = html ? html.replace(/<[^>]+>/g, '') : '';
+  var words = text.split(/\s+/).filter(function(w){ return w.length > 0; }).length;
+  return Math.max(1, Math.round(words / 200)) + ' min read';
+}
+function hkSubtitle(html) {
+  if (!html) return '';
+  var clean = html.replace(/<style[\s\S]*?<\/style>/gi, ' ');
+  clean = clean.replace(/:root\s*\{[\s\S]*?\}/g, ' ');
+  clean = clean.replace(/<[^>]+>/g, ' ');
+  clean = clean.replace(/\s+/g, ' ').trim();
+  clean = clean.replace(/^[-\-;:#.{}a-z0-9,\s]*?((?=[A-Z"])|$)/, '').trim();
+  var sentence = clean.match(/^.{40,200}?[.!?]/);
+  return sentence ? sentence[0] : (clean.slice(0, 160) + '\u2026');
+}
+function hkCategory(entry) {
+  var cats = (entry.category || []).map(function(c){ return c.term; })
+                                    .filter(function(t){ return t !== LABEL; });
+  return cats.length ? cats[0] : 'House of Kong';
+}
+function hkUrl(entry) {
+  var link = (entry.link || []).filter(function(l){ return l.rel === 'alternate'; })[0];
+  return link ? link.href : '#';
+}
+function hkNum(n) {
+  return 'Dispatch ' + (n < 10 ? '0' + n : '' + n);
+}
+function hkRenderFeatured(post, totalCount) {
+  var url     = hkUrl(post);
+  var title   = post.title.$t;
+  var content = (post.summary && post.summary.$t && post.summary.$t.length > 20) ? post.summary.$t : (post.content ? post.content.$t : '');
+  var subtitle = hkSubtitle(content);
+  var cat     = hkCategory(post);
+  var date    = hkFormatDate(post.published.$t);
+  var rt      = hkReadTime(content);
+  var epLabel = hkNum(totalCount);
+  document.getElementById('hokFeaturedZone').innerHTML =
+    '<a class="hok-feat-card" href="' + url + '" style="' + S.featCard + '">' +
+      '<div class="hok-feat-edge"></div>' +
+      '<div class="hok-feat-body">' +
+        '<div class="hok-feat-inner">' +
+          '<div class="hok-feat-kicker">' +
+            '<span class="hok-feat-pill" style="' + S.featPill + '">Latest Dispatch</span>' +
+            '<div class="hok-feat-num-line" style="' + S.featLine + '"></div>' +
+            '<span class="hok-feat-num" style="' + S.featNum + '">' + epLabel + '</span>' +
+          '</div>' +
+          '<span class="hok-feat-title" style="' + S.featTitle + '">' + title + '</span>' +
+          (subtitle ? '<span class="hok-feat-dek" style="' + S.featDek + '">' + subtitle + '</span>' : '') +
+          '<div class="hok-feat-meta">' +
+            '<span class="hok-feat-mi" style="' + S.featMiCat + '">' + cat + '</span>' +
+            '<span class="hok-feat-mi" style="' + S.featMi + '">' + date + '</span>' +
+            '<span class="hok-feat-mi" style="' + S.featMi + '">' + rt + '</span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="hok-feat-cta" style="' + S.featCta + '">Read Dispatch &nbsp;&#x2192;</div>' +
+      '</div>' +
+    '</a>';
+}
+function hkRenderFeaturedEmpty() {
+  document.getElementById('hokFeaturedZone').innerHTML =
+    '<div style="' + S.featEmpty + 'padding:72px 48px;text-align:center;border:1px solid rgba(201,168,76,0.18);margin-bottom:6px;font-family:Space Mono,monospace;font-size:9px;letter-spacing:0.32em;text-transform:uppercase;">&#x2654;&#x2002;First dispatch coming soon &#8212; the Citadel awaits</div>';
+}
+var _archivePosts = [];
+var _currentPage  = 1;
+function hkRenderArchive(posts) {
+  var sec   = document.getElementById('hokArchiveSection');
+  var rest  = posts.slice(1);
+  if (!rest.length) { sec.style.display = 'none'; return; }
+  sec.style.display = 'block';
+  _archivePosts = rest;
+  _currentPage  = 1;
+  hkRenderPage(1, posts.length);
+}
+function hkRenderPage(page, allTotal) {
+  var rest   = _archivePosts;
+  var total  = rest.length;
+  var pages  = Math.ceil(total / PER_PAGE);
+  var cntEl  = document.getElementById('hokArchiveCount');
+  var grid   = document.getElementById('hokEpisodeGrid');
+  var pgWrap = document.getElementById('hok-pagination');
+  var pgInfo = document.getElementById('hok-pg-info');
+  _currentPage = page;
+  if (_currentPage < 1)     _currentPage = 1;
+  if (_currentPage > pages) _currentPage = pages;
+  cntEl.textContent = total + (total === 1 ? ' entry' : ' entries');
+  var start = (_currentPage - 1) * PER_PAGE;
+  var slice = rest.slice(start, start + PER_PAGE);
+  grid.innerHTML = slice.map(function(post, sliceIdx) {
+    var globalIdx  = start + sliceIdx;
+    var dispatchN  = allTotal - 1 - globalIdx;
+    var url        = hkUrl(post);
+    var content    = (post.summary && post.summary.$t && post.summary.$t.length > 20) ? post.summary.$t : (post.content ? post.content.$t : '');
+    var subtitle   = hkSubtitle(content);
+    var cat        = hkCategory(post);
+    var date       = hkFormatDate(post.published.$t);
+    var rt         = hkReadTime(content);
+    return (
+      '<a class="hok-ep-card" href="' + url + '" style="' + S.epCard + '">' +
+        '<div class="hok-ep-edge"></div>' +
+        '<div class="hok-ep-header">' +
+          '<span class="hok-ep-num" style="' + S.epNum + '">' + hkNum(dispatchN) + '</span>' +
+          '<span class="hok-ep-cat" style="' + S.epCat + '">' + cat + '</span>' +
+        '</div>' +
+        '<span class="hok-ep-title" style="' + S.epTitle + '">' + post.title.$t + '</span>' +
+        (subtitle ? '<span class="hok-ep-dek" style="' + S.epDek + '">' + subtitle + '</span>' : '') +
+        '<div class="hok-ep-foot">' +
+          '<span class="hok-ep-date" style="' + S.epDate + '">' + date + '</span>' +
+          '<span class="hok-ep-rt"   style="' + S.epRt + '">' + rt + '</span>' +
+        '</div>' +
+      '</a>'
+    );
+  }).join('');
+  if (page > 1) {
+    var sec = document.getElementById('hokArchiveSection');
+    if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  if (pages <= 1) { pgWrap.style.display = 'none'; pgInfo.style.display = 'none'; return; }
+  pgWrap.className = 'visible';
+  pgWrap.style.display = '';
+  function pageRange(cur, tot) {
+    if (tot <= 7) { var r = []; for (var i = 1; i <= tot; i++) r.push(i); return r; }
+    var range = [], last = -1;
+    for (var pg = 1; pg <= tot; pg++) {
+      if (pg === 1 || pg === tot || (pg >= cur - 1 && pg <= cur + 1)) {
+        if (last !== -1 && pg - last > 1) range.push('…');
+        range.push(pg);
+        last = pg;
+      }
+    }
+    return range;
+  }
+  var range = pageRange(_currentPage, pages);
+  var html  = '';
+  var _all  = allTotal;
+  html += '<button class="hok-pg-btn wide' + (_currentPage === 1 ? ' disabled' : '') + '" ' +
+    'style="' + S.pgBtn + '" onclick="hkRenderPage(' + (_currentPage - 1) + ',' + _all + ')">&#8592; Prev</button>';
+  range.forEach(function(p) {
+    if (p === '…') {
+      html += '<span class="hok-pg-ellipsis" style="color:rgba(255,255,255,0.25)!important;">&#8230;</span>';
+    } else {
+      var isActive = (p === _currentPage);
+      html += '<button class="hok-pg-btn' + (isActive ? ' active' : '') + '" ' +
+        'style="' + (isActive ? S.pgActive : S.pgBtn) + '" ' +
+        'onclick="hkRenderPage(' + p + ',' + _all + ')">' + p + '</button>';
+    }
+  });
+  html += '<button class="hok-pg-btn wide' + (_currentPage === pages ? ' disabled' : '') + '" ' +
+    'style="' + S.pgBtn + '" onclick="hkRenderPage(' + (_currentPage + 1) + ',' + _all + ')">Next &#8594;</button>';
+  pgWrap.innerHTML = html;
+  var from = start + 1;
+  var to   = Math.min(start + PER_PAGE, total);
+  pgInfo.style.display = 'block';
+  pgInfo.textContent = 'Page ' + _currentPage + ' of ' + pages + '  ·  Dispatches ' + from + '–' + to + ' of ' + total;
+}
+function hkRenderComingSoon(publishedTitles) {
+  var grid  = document.getElementById('hokComingGrid');
+  var label = document.getElementById('hokComingSection');
+  var norm  = function(t){ return t.toLowerCase().replace(/[^a-z0-9]/g, ''); };
+  var live  = {};
+  publishedTitles.forEach(function(t){ live[norm(t)] = true; });
+  var upcoming = COMING_SOON.filter(function(c){ return !live[norm(c.title)]; });
+  if (!upcoming.length) { label.style.display = 'none'; return; }
+  label.style.display = 'block';
+  grid.innerHTML = upcoming.map(function(c) {
+    return (
+      '<div class="hok-soon-card" style="' + S.soonCard + '">' +
+        '<span class="hok-soon-tag" style="' + S.soonTag + '">Coming Soon</span>' +
+        '<span class="hok-soon-title" style="' + S.soonTitle + '">' + c.title + '</span>' +
+        (c.subtitle ? '<span class="hok-soon-sub" style="' + S.soonSub + '">' + c.subtitle + '</span>' : '') +
+        '<div class="hok-soon-foot">' +
+          '<span class="hok-soon-cat"  style="' + S.soonMeta + '">' + c.category + '</span>' +
+          '<span class="hok-soon-date" style="' + S.soonMeta + '">' + c.date + '</span>' +
+        '</div>' +
+      '</div>'
+    );
+  }).join('');
+}
+function hkShowEmpty() {
+  var sec  = document.getElementById('hokArchiveSection');
+  var grid = document.getElementById('hokEpisodeGrid');
+  sec.style.display = 'block';
+  grid.innerHTML =
+    '<div class="hok-empty" style="' + S.emptyBg + '">' +
+      '<span class="hok-empty-icon" style="color:rgba(201,168,76,0.35)!important;">&#x2654;</span>' +
+      '<span class="hok-empty-lbl"  style="color:rgba(255,255,255,0.32)!important;">No Dispatches Yet</span>' +
+      '<span class="hok-empty-txt"  style="color:rgba(255,255,255,0.22)!important;">Dispatches appear here as they are published to the Citadel.</span>' +
+    '</div>';
+}
+function hkShowError() {
+  document.getElementById('hokApiError').style.display = 'block';
+  document.getElementById('hokStatusCount').textContent = 'unavailable';
+  hkRenderFeaturedEmpty(); hkShowEmpty(); hkRenderComingSoon([]);
+}
+function hkLoadPosts() {
+  var timeout = setTimeout(function() {
+    console.warn('Blogger feed timed out');
+    hkShowError();
+  }, 10000);
+  var orig = hkFeedCallback;
+  window.hkFeedCallback = function(data) {
+    clearTimeout(timeout);
+    orig(data);
+  };
+  var encodedLabel = encodeURIComponent(LABEL);
+  var src =
+    'https://' + BLOG_ID +
+    '/feeds/posts/default/-/' + encodedLabel +
+    '?alt=json-in-script' +
+    '&max-results=' + MAX_POSTS +
+    '&orderby=published' +
+    '&fields=feed(entry(title,published,summary,content,link,category))' +
+    '&callback=hkFeedCallback';
+  var script     = document.createElement('script');
+  script.type    = 'text/javascript';
+  script.src     = src;
+  script.onerror = function() {
+    clearTimeout(timeout);
+    console.error('Blogger feed script failed');
+    hkShowError();
+  };
+  document.body.appendChild(script);
+}
+function hkFeedCallback(data) {
+  try {
+    var entries = (data.feed && data.feed.entry) ? data.feed.entry : [];
+    var posts   = entries.slice().reverse();
+    var titles  = posts.map(function(p){ return p.title.$t; });
+    var count   = posts.length;
+    document.getElementById('hokStatusCount').textContent =
+      count + (count === 1 ? ' dispatch' : ' dispatches');
+    if (count > 0) {
+      hkRenderFeatured(posts[0], count);
+      hkRenderArchive(posts);
+    } else {
+      hkRenderFeaturedEmpty();
+      hkShowEmpty();
+    }
+    hkRenderComingSoon(titles);
+  } catch(e) {
+    console.error('Feed parse error:', e);
+    hkShowError();
+  }
+}
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', hkLoadPosts);
+} else {
+  hkLoadPosts();
+}
+</script>

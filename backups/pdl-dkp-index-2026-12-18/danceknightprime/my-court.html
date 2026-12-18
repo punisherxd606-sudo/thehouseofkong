@@ -1,0 +1,182 @@
+<!-- ============================================================================
+HOUSE OF KONG — My Court page
+============================================================================
+HOW TO INSTALL (once per blog — paste the SAME code on all three blogs):
+  1. Blogger → Pages → New page. Title it "My Court".
+  2. In the page editor, switch to HTML view and paste this WHOLE file.
+  3. Publish. The page lives at /p/my-court.html on that blog.
+  It reads the same saved list on every blog, because a reader's Court
+  belongs to the whole House — the page on any room shows the same Court.
+
+HOW IT WORKS
+  Readers save posts with the "Save for later" button under any post
+  (or the small "♛ Save" button at the top, next to the read time).
+  Those posts live in this browser only (localStorage key hok-court,
+  newest first, max 50) — the same key and the same shape the My Court
+  sidebar gadget uses, so the page and the gadget always agree. The page
+  opens with an introduction — what My Court is, how a post gets here,
+  what to do with it — then shows the full list with a count, a remove
+  ✕ per post, and a "Clear all" link. Switching devices or browsers
+  starts a fresh Court.
+  Nothing here touches your posts. Your posts go out exactly as written.
+  ADDED 2 Dec 2026: the introduction (at Dee's request).
+============================================================================= -->
+<style>
+  #hok-court-page{font-family:Georgia,'Times New Roman',serif;color:#f2f2f2;
+    background:#121212;border:1px solid #3a3a3a;border-radius:14px;
+    padding:2em 1.8em;margin:0 auto;max-width:860px}
+  #hok-court-page *{box-sizing:border-box}
+  #hok-court-page h1{margin:0 0 .15em;font-size:2em;letter-spacing:.06em;
+    color:#f5d76e;text-transform:uppercase;text-align:center}
+  #hok-court-page .hok-court-crown{text-align:center;font-size:2.2em;line-height:1;color:#d4af37}
+  #hok-court-page .hok-court-sub{text-align:center;color:#bdbdbd;font-style:italic;margin:.4em 0 1.6em}
+  #hok-court-page .hok-court-intro{margin:0 0 1.8em;padding:1.3em 1.4em;background:#1a1a1a;
+    border:1px solid #3a3a3a;border-left:4px solid #d4af37;border-radius:10px;text-align:left}
+  #hok-court-page .hok-court-intro-lede{margin:0 0 1.1em;font-size:1.05em;line-height:1.65;color:#f2f2f2}
+  #hok-court-page .hok-court-intro-lede b{color:#f5d76e}
+  #hok-court-page .hok-court-steps{display:flex;flex-wrap:wrap;gap:1em}
+  #hok-court-page .hok-court-step{flex:1 1 180px;font-family:Arial,Helvetica,sans-serif;
+    font-size:.92em;line-height:1.55;color:#e8e8e8}
+  #hok-court-page .hok-court-step-n{display:inline-block;width:1.7em;height:1.7em;line-height:1.7em;
+    text-align:center;border:1px solid #d4af37;border-radius:50%;color:#d4af37;
+    font-weight:700;margin-right:.5em}
+  #hok-court-page .hok-court-step b{color:#f5d76e}
+  #hok-court-page .hok-court-intro-trophy{margin:1.1em 0 0;font-size:.92em;font-style:italic;color:#bdbdbd}
+  #hok-court-page .hok-court-count{font-size:.95em;font-weight:700;letter-spacing:.08em;
+    text-transform:uppercase;color:#d4af37;margin-bottom:.6em}
+  .hok-court-item{display:flex;align-items:flex-start;gap:.7em;padding:.9em 0;
+    border-top:1px solid #2c2c2c;font-family:Arial,Helvetica,sans-serif}
+  .hok-court-item a.hok-court-title{flex:1;color:#e8e8e8;text-decoration:none;font-size:1.02em}
+  .hok-court-item a.hok-court-title:hover{color:#d4af37;text-decoration:underline}
+  .hok-court-room{display:block;font-size:.75em;font-weight:700;letter-spacing:.12em;
+    text-transform:uppercase;color:#bdbdbd;margin-top:.25em}
+  .hok-court-date{color:#bdbdbd;font-size:.85em}
+  .hok-court-remove{background:none;border:0;color:#bdbdbd;font-size:1.1em;cursor:pointer;
+    padding:.1em .4em;line-height:1.2}
+  .hok-court-remove:hover{color:#f2f2f2}
+  .hok-court-empty{color:#bdbdbd;font-size:1em;font-style:italic;text-align:center;padding:1.5em 0}
+  #hok-court-page .hok-court-clear{background:none;border:1px solid #d4af37;color:#d4af37;
+    border-radius:999px;padding:.45em 1.1em;font-size:.9em;font-family:inherit;cursor:pointer;
+    margin-top:1em}
+  #hok-court-page .hok-court-clear:hover{background:#d4af37;color:#141414}
+  #hok-court-page .hok-court-note{margin:1.6em 0 0;font-size:.88em;color:#bdbdbd;
+    font-style:italic;text-align:center}
+  #hok-court-page .hok-court-rooms{margin-top:1.8em;padding-top:1.2em;border-top:1px solid #2c2c2c;
+    text-align:center;font-family:Arial,Helvetica,sans-serif}
+  #hok-court-page .hok-court-rooms-title{font-size:.8em;font-weight:700;letter-spacing:.12em;
+    text-transform:uppercase;color:#d4af37;margin-bottom:.7em}
+  #hok-court-page .hok-court-rooms a{display:inline-block;margin:.25em .6em;color:#e8e8e8;
+    text-decoration:none}
+  #hok-court-page .hok-court-rooms a:hover{color:#d4af37;text-decoration:underline}
+</style>
+<div id="hok-court-page">
+  <div class="hok-court-crown">♛</div>
+  <h1>My Court</h1>
+  <p class="hok-court-sub">The posts you kept for later — your corner of the House.</p>
+  <div class="hok-court-intro">
+    <p class="hok-court-intro-lede">This is your corner of the House. When a post is worth a second
+      read — or you just haven’t got time for it right now — tap
+      <b>“Save for later”</b> on any post and it waits here for you.
+      No account, no login, nothing to sign up for. Just the posts you
+      kept, in the order you kept them.</p>
+    <div class="hok-court-steps">
+      <div class="hok-court-step"><span class="hok-court-step-n">1</span><b>Save it.</b>
+        Tap “Save for later” under any post — or the small “♛ Save” button at the
+        top, next to the read time.</div>
+      <div class="hok-court-step"><span class="hok-court-step-n">2</span><b>It waits here.</b>
+        Your kept posts gather below, newest first. Come back whenever — they
+        don’t go anywhere.</div>
+      <div class="hok-court-step"><span class="hok-court-step-n">3</span><b>Read it, then let it go.</b>
+        Open a kept post whenever you’re ready. Done with one? Tap the ✕ to take
+        it off the shelf — or “Clear all” to start fresh.</div>
+    </div>
+    <p class="hok-court-intro-trophy">The Trophy Room is the House’s wall — the posts Dee picked by hand.
+      This one is yours.</p>
+  </div>
+  <div id="hok-court-list">
+    <p class="hok-court-empty">Your Court is empty — tap "Save for later" on any post.</p>
+  </div>
+  <p class="hok-court-note">Saved in this browser only — switching devices starts a fresh Court.</p>
+  <div class="hok-court-rooms">
+    <div class="hok-court-rooms-title">Back to the rooms</div>
+    <a href="https://emdexter.blogspot.com/">EMDEXTER</a>
+    <a href="https://projectdlab.blogspot.com/">Project D Lab</a>
+    <a href="https://danceknightprime.blogspot.com/">DanceKnightPrime</a>
+    <br>
+    <a href="https://emdexter.blogspot.com/p/begin-your-journey-here.html">EMDEXTER Start Here</a>
+    <a href="https://projectdlab.blogspot.com/p/begin-your-journey-here.html">Project D Lab Start Here</a>
+    <a href="https://danceknightprime.blogspot.com/p/begin-your-journey-here.html">DanceKnightPrime Start Here</a>
+  </div>
+</div>
+<script>
+//<![CDATA[
+(function () {
+  var COURT_KEY = "hok-court";
+  function storeGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  function storeSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+  function escapeHtml(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+  function readCourt() {
+    try {
+      var list = JSON.parse(storeGet(COURT_KEY) || "[]");
+      return (list && list.length !== undefined) ? list : [];
+    } catch (e) { return []; }
+  }
+  function writeCourt(list) {
+    storeSet(COURT_KEY, JSON.stringify(list));
+    try { window.dispatchEvent(new CustomEvent("hok-court-changed")); } catch (e) {}
+  }
+  function prettyDate(raw) {
+    if (!raw) return "";
+    var d = new Date(raw);
+    if (isNaN(d.getTime())) return escapeHtml(raw);
+    return d.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+  }
+  function init() {
+    var slot = document.getElementById("hok-court-list");
+    if (!slot) return;
+    function render() {
+      var list = readCourt();
+      if (!list.length) {
+        slot.innerHTML = '<p class="hok-court-empty">Your Court is empty \u2014 tap "Save for later" on any post.</p>';
+        return;
+      }
+      var html = '<div class="hok-court-count">' + list.length +
+        (list.length === 1 ? " post kept" : " posts kept") + "</div>";
+      list.forEach(function (item, i) {
+        html += '<div class="hok-court-item">' +
+          '<a class="hok-court-title" href="' + escapeHtml(item.url) + '">' +
+          escapeHtml(item.title) +
+          (item.blog ? '<span class="hok-court-room">' + escapeHtml(item.blog) + "</span>" : "") +
+          "</a>" +
+          (item.date ? '<span class="hok-court-date">' + prettyDate(item.date) + "</span>" : "") +
+          '<button type="button" class="hok-court-remove" data-hok-court-idx="' + i +
+          '" aria-label="Remove from My Court" title="Remove">\u2715</button></div>';
+      });
+      html += '<button type="button" class="hok-court-clear">Clear all</button>';
+      slot.innerHTML = html;
+      slot.querySelectorAll(".hok-court-remove").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var idx = parseInt(btn.getAttribute("data-hok-court-idx"), 10);
+          var cur = readCourt();
+          if (!isNaN(idx) && cur[idx]) { cur.splice(idx, 1); writeCourt(cur); render(); }
+        });
+      });
+      slot.querySelector(".hok-court-clear").addEventListener("click", function () {
+        writeCourt([]);
+        render();
+      });
+    }
+    render();
+    window.addEventListener("storage", function (e) {
+      if (e.key === COURT_KEY || e.key === null) render();
+    });
+    window.addEventListener("hok-court-changed", render);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+//]]>
+</script>

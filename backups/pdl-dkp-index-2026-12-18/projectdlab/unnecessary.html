@@ -1,0 +1,400 @@
+<!-- UNNECESSARY | HOUSE OF KONG INDEX | Paginated | Auto-updates from UNNECESSARY label | projectdlab.blogspot.com | Neal Lloyd -->
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,400;0,500;0,700;0,900;1,400;1,600&family=Space+Mono:wght@400;700&display=swap');
+
+#unc-root { all: initial; display: block !important; }
+#unc-inner {
+  display: block !important; max-width: 900px !important;
+  margin: 0 auto !important; background: #0a0a0a !important;
+  color: #f2f2ee !important;
+  font-family: 'Playfair Display', Georgia, serif !important;
+  font-size: 17px !important; line-height: 1.8 !important;
+  box-sizing: border-box !important; overflow: hidden !important;
+  border-top: 4px solid #c9a84c !important;
+  border-bottom: 4px solid #c9a84c !important;
+}
+#unc-inner *, #unc-inner *::before, #unc-inner *::after { box-sizing: border-box !important; }
+
+/* TOPBAR */
+.unc-topbar{background:#000000!important;padding:0.7rem 1.5rem!important;display:flex!important;justify-content:space-between!important;align-items:center!important;margin:0!important;border-bottom:1px solid rgba(201,168,76,0.25)!important;}
+.unc-topbar-brand{font-family:'Bebas Neue',sans-serif!important;font-size:1.2rem!important;font-weight:400!important;color:#f2f2ee!important;text-decoration:none!important;background:none!important;border:none!important;padding:0!important;margin:0!important;letter-spacing:0.06em!important;}
+.unc-topbar-brand em{color:#c9a84c!important;font-style:normal!important;}
+.unc-topbar-author{font-family:'Space Mono',monospace!important;font-size:0.5rem!important;letter-spacing:0.15em!important;color:#c9a84c!important;text-transform:uppercase!important;}
+
+/* MASTHEAD */
+.unc-mast{background:#0a0a0a!important;color:#f2f2ee!important;text-align:center!important;padding:0!important;position:relative!important;overflow:hidden!important;background-image:repeating-linear-gradient(135deg,rgba(201,168,76,0.05) 0px,rgba(201,168,76,0.05) 2px,transparent 2px,transparent 14px)!important;}
+.unc-mast::before{content:''!important;position:absolute!important;inset:0!important;background:radial-gradient(ellipse at center top,rgba(201,168,76,0.14),transparent 65%)!important;pointer-events:none!important;}
+.unc-mast-inner{position:relative!important;z-index:1!important;padding:40px 24px 32px!important;}
+.unc-mascot-wrap{margin-bottom:18px!important;}
+.unc-mascot-img{width:310px!important;height:310px!important;object-fit:cover!important;border-radius:50%!important;border:4px solid #c9a84c!important;box-shadow:0 0 0 7px rgba(201,168,76,0.18),0 8px 40px rgba(0,0,0,0.7)!important;display:block!important;margin:0 auto!important;animation:unc-pulse 2.2s ease-in-out infinite!important;}
+@keyframes unc-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+.unc-eyebrow{font-family:'Space Mono',monospace!important;font-size:9px!important;letter-spacing:0.35em!important;text-transform:uppercase!important;color:#c9a84c!important;margin-bottom:14px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:14px!important;font-weight:700!important;}
+.unc-eyebrow::before,.unc-eyebrow::after{content:''!important;width:36px!important;height:2px!important;background:#c9a84c!important;opacity:0.7!important;}
+.unc-mast-title{font-family:'Bebas Neue',sans-serif!important;font-size:clamp(52px,10vw,104px)!important;font-weight:400!important;letter-spacing:0.02em!important;color:#f2f2ee!important;line-height:0.95!important;margin-bottom:10px!important;background:none!important;border:none!important;padding:0!important;text-transform:uppercase!important;}
+.unc-mast-title em{color:#c9a84c!important;font-style:normal!important;}
+.unc-tagline{font-family:'Playfair Display',serif!important;font-style:italic!important;font-weight:400!important;font-size:clamp(14px,2vw,18px)!important;color:rgba(242,242,238,0.55)!important;margin-bottom:6px!important;}
+.unc-byline{font-family:'Space Mono',monospace!important;font-size:9px!important;letter-spacing:0.25em!important;text-transform:uppercase!important;color:rgba(242,242,238,0.32)!important;padding-bottom:32px!important;}
+.unc-byline strong{color:#c9a84c!important;font-weight:700!important;}
+
+/* TICKER */
+.unc-ticker{background:#c9a84c!important;color:#0a0a0a!important;padding:8px 0!important;overflow:hidden!important;white-space:nowrap!important;display:block!important;}
+.unc-ticker-inner{display:inline-block!important;animation:unc-tick 48s linear infinite!important;font-family:'Space Mono',monospace!important;font-size:9px!important;letter-spacing:0.2em!important;text-transform:uppercase!important;font-weight:700!important;color:#0a0a0a!important;}
+@keyframes unc-tick{from{transform:translateX(100vw)}to{transform:translateX(-100%)}}
+
+/* BODY ZONE */
+.unc-zone{background:#111111!important;padding:48px 24px 72px!important;}
+
+/* SECTION LABEL */
+.unc-section-label{font-family:'Space Mono',monospace!important;font-size:9px!important;letter-spacing:0.35em!important;text-transform:uppercase!important;color:#9a9a96!important;display:flex!important;align-items:center!important;gap:14px!important;margin-bottom:20px!important;font-weight:700!important;}
+.unc-section-label::after{content:''!important;flex:1!important;height:1px!important;background:#2a2a28!important;}
+
+/* FEATURED */
+.unc-featured{background:#000000!important;color:#f2f2ee!important;padding:40px!important;margin-bottom:4px!important;text-decoration:none!important;display:block!important;position:relative!important;overflow:hidden!important;transition:background 0.2s!important;border-left:4px solid #c9a84c!important;}
+.unc-featured:hover{background:#1a1a18!important;}
+.unc-featured::before{content:''!important;position:absolute!important;inset:0!important;background-image:repeating-linear-gradient(135deg,rgba(201,168,76,0.04) 0px,rgba(201,168,76,0.04) 2px,transparent 2px,transparent 14px)!important;pointer-events:none!important;}
+.unc-featured-inner{position:relative!important;z-index:1!important;}
+.unc-featured-badges{display:flex!important;align-items:center!important;gap:10px!important;margin-bottom:18px!important;flex-wrap:wrap!important;}
+.unc-badge-latest{font-family:'Space Mono',monospace!important;font-size:8px!important;letter-spacing:0.3em!important;text-transform:uppercase!important;background:#c9a84c!important;color:#0a0a0a!important;padding:4px 10px!important;font-weight:700!important;}
+.unc-badge-day{font-family:'Space Mono',monospace!important;font-size:9px!important;letter-spacing:0.25em!important;text-transform:uppercase!important;color:#e8cf8a!important;font-weight:700!important;}
+.unc-featured-author{display:flex!important;align-items:center!important;gap:10px!important;margin-bottom:18px!important;}
+.unc-featured-avatar{width:36px!important;height:36px!important;border-radius:50%!important;border:2px solid #c9a84c!important;overflow:hidden!important;flex-shrink:0!important;}
+.unc-featured-avatar img{width:100%!important;height:100%!important;object-fit:cover!important;display:block!important;}
+.unc-featured-author-name{font-family:'Space Mono',monospace!important;font-size:9px!important;letter-spacing:0.2em!important;text-transform:uppercase!important;color:rgba(242,242,238,0.5)!important;}
+.unc-featured-title{font-family:'Bebas Neue',sans-serif!important;font-size:clamp(24px,4vw,40px)!important;font-weight:400!important;line-height:1.1!important;letter-spacing:0.01em!important;color:#f2f2ee!important;margin-bottom:14px!important;background:none!important;border:none!important;padding:0!important;text-transform:uppercase!important;}
+.unc-featured-sub{font-family:'Playfair Display',serif!important;font-style:italic!important;font-size:clamp(14px,1.8vw,17px)!important;color:rgba(242,242,238,0.5)!important;line-height:1.5!important;margin-bottom:22px!important;max-width:560px!important;}
+.unc-featured-meta{display:flex!important;align-items:center!important;gap:18px!important;flex-wrap:wrap!important;}
+.unc-featured-cat{font-family:'Space Mono',monospace!important;font-size:9px!important;letter-spacing:0.2em!important;text-transform:uppercase!important;color:#e8cf8a!important;border-left:2px solid #e8cf8a!important;padding-left:8px!important;font-weight:700!important;}
+.unc-featured-date{font-family:'Space Mono',monospace!important;font-size:9px!important;color:rgba(242,242,238,0.32)!important;}
+.unc-featured-arrow{position:absolute!important;bottom:36px!important;right:40px!important;font-size:28px!important;color:#c9a84c!important;opacity:0.6!important;transition:all 0.2s!important;z-index:1!important;}
+.unc-featured:hover .unc-featured-arrow{opacity:1!important;transform:translateX(6px)!important;}
+
+/* GRID */
+.unc-grid{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))!important;gap:2px!important;margin-bottom:0!important;}
+
+/* CARD */
+.unc-card{background:#1a1a18!important;color:#f2f2ee!important;padding:24px!important;text-decoration:none!important;display:block!important;border-left:3px solid transparent!important;transition:all 0.2s!important;position:relative!important;}
+.unc-card:hover{background:#000000!important;color:#f2f2ee!important;border-left-color:#c9a84c!important;}
+.unc-card-header{display:flex!important;align-items:center!important;gap:8px!important;margin-bottom:10px!important;}
+.unc-card-avatar{width:28px!important;height:28px!important;border-radius:50%!important;border:1px solid #c9a84c!important;overflow:hidden!important;flex-shrink:0!important;}
+.unc-card-avatar img{width:100%!important;height:100%!important;object-fit:cover!important;display:block!important;}
+.unc-card-day{font-family:'Space Mono',monospace!important;font-size:9px!important;letter-spacing:0.25em!important;text-transform:uppercase!important;color:#e8cf8a!important;font-weight:700!important;}
+.unc-card-title{font-family:'Bebas Neue',sans-serif!important;font-size:18px!important;font-weight:400!important;line-height:1.3!important;color:#f2f2ee!important;margin-bottom:10px!important;transition:color 0.2s!important;background:none!important;border:none!important;padding:0!important;text-transform:uppercase!important;letter-spacing:0.01em!important;}
+.unc-card:hover .unc-card-title{color:#f2f2ee!important;}
+.unc-card-sub{font-family:'Playfair Display',serif!important;font-style:italic!important;font-size:13px!important;color:#9a9a96!important;line-height:1.45!important;margin-bottom:14px!important;transition:color 0.2s!important;}
+.unc-card:hover .unc-card-sub{color:rgba(242,242,238,0.5)!important;}
+.unc-card-footer{display:flex!important;align-items:center!important;justify-content:space-between!important;flex-wrap:wrap!important;gap:4px!important;}
+.unc-card-cat,.unc-card-date{font-family:'Space Mono',monospace!important;font-size:8px!important;letter-spacing:0.15em!important;text-transform:uppercase!important;color:#9a9a96!important;transition:color 0.2s!important;}
+.unc-card:hover .unc-card-cat,.unc-card:hover .unc-card-date{color:#e8cf8a!important;}
+
+/* COMING SOON */
+.unc-card-soon{background:#111111!important;border:1px dashed #2a2a28!important;border-left:1px dashed #2a2a28!important;opacity:0.5!important;cursor:default!important;}
+.unc-card-soon:hover{background:#111111!important;color:#f2f2ee!important;border-left:1px dashed #2a2a28!important;}
+.unc-card-soon:hover .unc-card-title{color:#f2f2ee!important;}
+.unc-card-soon:hover .unc-card-cat,.unc-card-soon:hover .unc-card-date,.unc-card-soon:hover .unc-card-sub{color:#9a9a96!important;}
+.unc-soon-tag{font-family:'Space Mono',monospace!important;font-size:8px!important;letter-spacing:0.2em!important;text-transform:uppercase!important;color:#9a9a96!important;border:1px solid #2a2a28!important;padding:3px 8px!important;display:inline-block!important;margin-bottom:10px!important;}
+
+/* PAGINATION */
+.unc-pagination{display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;padding:32px 0 0!important;flex-wrap:wrap!important;}
+.unc-page-btn{font-family:'Space Mono',monospace!important;font-size:9px!important;letter-spacing:0.2em!important;text-transform:uppercase!important;background:none!important;border:1px solid #2a2a28!important;color:#9a9a96!important;padding:8px 16px!important;cursor:pointer!important;transition:all 0.15s!important;font-weight:700!important;}
+.unc-page-btn:hover{background:#c9a84c!important;color:#0a0a0a!important;border-color:#c9a84c!important;}
+.unc-page-btn.unc-page-active{background:#c9a84c!important;color:#0a0a0a!important;border-color:#c9a84c!important;}
+.unc-page-btn:disabled{opacity:0.25!important;cursor:default!important;pointer-events:none!important;}
+.unc-page-info{font-family:'Space Mono',monospace!important;font-size:9px!important;letter-spacing:0.15em!important;color:#9a9a96!important;text-transform:uppercase!important;}
+.unc-page-prev,.unc-page-next{font-size:11px!important;}
+
+/* NETWORK / CROSS-PROMO SECTION */
+.unc-net-grid{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))!important;gap:2px!important;}
+.unc-net-card{background:#1a1a18!important;color:#f2f2ee!important;padding:22px!important;text-decoration:none!important;display:block!important;border-left:3px solid transparent!important;transition:all 0.2s!important;}
+.unc-net-card:hover{background:#000000!important;border-left-color:#e8cf8a!important;}
+.unc-net-source{font-family:'Space Mono',monospace!important;font-size:8px!important;letter-spacing:0.25em!important;text-transform:uppercase!important;color:#e8cf8a!important;margin-bottom:10px!important;font-weight:700!important;}
+.unc-net-title{font-family:'Bebas Neue',sans-serif!important;font-size:17px!important;font-weight:400!important;line-height:1.3!important;color:#f2f2ee!important;text-transform:uppercase!important;letter-spacing:0.01em!important;}
+
+/* SERIES NOTE */
+.unc-series-note{background:#000000!important;color:#f2f2ee!important;padding:48px 24px!important;text-align:center!important;margin-top:48px!important;}
+.unc-sn-label{font-family:'Space Mono',monospace!important;font-size:9px!important;letter-spacing:0.35em!important;text-transform:uppercase!important;color:#c9a84c!important;margin-bottom:14px!important;display:block!important;font-weight:700!important;}
+.unc-sn-text{font-family:'Playfair Display',serif!important;font-style:italic!important;font-size:clamp(15px,2vw,19px)!important;color:rgba(242,242,238,0.6)!important;line-height:1.65!important;max-width:560px!important;margin:0 auto 18px!important;}
+.unc-sn-author{font-family:'Space Mono',monospace!important;font-size:9px!important;letter-spacing:0.25em!important;text-transform:uppercase!important;color:#c9a84c!important;font-weight:700!important;}
+
+/* FOOTER */
+.unc-sf{background:#000000!important;padding:36px 24px!important;text-align:center!important;border-top:1px solid rgba(201,168,76,0.2)!important;}
+.unc-sf-title{font-family:'Bebas Neue',sans-serif!important;font-size:28px!important;font-weight:400!important;color:#c9a84c!important;margin-bottom:4px!important;background:none!important;border:none!important;padding:0!important;text-transform:uppercase!important;letter-spacing:0.03em!important;}
+.unc-sf-sub{font-family:'Playfair Display',serif!important;font-style:italic!important;font-size:14px!important;color:rgba(242,242,238,0.35)!important;margin-bottom:16px!important;}
+.unc-sf-rule{width:40px!important;height:1px!important;background:#c9a84c!important;margin:14px auto!important;opacity:0.4!important;}
+.unc-sf-author{font-family:'Space Mono',monospace!important;font-size:9px!important;letter-spacing:0.28em!important;text-transform:uppercase!important;color:#c9a84c!important;font-weight:700!important;}
+.unc-sf-copy{font-family:'Space Mono',monospace!important;font-size:8px!important;letter-spacing:0.15em!important;color:rgba(242,242,238,0.18)!important;margin-top:20px!important;display:block!important;}
+
+/* LOADING / ERROR */
+.unc-loading{padding:3rem 1.5rem!important;text-align:center!important;font-family:'Space Mono',monospace!important;font-size:9px!important;letter-spacing:0.2em!important;color:#c9a84c!important;text-transform:uppercase!important;}
+.unc-error{padding:2rem!important;text-align:center!important;font-family:'Playfair Display',serif!important;font-size:1rem!important;color:#e8a15c!important;font-style:italic!important;}
+
+@media(max-width:600px){
+  .unc-mast-inner{padding:28px 16px 24px!important;}
+  .unc-mascot-img{width:200px!important;height:200px!important;}
+  .unc-featured{padding:24px!important;}
+  .unc-featured-arrow{bottom:20px!important;right:20px!important;}
+  .unc-grid{grid-template-columns:1fr!important;}
+  .unc-net-grid{grid-template-columns:1fr!important;}
+  .unc-zone{padding:32px 16px 48px!important;}
+  .unc-series-note{padding:36px 16px!important;}
+  .unc-pagination{gap:4px!important;}
+  .unc-page-btn{padding:6px 10px!important;}
+}
+
+</style>
+<div id="unc-root"><div id="unc-inner">
+
+  <div class="unc-topbar">
+    <div class="unc-topbar-brand">UNNE<em>CESSARY</em></div>
+    <div class="unc-topbar-author">Authored by Neal Lloyd</div>
+  </div>
+
+  <div class="unc-mast">
+    <div class="unc-mast-inner">
+      <div class="unc-mascot-wrap">
+        <img alt="Unnecessary Mascot" class="unc-mascot-img" src="https://blogger.googleusercontent.com/img/a/AVvXsEgiURHcs85r1z2Sqkea5VVumNcafdfa3oQmKPcw_OCu1lETYXyto4tSEgVoeUL7PyYZVBlYNxxP38-5SyRSszp12m7vXljMEwEkkKME_J821LDZuxv-vi9vZwNhkUg5OBo-5uIHarpiFSQjIGczpFyFzP6xqQ30N6eg3ifwbQv9Yzq57dtOtxtXY1SXftM" />
+      </div>
+      <div class="unc-eyebrow">A House of Kong Series</div>
+      <h2 class="unc-mast-title">Un<em>necessary</em></h2>
+      <p class="unc-tagline">Things nobody asked for — collected, curated, and published anyway</p>
+      <p class="unc-byline">Authored &amp; Curated by <strong>Neal Lloyd</strong></p>
+    </div>
+  </div>
+
+  <div class="unc-ticker">
+    <span class="unc-ticker-inner">Unnecessary &nbsp;&nbsp;◆&nbsp;&nbsp; By Neal Lloyd &nbsp;&nbsp;◆&nbsp;&nbsp; House of Kong &nbsp;&nbsp;◆&nbsp;&nbsp; Completely Optional Reading &nbsp;&nbsp;◆&nbsp;&nbsp; Take It Or Leave It &nbsp;&nbsp;◆&nbsp;&nbsp; Unnecessary &nbsp;&nbsp;◆&nbsp;&nbsp; By Neal Lloyd &nbsp;&nbsp;◆&nbsp;&nbsp; House of Kong &nbsp;&nbsp;◆&nbsp;&nbsp;</span>
+  </div>
+
+  <div class="unc-zone" id="unc-zone-anchor">
+
+    <div class="unc-section-label">Latest Post</div>
+    <div id="unc-featured-slot"><div class="unc-loading">Loading latest…</div></div>
+
+    <div class="unc-section-label" id="unc-articles-label" style="margin-top: 40px!important;">All Articles</div>
+    <div class="unc-grid" id="unc-grid-slot">
+      <div class="unc-loading">Loading articles…</div>
+    </div>
+
+    <div class="unc-section-label" style="margin-top: 48px!important;">More From House of Kong</div>
+    <div class="unc-net-grid" id="unc-net-slot"></div>
+
+    <div class="unc-series-note">
+      <span class="unc-sn-label">◆ About Unnecessary</span>
+      <p class="unc-sn-text">A running collection of things that didn't need to be made, said, or published — but were anyway. Filed here so nobody has to go looking for it.</p>
+      <div class="unc-sn-author">Authored &amp; Curated by Neal Lloyd</div>
+    </div>
+
+  </div>
+
+  <div class="unc-sf">
+    <div class="unc-sf-title">Unnecessary</div>
+    <div class="unc-sf-sub">Things nobody asked for, published anyway</div>
+    <div class="unc-sf-rule"></div>
+    <div class="unc-sf-author">Authored &amp; Curated by Neal Lloyd</div>
+    <span class="unc-sf-copy">© 2026 Unnecessary · All Articles · Published by House of Kong</span>
+  </div>
+
+</div></div>
+
+<script>
+(function(){
+  var BLOG      = 'https://projectdlab.blogspot.com';
+  var LABEL     = 'UNNECESSARY';
+  var FEED      = BLOG + '/feeds/posts/default/-/' + encodeURIComponent(LABEL) + '?alt=json&callback=uncRender&max-results=50';
+  var PER_PAGE  = 16;
+  var allEntries = [];
+  var currentPage = 1;
+
+  // Grab the mascot image src straight from the masthead img so avatars stay in sync
+  function getMascotSrc(){
+    var el = document.querySelector('#unc-inner .unc-mascot-img');
+    return el ? el.getAttribute('src') : '';
+  }
+
+  function fmt(iso){
+    return new Date(iso).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  }
+
+  function dayNum(title, idx){
+    var m = title.match(/(?:Day|Issue|Entry)\s*0*(\d+)/i);
+    return m ? m[1].padStart(2,'0') : String(idx+1).padStart(2,'0');
+  }
+
+  function stripDay(t){
+    return t.replace(/^(?:Day|Issue|Entry)\s*\d+\s*[\u2014\-:]\s*/i,'');
+  }
+
+  function getCategory(entry){
+    var cats = entry.category||[];
+    for(var i=0;i<cats.length;i++){
+      if(cats[i].term.toUpperCase() !== LABEL) return cats[i].term;
+    }
+    return 'Unnecessary';
+  }
+
+  function getUrl(entry){
+    var links = entry.link||[];
+    for(var i=0;i<links.length;i++){
+      if(links[i].rel==='alternate') return links[i].href;
+    }
+    return '#';
+  }
+
+  function avatar(cls){
+    var src = getMascotSrc();
+    return '<div class="'+cls+'"><img src="'+src+'" alt="Neal Lloyd"></div>';
+  }
+
+  function buildFeatured(entry, idx){
+    var t   = entry.title.$t;
+    var url = getUrl(entry);
+    var day = dayNum(t, idx);
+    var cat = getCategory(entry);
+    var dt  = fmt(entry.published.$t);
+    var sub = entry.summary ? entry.summary.$t.substring(0,160)+'&hellip;' : '';
+    return '<a class="unc-featured" href="'+url+'">' +
+      '<div class="unc-featured-inner">' +
+        '<div class="unc-featured-badges">' +
+          '<span class="unc-badge-latest">Latest Post</span>' +
+          '<span class="unc-badge-day">Entry '+day+'</span>' +
+        '</div>' +
+        '<div class="unc-featured-author">'+avatar('unc-featured-avatar')+'<span class="unc-featured-author-name">Neal Lloyd</span></div>' +
+        '<div class="unc-featured-title">'+stripDay(t)+'</div>' +
+        '<div class="unc-featured-sub">'+sub+'</div>' +
+        '<div class="unc-featured-meta">' +
+          '<span class="unc-featured-cat">'+cat+'</span>' +
+          '<span class="unc-featured-date">'+dt+'</span>' +
+        '</div>' +
+      '</div>' +
+      '<div class="unc-featured-arrow">&#8594;</div>' +
+    '</a>';
+  }
+
+  function buildCard(entry, i){
+    var t   = entry.title.$t;
+    var url = getUrl(entry);
+    var day = dayNum(t, i);
+    var cat = getCategory(entry);
+    var dt  = fmt(entry.published.$t);
+    var sub = entry.summary ? entry.summary.$t.substring(0,100)+(entry.summary.$t.length>100?'&hellip;':'') : '';
+    return '<a class="unc-card" href="'+url+'">' +
+      '<div class="unc-card-header">'+avatar('unc-card-avatar')+'<span class="unc-card-day">Entry '+day+'</span></div>' +
+      '<div class="unc-card-title">'+stripDay(t)+'</div>' +
+      (sub?'<div class="unc-card-sub">'+sub+'</div>':'')+
+      '<div class="unc-card-footer"><span class="unc-card-cat">'+cat+'</span><span class="unc-card-date">'+dt+'</span></div>' +
+    '</a>';
+  }
+
+  function buildComingSoon(){
+    return [
+      {day:'Next',cat:'Unnecessary',title:'Something Nobody Requested',sub:'It exists now. That is the whole pitch.',date:'Coming Soon'},
+      {day:'Next',cat:'Unnecessary',title:'Another Thing You Can Skip',sub:'Filed here regardless of demand.',date:'Coming Soon'}
+    ].map(function(item){
+      return '<div class="unc-card unc-card-soon">' +
+        '<div class="unc-soon-tag">Coming Soon</div>' +
+        '<div class="unc-card-header"><span class="unc-card-day">'+item.day+'</span></div>' +
+        '<div class="unc-card-title">'+item.title+'</div>' +
+        '<div class="unc-card-sub">'+item.sub+'</div>' +
+        '<div class="unc-card-footer"><span class="unc-card-cat">'+item.cat+'</span><span class="unc-card-date">'+item.date+'</span></div>' +
+      '</div>';
+    }).join('');
+  }
+
+  function buildPagination(total, page){
+    var totalPages = Math.ceil(total / PER_PAGE);
+    if(totalPages <= 1) return '';
+
+    var html = '<div class="unc-pagination">';
+    html += '<button class="unc-page-btn unc-page-prev" '+(page===1?'disabled':'')+' onclick="uncGoTo('+(page-1)+')">&#8592; Prev</button>';
+
+    var start = Math.max(1, page-2);
+    var end   = Math.min(totalPages, page+2);
+    if(start > 1) html += '<button class="unc-page-btn" onclick="uncGoTo(1)">1</button>' + (start>2?'<span class="unc-page-info">&hellip;</span>':'');
+    for(var p=start; p<=end; p++){
+      html += '<button class="unc-page-btn'+(p===page?' unc-page-active':'')+'" onclick="uncGoTo('+p+')">'+p+'</button>';
+    }
+    if(end < totalPages) html += (end<totalPages-1?'<span class="unc-page-info">&hellip;</span>':'') + '<button class="unc-page-btn" onclick="uncGoTo('+totalPages+')">'+totalPages+'</button>';
+
+    html += '<button class="unc-page-btn unc-page-next" '+(page===totalPages?'disabled':'')+' onclick="uncGoTo('+(page+1)+')">Next &#8594;</button>';
+    html += '<span class="unc-page-info">Page '+page+' of '+totalPages+'</span>';
+    html += '</div>';
+    return html;
+  }
+
+  function renderPage(page){
+    currentPage = page;
+    var total = allEntries.length;
+    var start = (page-1) * PER_PAGE;
+    var end   = Math.min(start + PER_PAGE, total);
+    var pageEntries = allEntries.slice(start, end);
+
+    var featuredEl = document.getElementById('unc-featured-slot');
+    if(page === 1){
+      featuredEl.style.display = '';
+      featuredEl.innerHTML = buildFeatured(allEntries[allEntries.length-1], allEntries.length-1);
+    } else {
+      featuredEl.style.display = 'none';
+    }
+
+    var labelEl = document.getElementById('unc-articles-label');
+    if(page === 1){
+      labelEl.textContent = 'All Articles';
+    } else {
+      labelEl.textContent = 'Page ' + page + ' of ' + Math.ceil(total/PER_PAGE);
+    }
+
+    var cards = pageEntries.map(function(e,i){ return buildCard(e, start+i); }).join('');
+
+    var isLastPage = end >= total;
+    if(isLastPage) cards += buildComingSoon();
+
+    var pagination = buildPagination(total, page);
+
+    document.getElementById('unc-grid-slot').innerHTML = cards + pagination;
+
+    var zone = document.getElementById('unc-zone-anchor');
+    if(zone) zone.scrollIntoView({behavior:'smooth', block:'start'});
+  }
+
+  window.uncGoTo = function(page){ renderPage(page); };
+
+  window.uncRender = function(data){
+    var entries = (data.feed.entry||[]);
+    if(!entries.length){
+      document.getElementById('unc-featured-slot').innerHTML='';
+      document.getElementById('unc-grid-slot').innerHTML='<p class="unc-error">No posts yet. Check back soon.</p>';
+      return;
+    }
+    entries.sort(function(a,b){ return new Date(a.published.$t)-new Date(b.published.$t); });
+    allEntries = entries;
+    renderPage(1);
+  };
+
+  var s = document.createElement('script');
+  s.src = FEED;
+  s.onerror = function(){
+    document.getElementById('unc-featured-slot').innerHTML='';
+    document.getElementById('unc-grid-slot').innerHTML='<p class="unc-error">Could not load posts. Please refresh.</p>';
+  };
+  document.body.appendChild(s);
+
+  // ---- STATIC HOUSE OF KONG NETWORK PANEL ----
+  // Cross-promo links to the rest of the House of Kong network; swap hrefs/titles as the network grows.
+  var networkItems = [
+    {source:'projectdlab.blogspot.com', title:"His World \u2014 the main index for Neal Lloyd's writing", url:'https://projectdlab.blogspot.com/'},
+    {source:'emdexter.blogspot.com', title:'Switched On \u2014 technology and the EMD network', url:'https://emdexter.blogspot.com/'},
+    {source:'danceknightprime.blogspot.com', title:'The Dance Knight Prime blog', url:'https://danceknightprime.blogspot.com/'},
+    {source:'Art Gallery', title:'Chimp Magnet Trillionaire Club \u2014 the digital art gallery', url:'https://chimpmagnettrillionaireclub.blogspot.com/'},
+    {source:'Instagram', title:'@chimp_magnettrillionaireclub', url:'https://www.instagram.com/chimp_magnettrillionaireclub/'}
+  ];
+
+  function buildNetCard(item){
+    return '<a class="unc-net-card" href="'+item.url+'" target="_blank" rel="noopener">' +
+      '<div class="unc-net-source">'+item.source+'</div>' +
+      '<div class="unc-net-title">'+item.title+'</div>' +
+    '</a>';
+  }
+
+  document.getElementById('unc-net-slot').innerHTML = networkItems.map(buildNetCard).join('');
+})();
+</script>

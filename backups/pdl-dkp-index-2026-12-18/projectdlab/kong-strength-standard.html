@@ -1,0 +1,420 @@
+<!-- ============================================================================
+HOUSE OF KONG — Kong Strength Standard + TDEE / Macro Calculators
+============================================================================
+HOW TO INSTALL (on Project D Lab only):
+  1. Blogger → Pages → New page. Title it "Kong Strength Calculators".
+  2. In the page editor, switch to HTML view and paste this WHOLE file.
+  3. Publish. The page will live at:
+       https://projectdlab.blogspot.com/p/kong-strength-standard.html
+  Two calculators on one page: (a) the Kong Strength Standard, which
+  turns a lift into an estimated 1RM and a rank from Cub to Kong, and
+  (b) a TDEE and macro calculator. Your last inputs are remembered in
+  this browser only (localStorage keys hok-calc-strength and
+  hok-calc-tdee). Nothing here touches your posts. Your posts go out
+  exactly as written.
+  LOCKED 2 Dec 2026 (Dee's decision): this page opens at Squire — a
+  7-day reading streak (localStorage key hok-streak, the same key the
+  King's Streak widget uses). Below 7 days the reader sees a locked
+  room: the rank it takes, how many days they have, and what waits
+  behind the door. The lock is the reader's browser only — it does not
+  follow them across devices, and clearing browser data starts the
+  streak over. Two ladders, do not mix them: this door opens on DAYS
+  (the streak ladder); once inside, your Strength rank is earned with
+  a barbell (the Strength ladder).
+============================================================================= -->
+<style>
+  #hok-calc{font-family:Georgia,'Times New Roman',serif;color:#f2f2f2;
+    background:#121212;border:1px solid #3a3a3a;border-radius:14px;
+    overflow:hidden;margin:0 auto;max-width:980px}
+  #hok-calc *{box-sizing:border-box}
+  .hok-cl-hero{position:relative;text-align:center;padding:2.8em 1.5em 2.2em;overflow:hidden;
+    background:radial-gradient(ellipse 75% 60% at 50% 26%,rgba(212,175,55,.17),transparent 70%)}
+  .hok-cl-crown{font-size:2.6em;line-height:1;color:#d4af37;
+    text-shadow:0 0 24px rgba(212,175,55,.8)}
+  .hok-cl-eyebrow{font-size:.82em;letter-spacing:.35em;color:#d4af37;text-transform:uppercase;
+    font-family:Arial,Helvetica,sans-serif;margin:1.4em 0 0}
+  .hok-cl-hero h1{margin:.2em 0 .15em;font-size:2.3em;letter-spacing:.08em;
+    color:#f5d76e;text-transform:uppercase;
+    background:linear-gradient(100deg,#8a6d1f,#f5d76e 40%,#fff2b0 50%,#f5d76e 60%,#8a6d1f);
+    background-size:200% 100%;-webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;animation:hok-cl-shimmer 6s ease-in-out infinite}
+  @keyframes hok-cl-shimmer{0%,100%{background-position:120% 0}50%{background-position:-20% 0}}
+  .hok-cl-tag{font-size:1.05em;color:#e6e6e6;font-style:italic}
+  .hok-cl-mission{max-width:620px;margin:1.2em auto 0;font-size:1.1em;line-height:1.6;color:#f2f2f2}
+  .hok-cl-mission b{color:#f5d76e}
+  .hok-cl-section{padding:2.2em 1.6em;border-top:1px solid #2e2e2e}
+  .hok-cl-section h2{text-align:center;margin:0 0 .3em;font-size:1.5em;
+    letter-spacing:.08em;color:#d4af37;text-transform:uppercase}
+  .hok-cl-sub{text-align:center;color:#bdbdbd;font-style:italic;margin:0 0 1.6em;font-size:.98em}
+  .hok-cl-intro{max-width:720px;margin:0 auto 1.6em;text-align:center;font-size:1.05em;
+    line-height:1.65;color:#e0e0e0}
+  .hok-cl-intro b{color:#f5d76e}
+  .hok-cl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.9em;
+    max-width:720px;margin:0 auto}
+  .hok-cl-field label{display:block;font-family:Arial,Helvetica,sans-serif;font-size:.85em;
+    letter-spacing:.08em;text-transform:uppercase;color:#d4af37;margin-bottom:.35em}
+  .hok-cl-field input,.hok-cl-field select{width:100%;padding:.65em .8em;border-radius:8px;
+    border:1px solid #3a3a3a;background:#1c1a17;color:#f2f2f2;
+    font-family:Arial,Helvetica,sans-serif;font-size:1em}
+  .hok-cl-field input:focus,.hok-cl-field select:focus{outline:2px solid #d4af37}
+  .hok-cl-btn{display:block;margin:1.5em auto 0;padding:.8em 2em;border-radius:999px;
+    background:#d4af37;color:#141414;font-weight:700;border:0;cursor:pointer;
+    font-family:Arial,Helvetica,sans-serif;font-size:1em}
+  .hok-cl-btn:hover{background:#f5d76e}
+  .hok-cl-err{text-align:center;color:#ff9d9d;font-family:Arial,Helvetica,sans-serif;
+    font-size:.95em;margin-top:1em}
+  .hok-cl-reveal{display:none;text-align:center;margin-top:1.8em;
+    border:1px solid #d4af37;border-radius:12px;padding:1.8em 1.4em;
+    background:radial-gradient(ellipse 80% 70% at 50% 20%,rgba(212,175,55,.16),transparent 70%)}
+  .hok-cl-reveal.show{display:block}
+  .hok-cl-reveal .hok-cl-bigcrown{font-size:3.4em;line-height:1;color:#d4af37;
+    text-shadow:0 0 30px rgba(212,175,55,.85)}
+  .hok-cl-mascot{width:130px;height:143px;margin:0 auto 1em;overflow:hidden;border-radius:12px;
+    border:2px solid #d4af37;box-shadow:0 8px 24px rgba(0,0,0,.5),0 0 30px rgba(212,175,55,.25)}
+  .hok-cl-mascot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+  .hok-cl-rank{font-size:2.2em;letter-spacing:.1em;color:#f5d76e;text-transform:uppercase;margin:.15em 0}
+  .hok-cl-rankline{font-family:Arial,Helvetica,sans-serif;font-size:.85em;letter-spacing:.28em;
+    text-transform:uppercase;color:#d4af37}
+  .hok-cl-nums{font-family:Arial,Helvetica,sans-serif;font-size:1em;line-height:1.9;color:#e0e0e0;margin:1em 0 0}
+  .hok-cl-nums b{color:#f5d76e}
+  .hok-cl-next{font-size:1.05em;line-height:1.6;color:#e0e0e0}
+  .hok-cl-next b{color:#f5d76e}
+  .hok-cl-links{margin-top:1.4em;display:flex;flex-wrap:wrap;justify-content:center;gap:.7em}
+  .hok-cl-links a{display:inline-block;padding:.7em 1.3em;border-radius:999px;text-decoration:none;
+    font-family:Arial,Helvetica,sans-serif;font-size:.92em;font-weight:700}
+  .hok-cl-links a.gold{background:#d4af37;color:#141414}
+  .hok-cl-links a.gold:hover{background:#f5d76e}
+  .hok-cl-links a.ghost{border:1px solid #d4af37;color:#f5d76e}
+  .hok-cl-links a.ghost:hover{background:#241f18}
+  .hok-cl-table{width:100%;max-width:720px;margin:1.4em auto 0;border-collapse:collapse;
+    font-family:Arial,Helvetica,sans-serif;font-size:.88em}
+  .hok-cl-table th,.hok-cl-table td{border:1px solid #3a3a3a;padding:.5em .6em;text-align:center}
+  .hok-cl-table th{background:#1c1a17;color:#f5d76e}
+  .hok-cl-table td:first-child,.hok-cl-table th:first-child{text-align:left}
+  .hok-cl-formula{max-width:720px;margin:1.4em auto 0;background:#1c1a17;border:1px solid #3a3a3a;
+    border-radius:10px;padding:1em 1.2em;font-family:Arial,Helvetica,sans-serif;
+    font-size:.92em;line-height:1.65;color:#d8d8d8}
+  .hok-cl-formula b{color:#f5d76e}
+  .hok-cl-goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.9em;
+    max-width:720px;margin:1.6em auto 0}
+  .hok-cl-goal{background:#1c1a17;border:1px solid #3a3a3a;border-radius:10px;padding:1.1em 1.2em;text-align:center}
+  .hok-cl-goal.hot{border-color:#d4af37}
+  .hok-cl-goal h3{margin:0 0 .4em;color:#f5d76e;font-size:1.1em;letter-spacing:.06em;text-transform:uppercase}
+  .hok-cl-goal .hok-cl-kcal{font-family:Arial,Helvetica,sans-serif;font-size:1.5em;color:#f5d76e;font-weight:700}
+  .hok-cl-goal p{margin:.5em 0 0;font-family:Arial,Helvetica,sans-serif;font-size:.9em;line-height:1.6;color:#d8d8d8}
+  .hok-cl-note{max-width:720px;margin:1.6em auto 0;font-family:Arial,Helvetica,sans-serif;
+    font-size:.88em;line-height:1.65;color:#bdbdbd;font-style:italic;text-align:center}
+  .hok-cl-foot{text-align:center;padding:1.6em;color:#8a8a8a;font-size:.85em;
+    font-family:Arial,Helvetica,sans-serif;border-top:1px solid #2e2e2e}
+  /* ---- Rank lock: below Squire (7-day streak) the tool sections hide
+     and the locked room below shows instead. ---- */
+  #hok-calc.hok-locked .hok-cl-section{display:none}
+  .hok-cl-lock{padding:2.4em 1.6em 2.6em;text-align:center;border-top:1px solid #2e2e2e;
+    background:radial-gradient(ellipse 75% 60% at 50% 26%,rgba(212,175,55,.12),transparent 70%)}
+  .hok-cl-lock[hidden]{display:none}
+  .hok-cl-lock-crown{font-size:2.2em;line-height:1;color:#d4af37}
+  .hok-cl-lock-eyebrow{font-size:.82em;letter-spacing:.35em;color:#d4af37;text-transform:uppercase;
+    font-family:Arial,Helvetica,sans-serif;margin:1em 0 0}
+  .hok-cl-lock h2{margin:.3em 0 .5em;font-size:1.7em;letter-spacing:.08em;color:#f5d76e;
+    text-transform:uppercase}
+  .hok-cl-lock-lede{max-width:620px;margin:0 auto 1.4em;font-size:1.08em;line-height:1.65;color:#f2f2f2}
+  .hok-cl-lock-lede b{color:#f5d76e}
+  .hok-cl-lockbar{max-width:420px;height:10px;margin:0 auto;background:#2c2c2c;border-radius:99px;
+    overflow:hidden;border:1px solid #3a3a3a}
+  .hok-cl-lockbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8a6d1f,#d4af37,#f5d76e)}
+  .hok-cl-lock-progress{font-family:Arial,Helvetica,sans-serif;font-size:1em;color:#f5d76e;
+    margin:.8em 0 0}
+  .hok-cl-lock-note{max-width:620px;margin:1.4em auto 0;font-family:Arial,Helvetica,sans-serif;
+    font-size:.92em;line-height:1.65;color:#bdbdbd}
+  .hok-cl-lock-note b{color:#f5d76e}
+  @media (max-width:600px){.hok-cl-hero h1{font-size:1.8em}
+    .hok-cl-section{padding:1.8em 1em}.hok-cl-rank{font-size:1.7em}}
+</style>
+<div id="hok-calc">
+  <div class="hok-cl-hero">
+    <div class="hok-cl-crown">♛</div>
+    <div class="hok-cl-eyebrow">Project D Lab · The Becoming Room</div>
+    <h1>Kong Strength Calculators</h1>
+    <div class="hok-cl-tag">Two honest numbers: how strong you are, and how much you need to eat.</div>
+    <p class="hok-cl-mission">No guru act, no magic. <b>Two formulas, shown in full</b> — the Epley formula for your one-rep max, and Mifflin-St Jeor for your daily calories. Type in your numbers, get your rank, and see exactly what the next tier costs.</p>
+  </div>
+
+  <div class="hok-cl-lock" id="hok-cl-lock" hidden>
+    <div class="hok-cl-lock-crown">♛</div>
+    <div class="hok-cl-lock-eyebrow">Locked room</div>
+    <h2>This room opens at Squire</h2>
+    <p class="hok-cl-lock-lede">Behind this door are the Kong Strength Calculators — the Strength
+      Standard, which turns a lift into a rank from Cub to Kong, and the TDEE calculator, which
+      tells you what to eat for your goal. They open after <b>7 days of showing up</b>: read one
+      House of Kong post a day, seven days in a row, and the door opens.</p>
+    <div class="hok-cl-lockbar"><i id="hok-cl-lockbar-fill"></i></div>
+    <p class="hok-cl-lock-progress" id="hok-cl-lock-progress"></p>
+    <p class="hok-cl-lock-note">Two ladders live in the House — don&rsquo;t mix them. This door
+      opens on <b>days</b>: seven of them, in a row. Once you&rsquo;re inside, your Strength rank is
+      earned with a <b>barbell</b>, not a calendar — your best lift decides your rank, and the
+      table tells you what the next tier costs.</p>
+    <p class="hok-cl-lock-note">Your streak lives in this browser only. It doesn&rsquo;t follow you
+      to another device, and clearing your browser data starts it over. That&rsquo;s the deal with
+      every rank in the House — a velvet rope, not a vault.</p>
+    <div class="hok-cl-links">
+      <a class="gold" href="https://projectdlab.blogspot.com/">Read today&rsquo;s post →</a>
+      <a class="ghost" href="https://projectdlab.blogspot.com/p/begin-your-journey-here.html">Start Here — Project D Lab</a>
+    </div>
+  </div>
+
+  <div class="hok-cl-section">
+    <h2>♛ The Kong Strength Standard</h2>
+    <p class="hok-cl-sub">One lift. One rank. From Cub to Kong.</p>
+    <p class="hok-cl-intro">Put in your best lift and how many reps you did. The Epley formula works out your <b>one-rep max</b> — the most you could lift once — and places you on the Kong ladder, from <b>Cub to Kong</b>. The rank is the result worth sharing: it tells you exactly where you stand, and the line underneath tells you what the next tier costs.</p>
+    <div class="hok-cl-grid">
+      <div class="hok-cl-field"><label for="hok-cl-sex">Sex</label>
+        <select id="hok-cl-sex"><option value="men">Men</option><option value="women">Women</option></select></div>
+      <div class="hok-cl-field"><label for="hok-cl-bw">Bodyweight (kg)</label>
+        <input id="hok-cl-bw" type="number" min="30" max="300" step="0.5" placeholder="e.g. 80"></div>
+      <div class="hok-cl-field"><label for="hok-cl-lift">Lift</label>
+        <select id="hok-cl-lift">
+          <option value="squat">Squat</option>
+          <option value="bench">Bench press</option>
+          <option value="deadlift">Deadlift</option>
+          <option value="ohp">Overhead press</option>
+        </select></div>
+      <div class="hok-cl-field"><label for="hok-cl-weight">Weight lifted (kg)</label>
+        <input id="hok-cl-weight" type="number" min="1" max="600" step="0.5" placeholder="e.g. 100"></div>
+      <div class="hok-cl-field"><label for="hok-cl-reps">Reps</label>
+        <input id="hok-cl-reps" type="number" min="1" max="30" step="1" placeholder="e.g. 5"></div>
+    </div>
+    <button type="button" class="hok-cl-btn" id="hok-cl-strength-btn">Reveal my rank ♛</button>
+    <div class="hok-cl-err" id="hok-cl-strength-err"></div>
+    <div class="hok-cl-reveal" id="hok-cl-strength-result"></div>
+
+    <div class="hok-cl-formula"><b>The formula — Epley:</b> estimated 1RM = weight × (1 + reps ÷ 30).
+      So 100&nbsp;kg for 5 reps estimates a 117&nbsp;kg one-rep max. It is most accurate at 1–10 reps;
+      past 12 reps it starts to flatter you, so take high-rep estimates with a pinch of salt.
+      Your rank comes from your <b>1RM ÷ bodyweight</b> ratio — strength relative to your own size,
+      not against someone twice your weight.</div>
+
+    <table class="hok-cl-table">
+      <tr><th>Rank — minimum 1RM ÷ bodyweight</th><th>Squat</th><th>Bench</th><th>Deadlift</th><th>Overhead</th></tr>
+      <tr><td><b>Challenger</b></td><td>0.80 / 0.60</td><td>0.60 / 0.40</td><td>1.00 / 0.75</td><td>0.40 / 0.30</td></tr>
+      <tr><td><b>Contender</b></td><td>1.00 / 0.75</td><td>0.75 / 0.50</td><td>1.25 / 0.90</td><td>0.50 / 0.35</td></tr>
+      <tr><td><b>King</b></td><td>1.25 / 0.90</td><td>0.90 / 0.60</td><td>1.50 / 1.10</td><td>0.60 / 0.45</td></tr>
+      <tr><td><b>Silverback</b></td><td>1.50 / 1.05</td><td>1.10 / 0.70</td><td>1.75 / 1.30</td><td>0.75 / 0.55</td></tr>
+      <tr><td><b>Kong</b></td><td>1.75 / 1.20</td><td>1.25 / 0.80</td><td>2.00 / 1.50</td><td>0.85 / 0.65</td></tr>
+    </table>
+    <p class="hok-cl-note">Each cell shows the men’s ratio first, then the women’s (men / women). Below Challenger you are a <b>Cub</b> — every Kong starts there. Deadlift thresholds sit highest and bench lowest, because that is how the lifts actually rank: most people deadlift the most, press the least. These are the House’s own standards, chosen to be hard but reachable — a 1.5× bodyweight squat or a 2× deadlift is a serious lifter, not a warm-up. They are not medical or competitive standards.</p>
+  </div>
+
+  <div class="hok-cl-section">
+    <h2>TDEE &amp; Macros</h2>
+    <p class="hok-cl-sub">What your body burns — and what to eat for your goal.</p>
+    <p class="hok-cl-intro">This is the number of calories that <b>holds you where you are</b> — eat this much and your weight stays put. <b>Cut 500</b> a day to lose about half a kilo a week, <b>add 300</b> to gain slowly, and the macros underneath tell you how to split those calories between protein, carbs and fat, so you are eating with a plan instead of guessing.</p>
+    <div class="hok-cl-grid">
+      <div class="hok-cl-field"><label for="hok-cl-tsex">Sex</label>
+        <select id="hok-cl-tsex"><option value="men">Men</option><option value="women">Women</option></select></div>
+      <div class="hok-cl-field"><label for="hok-cl-age">Age (years)</label>
+        <input id="hok-cl-age" type="number" min="14" max="100" step="1" placeholder="e.g. 30"></div>
+      <div class="hok-cl-field"><label for="hok-cl-height">Height (cm)</label>
+        <input id="hok-cl-height" type="number" min="120" max="230" step="1" placeholder="e.g. 175"></div>
+      <div class="hok-cl-field"><label for="hok-cl-tweight">Weight (kg)</label>
+        <input id="hok-cl-tweight" type="number" min="30" max="300" step="0.5" placeholder="e.g. 80"></div>
+      <div class="hok-cl-field"><label for="hok-cl-activity">Activity level</label>
+        <select id="hok-cl-activity">
+          <option value="1.2">Sedentary — desk job, little exercise</option>
+          <option value="1.375">Lightly active — 1–3 days/week</option>
+          <option value="1.55" selected>Moderately active — 3–5 days/week</option>
+          <option value="1.725">Very active — 6–7 days/week</option>
+          <option value="1.9">Extremely active — physical job + training</option>
+        </select></div>
+    </div>
+    <button type="button" class="hok-cl-btn" id="hok-cl-tdee-btn">Calculate my calories</button>
+    <div class="hok-cl-err" id="hok-cl-tdee-err"></div>
+    <div id="hok-cl-tdee-result"></div>
+    <div class="hok-cl-formula"><b>The formula — Mifflin-St Jeor:</b>
+      Men: BMR = 10 × weight(kg) + 6.25 × height(cm) − 5 × age + 5.
+      Women: BMR = 10 × weight(kg) + 6.25 × height(cm) − 5 × age − 161.
+      TDEE = BMR × activity factor. Cut is TDEE − 500 kcal, Bulk is TDEE + 300 kcal.
+      Macros: protein 2&nbsp;g per kg of bodyweight (2.2&nbsp;g/kg on a cut), fat at 25% of calories,
+      and the rest of the calories as carbs (protein and carbs 4 kcal/g, fat 9 kcal/g).</div>
+    <p class="hok-cl-note">These are estimates, not medical advice. Real bodies vary with muscle mass, sleep, stress and everything else a formula cannot see. If you have a medical condition, are pregnant, or are under 18, talk to a clinician or dietitian before changing how you eat. Use the numbers for two honest weeks, watch the scale and the mirror, then adjust by 200 kcal at a time.</p>
+    <p class="hok-cl-note">Your last inputs are remembered in this browser only — nothing leaves your device. Clear your browser data and the calculators forget.</p>
+  </div>
+
+  <div class="hok-cl-foot">House of Kong · Project D Lab · Culture · Movement · Dominance · Est. July 2019</div>
+</div>
+<script>
+(function () {
+  /* ---- Rank lock (added 2 Dec 2026, Dee's decision) ----
+     This page opens at Squire: a 7-day reading streak, read from the
+     same localStorage key (hok-streak) the King's Streak widget uses,
+     with the same gap rule \u2014 a gap of more than one missed day resets
+     the count, unless a Streak Freeze covers the missed day (the widget
+     spends freezes; this page only reads). Below 7 days the tool
+     sections stay hidden and the locked room above shows instead. */
+  var LOCK_MIN = 7, LOCK_RANK = "Squire";
+  function streakCount() {
+    var s = { count: 0, lastDate: "" };
+    try {
+      var p = JSON.parse(localStorage.getItem("hok-streak") || "null");
+      if (p && typeof p.count === "number") s.count = Math.max(0, p.count);
+      if (p && typeof p.lastDate === "string") s.lastDate = p.lastDate;
+    } catch (e) { return 0; }
+    if (!s.lastDate) return 0;
+    var parts = s.lastDate.split("-");
+    if (parts.length !== 3) return 0;
+    var last = new Date(+parts[0], +parts[1] - 1, +parts[2]);
+    if (isNaN(last.getTime())) return 0;
+    var today = new Date();
+    var gap = Math.round((Date.UTC(today.getFullYear(), today.getMonth(), today.getDate())
+      - Date.UTC(last.getFullYear(), last.getMonth(), last.getDate())) / 86400000);
+    if (gap <= 1) return s.count;
+    if (gap === 2) {
+      var missed = new Date(last.getFullYear(), last.getMonth(), last.getDate() + 1);
+      var mk = "hok-streak-freeze-" + missed.getFullYear() + "-"
+        + (missed.getMonth() + 1 < 10 ? "0" : "") + (missed.getMonth() + 1);
+      try { return localStorage.getItem(mk) === "available" ? s.count : 0; }
+      catch (e) { return 0; }
+    }
+    return 0;
+  }
+  var STREAK_N = streakCount();
+  var UNLOCKED = STREAK_N >= LOCK_MIN;
+  var root = document.getElementById("hok-calc");
+  if (UNLOCKED) { if (root) root.classList.remove("hok-locked"); }
+  else {
+    if (root) root.classList.add("hok-locked");
+    var panel = document.getElementById("hok-cl-lock");
+    if (panel) {
+      panel.hidden = false;
+      var fill = document.getElementById("hok-cl-lockbar-fill");
+      if (fill) fill.style.width = Math.min(100, Math.round(STREAK_N / LOCK_MIN * 100)) + "%";
+      var prog = document.getElementById("hok-cl-lock-progress");
+      if (prog) {
+        prog.textContent = STREAK_N <= 0
+          ? "You haven't started your streak yet. Read one post today, and day one begins."
+          : "You're on day " + STREAK_N + " \u2014 " + (LOCK_MIN - STREAK_N) + " more day"
+            + ((LOCK_MIN - STREAK_N) === 1 ? "" : "s") + " to " + LOCK_RANK + ".";
+      }
+    }
+    return;
+  }
+  /* Rank thresholds: minimum 1RM / bodyweight ratio per lift, men then women.
+     Deadlift highest, bench lowest, overhead press lowest of all \u2014 that is
+     how the lifts actually rank. Kong (top tier) is deliberately hard:
+     a 1.75x squat, 1.25x bench, 2x deadlift, 0.85x overhead press (men). */
+  var THRESHOLDS = {
+    squat:    { men: [0.80, 1.00, 1.25, 1.50, 1.75], women: [0.60, 0.75, 0.90, 1.05, 1.20] },
+    bench:    { men: [0.60, 0.75, 0.90, 1.10, 1.25], women: [0.40, 0.50, 0.60, 0.70, 0.80] },
+    deadlift: { men: [1.00, 1.25, 1.50, 1.75, 2.00], women: [0.75, 0.90, 1.10, 1.30, 1.50] },
+    ohp:      { men: [0.40, 0.50, 0.60, 0.75, 0.85], women: [0.30, 0.35, 0.45, 0.55, 0.65] }
+  };
+  var RANKS = ["Cub", "Challenger", "Contender", "King", "Silverback", "Kong"];
+  var LIFT_NAMES = { squat: "Squat", bench: "Bench press", deadlift: "Deadlift", ohp: "Overhead press" };
+  var MASCOT_PDL = "https://drive.google.com/thumbnail?id=1U58_MwqxkezJakB8XzcATA8km2sMAlzt&sz=w512";
+  var MASCOT_KING = "https://drive.google.com/thumbnail?id=1_FsDNjuLQMc67BQHUWjsJIK5c8YpeLdT&sz=w512";
+  var MASCOT_JEWEL = "https://drive.google.com/thumbnail?id=1JrOy6ZtL2UTju13NC7Dpy0UAgpHHGeaS&sz=w512";
+  var TROPHY_URL = "https://projectdlab.blogspot.com/p/trophy-room.html";
+  var KEY_S = "hok-calc-strength", KEY_T = "hok-calc-tdee";
+  function $(id) { return document.getElementById(id); }
+  function num(id) { var v = parseFloat($(id).value); return isNaN(v) ? null : v; }
+  function store(key, obj) {
+    try { localStorage.setItem(key, JSON.stringify(obj)); } catch (e) { /* private mode */ }
+  }
+  function load(key) {
+    try { var raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : null; }
+    catch (e) { return null; }
+  }
+  function restore(id, value) { if (value !== undefined && value !== null && value !== "") $(id).value = value; }
+
+  /* ---- (a) Kong Strength Standard ---- */
+  function calcStrength() {
+    var sex = $("hok-cl-sex").value, bw = num("hok-cl-bw"), lift = $("hok-cl-lift").value;
+    var weight = num("hok-cl-weight"), reps = num("hok-cl-reps");
+    var err = $("hok-cl-strength-err"), out = $("hok-cl-strength-result");
+    err.textContent = "";
+    if (bw === null || bw < 30 || bw > 300) { err.textContent = "Enter a bodyweight between 30 and 300 kg."; return; }
+    if (weight === null || weight <= 0 || weight > 600) { err.textContent = "Enter a weight lifted between 1 and 600 kg."; return; }
+    if (reps === null || reps < 1 || reps > 30) { err.textContent = "Enter reps between 1 and 30."; return; }
+    store(KEY_S, { sex: sex, bw: bw, lift: lift, weight: weight, reps: reps });
+    var oneRm = weight * (1 + reps / 30); /* Epley */
+    var ratio = oneRm / bw;
+    var t = THRESHOLDS[lift][sex];
+    var rankIdx = 0;
+    for (var i = 0; i < t.length; i++) { if (ratio >= t[i]) rankIdx = i + 1; }
+    var rank = RANKS[rankIdx];
+    var nextLine, tier, tierMascot;
+    if (rankIdx < RANKS.length - 1) {
+      var nextRatio = t[rankIdx];
+      var nextOneRm = nextRatio * bw;
+      var need = Math.max(0, nextOneRm - oneRm);
+      nextLine = "To reach <b>" + RANKS[rankIdx + 1] + "</b> you need a "
+        + LIFT_NAMES[lift].toLowerCase() + " 1RM of <b>" + nextOneRm.toFixed(1)
+        + " kg</b> \u2014 that is <b>" + need.toFixed(1) + " kg</b> more than today. One plate at a time.";
+    } else {
+      nextLine = "There is no tier above Kong. <b>You are the standard now.</b> Defend it.";
+    }
+    if (rank === "Kong") { tier = "Crown Jewel"; tierMascot = MASCOT_JEWEL; }
+    else if (rank === "King" || rank === "Silverback") { tier = "Kings Card"; tierMascot = MASCOT_KING; }
+    else { tier = "Queens Card"; tierMascot = MASCOT_PDL; }
+    var crown = rank === "Kong" ? "\u265b\u265b\u265b" : (rank === "King" || rank === "Silverback" ? "\u265b\u265b" : "\u265b");
+    out.innerHTML = '<div class="hok-cl-bigcrown">' + crown + "</div>"
+      + '<div class="hok-cl-mascot"><img src="' + tierMascot + '" alt="Trophy mascot"></div>'
+      + '<div class="hok-cl-rankline">The Kong Strength Standard \u00b7 ' + LIFT_NAMES[lift] + "</div>"
+      + '<div class="hok-cl-rank">' + rank + "</div>"
+      + '<p class="hok-cl-nums">Estimated 1RM: <b>' + oneRm.toFixed(1) + " kg</b> (" + weight + " kg \u00d7 " + reps
+      + " reps, Epley)<br>Strength ratio: <b>" + ratio.toFixed(2) + "\u00d7</b> bodyweight (" + bw + " kg)</p>"
+      + '<p class="hok-cl-next">' + nextLine + "</p>"
+      + '<p class="hok-cl-next">A ' + rank + " lift earns a place among the <b>" + tier
+      + "s</b> \u2014 the House\u2019s hand-picked best. Go and see what that tier looks like.</p>"
+      + '<div class="hok-cl-links"><a class="gold" href="' + TROPHY_URL + '">\u265b See the ' + tier + "s in the Trophy Room</a>"
+      + '<a class="ghost" href="https://projectdlab.blogspot.com/p/begin-your-journey-here.html">Start Here \u2014 Project D Lab</a></div>';
+    out.classList.add("show");
+  }
+
+  /* ---- (b) TDEE / macros ---- */
+  var ACT_LABELS = { "1.2": "Sedentary", "1.375": "Lightly active", "1.55": "Moderately active", "1.725": "Very active", "1.9": "Extremely active" };
+  function macros(cals, weight, proteinPerKg) {
+    var protein = Math.round(weight * proteinPerKg);
+    var fat = Math.round((cals * 0.25) / 9);
+    var carbCals = Math.max(0, cals - protein * 4 - fat * 9);
+    var carbs = Math.round(carbCals / 4);
+    return { protein: protein, fat: fat, carbs: carbs };
+  }
+  function goalCard(title, cals, weight, proteinPerKg, hot, blurb) {
+    var m = macros(cals, weight, proteinPerKg);
+    return '<div class="hok-cl-goal' + (hot ? " hot" : "") + '"><h3>' + title + "</h3>"
+      + '<div class="hok-cl-kcal">' + Math.round(cals) + " kcal</div>"
+      + "<p>Protein <b>" + m.protein + " g</b> \u00b7 Carbs <b>" + m.carbs + " g</b> \u00b7 Fat <b>" + m.fat + " g</b></p>"
+      + "<p>" + blurb + "</p></div>";
+  }
+  function calcTdee() {
+    var sex = $("hok-cl-tsex").value, age = num("hok-cl-age"), height = num("hok-cl-height");
+    var weight = num("hok-cl-tweight"), act = parseFloat($("hok-cl-activity").value);
+    var err = $("hok-cl-tdee-err"), out = $("hok-cl-tdee-result");
+    err.textContent = "";
+    if (age === null || age < 14 || age > 100) { err.textContent = "Enter an age between 14 and 100."; return; }
+    if (height === null || height < 120 || height > 230) { err.textContent = "Enter a height between 120 and 230 cm."; return; }
+    if (weight === null || weight < 30 || weight > 300) { err.textContent = "Enter a weight between 30 and 300 kg."; return; }
+    store(KEY_T, { sex: sex, age: age, height: height, weight: weight, act: act });
+    var bmr = sex === "men"
+      ? 10 * weight + 6.25 * height - 5 * age + 5
+      : 10 * weight + 6.25 * height - 5 * age - 161;
+    var tdee = bmr * act;
+    out.innerHTML = '<p class="hok-cl-nums" style="text-align:center;margin-top:1.8em">Your BMR (Mifflin-St Jeor): <b>'
+      + Math.round(bmr) + " kcal/day</b><br>Activity: <b>" + ACT_LABELS[String(act)]
+      + " (\u00d7" + act + ")</b><br>Your TDEE \u2014 what you burn in a day: <b>" + Math.round(tdee) + " kcal/day</b></p>"
+      + '<div class="hok-cl-goals">'
+      + goalCard("Cut", tdee - 500, weight, 2.2, false, "Lose roughly 0.5 kg a week. Higher protein protects muscle while you eat less.")
+      + goalCard("Maintain", tdee, weight, 2.0, true, "Hold your weight and build strength. Start here if you are unsure \u2014 then adjust.")
+      + goalCard("Bulk", tdee + 300, weight, 2.0, false, "Gain slowly, mostly muscle. If the scale jumps more than 0.5 kg a week, pull back 200 kcal.")
+      + "</div>";
+  }
+
+  /* Restore last inputs, then wire up. */
+  var s = load(KEY_S);
+  if (s) { restore("hok-cl-sex", s.sex); restore("hok-cl-bw", s.bw); restore("hok-cl-lift", s.lift); restore("hok-cl-weight", s.weight); restore("hok-cl-reps", s.reps); }
+  var t = load(KEY_T);
+  if (t) { restore("hok-cl-tsex", t.sex); restore("hok-cl-age", t.age); restore("hok-cl-height", t.height); restore("hok-cl-tweight", t.weight); restore("hok-cl-activity", t.act); }
+  $("hok-cl-strength-btn").addEventListener("click", calcStrength);
+  $("hok-cl-tdee-btn").addEventListener("click", calcTdee);
+})();
+</script>

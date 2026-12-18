@@ -1,0 +1,576 @@
+<!-- ============================================================================
+HOUSE OF KONG — Forge Log (The Forge, Project D Lab)
+============================================================================
+HOW TO INSTALL:
+  1. Blogger → Project D Lab → Pages → New page.
+  2. Title it exactly "Forge Log".
+  3. In the page editor, switch to HTML view and paste this WHOLE file.
+  4. Publish. The page will live at:
+       https://projectdlab.blogspot.com/p/forge-log.html
+HOW IT WORKS:
+  The Forge training log. Log today's session and the day counts toward
+  the King's Streak, using the exact same streak storage as the King's
+  Streak widget (localStorage key hok-streak, same gap and freeze rules,
+  same daily quest marker hok-quest-YYYY-MM-DD). Each session is also
+  written to its own day key, hok-forge-log-YYYY-MM-DD, as JSON with the
+  session type, an optional note and the date, so the Mon to Sun grid
+  below can show the whole week at a glance. The streak display reads
+  the same hok-streak key and shows the current rank (Newcomer, Squire
+  at 7 days, Knight at 30, Silverback at 100, Kong at 365) with the days
+  to the next rank and a gold progress bar. Everything lives in this
+  browser only. "Latest in the Forge" reads the THE FORGE label feed
+  live. Nothing here touches your posts. Your posts go out exactly as
+  written.
+============================================================================= -->
+<style>
+  #hok-fg-log{font-family:Georgia,'Times New Roman',serif;color:#f2f2f2;
+    background:#121212;border:1px solid #3a3a3a;border-radius:14px;
+    overflow:hidden;margin:0 auto;max-width:860px}
+  #hok-fg-log *{box-sizing:border-box}
+  .hok-fg-hero{position:relative;text-align:center;padding:2.8em 1.5em 2.2em;overflow:hidden;
+    background:radial-gradient(ellipse 75% 60% at 50% 26%,rgba(212,175,55,.17),transparent 70%)}
+  .hok-fg-crown{font-size:2.6em;line-height:1;color:#d4af37;
+    text-shadow:0 0 24px rgba(212,175,55,.8)}
+  .hok-fg-eyebrow{font-size:.82em;letter-spacing:.35em;color:#d4af37;text-transform:uppercase;
+    font-family:Arial,Helvetica,sans-serif;margin:1.4em 0 0}
+  .hok-fg-hero h1{margin:.2em 0 .15em;font-size:2.3em;letter-spacing:.08em;
+    color:#f5d76e;text-transform:uppercase;
+    background:linear-gradient(100deg,#8a6d1f,#f5d76e 40%,#fff2b0 50%,#f5d76e 60%,#8a6d1f);
+    background-size:200% 100%;-webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;animation:hok-fg-shimmer 6s ease-in-out infinite}
+  @keyframes hok-fg-shimmer{0%,100%{background-position:120% 0}50%{background-position:-20% 0}}
+  .hok-fg-tag{font-size:1.05em;color:#e6e6e6;font-style:italic}
+  .hok-fg-section{padding:2.2em 1.6em;border-top:1px solid #2e2e2e}
+  .hok-fg-section h2{text-align:center;margin:0 0 .3em;font-size:1.5em;
+    letter-spacing:.08em;color:#d4af37;text-transform:uppercase}
+  .hok-fg-sub{text-align:center;color:#bdbdbd;font-style:italic;margin:0 0 1.6em;font-size:.98em}
+  .hok-fg-intro{max-width:720px;margin:0 auto 1.6em;text-align:center;font-size:1.05em;
+    line-height:1.65;color:#e0e0e0}
+  .hok-fg-intro b{color:#f5d76e}
+  .hok-fg-intro a{color:#f5d76e}
+  .hok-fg-panel{max-width:720px;margin:0 auto 1.2em;background:#1c1a17;border:1px solid #3a3a3a;
+    border-radius:10px;padding:1.2em 1.4em}
+  .hok-fg-panel h3{margin:0 0 .5em;color:#f5d76e;font-size:1.15em;letter-spacing:.05em;text-transform:uppercase}
+  .hok-fg-panel p{margin:.5em 0;font-family:Arial,Helvetica,sans-serif;font-size:.95em;line-height:1.65;color:#d8d8d8}
+  .hok-fg-panel p b{color:#f5d76e}
+  .hok-fg-note{max-width:720px;margin:1.6em auto 0;font-family:Arial,Helvetica,sans-serif;
+    font-size:.88em;line-height:1.65;color:#bdbdbd;font-style:italic;text-align:center}
+  .hok-fg-links{margin-top:1.4em;display:flex;flex-wrap:wrap;justify-content:center;gap:.7em}
+  .hok-fg-links a,.hok-fg-links button{display:inline-block;padding:.7em 1.3em;border-radius:999px;text-decoration:none;
+    font-family:Arial,Helvetica,sans-serif;font-size:.92em;font-weight:700;min-height:44px;line-height:1.4;cursor:pointer}
+  .hok-fg-links a.gold,.hok-fg-links button.gold{background:#d4af37;color:#141414;border:1px solid #d4af37}
+  .hok-fg-links a.gold:hover,.hok-fg-links button.gold:hover{background:#f5d76e}
+  .hok-fg-links a.ghost{border:1px solid #d4af37;color:#f5d76e;background:transparent}
+  .hok-fg-links a.ghost:hover{background:#241f18}
+  .hok-fg-links button:disabled{opacity:.65;cursor:default}
+  /* ---- Streak display ---- */
+  .hok-fg-streak-big{text-align:center;font-size:1.6em;color:#f5d76e;margin:.2em 0}
+  .hok-fg-streak-big b{font-size:1.3em}
+  .hok-fg-streak-rank{text-align:center;font-family:Georgia,'Times New Roman',serif;
+    font-size:1.25em;color:#f5d76e;margin:.3em 0}
+  .hok-fg-streak-next{text-align:center;font-family:Arial,Helvetica,sans-serif;font-size:.95em;color:#bdbdbd;margin:.3em 0 0}
+  .hok-fg-lockbar{max-width:420px;height:10px;margin:1.1em auto 0;background:#2c2c2c;border-radius:99px;
+    overflow:hidden;border:1px solid #3a3a3a}
+  .hok-fg-lockbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8a6d1f,#d4af37,#f5d76e)}
+  .hok-fg-streak-total{text-align:center;font-family:Arial,Helvetica,sans-serif;font-size:.88em;color:#bdbdbd;margin:.8em 0 0}
+  /* ---- Log form ---- */
+  .hok-fg-log-types{display:flex;flex-wrap:wrap;justify-content:center;gap:.6em;margin:1em 0}
+  .hok-fg-log-type{padding:.7em 1.2em;border-radius:999px;border:1px solid #d4af37;background:transparent;
+    color:#f5d76e;font-family:Arial,Helvetica,sans-serif;font-size:.95em;font-weight:700;
+    min-height:44px;cursor:pointer}
+  .hok-fg-log-type:hover{background:#241f18}
+  .hok-fg-log-type[aria-pressed="true"]{background:#d4af37;color:#141414}
+  .hok-fg-log-note{width:100%;max-width:560px;display:block;margin:0 auto;padding:.8em 1em;
+    background:#121212;border:1px solid #3a3a3a;border-radius:8px;color:#f2f2f2;
+    font-family:Arial,Helvetica,sans-serif;font-size:.95em;line-height:1.5}
+  .hok-fg-log-note:focus{outline:2px solid #d4af37;border-color:#d4af37}
+  .hok-fg-log-msg{text-align:center;font-family:Arial,Helvetica,sans-serif;font-size:.95em;
+    color:#f5d76e;min-height:1.4em;margin:1em 0 0}
+  .hok-fg-logged{max-width:720px;margin:0 auto 1.2em;background:#1c1a17;border:1px solid #d4af37;
+    border-radius:10px;padding:1.2em 1.4em;text-align:center}
+  .hok-fg-logged h3{margin:0 0 .4em;color:#f5d76e;font-size:1.15em;letter-spacing:.05em;text-transform:uppercase}
+  .hok-fg-logged p{margin:.4em 0;font-family:Arial,Helvetica,sans-serif;font-size:.95em;line-height:1.65;color:#d8d8d8}
+  .hok-fg-logged p b{color:#f5d76e}
+  /* ---- This week grid ---- */
+  .hok-fg-week-banner{max-width:720px;margin:0 auto 1.4em;text-align:center;font-size:1.05em;
+    line-height:1.6;color:#f2f2f2}
+  .hok-fg-week-banner b{color:#f5d76e}
+  .hok-fg-week7{display:grid;grid-template-columns:repeat(7,1fr);gap:.7em;max-width:720px;margin:0 auto}
+  .hok-fg-day{background:#1c1a17;border:1px solid #3a3a3a;border-radius:10px;padding:.9em .5em;text-align:center}
+  .hok-fg-day-name{display:block;font-family:Arial,Helvetica,sans-serif;font-size:.8em;font-weight:700;
+    letter-spacing:.12em;text-transform:uppercase;color:#bdbdbd}
+  .hok-fg-day-num{display:block;font-size:1.3em;color:#f5d76e;margin:.15em 0}
+  .hok-fg-day-type{display:block;font-family:Arial,Helvetica,sans-serif;font-size:.85em;line-height:1.4;color:#d8d8d8}
+  .hok-fg-day-type.none{color:#8a8a8a;font-style:italic}
+  .hok-fg-day.hok-fg-day-today{border:2px solid #ff7a1a;box-shadow:0 0 24px rgba(255,122,26,.3)}
+  .hok-fg-day.hok-fg-day-today .hok-fg-day-name{color:#ff7a1a}
+  /* ---- Latest in the Forge ---- */
+  .hok-fg-latest-item{display:flex;flex-wrap:wrap;gap:.4em .8em;align-items:baseline;
+    max-width:720px;margin:0 auto;padding:.8em 0;border-top:1px solid #2c2c2c;
+    font-family:Arial,Helvetica,sans-serif}
+  .hok-fg-latest-item a{flex:1;color:#e8e8e8;text-decoration:none;font-size:1em;line-height:1.5}
+  .hok-fg-latest-item a:hover{color:#d4af37;text-decoration:underline}
+  .hok-fg-latest-date{color:#bdbdbd;font-size:.85em;white-space:nowrap}
+  .hok-fg-latest-empty{max-width:720px;margin:0 auto;padding:.8em 0;text-align:center;
+    font-family:Arial,Helvetica,sans-serif;font-size:.95em;color:#bdbdbd}
+  .hok-fg-latest-empty a{color:#f5d76e}
+  /* ---- What's next ---- */
+  .hok-fg-next{max-width:720px;margin:0 auto;background:radial-gradient(ellipse 80% 70% at 50% 20%,rgba(212,175,55,.2),transparent 70%),#1c1a17;
+    border:1px solid #d4af37;border-radius:12px;padding:1.8em 1.4em;text-align:center}
+  .hok-fg-next h3{margin:0 0 .4em;font-size:1.4em;letter-spacing:.06em;color:#f5d76e;text-transform:uppercase}
+  .hok-fg-next p{margin:.5em auto;max-width:560px;font-size:1.02em;line-height:1.65;color:#e0e0e0}
+  .hok-fg-next p b{color:#f5d76e}
+  .hok-fg-foot{text-align:center;padding:1.6em;color:#8a8a8a;font-size:.85em;
+    font-family:Arial,Helvetica,sans-serif;border-top:1px solid #2e2e2e}
+  @media (max-width:640px){
+    .hok-fg-hero h1{font-size:1.8em}
+    .hok-fg-section{padding:1.8em 1em}
+    .hok-fg-week7{grid-template-columns:repeat(4,1fr)}
+    .hok-fg-links a,.hok-fg-links button{width:100%;text-align:center}
+  }
+</style>
+<div id="hok-fg-log">
+  <div class="hok-fg-hero">
+    <div class="hok-fg-crown">♛</div>
+    <div class="hok-fg-eyebrow">Project D Lab · The Forge</div>
+    <h1>Forge Log</h1>
+    <div class="hok-fg-tag">The notebook that remembers. Log the session, keep the streak, open the Forge.</div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>The deal</h2>
+    <p class="hok-fg-sub">One line a day. That is the whole system.</p>
+    <p class="hok-fg-intro">You trained, you write it down. <b>Log the session and the day counts toward your King&rsquo;s Streak</b> — the same streak that opens the Forge phases, from Squire at 7 days to Kong at 365. Skip a day and the streak resets, unless a Streak Freeze covers it. The week grid below is your record: seven days, seven honest lines, no excuses and no gold stars you did not earn.</p>
+    <p class="hok-fg-intro">Do not know where to start? <a href="https://projectdlab.blogspot.com/p/kong-training.html">Kong Training</a> has the programmes. Want the long view? <a href="https://projectdlab.blogspot.com/p/the-kings-ledger.html">The King&rsquo;s Ledger</a> is where the weeks stack up into a record.</p>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>Your streak</h2>
+    <p class="hok-fg-sub">Read from the same streak the whole House runs on.</p>
+    <div class="hok-fg-panel">
+      <div class="hok-fg-streak-big" id="hok-fg-streak-big">Day 0</div>
+      <div class="hok-fg-streak-rank" id="hok-fg-streak-rank">Newcomer</div>
+      <p class="hok-fg-streak-next" id="hok-fg-streak-next"></p>
+      <div class="hok-fg-lockbar"><i id="hok-fg-streak-fill"></i></div>
+      <p class="hok-fg-streak-total" id="hok-fg-streak-total"></p>
+    </div>
+    <p class="hok-fg-note">Your streak lives in this browser only — it does not follow you to another device, and clearing your browser data starts it over.</p>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>Log today&rsquo;s session</h2>
+    <p class="hok-fg-sub">What did you train today?</p>
+    <div class="hok-fg-logged" id="hok-fg-logged" hidden>
+      <h3>Already logged today</h3>
+      <p id="hok-fg-logged-text"></p>
+      <p>Changed your mind? Edit the type or the note below and log it again — the day still counts once.</p>
+    </div>
+    <div class="hok-fg-log-types" id="hok-fg-log-types">
+      <button type="button" class="hok-fg-log-type" data-type="Build" aria-pressed="false">Build</button>
+      <button type="button" class="hok-fg-log-type" data-type="Cut" aria-pressed="false">Cut</button>
+      <button type="button" class="hok-fg-log-type" data-type="Shredded" aria-pressed="false">Shredded</button>
+      <button type="button" class="hok-fg-log-type" data-type="Sparring" aria-pressed="false">Sparring</button>
+      <button type="button" class="hok-fg-log-type" data-type="Recovery" aria-pressed="false">Recovery</button>
+      <button type="button" class="hok-fg-log-type" data-type="Other" aria-pressed="false">Other</button>
+    </div>
+    <input type="text" class="hok-fg-log-note" id="hok-fg-log-note" maxlength="140" placeholder="A short note, if you want one — e.g. squat 4 × 6 at 80 kg" aria-label="Session note" />
+    <div class="hok-fg-links">
+      <button type="button" class="gold" id="hok-fg-log-submit">Log it</button>
+    </div>
+    <p class="hok-fg-log-msg" id="hok-fg-log-msg"></p>
+    <p class="hok-fg-note">Logging today counts the day toward your King&rsquo;s Streak. Logging the same day twice does not count it twice — the streak only ever moves one day at a time.</p>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>This week</h2>
+    <p class="hok-fg-sub">Monday to Sunday — the week you are living right now.</p>
+    <p class="hok-fg-week-banner" id="hok-fg-week-banner">This week&rsquo;s record, day by day.</p>
+    <div class="hok-fg-week7" id="hok-fg-week7"></div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>Latest in the Forge</h2>
+    <p class="hok-fg-sub">New Forge posts, fresh from the feed.</p>
+    <div id="hok-fg-latest-list">
+      <p class="hok-fg-latest-empty">Finding the latest Forge posts…</p>
+    </div>
+    <div class="hok-fg-links">
+      <a class="ghost" href="https://projectdlab.blogspot.com/search/label/THE%20FORGE">See all Forge posts →</a>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <div class="hok-fg-next">
+      <div class="hok-fg-crown">♛</div>
+      <h3>What&rsquo;s next?</h3>
+      <p>Logged. Now go and earn tomorrow&rsquo;s line. The next session is already waiting on <b>Kong Training</b> — and when the week is done, the <b>King&rsquo;s Ledger</b> is where it all adds up.</p>
+      <div class="hok-fg-links">
+        <a class="gold" href="https://projectdlab.blogspot.com/p/kong-training.html">Kong Training →</a>
+        <a class="ghost" href="https://projectdlab.blogspot.com/p/the-kings-ledger.html">Log it in the King&rsquo;s Ledger</a>
+        <button type="button" class="gold" id="hok-fg-save">♛ Save this page in My Court</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="hok-fg-foot">House of Kong · Project D Lab · Culture · Movement · Dominance · Est. July 2019</div>
+</div>
+<script>
+//<![CDATA[
+(function () {
+  /* ---- Streak storage: copied verbatim from the King's Streak
+     widget gadget. Same key (hok-streak), same gap and freeze rules,
+     same daily quest marker (hok-quest-YYYY-MM-DD, value "read").
+     Logging a session calls recordDay, so the day counts toward the
+     King's Streak exactly the way the widget counts a day. ---- */
+  var STREAK_KEY = "hok-streak";
+  /* Rank ladder: Squire 7, Knight 30, Silverback 100, Kong 365.
+     Defined HERE, inside this page's own script. An earlier build
+     left this out, assuming the sidebar streak widget would supply
+     it — but the widget keeps its copy private inside its own
+     script, so rankFor threw, init() died before initLog() ran, and
+     the Log it button was never wired up. Sorted highest first:
+     rankFor takes the first rank the count reaches. */
+  var RANKS = [
+    { min: 365, name: "Kong" },
+    { min: 100, name: "Silverback" },
+    { min: 30, name: "Knight" },
+    { min: 7, name: "Squire" }
+  ];
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function dayStr(d) {
+    return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  }
+  function monthStr(d) {
+    return d.getFullYear() + "-" + pad(d.getMonth() + 1);
+  }
+  function parseDay(s) {
+    var p = String(s || "").split("-");
+    if (p.length !== 3) return null;
+    var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    return isNaN(d.getTime()) ? null : d;
+  }
+  function daysBetween(a, b) {
+    var ua = Date.UTC(a.getFullYear(), a.getMonth(), a.getDate());
+    var ub = Date.UTC(b.getFullYear(), b.getMonth(), b.getDate());
+    return Math.round((ub - ua) / 86400000);
+  }
+  function storeGet(k) {
+    try { return window.localStorage.getItem(k); } catch (e) { return null; }
+  }
+  function storeSet(k, v) {
+    try { window.localStorage.setItem(k, v); return true; } catch (e) { return false; }
+  }
+  function storeWorks() {
+    try {
+      window.localStorage.setItem("hok-streak-test", "1");
+      window.localStorage.removeItem("hok-streak-test");
+      return true;
+    } catch (e) { return false; }
+  }
+  function loadStreak() {
+    var raw = storeGet(STREAK_KEY), s = { count: 0, lastDate: "", totalRead: 0 };
+    if (raw) {
+      try {
+        var p = JSON.parse(raw);
+        if (p && typeof p.count === "number") s.count = Math.max(0, p.count);
+        if (p && typeof p.lastDate === "string") s.lastDate = p.lastDate;
+        if (p && typeof p.totalRead === "number") s.totalRead = Math.max(0, p.totalRead);
+      } catch (e) { /* corrupt record: start fresh */ }
+    }
+    return s;
+  }
+  function saveStreak(s) { storeSet(STREAK_KEY, JSON.stringify(s)); }
+  function freezeKeyFor(month) { return "hok-streak-freeze-" + month; }
+  function freezeState(month) {
+    var v = storeGet(freezeKeyFor(month));
+    return v === "available" ? "available" : (v === "used" ? "used" : "none");
+  }
+  /* Reconcile the streak against today. A gap of exactly one missed day
+     is forgiven if a freeze for that missed day's month is available;
+     the freeze is then spent. Any longer gap resets the count. */
+  function reconcile(s, today) {
+    if (!s.lastDate) { s.count = 0; return s; }
+    var last = parseDay(s.lastDate);
+    if (!last) { s.count = 0; s.lastDate = ""; return s; }
+    var gap = daysBetween(last, today);
+    if (gap <= 1) return s;
+    if (gap === 2) {
+      var missed = new Date(last.getFullYear(), last.getMonth(), last.getDate() + 1);
+      if (freezeState(monthStr(missed)) === "available") {
+        storeSet(freezeKeyFor(monthStr(missed)), "used");
+        return s;
+      }
+    }
+    s.count = 0;
+    return s;
+  }
+  function questKeyFor(d) { return "hok-quest-" + dayStr(d); }
+  function recordDay(source) {
+    var today = new Date();
+    var s = reconcile(loadStreak(), today);
+    if (s.lastDate === dayStr(today)) {
+      /* Already counted today: still make sure the quest marker exists
+         so the streak and the King's Ledger agree. */
+      storeSet(questKeyFor(today), "read");
+      render();
+      return;
+    }
+    s.count = s.count + 1;
+    s.lastDate = dayStr(today);
+    s.totalRead = s.totalRead + 1;
+    saveStreak(s);
+    storeSet(questKeyFor(today), "read");
+    render();
+  }
+  function rankFor(count) {
+    var i;
+    for (i = 0; i < RANKS.length; i++) {
+      if (count >= RANKS[i].min) return RANKS[i];
+    }
+    return null;
+  }
+  function nextRankFor(count) {
+    var i;
+    for (i = RANKS.length - 1; i >= 0; i--) {
+      if (count < RANKS[i].min) return RANKS[i];
+    }
+    return null;
+  }
+
+  /* ---- Streak reader: copied verbatim from the Kong Training Build
+     page. Read only, for display: same key, same gap rule. ---- */
+  function streakCount() {
+    var s = { count: 0, lastDate: "" };
+    try {
+      var p = JSON.parse(localStorage.getItem("hok-streak") || "null");
+      if (p && typeof p.count === "number") s.count = Math.max(0, p.count);
+      if (p && typeof p.lastDate === "string") s.lastDate = p.lastDate;
+    } catch (e) { return 0; }
+    if (!s.lastDate) return 0;
+    var parts = s.lastDate.split("-");
+    if (parts.length !== 3) return 0;
+    var last = new Date(+parts[0], +parts[1] - 1, +parts[2]);
+    if (isNaN(last.getTime())) return 0;
+    var today = new Date();
+    var gap = Math.round((Date.UTC(today.getFullYear(), today.getMonth(), today.getDate())
+      - Date.UTC(last.getFullYear(), last.getMonth(), last.getDate())) / 86400000);
+    if (gap <= 1) return s.count;
+    if (gap === 2) {
+      var missed = new Date(last.getFullYear(), last.getMonth(), last.getDate() + 1);
+      var mk = "hok-streak-freeze-" + missed.getFullYear() + "-"
+        + (missed.getMonth() + 1 < 10 ? "0" : "") + (missed.getMonth() + 1);
+      try { return localStorage.getItem(mk) === "available" ? s.count : 0; }
+      catch (e) { return 0; }
+    }
+    return 0;
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+  function logKeyFor(d) { return "hok-forge-log-" + dayStr(d); }
+  function readLog(d) {
+    var raw = storeGet(logKeyFor(d));
+    if (!raw) return null;
+    try {
+      var p = JSON.parse(raw);
+      if (p && typeof p.type === "string") return p;
+    } catch (e) { return null; }
+    return null;
+  }
+  /* ---- This page's render: streak display, week grid, log panel.
+     recordDay (above) calls render() after every count, so the page
+     refreshes itself the moment a session is logged. ---- */
+  var SELECTED_TYPE = "";
+  function setSelectedType(t) {
+    SELECTED_TYPE = t || "";
+    var btns = document.querySelectorAll(".hok-fg-log-type");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute("aria-pressed", btns[i].getAttribute("data-type") === SELECTED_TYPE ? "true" : "false");
+    }
+  }
+  function renderStreak() {
+    var count = streakCount();
+    var big = document.getElementById("hok-fg-streak-big");
+    var rankEl = document.getElementById("hok-fg-streak-rank");
+    var nextEl = document.getElementById("hok-fg-streak-next");
+    var fill = document.getElementById("hok-fg-streak-fill");
+    var totalEl = document.getElementById("hok-fg-streak-total");
+    if (!big) return;
+    big.innerHTML = "Day <b>" + count + "</b>";
+    var rank = rankFor(count);
+    var next = nextRankFor(count);
+    if (rankEl) rankEl.textContent = rank ? rank.name : "Newcomer";
+    if (nextEl) {
+      nextEl.textContent = next
+        ? (next.min - count) + " more day" + ((next.min - count) === 1 ? "" : "s") + " to " + next.name + "."
+        : "The crown is yours. Kong, 365 days.";
+    }
+    if (fill) fill.style.width = (next ? Math.min(100, Math.round(count / next.min * 100)) : 100) + "%";
+    if (totalEl) {
+      var s = loadStreak();
+      totalEl.textContent = s.totalRead > 0
+        ? s.totalRead + " day" + (s.totalRead === 1 ? "" : "s") + " read in total."
+        : "";
+    }
+  }
+  function renderWeek() {
+    var grid = document.getElementById("hok-fg-week7");
+    var banner = document.getElementById("hok-fg-week-banner");
+    if (!grid) return;
+    var today = new Date();
+    var dayIdx = (today.getDay() + 6) % 7;
+    var monday = new Date(today.getFullYear(), today.getMonth(), today.getDate() - dayIdx);
+    var names = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+    var html = "";
+    var logged = 0;
+    for (var i = 0; i < 7; i++) {
+      var d = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + i);
+      var entry = readLog(d);
+      if (entry) logged++;
+      var isToday = dayStr(d) === dayStr(today);
+      html += '<div class="hok-fg-day' + (isToday ? " hok-fg-day-today" : "") + '">'
+        + '<span class="hok-fg-day-name">' + names[i] + (isToday ? " \u00b7 Today" : "") + "</span>"
+        + '<span class="hok-fg-day-num">' + d.getDate() + "</span>"
+        + (entry
+          ? '<span class="hok-fg-day-type">' + escapeHtml(entry.type) + "</span>"
+          : '<span class="hok-fg-day-type none">Not logged</span>')
+        + "</div>";
+    }
+    grid.innerHTML = html;
+    if (banner) {
+      banner.innerHTML = "Week of <b>" + monday.getDate() + " " + ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][monday.getMonth()] + "</b> \u2014 <b>" + logged + "</b> of 7 days logged so far.";
+    }
+  }
+  function renderLogPanel() {
+    var today = new Date();
+    var entry = readLog(today);
+    var box = document.getElementById("hok-fg-logged");
+    var text = document.getElementById("hok-fg-logged-text");
+    var submit = document.getElementById("hok-fg-log-submit");
+    var note = document.getElementById("hok-fg-log-note");
+    if (!box) return;
+    if (entry) {
+      box.hidden = false;
+      if (text) {
+        text.innerHTML = "Today: <b>" + escapeHtml(entry.type) + "</b>"
+          + (entry.note ? " \u2014 " + escapeHtml(entry.note) : "");
+      }
+      if (submit) submit.textContent = "Update today\u2019s log";
+      setSelectedType(entry.type);
+      if (note) note.value = entry.note || "";
+    } else {
+      box.hidden = true;
+      if (submit) submit.textContent = "Log it";
+    }
+  }
+  function render() {
+    renderStreak();
+    renderWeek();
+    renderLogPanel();
+  }
+  /* ---- Log today's session: write the day key, then count the day
+     toward the King's Streak through the widget's recordDay. ---- */
+  function initLog() {
+    var btns = document.querySelectorAll(".hok-fg-log-type");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].addEventListener("click", function () {
+        setSelectedType(this.getAttribute("data-type"));
+        var msg = document.getElementById("hok-fg-log-msg");
+        if (msg) msg.textContent = "";
+      });
+    }
+    var submit = document.getElementById("hok-fg-log-submit");
+    if (!submit) return;
+    submit.addEventListener("click", function () {
+      var msg = document.getElementById("hok-fg-log-msg");
+      if (!SELECTED_TYPE) {
+        if (msg) msg.textContent = "Pick what you trained first \u2014 Build, Cut, Shredded, Sparring, Recovery or Other.";
+        return;
+      }
+      if (!storeWorks()) {
+        if (msg) msg.textContent = "This browser is blocking storage, so the log cannot be saved here.";
+        return;
+      }
+      var noteEl = document.getElementById("hok-fg-log-note");
+      var note = noteEl ? noteEl.value.replace(/^\s+|\s+$/g, "") : "";
+      var today = new Date();
+      var already = !!readLog(today);
+      var entry = { type: SELECTED_TYPE, note: note, date: dayStr(today) };
+      if (!storeSet(logKeyFor(today), JSON.stringify(entry))) {
+        if (msg) msg.textContent = "The log did not save \u2014 storage is blocked in this browser.";
+        return;
+      }
+      recordDay("forge-log");
+      if (msg) {
+        msg.textContent = already
+          ? "Today\u2019s log updated \u2014 " + SELECTED_TYPE + ". The day still counts once."
+          : "Logged \u2014 " + SELECTED_TYPE + ". Day " + streakCount() + " of the streak. See you tomorrow.";
+      }
+      render();
+    });
+  }
+  /* ---- Latest in the Forge: JSONP label feed ---- */
+  var FEED_DONE = false;
+  function feedFallback(slot) {
+    slot.innerHTML = '<p class="hok-fg-latest-empty">The Forge feed didn\u2019t load just now. '
+      + '<a href="https://projectdlab.blogspot.com/search/label/THE%20FORGE">Browse every Forge post \u2192</a></p>';
+  }
+  window.hokFgLogLatest = function (data) {
+    FEED_DONE = true;
+    var slot = document.getElementById("hok-fg-latest-list");
+    if (!slot) return;
+    var entries = (data && data.feed && data.feed.entry) || [];
+    if (!entries.length) { feedFallback(slot); return; }
+    var html = "";
+    entries.slice(0, 3).forEach(function (e) {
+      var url = "";
+      (e.link || []).forEach(function (l) { if (l.rel === "alternate") url = l.href; });
+      var title = (e.title && e.title.$t) || "Untitled";
+      var date = "";
+      if (e.published && e.published.$t) {
+        var d = new Date(e.published.$t);
+        if (!isNaN(d.getTime())) date = d.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+      }
+      if (url) {
+        html += '<div class="hok-fg-latest-item"><a href="' + url + '">' + escapeHtml(title) + "</a>"
+          + (date ? '<span class="hok-fg-latest-date">' + escapeHtml(date) + "</span>" : "") + "</div>";
+      }
+    });
+    if (html) slot.innerHTML = html; else feedFallback(slot);
+  };
+  setTimeout(function () {
+    if (!FEED_DONE) {
+      var slot = document.getElementById("hok-fg-latest-list");
+      if (slot) feedFallback(slot);
+    }
+  }, 8000);
+  /* ---- Save this page in My Court (same hok-court shape as the
+     My Court page: newest first, max 50, deduped by URL). ---- */
+  function initSave() {
+    var btn = document.getElementById("hok-fg-save");
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      var list = [];
+      try { list = JSON.parse(localStorage.getItem("hok-court") || "[]") || []; } catch (e) { list = []; }
+      var url = location.href;
+      var exists = false;
+      for (var i = 0; i < list.length; i++) { if (list[i] && list[i].url === url) exists = true; }
+      if (!exists) {
+        list.unshift({ title: "Forge Log", url: url, blog: "Project D Lab", date: new Date().toISOString() });
+        if (list.length > 50) list.length = 50;
+        try { localStorage.setItem("hok-court", JSON.stringify(list)); } catch (e) {}
+        try { window.dispatchEvent(new CustomEvent("hok-court-changed")); } catch (e) {}
+      }
+      btn.textContent = "Saved in My Court \u265b";
+      btn.disabled = true;
+    });
+  }
+  function init() { render(); initLog(); initSave(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+//]]>
+</script>
+<script src="https://projectdlab.blogspot.com/feeds/posts/default/-/THE%20FORGE?alt=json-in-script&amp;max-results=3&amp;callback=hokFgLogLatest"></script>

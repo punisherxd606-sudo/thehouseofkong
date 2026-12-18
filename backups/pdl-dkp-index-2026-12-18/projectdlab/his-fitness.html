@@ -1,0 +1,404 @@
+<!-- HIS FITNESS | PREMIUM INDEX | Paginated | Auto-updates from HIS FITNESS label | projectdlab.blogspot.com | Neal Lloyd -->
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Archivo+Black&family=Roboto+Condensed:ital,wght@0,400;0,500;0,700;0,900;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+#hfp-root { all: initial; display: block !important; }
+#hfp-inner {
+  display: block !important; max-width: 900px !important;
+  margin: 0 auto !important; background: #0d0e0f !important;
+  color: #f0f0ec !important;
+  font-family: 'Roboto Condensed', Arial, sans-serif !important;
+  font-size: 17px !important; line-height: 1.8 !important;
+  box-sizing: border-box !important; overflow: hidden !important;
+  border-top: 4px solid #e8482c !important;
+  border-bottom: 4px solid #e8482c !important;
+}
+#hfp-inner *, #hfp-inner *::before, #hfp-inner *::after { box-sizing: border-box !important; }
+
+/* TOPBAR */
+.hf-topbar{background:#000000!important;padding:0.7rem 1.5rem!important;display:flex!important;justify-content:space-between!important;align-items:center!important;margin:0!important;border-bottom:1px solid rgba(232,72,44,0.25)!important;}
+.hf-topbar-brand{font-family:'Archivo Black',sans-serif!important;font-size:1rem!important;font-weight:900!important;color:#f0f0ec!important;text-decoration:none!important;background:none!important;border:none!important;padding:0!important;margin:0!important;letter-spacing:0.02em!important;}
+.hf-topbar-brand em{color:#e8482c!important;font-style:normal!important;}
+.hf-topbar-author{font-family:'JetBrains Mono',monospace!important;font-size:0.5rem!important;letter-spacing:0.15em!important;color:#e8482c!important;text-transform:uppercase!important;}
+
+/* MASTHEAD */
+.hf-mast{background:#0d0e0f!important;color:#f0f0ec!important;text-align:center!important;padding:0!important;position:relative!important;overflow:hidden!important;background-image:repeating-linear-gradient(135deg,rgba(232,72,44,0.05) 0px,rgba(232,72,44,0.05) 2px,transparent 2px,transparent 14px)!important;}
+.hf-mast::before{content:''!important;position:absolute!important;inset:0!important;background:radial-gradient(ellipse at center top,rgba(232,72,44,0.12),transparent 65%)!important;pointer-events:none!important;}
+.hf-mast-inner{position:relative!important;z-index:1!important;padding:40px 24px 32px!important;}
+.hf-mascot-wrap{margin-bottom:18px!important;}
+.hf-mascot-img{width:310px!important;height:310px!important;object-fit:cover!important;border-radius:50%!important;border:4px solid #e8482c!important;box-shadow:0 0 0 7px rgba(232,72,44,0.18),0 8px 40px rgba(0,0,0,0.6)!important;display:block!important;margin:0 auto!important;animation:hf-pulse 2.2s ease-in-out infinite!important;}
+@keyframes hf-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+.hf-eyebrow{font-family:'JetBrains Mono',monospace!important;font-size:9px!important;letter-spacing:0.35em!important;text-transform:uppercase!important;color:#e8482c!important;margin-bottom:14px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:14px!important;font-weight:700!important;}
+.hf-eyebrow::before,.hf-eyebrow::after{content:''!important;width:36px!important;height:2px!important;background:#e8482c!important;opacity:0.7!important;}
+.hf-mast-title{font-family:'Archivo Black',sans-serif!important;font-size:clamp(46px,9vw,92px)!important;font-weight:900!important;letter-spacing:-0.01em!important;color:#f0f0ec!important;line-height:0.95!important;margin-bottom:10px!important;background:none!important;border:none!important;padding:0!important;text-transform:uppercase!important;}
+.hf-mast-title em{color:#e8482c!important;font-style:normal!important;}
+.hf-tagline{font-family:'Roboto Condensed',sans-serif!important;font-style:italic!important;font-weight:400!important;font-size:clamp(14px,2vw,18px)!important;color:rgba(240,240,236,0.55)!important;margin-bottom:6px!important;}
+.hf-byline{font-family:'JetBrains Mono',monospace!important;font-size:9px!important;letter-spacing:0.25em!important;text-transform:uppercase!important;color:rgba(240,240,236,0.32)!important;padding-bottom:32px!important;}
+.hf-byline strong{color:#ffb441!important;font-weight:700!important;}
+
+/* TICKER */
+.hf-ticker{background:#e8482c!important;color:#0d0e0d!important;padding:8px 0!important;overflow:hidden!important;white-space:nowrap!important;display:block!important;}
+.hf-ticker-inner{display:inline-block!important;animation:hf-tick 48s linear infinite!important;font-family:'JetBrains Mono',monospace!important;font-size:9px!important;letter-spacing:0.2em!important;text-transform:uppercase!important;font-weight:700!important;color:#0d0e0d!important;}
+@keyframes hf-tick{from{transform:translateX(100vw)}to{transform:translateX(-100%)}}
+
+/* BODY ZONE */
+.hf-zone{background:#15161a!important;padding:48px 24px 72px!important;}
+
+/* SECTION LABEL */
+.hf-section-label{font-family:'JetBrains Mono',monospace!important;font-size:9px!important;letter-spacing:0.35em!important;text-transform:uppercase!important;color:#9a9a96!important;display:flex!important;align-items:center!important;gap:14px!important;margin-bottom:20px!important;font-weight:700!important;}
+.hf-section-label::after{content:''!important;flex:1!important;height:1px!important;background:#2c2d31!important;}
+
+/* FEATURED */
+.hf-featured{background:#000000!important;color:#f0f0ec!important;padding:40px!important;margin-bottom:4px!important;text-decoration:none!important;display:block!important;position:relative!important;overflow:hidden!important;transition:background 0.2s!important;border-left:4px solid #e8482c!important;}
+.hf-featured:hover{background:#1a1b1e!important;}
+.hf-featured::before{content:''!important;position:absolute!important;inset:0!important;background-image:repeating-linear-gradient(135deg,rgba(232,72,44,0.04) 0px,rgba(232,72,44,0.04) 2px,transparent 2px,transparent 14px)!important;pointer-events:none!important;}
+.hf-featured-inner{position:relative!important;z-index:1!important;}
+.hf-featured-badges{display:flex!important;align-items:center!important;gap:10px!important;margin-bottom:18px!important;flex-wrap:wrap!important;}
+.hf-badge-latest{font-family:'JetBrains Mono',monospace!important;font-size:8px!important;letter-spacing:0.3em!important;text-transform:uppercase!important;background:#e8482c!important;color:#0d0e0d!important;padding:4px 10px!important;font-weight:700!important;}
+.hf-badge-day{font-family:'JetBrains Mono',monospace!important;font-size:9px!important;letter-spacing:0.25em!important;text-transform:uppercase!important;color:#ffb441!important;font-weight:700!important;}
+.hf-featured-author{display:flex!important;align-items:center!important;gap:10px!important;margin-bottom:18px!important;}
+.hf-featured-avatar{width:36px!important;height:36px!important;border-radius:50%!important;border:2px solid #e8482c!important;overflow:hidden!important;flex-shrink:0!important;}
+.hf-featured-avatar img{width:100%!important;height:100%!important;object-fit:cover!important;display:block!important;}
+.hf-featured-author-name{font-family:'JetBrains Mono',monospace!important;font-size:9px!important;letter-spacing:0.2em!important;text-transform:uppercase!important;color:rgba(240,240,236,0.5)!important;}
+.hf-featured-title{font-family:'Archivo Black',sans-serif!important;font-size:clamp(22px,4vw,36px)!important;font-weight:900!important;line-height:1.1!important;letter-spacing:-0.005em!important;color:#f0f0ec!important;margin-bottom:14px!important;background:none!important;border:none!important;padding:0!important;text-transform:uppercase!important;}
+.hf-featured-sub{font-family:'Roboto Condensed',sans-serif!important;font-style:italic!important;font-size:clamp(14px,1.8vw,17px)!important;color:rgba(240,240,236,0.5)!important;line-height:1.5!important;margin-bottom:22px!important;max-width:560px!important;}
+.hf-featured-meta{display:flex!important;align-items:center!important;gap:18px!important;flex-wrap:wrap!important;}
+.hf-featured-cat{font-family:'JetBrains Mono',monospace!important;font-size:9px!important;letter-spacing:0.2em!important;text-transform:uppercase!important;color:#ffb441!important;border-left:2px solid #ffb441!important;padding-left:8px!important;font-weight:700!important;}
+.hf-featured-date{font-family:'JetBrains Mono',monospace!important;font-size:9px!important;color:rgba(240,240,236,0.32)!important;}
+.hf-featured-arrow{position:absolute!important;bottom:36px!important;right:40px!important;font-size:28px!important;color:#e8482c!important;opacity:0.6!important;transition:all 0.2s!important;z-index:1!important;}
+.hf-featured:hover .hf-featured-arrow{opacity:1!important;transform:translateX(6px)!important;}
+
+/* GRID */
+.hf-grid{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))!important;gap:2px!important;margin-bottom:0!important;}
+
+/* CARD */
+.hf-card{background:#1c1d21!important;color:#f0f0ec!important;padding:24px!important;text-decoration:none!important;display:block!important;border-left:3px solid transparent!important;transition:all 0.2s!important;position:relative!important;}
+.hf-card:hover{background:#000000!important;color:#f0f0ec!important;border-left-color:#e8482c!important;}
+.hf-card-header{display:flex!important;align-items:center!important;gap:8px!important;margin-bottom:10px!important;}
+.hf-card-avatar{width:28px!important;height:28px!important;border-radius:50%!important;border:1px solid #e8482c!important;overflow:hidden!important;flex-shrink:0!important;}
+.hf-card-avatar img{width:100%!important;height:100%!important;object-fit:cover!important;display:block!important;}
+.hf-card-day{font-family:'JetBrains Mono',monospace!important;font-size:9px!important;letter-spacing:0.25em!important;text-transform:uppercase!important;color:#ffb441!important;font-weight:700!important;}
+.hf-card-title{font-family:'Archivo Black',sans-serif!important;font-size:16px!important;font-weight:900!important;line-height:1.3!important;color:#f0f0ec!important;margin-bottom:10px!important;transition:color 0.2s!important;background:none!important;border:none!important;padding:0!important;text-transform:uppercase!important;}
+.hf-card:hover .hf-card-title{color:#f0f0ec!important;}
+.hf-card-sub{font-family:'Roboto Condensed',sans-serif!important;font-style:italic!important;font-size:13px!important;color:#9a9a96!important;line-height:1.45!important;margin-bottom:14px!important;transition:color 0.2s!important;}
+.hf-card:hover .hf-card-sub{color:rgba(240,240,236,0.5)!important;}
+.hf-card-footer{display:flex!important;align-items:center!important;justify-content:space-between!important;flex-wrap:wrap!important;gap:4px!important;}
+.hf-card-cat,.hf-card-date{font-family:'JetBrains Mono',monospace!important;font-size:8px!important;letter-spacing:0.15em!important;text-transform:uppercase!important;color:#9a9a96!important;transition:color 0.2s!important;}
+.hf-card:hover .hf-card-cat,.hf-card:hover .hf-card-date{color:#ffb441!important;}
+
+/* COMING SOON */
+.hf-card-soon{background:#15161a!important;border:1px dashed #2c2d31!important;border-left:1px dashed #2c2d31!important;opacity:0.5!important;cursor:default!important;}
+.hf-card-soon:hover{background:#15161a!important;color:#f0f0ec!important;border-left:1px dashed #2c2d31!important;}
+.hf-card-soon:hover .hf-card-title{color:#f0f0ec!important;}
+.hf-card-soon:hover .hf-card-cat,.hf-card-soon:hover .hf-card-date,.hf-card-soon:hover .hf-card-sub{color:#9a9a96!important;}
+.hf-soon-tag{font-family:'JetBrains Mono',monospace!important;font-size:8px!important;letter-spacing:0.2em!important;text-transform:uppercase!important;color:#9a9a96!important;border:1px solid #2c2d31!important;padding:3px 8px!important;display:inline-block!important;margin-bottom:10px!important;}
+
+/* PAGINATION */
+.hf-pagination{display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;padding:32px 0 0!important;flex-wrap:wrap!important;}
+.hf-page-btn{font-family:'JetBrains Mono',monospace!important;font-size:9px!important;letter-spacing:0.2em!important;text-transform:uppercase!important;background:none!important;border:1px solid #2c2d31!important;color:#9a9a96!important;padding:8px 16px!important;cursor:pointer!important;transition:all 0.15s!important;font-weight:700!important;}
+.hf-page-btn:hover{background:#e8482c!important;color:#0d0e0d!important;border-color:#e8482c!important;}
+.hf-page-btn.hf-page-active{background:#e8482c!important;color:#0d0e0d!important;border-color:#e8482c!important;}
+.hf-page-btn:disabled{opacity:0.25!important;cursor:default!important;pointer-events:none!important;}
+.hf-page-info{font-family:'JetBrains Mono',monospace!important;font-size:9px!important;letter-spacing:0.15em!important;color:#9a9a96!important;text-transform:uppercase!important;}
+.hf-page-prev,.hf-page-next{font-size:11px!important;}
+
+/* NEWS SECTION */
+.hf-news-grid{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))!important;gap:2px!important;}
+.hf-news-card{background:#1c1d21!important;color:#f0f0ec!important;padding:22px!important;text-decoration:none!important;display:block!important;border-left:3px solid transparent!important;transition:all 0.2s!important;}
+.hf-news-card:hover{background:#000000!important;border-left-color:#ffb441!important;}
+.hf-news-source{font-family:'JetBrains Mono',monospace!important;font-size:8px!important;letter-spacing:0.25em!important;text-transform:uppercase!important;color:#ffb441!important;margin-bottom:10px!important;font-weight:700!important;}
+.hf-news-title{font-family:'Archivo Black',sans-serif!important;font-size:15px!important;font-weight:900!important;line-height:1.3!important;color:#f0f0ec!important;text-transform:uppercase!important;}
+.hf-news-loading{padding:2rem!important;text-align:center!important;font-family:'JetBrains Mono',monospace!important;font-size:9px!important;letter-spacing:0.2em!important;color:#9a9a96!important;text-transform:uppercase!important;grid-column:1/-1!important;}
+
+/* SERIES NOTE */
+.hf-series-note{background:#000000!important;color:#f0f0ec!important;padding:48px 24px!important;text-align:center!important;margin-top:48px!important;}
+.hf-sn-label{font-family:'JetBrains Mono',monospace!important;font-size:9px!important;letter-spacing:0.35em!important;text-transform:uppercase!important;color:#e8482c!important;margin-bottom:14px!important;display:block!important;font-weight:700!important;}
+.hf-sn-text{font-family:'Roboto Condensed',sans-serif!important;font-style:italic!important;font-size:clamp(15px,2vw,19px)!important;color:rgba(240,240,236,0.6)!important;line-height:1.65!important;max-width:560px!important;margin:0 auto 18px!important;}
+.hf-sn-author{font-family:'JetBrains Mono',monospace!important;font-size:9px!important;letter-spacing:0.25em!important;text-transform:uppercase!important;color:#e8482c!important;font-weight:700!important;}
+
+/* FOOTER */
+.hf-sf{background:#000000!important;padding:36px 24px!important;text-align:center!important;border-top:1px solid rgba(232,72,44,0.2)!important;}
+.hf-sf-title{font-family:'Archivo Black',sans-serif!important;font-size:24px!important;font-weight:900!important;color:#e8482c!important;margin-bottom:4px!important;background:none!important;border:none!important;padding:0!important;text-transform:uppercase!important;}
+.hf-sf-sub{font-family:'Roboto Condensed',sans-serif!important;font-style:italic!important;font-size:14px!important;color:rgba(240,240,236,0.35)!important;margin-bottom:16px!important;}
+.hf-sf-rule{width:40px!important;height:1px!important;background:#e8482c!important;margin:14px auto!important;opacity:0.4!important;}
+.hf-sf-author{font-family:'JetBrains Mono',monospace!important;font-size:9px!important;letter-spacing:0.28em!important;text-transform:uppercase!important;color:#e8482c!important;font-weight:700!important;}
+.hf-sf-copy{font-family:'JetBrains Mono',monospace!important;font-size:8px!important;letter-spacing:0.15em!important;color:rgba(240,240,236,0.18)!important;margin-top:20px!important;display:block!important;}
+
+/* LOADING / ERROR */
+.hf-loading{padding:3rem 1.5rem!important;text-align:center!important;font-family:'JetBrains Mono',monospace!important;font-size:9px!important;letter-spacing:0.2em!important;color:#e8482c!important;text-transform:uppercase!important;}
+.hf-error{padding:2rem!important;text-align:center!important;font-family:'Roboto Condensed',sans-serif!important;font-size:1rem!important;color:#ff6b54!important;font-style:italic!important;}
+
+@media(max-width:600px){
+  .hf-mast-inner{padding:28px 16px 24px!important;}
+  .hf-mascot-img{width:200px!important;height:200px!important;}
+  .hf-featured{padding:24px!important;}
+  .hf-featured-arrow{bottom:20px!important;right:20px!important;}
+  .hf-grid{grid-template-columns:1fr!important;}
+  .hf-news-grid{grid-template-columns:1fr!important;}
+  .hf-zone{padding:32px 16px 48px!important;}
+  .hf-series-note{padding:36px 16px!important;}
+  .hf-pagination{gap:4px!important;}
+  .hf-page-btn{padding:6px 10px!important;}
+}
+
+</style>
+<div id="hfp-root"><div id="hfp-inner">
+
+  <div class="hf-topbar">
+    <div class="hf-topbar-brand"><em>His</em> Fitness</div>
+    <div class="hf-topbar-author">Authored by Neal Lloyd</div>
+  </div>
+
+  <div class="hf-mast">
+    <div class="hf-mast-inner">
+      <div class="hf-mascot-wrap">
+        <img alt="His Fitness Mascot" class="hf-mascot-img" src="https://blogger.googleusercontent.com/img/a/AVvXsEg4i-Xbm91Nk4UF-RYOu_kjKgTKaXwgen3Swt5tUqJJJ1BNAICeXr1aONvX44lAumd4sjNT2fXsQQ6CKha2jpBcJ5yBxm8sI2OFgk94YvNjw9E_vflAiWV7osEnYWV_Li38epQgIdBRkqL1aH0ss24_13BcN12F1OqIhJzz73v36cScTddDG1dYN8FdRBI" />
+      </div>
+      <div class="hf-eyebrow">Beginner Strength &amp; Wellness Series</div>
+      <h2 class="hf-mast-title"><em>His</em> Fitness</h2>
+      <p class="hf-tagline">Build the body and habits that actually last — no fluff, no guesswork</p>
+      <p class="hf-byline">Authored &amp; Curated by <strong>Neal Lloyd</strong></p>
+    </div>
+  </div>
+
+  <div class="hf-ticker">
+    <span class="hf-ticker-inner">His Fitness &nbsp;&nbsp;⚔&nbsp;&nbsp; Strength Training &nbsp;&nbsp;⚔&nbsp;&nbsp; By Neal Lloyd &nbsp;&nbsp;⚔&nbsp;&nbsp; Muscle · Mobility · Nutrition · Discipline · Recovery &nbsp;&nbsp;⚔&nbsp;&nbsp; The One Stop Shop For Men Who Want To Build Real Strength &nbsp;&nbsp;⚔&nbsp;&nbsp; His Fitness &nbsp;&nbsp;⚔&nbsp;&nbsp; By Neal Lloyd &nbsp;&nbsp;⚔&nbsp;&nbsp; Beginner Friendly &nbsp;&nbsp;⚔&nbsp;&nbsp;</span>
+  </div>
+
+  <div class="hf-zone" id="hfp-zone-anchor">
+
+    <div class="hf-section-label">Latest Post</div>
+    <div id="hfp-featured-slot"><div class="hf-loading">Loading latest…</div></div>
+
+    <div class="hf-section-label" id="hfp-articles-label" style="margin-top: 40px!important;">All Articles</div>
+    <div class="hf-grid" id="hfp-grid-slot">
+      <div class="hf-loading">Loading articles…</div>
+    </div>
+
+    <div class="hf-section-label" style="margin-top: 48px!important;">Latest Fitness &amp; Training News</div>
+    <div class="hf-news-grid" id="hfp-news-slot">
+      <div class="hf-news-loading">Loading news…</div>
+    </div>
+
+    <div class="hf-series-note">
+      <span class="hf-sn-label">⚔ About His Fitness</span>
+      <p class="hf-sn-text">The one stop place for beginner men — and anyone wanting to improve their body, strength, and general wellbeing — to come and learn. Training, nutrition, mobility, and the mindset to stick with it.</p>
+      <div class="hf-sn-author">Authored &amp; Curated by Neal Lloyd</div>
+    </div>
+
+  </div>
+
+  <div class="hf-sf">
+    <div class="hf-sf-title"><em>His</em> Fitness</div>
+    <div class="hf-sf-sub">Build the body and habits that actually last</div>
+    <div class="hf-sf-rule"></div>
+    <div class="hf-sf-author">Authored &amp; Curated by Neal Lloyd</div>
+    <span class="hf-sf-copy">© 2026 His Fitness · All Articles · Published by House of Kong</span>
+  </div>
+
+</div></div>
+
+<script>
+(function(){
+  var BLOG      = 'https://projectdlab.blogspot.com';
+  var LABEL     = 'HIS FITNESS';
+  var FEED      = BLOG + '/feeds/posts/default/-/' + encodeURIComponent(LABEL) + '?alt=json&callback=hfpRender&max-results=50';
+  var PER_PAGE  = 16;
+  var allEntries = [];
+  var currentPage = 1;
+
+  // Grab the mascot image src straight from the masthead img so avatars stay in sync
+  function getMascotSrc(){
+    var el = document.querySelector('#hfp-inner .hf-mascot-img');
+    return el ? el.getAttribute('src') : '';
+  }
+
+  function fmt(iso){
+    return new Date(iso).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  }
+
+  function dayNum(title, idx){
+    var m = title.match(/(?:Day|Issue)\s*0*(\d+)/i);
+    return m ? m[1].padStart(2,'0') : String(idx+1).padStart(2,'0');
+  }
+
+  function stripDay(t){
+    return t.replace(/^(?:Day|Issue)\s*\d+\s*[\u2014\-:]\s*/i,'');
+  }
+
+  function getCategory(entry){
+    var cats = entry.category||[];
+    for(var i=0;i<cats.length;i++){
+      if(cats[i].term.toUpperCase() !== LABEL) return cats[i].term;
+    }
+    return 'His Fitness';
+  }
+
+  function getUrl(entry){
+    var links = entry.link||[];
+    for(var i=0;i<links.length;i++){
+      if(links[i].rel==='alternate') return links[i].href;
+    }
+    return '#';
+  }
+
+  function avatar(cls){
+    var src = getMascotSrc();
+    return '<div class="'+cls+'"><img src="'+src+'" alt="Neal Lloyd"></div>';
+  }
+
+  function buildFeatured(entry, idx){
+    var t   = entry.title.$t;
+    var url = getUrl(entry);
+    var day = dayNum(t, idx);
+    var cat = getCategory(entry);
+    var dt  = fmt(entry.published.$t);
+    var sub = entry.summary ? entry.summary.$t.substring(0,160)+'&hellip;' : '';
+    return '<a class="hf-featured" href="'+url+'">' +
+      '<div class="hf-featured-inner">' +
+        '<div class="hf-featured-badges">' +
+          '<span class="hf-badge-latest">Latest Post</span>' +
+          '<span class="hf-badge-day">Entry '+day+'</span>' +
+        '</div>' +
+        '<div class="hf-featured-author">'+avatar('hf-featured-avatar')+'<span class="hf-featured-author-name">Neal Lloyd</span></div>' +
+        '<div class="hf-featured-title">'+stripDay(t)+'</div>' +
+        '<div class="hf-featured-sub">'+sub+'</div>' +
+        '<div class="hf-featured-meta">' +
+          '<span class="hf-featured-cat">'+cat+'</span>' +
+          '<span class="hf-featured-date">'+dt+'</span>' +
+        '</div>' +
+      '</div>' +
+      '<div class="hf-featured-arrow">&#8594;</div>' +
+    '</a>';
+  }
+
+  function buildCard(entry, i){
+    var t   = entry.title.$t;
+    var url = getUrl(entry);
+    var day = dayNum(t, i);
+    var cat = getCategory(entry);
+    var dt  = fmt(entry.published.$t);
+    var sub = entry.summary ? entry.summary.$t.substring(0,100)+(entry.summary.$t.length>100?'&hellip;':'') : '';
+    return '<a class="hf-card" href="'+url+'">' +
+      '<div class="hf-card-header">'+avatar('hf-card-avatar')+'<span class="hf-card-day">Entry '+day+'</span></div>' +
+      '<div class="hf-card-title">'+stripDay(t)+'</div>' +
+      (sub?'<div class="hf-card-sub">'+sub+'</div>':'')+
+      '<div class="hf-card-footer"><span class="hf-card-cat">'+cat+'</span><span class="hf-card-date">'+dt+'</span></div>' +
+    '</a>';
+  }
+
+  function buildComingSoon(){
+    return [
+      {day:'Next',cat:'Strength Training',title:'The Five Lifts Every Beginner Needs',sub:'Squat, hinge, push, pull, carry &mdash; the only template you need to start.',date:'Coming Soon'},
+      {day:'Next',cat:'Nutrition',title:'Eating For Muscle On A Budget',sub:'How to hit your protein targets without blowing your grocery bill.',date:'Coming Soon'}
+    ].map(function(item){
+      return '<div class="hf-card hf-card-soon">' +
+        '<div class="hf-soon-tag">Coming Soon</div>' +
+        '<div class="hf-card-header"><span class="hf-card-day">'+item.day+'</span></div>' +
+        '<div class="hf-card-title">'+item.title+'</div>' +
+        '<div class="hf-card-sub">'+item.sub+'</div>' +
+        '<div class="hf-card-footer"><span class="hf-card-cat">'+item.cat+'</span><span class="hf-card-date">'+item.date+'</span></div>' +
+      '</div>';
+    }).join('');
+  }
+
+  function buildPagination(total, page){
+    var totalPages = Math.ceil(total / PER_PAGE);
+    if(totalPages <= 1) return '';
+
+    var html = '<div class="hf-pagination">';
+    html += '<button class="hf-page-btn hf-page-prev" '+(page===1?'disabled':'')+' onclick="hfpGoTo('+(page-1)+')">&#8592; Prev</button>';
+
+    var start = Math.max(1, page-2);
+    var end   = Math.min(totalPages, page+2);
+    if(start > 1) html += '<button class="hf-page-btn" onclick="hfpGoTo(1)">1</button>' + (start>2?'<span class="hf-page-info">&hellip;</span>':'');
+    for(var p=start; p<=end; p++){
+      html += '<button class="hf-page-btn'+(p===page?' hf-page-active':'')+'" onclick="hfpGoTo('+p+')">'+p+'</button>';
+    }
+    if(end < totalPages) html += (end<totalPages-1?'<span class="hf-page-info">&hellip;</span>':'') + '<button class="hf-page-btn" onclick="hfpGoTo('+totalPages+')">'+totalPages+'</button>';
+
+    html += '<button class="hf-page-btn hf-page-next" '+(page===totalPages?'disabled':'')+' onclick="hfpGoTo('+(page+1)+')">Next &#8594;</button>';
+    html += '<span class="hf-page-info">Page '+page+' of '+totalPages+'</span>';
+    html += '</div>';
+    return html;
+  }
+
+  function renderPage(page){
+    currentPage = page;
+    var total = allEntries.length;
+    var start = (page-1) * PER_PAGE;
+    var end   = Math.min(start + PER_PAGE, total);
+    var pageEntries = allEntries.slice(start, end);
+
+    var featuredEl = document.getElementById('hfp-featured-slot');
+    if(page === 1){
+      featuredEl.style.display = '';
+      featuredEl.innerHTML = buildFeatured(allEntries[allEntries.length-1], allEntries.length-1);
+    } else {
+      featuredEl.style.display = 'none';
+    }
+
+    var labelEl = document.getElementById('hfp-articles-label');
+    if(page === 1){
+      labelEl.textContent = 'All Articles';
+    } else {
+      labelEl.textContent = 'Page ' + page + ' of ' + Math.ceil(total/PER_PAGE);
+    }
+
+    var cards = pageEntries.map(function(e,i){ return buildCard(e, start+i); }).join('');
+
+    var isLastPage = end >= total;
+    if(isLastPage) cards += buildComingSoon();
+
+    var pagination = buildPagination(total, page);
+
+    document.getElementById('hfp-grid-slot').innerHTML = cards + pagination;
+
+    var zone = document.getElementById('hfp-zone-anchor');
+    if(zone) zone.scrollIntoView({behavior:'smooth', block:'start'});
+  }
+
+  window.hfpGoTo = function(page){ renderPage(page); };
+
+  window.hfpRender = function(data){
+    var entries = (data.feed.entry||[]);
+    if(!entries.length){
+      document.getElementById('hfp-featured-slot').innerHTML='';
+      document.getElementById('hfp-grid-slot').innerHTML='<p class="hf-error">No posts yet. Check back soon.</p>';
+      return;
+    }
+    entries.sort(function(a,b){ return new Date(a.published.$t)-new Date(b.published.$t); });
+    allEntries = entries;
+    renderPage(1);
+  };
+
+  var s = document.createElement('script');
+  s.src = FEED;
+  s.onerror = function(){
+    document.getElementById('hfp-featured-slot').innerHTML='';
+    document.getElementById('hfp-grid-slot').innerHTML='<p class="hf-error">Could not load posts. Please refresh.</p>';
+  };
+  document.body.appendChild(s);
+
+  // ---- STATIC NEWS PANEL ----
+  // Curated links refreshed periodically; swap hrefs/headlines as new pieces publish.
+  var newsItems = [
+    {source:'Muscle & Fitness', title:'Browse the latest training programs, workout breakdowns, and muscle-building features', url:'https://www.muscleandfitness.com/'},
+    {source:"Men's Health", title:'Daily fitness, nutrition, and grooming advice for men at every stage', url:'https://www.menshealth.com/'},
+    {source:"Men's Health &middot; Fitness", title:'The core muscle-building principles every beginner lifter should know first', url:'https://www.menshealth.com/fitness/a71618063/muscle-building-principles-workout/'},
+    {source:'Harvard Health', title:'Building better muscle: why men lose mass with age, and how lifting reverses it', url:'https://www.health.harvard.edu/healthy-aging-and-longevity/building-better-muscle'},
+    {source:'T NATION', title:'Strength training programs and coaching breakdowns from working lifters', url:'https://www.t-nation.com/'},
+    {source:'Bodybuilding.com', title:'Free workout plans, exercise databases, and nutrition guides for beginners', url:'https://www.bodybuilding.com/'}
+  ];
+
+  function buildNewsCard(item){
+    return '<a class="hf-news-card" href="'+item.url+'" target="_blank" rel="noopener">' +
+      '<div class="hf-news-source">'+item.source+'</div>' +
+      '<div class="hf-news-title">'+item.title+'</div>' +
+    '</a>';
+  }
+
+  document.getElementById('hfp-news-slot').innerHTML = newsItems.map(buildNewsCard).join('');
+})();
+</script>

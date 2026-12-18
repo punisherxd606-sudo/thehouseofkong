@@ -1,0 +1,528 @@
+<!-- ============================================================================
+HOUSE OF KONG — Kong Combat: Basics (Project D Lab · The Forge)
+============================================================================
+HOW TO INSTALL (on Project D Lab only):
+  1. Blogger → Pages → New page. Title it "Kong Combat — Basics".
+  2. In the page editor, switch to HTML view and paste this WHOLE file.
+  3. Publish. The page will live at:
+       https://projectdlab.blogspot.com/p/kong-combat-basics.html
+
+HOW IT WORKS
+  The basics of combat training: stance, footwork, guard, the jab and
+  the cross, the front kick and the roundhouse, breathing, and how to
+  practise safely with shadow work and bag work. The honest line runs
+  through the whole page: a page is not a coach — train with a
+  qualified instructor. Combat here is defensive and lawful throughout:
+  avoid first, run first, reasonable force only as a last resort.
+  RETURN READERS: Phase 1 (stance + footwork) is always open. Phase 2
+  (the punch) opens at Squire, a 7 day reading streak. Phase 3 (the
+  kick) opens at Knight, a 30 day streak. The Forge Master variation
+  opens at Silverback, a 100 day streak. The streak is read from
+  localStorage key hok-streak, the same key and gap rule the Strength
+  Calculators page uses, and lives in this browser only. The weekly
+  drill rotates on the ISO week number (Week A/B/C/D). "Latest in the
+  Forge" reads the THE FORGE label feed live. The "What's next" card
+  points at Kong Combat Situations, the King's Ledger and the Lock-In.
+  Nothing here touches your posts. Your posts go out exactly as written.
+============================================================================= -->
+<style>
+  #hok-fg-basics{font-family:Georgia,'Times New Roman',serif;color:#f2f2f2;
+    background:#121212;border:1px solid #3a3a3a;border-radius:14px;
+    overflow:hidden;margin:0 auto;max-width:860px}
+  #hok-fg-basics *{box-sizing:border-box}
+  #hok-fg-basics [hidden]{display:none !important}
+  .hok-fg-hero{position:relative;text-align:center;padding:2.8em 1.5em 2.2em;overflow:hidden;
+    background:radial-gradient(ellipse 75% 60% at 50% 26%,rgba(212,175,55,.17),transparent 70%)}
+  .hok-fg-crown{font-size:2.6em;line-height:1;color:#d4af37;
+    text-shadow:0 0 24px rgba(212,175,55,.8)}
+  .hok-fg-eyebrow{font-size:.82em;letter-spacing:.35em;color:#d4af37;text-transform:uppercase;
+    font-family:Arial,Helvetica,sans-serif;margin:1.4em 0 0}
+  .hok-fg-hero h1{margin:.2em 0 .15em;font-size:2.3em;letter-spacing:.08em;
+    color:#f5d76e;text-transform:uppercase;
+    background:linear-gradient(100deg,#8a6d1f,#f5d76e 40%,#fff2b0 50%,#f5d76e 60%,#8a6d1f);
+    background-size:200% 100%;-webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;animation:hok-fg-shimmer 6s ease-in-out infinite}
+  @keyframes hok-fg-shimmer{0%,100%{background-position:120% 0}50%{background-position:-20% 0}}
+  .hok-fg-tag{font-size:1.05em;color:#e6e6e6;font-style:italic}
+  .hok-fg-section{padding:2.2em 1.6em;border-top:1px solid #2e2e2e}
+  .hok-fg-section h2{text-align:center;margin:0 0 .3em;font-size:1.5em;
+    letter-spacing:.08em;color:#d4af37;text-transform:uppercase}
+  .hok-fg-sub{text-align:center;color:#bdbdbd;font-style:italic;margin:0 0 1.6em;font-size:.98em}
+  .hok-fg-intro{max-width:720px;margin:0 auto 1.6em;text-align:center;font-size:1.05em;
+    line-height:1.65;color:#e0e0e0}
+  .hok-fg-intro b{color:#f5d76e}
+  .hok-fg-panel{max-width:720px;margin:0 auto 1em;background:#1c1a17;border:1px solid #3a3a3a;
+    border-radius:10px;padding:1.2em 1.4em}
+  .hok-fg-panel h3{margin:0 0 .4em;color:#f5d76e;font-size:1.15em;letter-spacing:.05em;text-transform:uppercase}
+  .hok-fg-panel p{margin:.5em 0;font-size:1em;line-height:1.65;color:#e0e0e0}
+  .hok-fg-panel p b{color:#f5d76e}
+  .hok-fg-panel ul{margin:.5em 0 .2em;padding-left:1.3em;line-height:1.7;color:#e0e0e0}
+  .hok-fg-panel ul b{color:#f5d76e}
+  .hok-fg-panel ol{margin:.5em 0 .2em;padding-left:1.4em;line-height:1.7;color:#e0e0e0}
+  .hok-fg-panel ol b{color:#f5d76e}
+  .hok-fg-safety{max-width:720px;margin:0 auto;background:#1c1a17;border:1px solid #ff7a1a;
+    border-left:4px solid #ff7a1a;border-radius:10px;padding:1.2em 1.4em}
+  .hok-fg-safety h3{margin:0 0 .4em;color:#ff7a1a;font-size:1.1em;letter-spacing:.06em;text-transform:uppercase}
+  .hok-fg-safety p{margin:.5em 0;font-size:1em;line-height:1.65;color:#e0e0e0}
+  .hok-fg-safety p b{color:#f5d76e}
+  .hok-fg-phase{max-width:720px;margin:0 auto 1.1em;background:#1c1a17;border:1px solid #3a3a3a;
+    border-radius:10px;padding:1.2em 1.4em}
+  .hok-fg-phase.open{border-color:#d4af37}
+  .hok-fg-phase-tag{display:inline-block;font-family:Arial,Helvetica,sans-serif;font-size:.75em;
+    font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#141414;
+    background:#d4af37;border-radius:999px;padding:.35em 1em}
+  .hok-fg-phase-tag.ember{background:#ff7a1a;color:#141414}
+  .hok-fg-phase h3{margin:.6em 0 .2em;color:#f5d76e;font-size:1.2em;letter-spacing:.05em;text-transform:uppercase}
+  .hok-fg-phase-need{font-family:Arial,Helvetica,sans-serif;font-size:.88em;color:#bdbdbd;margin:0 0 .8em}
+  .hok-fg-phase-body p{margin:.5em 0;font-size:1em;line-height:1.65;color:#e0e0e0}
+  .hok-fg-phase-body p b{color:#f5d76e}
+  .hok-fg-phase-body ul{margin:.5em 0 .2em;padding-left:1.3em;line-height:1.7;color:#e0e0e0}
+  .hok-fg-phase-body ul b{color:#f5d76e}
+  .hok-fg-phase-lock{text-align:center;padding:.6em 0 .2em}
+  .hok-fg-lock-crown{font-size:2em;line-height:1;color:#d4af37}
+  .hok-fg-phase-lock h4{margin:.4em 0;font-size:1.15em;letter-spacing:.06em;color:#f5d76e;text-transform:uppercase}
+  .hok-fg-phase-lock p{font-size:1em;line-height:1.6;color:#e0e0e0}
+  .hok-fg-lockbar{max-width:420px;height:10px;margin:1em auto 0;background:#2c2c2c;border-radius:99px;
+    overflow:hidden;border:1px solid #3a3a3a}
+  .hok-fg-lockbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8a6d1f,#d4af37,#f5d76e)}
+  .hok-fg-lock-progress{font-family:Arial,Helvetica,sans-serif;font-size:1em;color:#f5d76e;margin:.8em 0 0}
+  .hok-fg-lock-note{font-family:Arial,Helvetica,sans-serif;font-size:.9em;color:#bdbdbd;font-style:italic}
+  .hok-fg-week-now{max-width:720px;margin:0 auto 1.1em;background:#1c1a17;border:1px solid #ff7a1a;
+    border-radius:10px;padding:1.3em 1.4em;text-align:center}
+  .hok-fg-week-tag{font-family:Arial,Helvetica,sans-serif;font-size:.75em;font-weight:700;
+    letter-spacing:.22em;text-transform:uppercase;color:#ff7a1a}
+  .hok-fg-week-now h3{margin:.5em 0 .3em;color:#f5d76e;font-size:1.25em;letter-spacing:.05em;text-transform:uppercase}
+  .hok-fg-week-now p{margin:.4em 0;font-size:1.02em;line-height:1.65;color:#e0e0e0}
+  .hok-fg-week-list{max-width:720px;margin:0 auto;padding:0;list-style:none}
+  .hok-fg-week-list li{background:#1c1a17;border:1px solid #3a3a3a;border-radius:10px;
+    padding:.9em 1.2em;margin-bottom:.7em;font-size:.98em;line-height:1.6;color:#d8d8d8}
+  .hok-fg-week-list li b{color:#f5d76e}
+  .hok-fg-week-list li.thisweek{border-color:#ff7a1a}
+  .hok-fg-week-when{display:block;font-family:Arial,Helvetica,sans-serif;font-size:.85em;color:#bdbdbd;margin-top:.3em}
+  .hok-fg-week-when.now{color:#ff7a1a;font-weight:700}
+  .hok-fg-clip{max-width:720px;margin:0 auto 1.6em}
+  .hok-fg-clip h3{margin:0 0 .3em;color:#f5d76e;font-size:1.1em;text-align:center}
+  .hok-fg-clip p{margin:.3em 0 .8em;text-align:center;color:#bdbdbd;font-style:italic;font-size:.95em}
+  .hok-fg-thumb{display:block;margin-bottom:14px}
+  .hok-fg-thumb img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid #3a3a3a}
+  .hok-fg-embed{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;max-width:100%;margin:0}
+  .hok-fg-embed iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
+  .hok-fg-latest{max-width:720px;margin:0 auto;text-align:center}
+  .hok-fg-latest-item{margin:.6em 0;font-size:1.05em}
+  .hok-fg-latest-item a{color:#f5d76e;text-decoration:underline;text-underline-offset:3px}
+  .hok-fg-latest-all{margin-top:1em;font-family:Arial,Helvetica,sans-serif;font-size:.92em}
+  .hok-fg-latest-all a{color:#d4af37}
+  .hok-fg-next{max-width:720px;margin:0 auto;text-align:center;
+    background:radial-gradient(ellipse 80% 70% at 50% 20%,rgba(212,175,55,.16),transparent 70%);
+    border:1px solid #d4af37;border-radius:12px;padding:1.8em 1.4em}
+  .hok-fg-next h2{margin:.2em 0 .3em;font-size:1.4em;letter-spacing:.08em;color:#f5d76e;text-transform:uppercase}
+  .hok-fg-next p{margin:.5em auto 1.2em;max-width:560px;font-size:1.02em;line-height:1.65;color:#e0e0e0}
+  .hok-fg-links{display:flex;flex-wrap:wrap;justify-content:center;gap:.7em}
+  .hok-fg-links a,.hok-fg-links button{display:inline-block;padding:.8em 1.5em;border-radius:999px;text-decoration:none;
+    font-family:Arial,Helvetica,sans-serif;font-size:.95em;font-weight:700;min-height:44px;line-height:1.3;cursor:pointer}
+  .hok-fg-links a.gold,.hok-fg-links button.gold{background:#d4af37;color:#141414;border:1px solid #d4af37}
+  .hok-fg-links a.gold:hover,.hok-fg-links button.gold:hover{background:#f5d76e}
+  .hok-fg-links a.ghost{background:transparent;border:1px solid #d4af37;color:#f5d76e}
+  .hok-fg-links a.ghost:hover{background:#241f18}
+  .hok-fg-links button:disabled{opacity:.65;cursor:default}
+  .hok-fg-ties{max-width:720px;margin:1.6em auto 0;text-align:center;font-family:Arial,Helvetica,sans-serif;font-size:.92em;line-height:2;color:#bdbdbd}
+  .hok-fg-ties a{color:#f5d76e}
+  .hok-fg-foot{text-align:center;padding:1.6em;color:#8a8a8a;font-size:.85em;
+    font-family:Arial,Helvetica,sans-serif;border-top:1px solid #2e2e2e}
+  @media (max-width:640px){
+    .hok-fg-hero h1{font-size:1.8em}
+    .hok-fg-section{padding:1.8em 1em}
+    .hok-fg-section h2{font-size:1.3em}
+    .hok-fg-links a,.hok-fg-links button{width:100%;text-align:center}
+  }
+</style>
+<div id="hok-fg-basics">
+  <div class="hok-fg-hero">
+    <div class="hok-fg-crown">♛</div>
+    <div class="hok-fg-eyebrow">Project D Lab · The Forge</div>
+    <h1>Kong Combat — Basics</h1>
+    <div class="hok-fg-tag">Learn to move before you learn to hit. A page is not a coach — but it can show you the door.</div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>The Ground Rules</h2>
+    <p class="hok-fg-sub">Read this first. All of it.</p>
+    <p class="hok-fg-intro">Combat training is the only room in the Forge where getting it wrong can actually hurt you. So the rules come before the moves — and they never change.</p>
+    <div class="hok-fg-safety">
+      <h3>A page is not a coach</h3>
+      <p>Nothing here replaces a <b>qualified instructor</b>, a proper gym, and a coach watching your form. Learn the ideas here, then take them to a real class. Never practise strikes on a person — not a friend, not a partner, not “just lightly”. Shadow and bag only. If something hurts, stop. If you have a medical condition, an old injury, or you are pregnant, talk to a doctor before you start. No exceptions, no tough-guy act.</p>
+    </div>
+    <div class="hok-fg-panel">
+      <ul>
+        <li><b>Avoid first, run first.</b> The best outcome of any confrontation is the one where nothing happened.</li>
+        <li><b>This is defence, not a fight club.</b> Everything here is about protecting yourself and getting away.</li>
+        <li><b>No guarantees.</b> A technique that works in a gym can fail on a wet street, against a bigger person, or when adrenaline turns your hands to stone. Train for that.</li>
+        <li><b>Size and strength are real.</b> A heavier person hits harder — that is physics, not an opinion. So this page teaches structure, balance and timing, not muscle. Smaller people, and women especially: your advantage is speed, footwork and leaving early, not standing in the pocket trading. Men: same rules. Ego is the trap that keeps you in a fight you could have walked out of.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>Your Training, in Phases</h2>
+    <p class="hok-fg-sub">Phase 1 is open now. The rest open as you show up.</p>
+    <p class="hok-fg-intro">The Forge rewards readers who return. Phase 1 is yours today. Phase 2 opens at <b>Squire — 7 days</b> of reading a post a day. Phase 3 opens at <b>Knight — 30 days</b>. The Forge Master variation opens at <b>Silverback — 100 days</b>. Your streak lives in this browser only.</p>
+
+    <div class="hok-fg-phase" data-min="0" data-rank="">
+      <span class="hok-fg-phase-tag">Phase 1 · Open now</span>
+      <h3>Stance + Footwork</h3>
+      <p class="hok-fg-phase-need">No rank needed — start here.</p>
+      <div class="hok-fg-phase-body">
+        <p>Everything starts here, and most people rush past it. Don’t. A good stance is the difference between a punch that lands and a punch that puts you on the floor.</p>
+        <ul>
+          <li><b>Stance.</b> Feet about shoulder-width, one foot forward — left foot first if you’re right-handed (orthodox), right foot first if you’re left-handed (southpaw). Knees soft, weight on the balls of your feet, chin tucked behind your lead shoulder.</li>
+          <li><b>Guard.</b> Hands up, elbows in. Lead hand at cheek height, rear hand glued to your chin. Your guard is not a pose — it’s where your hands live when they’re not working.</li>
+          <li><b>Footwork.</b> Step and drag: lead foot moves first, rear foot follows, stance rebuilt every step. Never cross your feet, never hop with both feet off the floor. Move in straight lines first; angles come later.</li>
+          <li><b>The test.</b> Stand in your stance and have someone give your shoulder a firm push. If you wobble, your feet are wrong. Fix the feet before anything else.</li>
+        </ul>
+        <p>Drill it: three rounds of two minutes, shadow only. Round one: move forward and back. Round two: side to side. Round three: in, out, reset. Slow is fine. Sloppy is not.</p>
+      </div>
+    </div>
+
+    <div class="hok-fg-phase" data-min="7" data-rank="Squire">
+      <span class="hok-fg-phase-tag">Phase 2 · Squire</span>
+      <h3>The Punch</h3>
+      <p class="hok-fg-phase-need">Opens at Squire — 7 days of showing up.</p>
+      <div class="hok-fg-phase-body">
+        <p>Two punches. That’s all Phase 2 is: the jab and the cross. The jab is the most important punch in fighting — it measures distance, sets up everything else, and keeps you safe while you work.</p>
+        <ul>
+          <li><b>The jab.</b> Lead hand, straight out from the chin, palm turning down at the end, snap it back along the same line. The power comes from a small step and a turn of the lead hip — not from the arm.</li>
+          <li><b>The cross.</b> Rear hand, straight down the middle, driven by the back foot pushing into the floor and the hips turning. Chin stays tucked behind the lead shoulder the whole time.</li>
+          <li><b>The return is half the punch.</b> A hand left hanging out is an invitation. Out and back at the same speed, every time.</li>
+          <li><b>Three mistakes.</b> Dropping the rear hand while you jab. Flaring the elbow. Pushing the punch instead of snapping it. Fix one at a time.</li>
+        </ul>
+        <p>Size, said plainly: a heavier person generates more force, all else equal — but a straight, well-timed jab from a smaller person still lands, still scores, still creates the space to leave. Technique is the equaliser; it is not magic.</p>
+      </div>
+      <div class="hok-fg-phase-lock" hidden>
+        <div class="hok-fg-lock-crown">♛</div>
+        <h4>Locked — opens at Squire</h4>
+        <p>Phase 2 is the punch: the jab and the cross, and the three mistakes that undo them. It opens after <b>7 days of showing up</b>.</p>
+        <div class="hok-fg-lockbar"><i class="hok-fg-lock-fill"></i></div>
+        <p class="hok-fg-lock-progress"></p>
+        <p class="hok-fg-lock-note">Read one post a day to build your streak. Your streak lives in this browser only.</p>
+      </div>
+    </div>
+
+    <div class="hok-fg-phase" data-min="30" data-rank="Knight">
+      <span class="hok-fg-phase-tag">Phase 3 · Knight</span>
+      <h3>The Kick</h3>
+      <p class="hok-fg-phase-need">Opens at Knight — 30 days of showing up.</p>
+      <div class="hok-fg-phase-body">
+        <p>Kicks are powerful and risky in equal measure: one foot in the air means one foot on the ground. Phase 3 earns its rank — you need balance before you need height.</p>
+        <ul>
+          <li><b>Front kick.</b> Knee up first, then extend the leg out, striking with the ball of the foot. Think of it as a push that creates distance — the most useful kick in self-defence.</li>
+          <li><b>Roundhouse.</b> Pivot on the standing foot, turn the hips over, shin or instep across the target. Power comes from the pivot, not the leg.</li>
+          <li><b>When not to kick.</b> Wet ground, bad shoes, cramped space, or anyone close enough to grab your leg. A kick that misses costs you your balance — and balance is the thing keeping you upright.</li>
+        </ul>
+        <p>Drill it: ten slow front kicks each leg against the bag, then ten roundhouses. Slow and balanced beats fast and falling over.</p>
+      </div>
+      <div class="hok-fg-phase-lock" hidden>
+        <div class="hok-fg-lock-crown">♛</div>
+        <h4>Locked — opens at Knight</h4>
+        <p>Phase 3 is the kick: the front kick and the roundhouse, and when not to throw either. It opens after <b>30 days of showing up</b>.</p>
+        <div class="hok-fg-lockbar"><i class="hok-fg-lock-fill"></i></div>
+        <p class="hok-fg-lock-progress"></p>
+        <p class="hok-fg-lock-note">Read one post a day to build your streak. Your streak lives in this browser only.</p>
+      </div>
+    </div>
+
+    <div class="hok-fg-phase" data-min="100" data-rank="Silverback">
+      <span class="hok-fg-phase-tag ember">Forge Master · Silverback</span>
+      <h3>The Forge Master Variation</h3>
+      <p class="hok-fg-phase-need">Opens at Silverback — 100 days of showing up.</p>
+      <div class="hok-fg-phase-body">
+        <p>One hundred days in, the basics stop being separate moves and start being one flow: jab, cross, front kick — moving forward, moving back, guard returning every time. The variation is not new techniques. It is the same four moves, chained, under fatigue, without the form falling apart.</p>
+        <p>Three rounds of three minutes on the bag: jab-cross, jab-cross-front kick, then free movement. When your guard drops in round three, that’s the lesson — the work is keeping it up when you’re tired.</p>
+      </div>
+      <div class="hok-fg-phase-lock" hidden>
+        <div class="hok-fg-lock-crown">♛</div>
+        <h4>Locked — opens at Silverback</h4>
+        <p>The Forge Master variation chains everything — jab, cross, front kick — into one flow, under fatigue. It opens after <b>100 days of showing up</b>.</p>
+        <div class="hok-fg-lockbar"><i class="hok-fg-lock-fill"></i></div>
+        <p class="hok-fg-lock-progress"></p>
+        <p class="hok-fg-lock-note">Read one post a day to build your streak. Your streak lives in this browser only.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>This Week’s Drill</h2>
+    <p class="hok-fg-sub">One drill a week, four in rotation.</p>
+    <p class="hok-fg-intro">The Forge rotates its drills every week, so the page is never the same twice. This week’s drill is below — the other three return in the weeks after.</p>
+    <div class="hok-fg-week-now" id="hok-fg-week-now">
+      <p>This week’s drill loads with the page — it rotates every Monday.</p>
+    </div>
+    <ul class="hok-fg-week-list" id="hok-fg-week-list">
+      <li data-week-idx="0"><b>Week A — Stance shadow rounds.</b> Three rounds of two minutes, stance and footwork only. No punches. Move, reset, move again. If your feet are still under you in round three, you did it right.<span class="hok-fg-week-when">Rotates weekly</span></li>
+      <li data-week-idx="1"><b>Week B — The jab ladder.</b> One hundred jabs on the bag, form over speed. Every tenth jab, check: rear hand on the chin, elbow in, hand back on the same line. Slow down before you speed up.<span class="hok-fg-week-when">Rotates weekly</span></li>
+      <li data-week-idx="2"><b>Week C — Footwork ladder.</b> Step-drag forward, step-drag back, angle left, angle right. Ten minutes, no punches, no kicks. Boring? Good. Boring is what balance feels like.<span class="hok-fg-week-when">Rotates weekly</span></li>
+      <li data-week-idx="3"><b>Week D — Breath and guard.</b> Slow shadow work, one round of three minutes. Breathe out on every strike, breathe in as the hand returns. Guard up between everything. The drill is not the punches — it’s the breathing.<span class="hok-fg-week-when">Rotates weekly</span></li>
+    </ul>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>Breathe Like You Mean It</h2>
+    <p class="hok-fg-sub">The smallest skill on this page, and the one that matters most.</p>
+    <div class="hok-fg-panel">
+      <p>Hold your breath and you freeze. Breathe out on every strike — a short, sharp breath through the mouth — and the tension leaves your shoulders. Breathe in as the hand comes home. That rhythm is what keeps you moving when adrenaline tells you to lock up.</p>
+      <p>Practise it away from training: three slow breaths before anything hard — a meeting, a conversation, a walk home at night. The breath you train in the gym is the breath you get on the street.</p>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>How to Practise Safely</h2>
+    <p class="hok-fg-sub">Shadow work, bag work — and nothing else.</p>
+    <div class="hok-fg-panel">
+      <ul>
+        <li><b>Shadow first.</b> Weeks of shadow work before you touch a bag. The mirror is honest and it doesn’t hit back.</li>
+        <li><b>Bag second.</b> Wraps on, gloves on, every time — even for “just a few”. Hands are full of small bones that break easily and heal slowly.</li>
+        <li><b>Space and floor.</b> Clear floor, no clutter, shoes that grip. Most training injuries are trips, not strikes.</li>
+        <li><b>Partners need a coach.</b> Never drill strikes on a person without a qualified instructor in the room. “Just lightly” is how people get hurt.</li>
+        <li><b>Stop means stop.</b> Pain, dizziness, a joint that feels wrong — stop for the day. The Forge will still be here tomorrow.</li>
+      </ul>
+      <p>Log the work in the King’s Ledger — not to show off, but so you can see the weeks stack up. The Ledger is where training becomes a record instead of a mood.</p>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>Watch and Learn</h2>
+    <p class="hok-fg-sub">Four guides from people who teach this for a living. Watch first, then drill.</p>
+    <div class="hok-fg-clip">
+      <h3>Boxing Stance | Beginner Step-By-Step Tutorial</h3>
+      <p>FightCamp — stance, guard and the first footwork: the whole of Phase 1, shown properly.</p>
+      <a class="hok-fg-thumb" href="https://www.youtube.com/watch?v=SjLXzCpRS8U" target="_blank" rel="noopener">
+        <img src="https://i.ytimg.com/vi/SjLXzCpRS8U/hq720.jpg" alt="Boxing Stance | Beginner Step-By-Step Tutorial" />
+      </a>
+      <div class="hok-fg-embed">
+        <iframe src="https://www.youtube.com/embed/SjLXzCpRS8U" title="Boxing Stance | Beginner Step-By-Step Tutorial" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+    </div>
+    <div class="hok-fg-clip">
+      <h3>How to Punch: Jab &amp; Cross Beginner Boxing Tutorial</h3>
+      <p>FightCamp — the jab and the cross from Phase 2, step by step.</p>
+      <a class="hok-fg-thumb" href="https://www.youtube.com/watch?v=YsFK1MMDQgk" target="_blank" rel="noopener">
+        <img src="https://i.ytimg.com/vi/YsFK1MMDQgk/hq720.jpg" alt="How to Punch: Jab &amp; Cross Beginner Boxing Tutorial" />
+      </a>
+      <div class="hok-fg-embed">
+        <iframe src="https://www.youtube.com/embed/YsFK1MMDQgk" title="How to Punch: Jab &amp; Cross Beginner Boxing Tutorial" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+    </div>
+    <div class="hok-fg-clip">
+      <h3>How To Do A Round Kick | Kickboxing for Beginners</h3>
+      <p>FightCamp — the round kick from Phase 3, step by step.</p>
+      <a class="hok-fg-thumb" href="https://www.youtube.com/watch?v=sOPFUfXpxVI" target="_blank" rel="noopener">
+        <img src="https://i.ytimg.com/vi/sOPFUfXpxVI/hq720.jpg" alt="How To Do A Round Kick | Kickboxing for Beginners" />
+      </a>
+      <div class="hok-fg-embed">
+        <iframe src="https://www.youtube.com/embed/sOPFUfXpxVI" title="How To Do A Round Kick | Kickboxing for Beginners" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+    </div>
+    <div class="hok-fg-clip">
+      <h3>How To Throw A Front Kick | Striking Basics Series | Kickboxing</h3>
+      <p>Hayabusa — the front kick from Phase 3, step by step.</p>
+      <a class="hok-fg-thumb" href="https://www.youtube.com/watch?v=WV_OH8cuJFw" target="_blank" rel="noopener">
+        <img src="https://i.ytimg.com/vi/WV_OH8cuJFw/hq720.jpg" alt="How To Throw A Front Kick | Striking Basics Series | Kickboxing" />
+      </a>
+      <div class="hok-fg-embed">
+        <iframe src="https://www.youtube.com/embed/WV_OH8cuJFw" title="How To Throw A Front Kick | Striking Basics Series | Kickboxing" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>Latest in the Forge</h2>
+    <p class="hok-fg-sub">New Forge posts, as they land.</p>
+    <div class="hok-fg-latest" id="hok-fg-latest">
+      <p class="hok-fg-latest-item"><a href="https://projectdlab.blogspot.com/search/label/THE%20FORGE">Browse everything in The Forge →</a></p>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <div class="hok-fg-next">
+      <div class="hok-fg-crown">♛</div>
+      <h2>What’s Next</h2>
+      <p>You know how to stand and how to strike. Now learn when not to — the Situations page is the other half of combat: avoiding, leaving, and what to do when you can’t. And when you want the engine behind the skills, the Forge Hybrid puts the two together in one session.</p>
+      <div class="hok-fg-links">
+        <a class="gold" href="https://projectdlab.blogspot.com/p/kong-combat-situations.html">Kong Combat — Situations →</a>
+        <a class="ghost" href="https://projectdlab.blogspot.com/p/kong-combat-forge-hybrid.html">Kong Combat — Forge Hybrid</a>
+        <a class="ghost" href="https://projectdlab.blogspot.com/p/the-kings-ledger.html">Log it in the King’s Ledger</a>
+        <a class="ghost" href="https://projectdlab.blogspot.com/p/the-great-lock-in-30-day-challenge.html">Take the 30-day Lock-In</a>
+        <button type="button" class="gold" id="hok-fg-save">♛ Save this page in My Court</button>
+      </div>
+    </div>
+    <p class="hok-fg-ties">The Forge ties together:
+      <a href="https://projectdlab.blogspot.com/p/kong-training.html">Kong Training</a> ·
+      <a href="https://projectdlab.blogspot.com/p/kong-nutrition.html">Kong Nutrition</a> ·
+      <a href="https://projectdlab.blogspot.com/p/kong-strength-standard.html">Kong Strength Standard</a> ·
+      <a href="https://projectdlab.blogspot.com/p/the-kings-ledger.html">The King’s Ledger</a> ·
+      <a href="https://projectdlab.blogspot.com/p/the-great-lock-in-30-day-challenge.html">The Great Lock-In</a> ·
+      <a href="https://projectdlab.blogspot.com/p/my-court.html">My Court</a>
+    </p>
+  </div>
+
+  <div class="hok-fg-foot">House of Kong · Project D Lab · Culture · Movement · Dominance · Est. July 2019</div>
+</div>
+<script>
+//<![CDATA[
+(function () {
+  /* ---- Streak: same key (hok-streak) and same gap rule as the
+     Strength Calculators page and the King\u2019s Streak widget. ---- */
+  function streakCount() {
+    var s = { count: 0, lastDate: "" };
+    try {
+      var p = JSON.parse(localStorage.getItem("hok-streak") || "null");
+      if (p && typeof p.count === "number") s.count = Math.max(0, p.count);
+      if (p && typeof p.lastDate === "string") s.lastDate = p.lastDate;
+    } catch (e) { return 0; }
+    if (!s.lastDate) return 0;
+    var parts = s.lastDate.split("-");
+    if (parts.length !== 3) return 0;
+    var last = new Date(+parts[0], +parts[1] - 1, +parts[2]);
+    if (isNaN(last.getTime())) return 0;
+    var today = new Date();
+    var gap = Math.round((Date.UTC(today.getFullYear(), today.getMonth(), today.getDate())
+      - Date.UTC(last.getFullYear(), last.getMonth(), last.getDate())) / 86400000);
+    if (gap <= 1) return s.count;
+    if (gap === 2) {
+      var missed = new Date(last.getFullYear(), last.getMonth(), last.getDate() + 1);
+      var mk = "hok-streak-freeze-" + missed.getFullYear() + "-"
+        + (missed.getMonth() + 1 < 10 ? "0" : "") + (missed.getMonth() + 1);
+      try { return localStorage.getItem(mk) === "available" ? s.count : 0; }
+      catch (e) { return 0; }
+    }
+    return 0;
+  }
+  var STREAK_N = streakCount();
+  function escapeHtml(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+  /* ---- Phased plans: Phase 1 always open; Phase 2 at Squire (7),
+     Phase 3 at Knight (30), Forge Master at Silverback (100). ---- */
+  function initPhases() {
+    var phases = document.querySelectorAll(".hok-fg-phase");
+    for (var i = 0; i < phases.length; i++) {
+      var el = phases[i];
+      var min = parseInt(el.getAttribute("data-min") || "0", 10);
+      var rank = el.getAttribute("data-rank") || "";
+      var body = el.querySelector(".hok-fg-phase-body");
+      var lock = el.querySelector(".hok-fg-phase-lock");
+      if (!body) continue;
+      if (STREAK_N >= min) {
+        body.hidden = false;
+        if (lock) lock.hidden = true;
+        el.classList.add("open");
+      } else {
+        body.hidden = true;
+        if (lock) {
+          lock.hidden = false;
+          var fill = lock.querySelector(".hok-fg-lock-fill");
+          if (fill) fill.style.width = Math.min(100, Math.round(STREAK_N / min * 100)) + "%";
+          var prog = lock.querySelector(".hok-fg-lock-progress");
+          if (prog) {
+            prog.textContent = STREAK_N <= 0
+              ? "You haven\u2019t started your streak yet. Read one post today, and day one begins."
+              : "You\u2019re on day " + STREAK_N + " \u2014 " + (min - STREAK_N) + " more day"
+                + ((min - STREAK_N) === 1 ? "" : "s") + " to " + rank + ".";
+          }
+        }
+      }
+    }
+  }
+  /* ---- Weekly rotation: ISO week number, variant = week % 4 ---- */
+  function isoWeek(d) {
+    var t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+    var day = t.getUTCDay() || 7;
+    t.setUTCDate(t.getUTCDate() + 4 - day);
+    var yearStart = new Date(Date.UTC(t.getUTCFullYear(), 0, 1));
+    return Math.ceil((((t - yearStart) / 86400000) + 1) / 7);
+  }
+  var ROT = [
+    { letter: "A", title: "Week A \u2014 Stance shadow rounds",
+      body: "Three rounds of two minutes, stance and footwork only. No punches. Move, reset, move again. If your feet are still under you in round three, you did it right." },
+    { letter: "B", title: "Week B \u2014 The jab ladder",
+      body: "One hundred jabs on the bag, form over speed. Every tenth jab, check: rear hand on the chin, elbow in, hand back on the same line. Slow down before you speed up." },
+    { letter: "C", title: "Week C \u2014 Footwork ladder",
+      body: "Step-drag forward, step-drag back, angle left, angle right. Ten minutes, no punches, no kicks. Boring? Good. Boring is what balance feels like." },
+    { letter: "D", title: "Week D \u2014 Breath and guard",
+      body: "Slow shadow work, one round of three minutes. Breathe out on every strike, breathe in as the hand returns. Guard up between everything. The drill is not the punches \u2014 it\u2019s the breathing." }
+  ];
+  function initWeek() {
+    var week = isoWeek(new Date());
+    var cur = week % 4;
+    var now = document.getElementById("hok-fg-week-now");
+    if (now) {
+      var r = ROT[cur];
+      now.innerHTML = '<div class="hok-fg-week-tag">This week \u00b7 Week ' + week + " \u00b7 Week " + r.letter + "</div>"
+        + "<h3>" + r.title + "</h3><p>" + r.body + "</p>";
+    }
+    var items = document.querySelectorAll("#hok-fg-week-list li");
+    for (var i = 0; i < items.length; i++) {
+      var li = items[i];
+      var idx = parseInt(li.getAttribute("data-week-idx") || "0", 10);
+      var when = li.querySelector(".hok-fg-week-when");
+      if (!when) continue;
+      if (idx === cur) {
+        li.classList.add("thisweek");
+        when.textContent = "This week \u2014 Week " + week;
+        when.classList.add("now");
+      } else {
+        var ahead = (idx - cur + 4) % 4;
+        when.textContent = "Returns Week " + (week + ahead) + " \u2014 in " + ahead
+          + (ahead === 1 ? " week" : " weeks");
+      }
+    }
+  }
+  /* ---- Latest in the Forge (JSONP label feed). The callback must
+     exist before the feed script tag below runs, so it is assigned
+     here at parse time, not inside init. On failure or an empty
+     feed the static fallback link in the HTML stays put. ---- */
+  window.hokFgBasicsLatest = function (data) {
+    var slot = document.getElementById("hok-fg-latest");
+    if (!slot) return;
+    var entries = (data && data.feed && data.feed.entry) || [];
+    if (!entries.length) return;
+    var html = "";
+    for (var i = 0; i < entries.length && i < 3; i++) {
+      var e = entries[i], url = "";
+      var links = e.link || [];
+      for (var j = 0; j < links.length; j++) { if (links[j].rel === "alternate") url = links[j].href; }
+      var title = (e.title && e.title.$t) || "";
+      if (url && title) html += '<p class="hok-fg-latest-item"><a href="' + url + '">' + escapeHtml(title) + "</a></p>";
+    }
+    if (!html) return;
+    html += '<p class="hok-fg-latest-all"><a href="https://projectdlab.blogspot.com/search/label/THE%20FORGE">See everything in The Forge \u2192</a></p>';
+    slot.innerHTML = html;
+  };
+  /* ---- Save this page in My Court (same hok-court shape as the
+     My Court page: newest first, max 50, deduped by URL). ---- */
+  function initSave() {
+    var btn = document.getElementById("hok-fg-save");
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      var list = [];
+      try { list = JSON.parse(localStorage.getItem("hok-court") || "[]") || []; } catch (e) { list = []; }
+      var url = location.href;
+      var exists = false;
+      for (var i = 0; i < list.length; i++) { if (list[i] && list[i].url === url) exists = true; }
+      if (!exists) {
+        list.unshift({ title: "Kong Combat \u2014 Basics", url: url, blog: "Project D Lab", date: new Date().toISOString() });
+        if (list.length > 50) list.length = 50;
+        try { localStorage.setItem("hok-court", JSON.stringify(list)); } catch (e) {}
+        try { window.dispatchEvent(new CustomEvent("hok-court-changed")); } catch (e) {}
+      }
+      btn.textContent = "Saved in My Court \u265b";
+      btn.disabled = true;
+    });
+  }
+  function init() { initPhases(); initWeek(); initSave(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+//]]>
+</script>
+<script src="https://projectdlab.blogspot.com/feeds/posts/default/-/THE%20FORGE?alt=json-in-script&amp;max-results=3&amp;callback=hokFgBasicsLatest"></script>

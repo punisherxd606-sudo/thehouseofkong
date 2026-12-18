@@ -1,0 +1,53 @@
+<style>
+:root{--g:#d4af37;--gl:#f2dc9a;--v:#050407;--p:#171320;--l:#241d31;--b:#ece5d6;--m:#948da1;--D:'Cinzel',serif;--S:'Cormorant Garamond',serif;--U:'Inter',sans-serif}
+*{box-sizing:border-box}
+.hero{min-height:62vh;background:url('https://raw.githubusercontent.com/punisherxd606-sudo/INTERSECTION/main/_MConverter.eu_THRONE%203%20IMAGE.jpg') center 30%/cover no-repeat;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;padding:40px 20px}
+.hero:before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,4,7,.4),rgba(5,4,7,.85))}
+.hi{position:relative;z-index:2;max-width:760px}
+.kk{font-family:var(--D);letter-spacing:.36em;font-size:.62rem;color:var(--g);margin-bottom:12px}
+.hero h1{font-family:var(--D);font-size:clamp(2.2rem,7vw,4.2rem);font-weight:800;background:linear-gradient(178deg,#fffdf6,#f2dc9a 50%,#d4af37);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin:0 0 10px}
+.hero p{font-family:var(--S);font-style:italic;font-size:1.15rem;color:#ddd6c6;max-width:520px;margin:0 auto}
+.wrap{max-width:1100px;margin:0 auto;padding:40px 20px 60px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.card{background:linear-gradient(165deg,#171320,#0c0a11);border:1px solid #372b4d;border-radius:14px;padding:24px;transition:.3s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-6px);border-color:#1fa063;box-shadow:0 16px 40px rgba(0,0,0,.55)}
+.card .lab{font-family:var(--D);font-size:.52rem;letter-spacing:.22em;color:#4fd693;margin-bottom:8px}
+.card h3{font-family:var(--D);font-size:1.15rem;margin:0 0 10px;color:#f2dc9a}
+.card p{font-size:.84rem;color:var(--m);flex:1;margin:0 0 16px}
+.card a{font-family:var(--D);font-size:.58rem;letter-spacing:.16em;color:#0a0710;background:#1fa063;padding:10px;border-radius:6px;text-align:center;text-decoration:none;font-weight:700}
+.card a:hover{filter:brightness(1.15)}
+.back{text-align:center;margin-top:40px}
+.back a{font-family:var(--D);letter-spacing:.2em;font-size:.62rem;color:#d4af37;border:1px solid #d4af37;padding:12px 22px;border-radius:30px;text-decoration:none}
+.loading{text-align:center;padding:40px;color:#948da1;font-family:var(--S);font-style:italic}
+</style>
+
+<div class="hero">
+  <div class="hi">
+    <div class="kk">REALM 01 · THE BODY</div>
+    <h1>PROJECT D LAB</h1>
+    <p>The physiological stack. Hardware that makes the ninety days possible.</p>
+  </div>
+</div>
+<div class="wrap">
+  <div id="grid" class="grid"><div class="loading">Drawing the protocols…</div></div>
+  <div class="back"><a href="https://danceknightalpha.blogspot.com/">♛ RETURN TO THE THRONE</a></div>
+</div>
+<script>
+fetch('https://projectdlab.blogspot.com/feeds/posts/default?alt=json&max-results=50')
+  .then(r=>r.json())
+  .then(d=>{
+    const posts=(d.feed.entry||[]).filter(e=>{
+      const labels=(e.category||[]).map(c=>c.term);
+      return labels.includes('Body');
+    });
+    const grid=document.getElementById('grid');
+    if(!posts.length){grid.innerHTML='<div class="loading">No Body protocols yet.</div>';return;}
+    grid.innerHTML=posts.map(p=>{
+      const title=p.title.$t;
+      const link=p.link.find(l=>l.rel==='alternate').href;
+      const summary=(p.summary?p.summary.$t:'').replace(/<[^>]+>/g,'').slice(0,140)+'…';
+      return `<div class="card"><div class="lab">BODY</div><h3>${title}</h3><p>${summary}</p><a href="${link}">OPEN LAB RECORD ↗</a></div>`;
+    }).join('');
+  })
+  .catch(()=>{document.getElementById('grid').innerHTML='<div class="loading">Feed unavailable.</div>';});
+</script>

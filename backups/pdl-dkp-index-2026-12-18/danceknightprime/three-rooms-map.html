@@ -1,0 +1,289 @@
+<!-- ============================================================================
+HOUSE OF KONG — Three Rooms Map: the floor plan of the House
+============================================================================
+HOW TO INSTALL (EMDEXTER first — one map of the whole House, so one copy
+on the main room is enough and the other two blogs link to it; the SAME
+file also works pasted on Project D Lab and DanceKnightPrime if you want
+a copy on each blog — nothing in it is EMDEXTER-only):
+  1. Blogger → EMDEXTER → Pages → New page. Title it "Three Rooms Map"
+     (the page slug will be /p/three-rooms-map.html).
+  2. In the page editor, switch to HTML view and paste this WHOLE file.
+  3. Publish. Then link it from the header or menu of ALL THREE blogs,
+     pointing at https://emdexter.blogspot.com/p/three-rooms-map.html
+  (Fixed 2 Dec 2026: the six "Start Here" links now point at each blog's
+  live Begin Your Journey Here page — the old /p/start-here.html links
+  were dead. Room names changed the same night: The Study / The Forge /
+  The Stage — the old Penthouse / Mansion names belong to the
+  Chimpmagnet Trillionaire Club galleries and would have confused readers.
+  "YOU ARE HERE" (same night): the map reads which blog it is on and puts
+  a regal-red YOU ARE HERE badge on that room — The Study on EMDEXTER, The Forge
+  on Project D Lab, The Stage on DanceKnightPrime. It works on any blog the
+  file is pasted on, so a copy on each blog lights the right room on each.
+  Note: the page TITLE sets the address. The live EMDEXTER copy is titled
+  "HOUSE OF KONG PLATFORM MAP", so its address is
+  /p/house-of-kong-platform-map.html — either rename the page to
+  "Three Rooms Map" or point the menu link at the real address.)
+  This page never touches your posts. Your posts go out exactly as
+  written. The "newest post" line under each room refreshes itself live
+  from that blog's feed, so the map never goes stale; if a feed fails,
+  the room simply links to its homepage instead.
+============================================================================= -->
+<style>
+  #hok-map{font-family:Georgia,'Times New Roman',serif;color:#f2f2f2;
+    background:#121212;border:1px solid #3a3a3a;border-radius:14px;
+    overflow:hidden;margin:0 auto;max-width:980px}
+  #hok-map *{box-sizing:border-box}
+  .hok-map-hero{position:relative;text-align:center;padding:2.6em 1.5em 2em;overflow:hidden;
+    background:radial-gradient(ellipse 75% 60% at 50% 26%,rgba(212,175,55,.17),transparent 70%)}
+  .hok-map-crown{font-size:2.6em;line-height:1;color:#d4af37;
+    text-shadow:0 0 24px rgba(212,175,55,.8)}
+  .hok-map-hero h1{margin:.2em 0 .15em;font-size:2.3em;letter-spacing:.08em;
+    color:#f5d76e;text-transform:uppercase;
+    background:linear-gradient(100deg,#8a6d1f,#f5d76e 40%,#fff2b0 50%,#f5d76e 60%,#8a6d1f);
+    background-size:200% 100%;-webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;animation:hok-map-shimmer 6s ease-in-out infinite}
+  @keyframes hok-map-shimmer{0%,100%{background-position:120% 0}50%{background-position:-20% 0}}
+  .hok-map-tag{font-size:1.05em;color:#e6e6e6;font-style:italic}
+  .hok-map-choose{margin-top:1.1em;font-size:1.05em;color:#f5d76e;letter-spacing:.06em}
+  .hok-map-banner{border-top:1px solid #3a3a3a;border-bottom:1px solid #3a3a3a;line-height:0}
+  .hok-map-banner img{width:100%;height:250px;object-fit:cover;object-position:center;display:block}
+  .hok-map-house{position:relative;margin:2em 1.6em;padding:1.4em 1.2em 1.2em;
+    border:3px solid #d4af37;border-radius:6px;
+    background:linear-gradient(180deg,#1c1a17,#141414);overflow:hidden}
+  .hok-map-house .hok-map-mote{position:absolute;bottom:-12px;border-radius:50%;pointer-events:none;
+    background:rgba(212,175,55,.55);animation:hok-map-float linear infinite}
+  @keyframes hok-map-float{0%{transform:translateY(0);opacity:0}
+    12%{opacity:.75}85%{opacity:.45}100%{transform:translateY(-480px);opacity:0}}
+  .hok-map-label{display:flex;align-items:center;gap:.9em;margin:0 0 1em;
+    color:#d4af37;font-size:.8em;letter-spacing:.3em;text-transform:uppercase;
+    font-family:Arial,Helvetica,sans-serif;text-align:center}
+  .hok-map-label::before,.hok-map-label::after{content:"";flex:1;height:1px;
+    background:#d4af37;opacity:.6}
+  @media (max-width:560px){.hok-map-label{font-size:.72em;letter-spacing:.18em;gap:.6em}}
+  .hok-map-grid{display:grid;grid-template-columns:1fr 74px 1fr;gap:0;align-items:stretch}
+  .hok-map-room{position:relative;background:#1e1c19;border:2px solid #8a6d1f;
+    border-radius:8px;padding:1.3em 1.2em 1.2em;text-align:center;overflow:hidden}
+  .hok-map-room:hover{border-color:#f5d76e}
+  .hok-map-room.hok-map-study{grid-column:1 / -1;margin-bottom:14px;
+    border-color:#d4af37;
+    background:linear-gradient(180deg,#241f16,#1e1c19)}
+  .hok-map-room.hok-here{border-color:#a4133c;border-width:3px;
+    box-shadow:0 0 28px rgba(164,19,60,.45)}
+  .hok-map-here{display:inline-block;background:#a4133c;color:#fff;
+    font-family:Arial,Helvetica,sans-serif;font-size:.68em;font-weight:700;
+    letter-spacing:.2em;text-transform:uppercase;padding:.4em 1em;
+    border-radius:999px;margin-bottom:.55em;box-shadow:0 2px 10px rgba(0,0,0,.5)}
+  .hok-map-here::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;
+    background:#fff;margin-right:.5em;animation:hok-map-here-pulse 1.6s ease-in-out infinite}
+  @keyframes hok-map-here-pulse{0%,100%{opacity:1}50%{opacity:.25}}
+  .hok-map-room h2{margin:.15em 0 .1em;font-size:1.45em;letter-spacing:.06em;
+    text-transform:uppercase;color:#f5d76e}
+  .hok-map-room h2 a{color:#f5d76e;text-decoration:none}
+  .hok-map-room h2 a:hover{text-decoration:underline}
+  .hok-map-blog{font-size:.78em;letter-spacing:.28em;text-transform:uppercase;
+    color:#d4af37;font-family:Arial,Helvetica,sans-serif}
+  .hok-map-mascot{width:120px;height:132px;margin:.7em auto .4em;overflow:hidden;
+    border-radius:12px;border:2px solid #d4af37;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+  .hok-map-mascot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+  .hok-map-pitch{font-family:Arial,Helvetica,sans-serif;font-size:.95em;line-height:1.6;color:#d8d8d8;margin:.5em 0 .9em}
+  .hok-map-door{display:inline-block;padding:.55em 1.2em;border-radius:999px;
+    background:#d4af37;color:#141414;font-weight:700;text-decoration:none;
+    font-family:Arial,Helvetica,sans-serif;font-size:.9em}
+  .hok-map-door:hover{background:#f5d76e}
+  .hok-map-links{margin-top:.9em;font-family:Arial,Helvetica,sans-serif;font-size:.86em}
+  .hok-map-links a{color:#f5d76e;text-decoration:underline;text-underline-offset:3px;margin:0 .4em}
+  .hok-map-newest{margin-top:.9em;padding-top:.8em;border-top:1px solid #3a3a3a;
+    font-family:Arial,Helvetica,sans-serif;font-size:.88em;line-height:1.5;color:#c9c9c9;text-align:left}
+  .hok-map-newest b{display:block;font-size:.75em;letter-spacing:.14em;text-transform:uppercase;color:#bdbdbd;margin-bottom:.25em}
+  .hok-map-newest a{color:#e8e8e8;text-decoration:underline;text-underline-offset:3px}
+  .hok-map-newest a:hover{color:#f5d76e}
+  .hok-map-hall{display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:.4em 0;position:relative}
+  .hok-map-hall span{font-size:.68em;letter-spacing:.22em;text-transform:uppercase;color:#d4af37;
+    font-family:Arial,Helvetica,sans-serif;writing-mode:vertical-rl;margin-bottom:.6em}
+  .hok-map-stair{display:flex;flex-direction:column-reverse;align-items:center;gap:3px}
+  .hok-map-stair i{display:block;height:7px;background:#8a6d1f;border:1px solid #d4af37;border-radius:2px}
+  .hok-map-stair i:nth-child(1){width:14px}
+  .hok-map-stair i:nth-child(2){width:22px}
+  .hok-map-stair i:nth-child(3){width:30px}
+  .hok-map-stair i:nth-child(4){width:38px}
+  .hok-map-stair i:nth-child(5){width:46px}
+  .hok-map-stair i:nth-child(6){width:54px;background:#d4af37}
+  .hok-map-foot{padding:1.8em 1.6em;border-top:1px solid #2e2e2e;text-align:center}
+  .hok-map-foot h2{margin:0 0 .3em;font-size:1.3em;letter-spacing:.08em;color:#d4af37;text-transform:uppercase}
+  .hok-map-foot p{margin:.4em auto 1em;max-width:620px;font-size:1em;line-height:1.6;color:#d8d8d8}
+  .hok-map-foot .hok-map-house-links{display:flex;flex-wrap:wrap;gap:.8em;justify-content:center;
+    font-family:Arial,Helvetica,sans-serif}
+  .hok-map-foot .hok-map-house-links a{display:inline-block;padding:.55em 1.1em;border:1px solid #d4af37;
+    border-radius:999px;color:#f5d76e;text-decoration:none;font-size:.9em}
+  .hok-map-foot .hok-map-house-links a:hover{background:#d4af37;color:#141414}
+  .hok-map-credit{text-align:center;padding:1.4em;color:#8a8a8a;font-size:.85em;
+    font-family:Arial,Helvetica,sans-serif;border-top:1px solid #2e2e2e}
+  @media (max-width:640px){
+    .hok-map-grid{grid-template-columns:1fr}
+    .hok-map-room.hok-map-study{grid-column:1;margin-bottom:12px}
+    .hok-map-hall{flex-direction:row;padding:.9em 0}
+    .hok-map-hall span{writing-mode:horizontal-tb;margin:0 .8em 0 0}
+    .hok-map-stair{flex-direction:row-reverse;align-items:flex-end}
+    .hok-map-house{margin:1.4em 1em}
+    .hok-map-hero h1{font-size:1.8em}
+  }
+</style>
+<div id="hok-map">
+  <div class="hok-map-hero">
+    <div class="hok-map-crown">♛</div>
+    <h1>Three Rooms, One House</h1>
+    <div class="hok-map-tag">Culture · Movement · Dominance — one House, three doors. Walk the floor plan and pick where you belong tonight.</div>
+    <div class="hok-map-choose">Choose your room ↓</div>
+  </div>
+  <div class="hok-map-banner"><img src="https://drive.google.com/thumbnail?id=1b0GZzPZw8ltKB7c3fu2CuS1N88ev8zzE&amp;sz=w1600" alt="The golden gates of the House of Kong"></div>
+
+  <div class="hok-map-house" id="hok-map-house">
+    <div class="hok-map-label">The House of Kong · Floor Plan</div>
+    <div class="hok-map-grid">
+
+      <div class="hok-map-room hok-map-study">
+        <div class="hok-map-blog">EMDEXTER</div>
+        <h2><a href="https://emdexter.blogspot.com/">The Study</a></h2>
+        <div class="hok-map-mascot"><img src="https://drive.google.com/thumbnail?id=1atg7DlHo-PUsh1AdUZr5aR7ZCVIYK3-_&amp;sz=w512" alt="EMDEXTER mascot, a baby gorilla in a suit" onerror="this.parentNode.remove()"></div>
+        <p class="hok-map-pitch">Tech, AI and business — the thinking room. Sharp essays, the maths shown, the hype stripped out.</p>
+        <a class="hok-map-door" href="https://emdexter.blogspot.com/">Enter the Study →</a>
+        <div class="hok-map-links">
+          <a href="https://emdexter.blogspot.com/p/begin-your-journey-here.html">Start Here</a>
+          <a href="https://emdexter.blogspot.com/p/trophy-room.html">♛ Trophy Room</a>
+        </div>
+        <div class="hok-map-newest" id="hok-map-newest-emdexter"><b>Newest in the Study</b>Finding the latest post…</div>
+      </div>
+
+      <div class="hok-map-room">
+        <div class="hok-map-blog">Project D Lab</div>
+        <h2><a href="https://projectdlab.blogspot.com/">The Forge</a></h2>
+        <div class="hok-map-mascot"><img src="https://drive.google.com/thumbnail?id=1U58_MwqxkezJakB8XzcATA8km2sMAlzt&amp;sz=w512" alt="Project D Lab mascot, a baby gorilla with a barbell" onerror="this.parentNode.remove()"></div>
+        <p class="hok-map-pitch">Mindset, body and wealth — the building room. A better version of yourself, built in public, one rep at a time.</p>
+        <a class="hok-map-door" href="https://projectdlab.blogspot.com/">Enter the Forge →</a>
+        <div class="hok-map-links">
+          <a href="https://projectdlab.blogspot.com/p/begin-your-journey-here.html">Start Here</a>
+          <a href="https://projectdlab.blogspot.com/p/trophy-room.html">♛ Trophy Room</a>
+        </div>
+        <div class="hok-map-newest" id="hok-map-newest-projectdlab"><b>Newest in the Forge</b>Finding the latest post…</div>
+      </div>
+
+      <div class="hok-map-hall" aria-hidden="true">
+        <span>Grand Staircase</span>
+        <div class="hok-map-stair"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+
+      <div class="hok-map-room">
+        <div class="hok-map-blog">DanceKnightPrime</div>
+        <h2><a href="https://danceknightprime.blogspot.com/">The Stage</a></h2>
+        <div class="hok-map-mascot"><img src="https://drive.google.com/thumbnail?id=1JX2QI7Pl7tLqybsuOpjb-Gk5nEtlHHgW&amp;sz=w512" alt="DanceKnightPrime mascot, a baby gorilla knight" onerror="this.parentNode.remove()"></div>
+        <p class="hok-map-pitch">Culture, gaming and play — the proving room. Dance, games and music, with attention trained like a skill.</p>
+        <a class="hok-map-door" href="https://danceknightprime.blogspot.com/">Enter the Stage →</a>
+        <div class="hok-map-links">
+          <a href="https://danceknightprime.blogspot.com/p/begin-your-journey-here.html">Start Here</a>
+          <a href="https://danceknightprime.blogspot.com/p/trophy-room.html">♛ Trophy Room</a>
+        </div>
+        <div class="hok-map-newest" id="hok-map-newest-danceknightprime"><b>Newest in the Stage</b>Finding the latest post…</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="hok-map-foot">
+    <h2>One House, three ways in</h2>
+    <p>New here? Start with the room that sounds like you — or take the tour: every room has its own Start Here page, and the Trophy Room holds the best of all three.</p>
+    <div class="hok-map-house-links">
+      <a href="https://emdexter.blogspot.com/p/begin-your-journey-here.html">EMDEXTER · Start Here</a>
+      <a href="https://projectdlab.blogspot.com/p/begin-your-journey-here.html">Project D Lab · Start Here</a>
+      <a href="https://danceknightprime.blogspot.com/p/begin-your-journey-here.html">DanceKnightPrime · Start Here</a>
+      <a href="https://emdexter.blogspot.com/p/trophy-room.html">♛ The Trophy Room</a>
+    </div>
+  </div>
+
+  <div class="hok-map-credit">House of Kong · Culture · Movement · Dominance · Est. July 2019</div>
+</div>
+<script>
+(function () {
+  var ROOMS = [
+    { id: "hok-map-newest-emdexter", home: "https://emdexter.blogspot.com/",
+      feed: "https://emdexter.blogspot.com/feeds/posts/default" },
+    { id: "hok-map-newest-projectdlab", home: "https://projectdlab.blogspot.com/",
+      feed: "https://projectdlab.blogspot.com/feeds/posts/default" },
+    { id: "hok-map-newest-danceknightprime", home: "https://danceknightprime.blogspot.com/",
+      feed: "https://danceknightprime.blogspot.com/feeds/posts/default" }
+  ];
+  function escapeHtml(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+  function fetchNewest(room) {
+    var done = false, fn = "hokMap_" + Date.now() + "_" + Math.floor(Math.random() * 1e6);
+    var timer = setTimeout(function () { finish(null); }, 8000);
+    window[fn] = function (data) { finish(data); };
+    function finish(data) {
+      if (done) return; done = true; clearTimeout(timer);
+      var s = document.getElementById(fn); if (s) s.remove();
+      try { delete window[fn]; } catch (e) { window[fn] = undefined; }
+      var slot = document.getElementById(room.id);
+      if (!slot) return;
+      var label = slot.querySelector("b");
+      var labelHtml = label ? "<b>" + label.textContent + "</b>" : "";
+      var post = null;
+      if (data && data.feed && data.feed.entry && data.feed.entry.length) {
+        var e = data.feed.entry[0], url = "";
+        (e.link || []).forEach(function (l) { if (l.rel === "alternate") url = l.href; });
+        if (url) post = { title: (e.title && e.title.$t) || "", url: url };
+      }
+      if (post) {
+        slot.innerHTML = labelHtml + '<a href="' + post.url + '">' + escapeHtml(post.title) + "</a>";
+      } else {
+        slot.innerHTML = labelHtml + '<a href="' + room.home + '">Visit the blog for the latest post \u2192</a>';
+      }
+    }
+    var s = document.createElement("script");
+    s.id = fn; s.async = true;
+    s.src = room.feed + "?alt=json-in-script&callback=" + fn + "&max-results=1";
+    s.onerror = function () { finish(null); };
+    document.head.appendChild(s);
+  }
+  function markHere() {
+    var host = location.hostname || "";
+    var key = host.indexOf("emdexter") !== -1 ? "emdexter"
+      : host.indexOf("projectdlab") !== -1 ? "projectdlab"
+      : host.indexOf("danceknightprime") !== -1 ? "danceknightprime" : "";
+    if (!key) return;
+    var slot = document.getElementById("hok-map-newest-" + key);
+    if (!slot) return;
+    var room = slot.closest ? slot.closest(".hok-map-room") : null;
+    if (!room) return;
+    room.classList.add("hok-here");
+    var badge = document.createElement("div");
+    badge.className = "hok-map-here";
+    badge.textContent = "YOU ARE HERE";
+    room.insertBefore(badge, room.firstChild);
+  }
+  function init() {
+    markHere();
+    ROOMS.forEach(fetchNewest);
+    var house = document.getElementById("hok-map-house");
+    if (house) {
+      for (var i = 0; i < 14; i++) {
+        var mote = document.createElement("span");
+        mote.className = "hok-map-mote";
+        var size = 3 + Math.floor(Math.random() * 4);
+        mote.style.width = size + "px"; mote.style.height = size + "px";
+        mote.style.left = (Math.random() * 100) + "%";
+        mote.style.animationDuration = (7 + Math.random() * 6) + "s";
+        mote.style.animationDelay = (-Math.random() * 10) + "s";
+        house.appendChild(mote);
+      }
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+<br>
+<br>
+<br>
+<br>

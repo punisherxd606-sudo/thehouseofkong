@@ -1,0 +1,486 @@
+<!-- ============================================================================
+HOUSE OF KONG — Kong Training: Recovery (The Forge, Project D Lab)
+============================================================================
+HOW TO INSTALL:
+  1. Blogger → Project D Lab → Pages → New page.
+  2. Title it exactly "Kong Training — Recovery".
+  3. In the page editor, switch to HTML view and paste this WHOLE file.
+  4. Publish. The page will live at:
+       https://projectdlab.blogspot.com/p/kong-training-recovery.html
+HOW IT WORKS:
+  Recovery as a system: sleep, rest days, deload weeks, soreness versus
+  injury, active recovery, and food and water as recovery tools, tied to
+  the Build, Cut and Shredded programmes. Phase 1 is always open.
+  Phase 2 unlocks at Squire (7-day reading streak), Phase 3 at Knight
+  (30 days), and the Forge Master variation at Silverback (100 days),
+  all read from localStorage key hok-streak in this browser only. The
+  weekly rotation (Week A/B/C/D) follows the ISO week number. "Latest
+  in the Forge" reads the THE FORGE label feed live. Nothing here
+  touches your posts. Your posts go out exactly as written.
+============================================================================= -->
+<style>
+  #hok-fg-recovery{font-family:Georgia,'Times New Roman',serif;color:#f2f2f2;
+    background:#121212;border:1px solid #3a3a3a;border-radius:14px;
+    overflow:hidden;margin:0 auto;max-width:860px}
+  #hok-fg-recovery *{box-sizing:border-box}
+  .hok-fg-hero{position:relative;text-align:center;padding:2.8em 1.5em 2.2em;overflow:hidden;
+    background:radial-gradient(ellipse 75% 60% at 50% 26%,rgba(212,175,55,.17),transparent 70%)}
+  .hok-fg-crown{font-size:2.6em;line-height:1;color:#d4af37;
+    text-shadow:0 0 24px rgba(212,175,55,.8)}
+  .hok-fg-eyebrow{font-size:.82em;letter-spacing:.35em;color:#d4af37;text-transform:uppercase;
+    font-family:Arial,Helvetica,sans-serif;margin:1.4em 0 0}
+  .hok-fg-hero h1{margin:.2em 0 .15em;font-size:2.3em;letter-spacing:.08em;
+    color:#f5d76e;text-transform:uppercase;
+    background:linear-gradient(100deg,#8a6d1f,#f5d76e 40%,#fff2b0 50%,#f5d76e 60%,#8a6d1f);
+    background-size:200% 100%;-webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;animation:hok-fg-shimmer 6s ease-in-out infinite}
+  @keyframes hok-fg-shimmer{0%,100%{background-position:120% 0}50%{background-position:-20% 0}}
+  .hok-fg-tag{font-size:1.05em;color:#e6e6e6;font-style:italic}
+  .hok-fg-section{padding:2.2em 1.6em;border-top:1px solid #2e2e2e}
+  .hok-fg-section h2{text-align:center;margin:0 0 .3em;font-size:1.5em;
+    letter-spacing:.08em;color:#d4af37;text-transform:uppercase}
+  .hok-fg-sub{text-align:center;color:#bdbdbd;font-style:italic;margin:0 0 1.6em;font-size:.98em}
+  .hok-fg-intro{max-width:720px;margin:0 auto 1.6em;text-align:center;font-size:1.05em;
+    line-height:1.65;color:#e0e0e0}
+  .hok-fg-intro b{color:#f5d76e}
+  .hok-fg-panel{max-width:720px;margin:0 auto 1.2em;background:#1c1a17;border:1px solid #3a3a3a;
+    border-radius:10px;padding:1.2em 1.4em}
+  .hok-fg-panel h3{margin:0 0 .5em;color:#f5d76e;font-size:1.15em;letter-spacing:.05em;text-transform:uppercase}
+  .hok-fg-panel p{margin:.5em 0;font-family:Arial,Helvetica,sans-serif;font-size:.95em;line-height:1.65;color:#d8d8d8}
+  .hok-fg-panel p b{color:#f5d76e}
+  .hok-fg-panel ul{margin:.5em 0;padding-left:1.3em;font-family:Arial,Helvetica,sans-serif;
+    font-size:.95em;line-height:1.7;color:#d8d8d8}
+  .hok-fg-panel ul b{color:#f5d76e}
+  .hok-fg-safety{max-width:720px;margin:0 auto 1.2em;background:#1c1a17;border:1px solid #ff7a1a;
+    border-left:4px solid #ff7a1a;border-radius:10px;padding:1.2em 1.4em}
+  .hok-fg-safety h3{margin:0 0 .4em;color:#ff7a1a;font-size:1.1em;letter-spacing:.06em;text-transform:uppercase}
+  .hok-fg-safety p{margin:.5em 0;font-family:Arial,Helvetica,sans-serif;font-size:.95em;line-height:1.65;color:#d8d8d8}
+  .hok-fg-safety p b{color:#f5d76e}
+  .hok-fg-note{max-width:720px;margin:1.6em auto 0;font-family:Arial,Helvetica,sans-serif;
+    font-size:.88em;line-height:1.65;color:#bdbdbd;font-style:italic;text-align:center}
+  .hok-fg-links{margin-top:1.4em;display:flex;flex-wrap:wrap;justify-content:center;gap:.7em}
+  .hok-fg-links a,.hok-fg-links button{display:inline-block;padding:.7em 1.3em;border-radius:999px;text-decoration:none;
+    font-family:Arial,Helvetica,sans-serif;font-size:.92em;font-weight:700;min-height:44px;line-height:1.4;cursor:pointer}
+  .hok-fg-links a.gold,.hok-fg-links button.gold{background:#d4af37;color:#141414;border:1px solid #d4af37}
+  .hok-fg-links a.gold:hover,.hok-fg-links button.gold:hover{background:#f5d76e}
+  .hok-fg-links a.ghost{border:1px solid #d4af37;color:#f5d76e}
+  .hok-fg-links a.ghost:hover{background:#241f18}
+  .hok-fg-links button:disabled{opacity:.65;cursor:default}
+  /* ---- Phases: Phase 1 always open; 2, 3 and Forge Master unlock on streak ---- */
+  .hok-fg-phase{max-width:720px;margin:0 auto 1.2em;background:#1c1a17;border:1px solid #3a3a3a;
+    border-radius:10px;padding:1.2em 1.4em}
+  .hok-fg-phase[hidden]{display:none}
+  .hok-fg-phase-tag{display:inline-block;font-family:Arial,Helvetica,sans-serif;font-size:.75em;
+    font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#141414;
+    background:#d4af37;border-radius:999px;padding:.35em 1em;margin-bottom:.7em}
+  .hok-fg-phase-tag.ember{background:#ff7a1a;color:#141414}
+  .hok-fg-phase h3{margin:0 0 .5em;color:#f5d76e;font-size:1.2em;letter-spacing:.05em;text-transform:uppercase}
+  .hok-fg-phase p{margin:.5em 0;font-family:Arial,Helvetica,sans-serif;font-size:.95em;line-height:1.65;color:#d8d8d8}
+  .hok-fg-phase p b{color:#f5d76e}
+  .hok-fg-phase ul{margin:.5em 0;padding-left:1.3em;font-family:Arial,Helvetica,sans-serif;
+    font-size:.95em;line-height:1.7;color:#d8d8d8}
+  .hok-fg-phase ul b{color:#f5d76e}
+  .hok-fg-locked{max-width:720px;margin:0 auto 1.2em;padding:1.8em 1.4em;text-align:center;
+    border:1px solid #3a3a3a;border-radius:10px;
+    background:radial-gradient(ellipse 75% 60% at 50% 26%,rgba(212,175,55,.12),transparent 70%)}
+  .hok-fg-locked[hidden]{display:none}
+  .hok-fg-lock-crown{font-size:2em;line-height:1;color:#d4af37}
+  .hok-fg-lock-eyebrow{font-size:.78em;letter-spacing:.3em;color:#d4af37;text-transform:uppercase;
+    font-family:Arial,Helvetica,sans-serif;margin:1em 0 0}
+  .hok-fg-locked h3{margin:.3em 0 .5em;font-size:1.3em;letter-spacing:.06em;color:#f5d76e;text-transform:uppercase}
+  .hok-fg-lock-lede{max-width:560px;margin:0 auto 1.2em;font-size:1em;line-height:1.6;color:#e0e0e0}
+  .hok-fg-lock-lede b{color:#f5d76e}
+  .hok-fg-lockbar{max-width:420px;height:10px;margin:0 auto;background:#2c2c2c;border-radius:99px;
+    overflow:hidden;border:1px solid #3a3a3a}
+  .hok-fg-lockbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8a6d1f,#d4af37,#f5d76e)}
+  .hok-fg-lock-progress{font-family:Arial,Helvetica,sans-serif;font-size:1em;color:#f5d76e;margin:.8em 0 0}
+  .hok-fg-lock-note{max-width:560px;margin:1.2em auto 0;font-family:Arial,Helvetica,sans-serif;
+    font-size:.9em;line-height:1.6;color:#bdbdbd}
+  .hok-fg-lock-note b{color:#f5d76e}
+  /* ---- Weekly rotation ---- */
+  .hok-fg-week-banner{max-width:720px;margin:0 auto 1.4em;text-align:center;font-size:1.05em;
+    line-height:1.6;color:#f2f2f2}
+  .hok-fg-week-banner b{color:#f5d76e}
+  .hok-fg-week-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.9em;
+    max-width:720px;margin:0 auto}
+  .hok-fg-week-card{background:#1c1a17;border:1px solid #3a3a3a;border-radius:10px;padding:1.1em 1.2em;text-align:center}
+  .hok-fg-week-card h3{margin:0 0 .4em;color:#f5d76e;font-size:1.05em;letter-spacing:.06em;text-transform:uppercase}
+  .hok-fg-week-card p{margin:.4em 0 0;font-family:Arial,Helvetica,sans-serif;font-size:.9em;line-height:1.6;color:#d8d8d8}
+  .hok-fg-week-return{display:inline-block;margin-top:.7em;font-family:Arial,Helvetica,sans-serif;
+    font-size:.8em;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#bdbdbd}
+  .hok-fg-week-card.hok-fg-week-now{border:2px solid #ff7a1a;
+    box-shadow:0 0 24px rgba(255,122,26,.3)}
+  .hok-fg-week-card.hok-fg-week-now .hok-fg-week-return{color:#ff7a1a}
+  /* ---- Latest in the Forge ---- */
+  .hok-fg-latest-item{display:flex;flex-wrap:wrap;gap:.4em .8em;align-items:baseline;
+    max-width:720px;margin:0 auto;padding:.8em 0;border-top:1px solid #2c2c2c;
+    font-family:Arial,Helvetica,sans-serif}
+  .hok-fg-latest-item a{flex:1;color:#e8e8e8;text-decoration:none;font-size:1em;line-height:1.5}
+  .hok-fg-latest-item a:hover{color:#d4af37;text-decoration:underline}
+  .hok-fg-latest-date{color:#bdbdbd;font-size:.85em;white-space:nowrap}
+  .hok-fg-latest-empty{max-width:720px;margin:0 auto;padding:.8em 0;text-align:center;
+    font-family:Arial,Helvetica,sans-serif;font-size:.95em;color:#bdbdbd}
+  .hok-fg-latest-empty a{color:#f5d76e}
+  /* ---- What's next ---- */
+  .hok-fg-next{max-width:720px;margin:0 auto;background:radial-gradient(ellipse 80% 70% at 50% 20%,rgba(212,175,55,.2),transparent 70%),#1c1a17;
+    border:1px solid #d4af37;border-radius:12px;padding:1.8em 1.4em;text-align:center}
+  .hok-fg-next h3{margin:0 0 .4em;font-size:1.4em;letter-spacing:.06em;color:#f5d76e;text-transform:uppercase}
+  .hok-fg-next p{margin:.5em auto;max-width:560px;font-size:1.02em;line-height:1.65;color:#e0e0e0}
+  .hok-fg-next p b{color:#f5d76e}
+  .hok-fg-ties{max-width:720px;margin:1.6em auto 0;text-align:center;font-family:Arial,Helvetica,sans-serif;font-size:.92em;line-height:2;color:#bdbdbd}
+  .hok-fg-ties a{color:#f5d76e}
+  .hok-fg-foot{text-align:center;padding:1.6em;color:#8a8a8a;font-size:.85em;
+    font-family:Arial,Helvetica,sans-serif;border-top:1px solid #2e2e2e}
+  @media (max-width:640px){
+    .hok-fg-hero h1{font-size:1.8em}
+    .hok-fg-section{padding:1.8em 1em}
+    .hok-fg-week-grid{grid-template-columns:1fr}
+    .hok-fg-links a,.hok-fg-links button{width:100%;text-align:center}
+  }
+</style>
+<div id="hok-fg-recovery">
+  <div class="hok-fg-hero">
+    <div class="hok-fg-crown">♛</div>
+    <div class="hok-fg-eyebrow">Project D Lab · The Forge · Training</div>
+    <h1>Kong Training — Recovery</h1>
+    <div class="hok-fg-tag">Training breaks muscle down. Recovery is what builds it back — stronger. Skip it and you are just getting tired on purpose.</div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>The idea in one paragraph</h2>
+    <p class="hok-fg-sub">You do not get stronger in the gym. You get stronger between sessions.</p>
+    <p class="hok-fg-intro">A hard session is a signal, not the result. The result happens while you sleep, eat and rest — that is when the body repairs the muscle, refills its fuel and adapts. <b>Recovery is not time off from training. Recovery is the second half of training.</b> This page is the system for it: sleep, rest days, deloads, and knowing when to back off before your body backs you off.</p>
+    <div class="hok-fg-safety">
+      <h3>See a doctor first</h3>
+      <p>This page is general information, <b>not medical advice</b>. If you have a medical condition, an old injury, you are pregnant, or you are under 18, talk to a doctor before changing how you train or eat. Sharp, localised or persistent pain, pain that changes how you move, and any numbness or tingling are reasons to get checked — not reasons to train through it.</p>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>Recovery, in phases</h2>
+    <p class="hok-fg-sub">Phase 1 is yours today. The rest open as you keep showing up to read.</p>
+    <p class="hok-fg-intro">Recovery rewards the same habit as training: showing up, day after day. <b>Your reading streak opens the next phase</b>, and the streak lives in this browser only: read one House of Kong post a day and the door opens. No account, no app, no cross-device magic.</p>
+
+    <div class="hok-fg-phase">
+      <span class="hok-fg-phase-tag">Phase 1 · Open now</span>
+      <h3>Sleep and Rest Days</h3>
+      <p>Sleep is the biggest recovery tool you own — bigger than any supplement, ice bath or massage gun. <b>Seven to nine hours a night</b> is the range the body needs to repair muscle, consolidate what you practised, and wake up ready to lift again. Short sleep does not just make you tired; it makes the training itself less effective.</p>
+      <ul>
+        <li><b>Same wake time, every day.</b> The single most powerful sleep rule. A fixed wake time — weekends included — steadies your body clock more than any bedtime trick. Bedtime follows naturally once the wake time is fixed.</li>
+        <li><b>Dark room, cool room.</b> Blackout curtains or a sleep mask, and a cool room. Light and heat are the two things that most often quietly wreck sleep quality.</li>
+        <li><b>No screens late.</b> Phones and laptops in the last hour before bed keep the brain switched on. Charge the phone outside the bedroom if you can — the alarm still works from the hallway.</li>
+        <li><b>No caffeine after midday.</b> Caffeine has a long half-life. A 3pm coffee is still half there at 9pm, sitting on your sleep even when you do not feel it.</li>
+        <li><b>A rest day is training, not laziness.</b> The Build programme has three rest days a week on purpose. Muscle grows on those days. Skipping them does not make you tougher — it makes the next session worse.</li>
+      </ul>
+      <p><b>What a rest day looks like:</b> no lifting, no hard cardio. A walk, a stretch, a normal day of living. Eat normally — the body is still rebuilding, and it still needs the bricks. A rest day you actually rest on is worth more than a rest day you spend &ldquo;just doing a quick session&rdquo;.</p>
+    </div>
+
+    <div class="hok-fg-phase" id="hok-fg-p2" hidden>
+      <span class="hok-fg-phase-tag">Phase 2 · Squire</span>
+      <h3>The Deload Protocol and Active Recovery</h3>
+      <p>Every four to six weeks, the programme takes a deliberate step back. <b>A deload is a week where you halve the volume and keep the movements</b> — same lifts, half the sets, same weights or lighter. You will feel like you are doing too little. That is the point. The body catches up, the joints calm down, and the week after the deload is usually the best week of the block.</p>
+      <ul>
+        <li><b>When to deload:</b> every 4–6 weeks on Build, Cut or Shredded — or sooner if two sessions in a row feel heavy for no clear reason. <b>Line it up with the programme:</b> deload in the week after you finish a block on <a href="https://projectdlab.blogspot.com/p/kong-training-build.html" style="color:#f5d76e">Build</a>, or after the gauntlet phase on <a href="https://projectdlab.blogspot.com/p/kong-training-shredded.html" style="color:#f5d76e">Shredded</a> — the split tells you when, this page tells you how.</li>
+        <li><b>What changes:</b> half the sets on every lift. Reps stay the same, weights stay the same or drop a little. Nothing new, nothing maximal, no testing.</li>
+        <li><b>What stays:</b> the routine. Same days, same lifts, same warm-up. A deload is a quieter week, not a missing week — the habit survives it.</li>
+        <li><b>Active recovery:</b> walking, easy cycling, gentle mobility work, a slow swim. Light movement that leaves you feeling better than when you started — if it leaves you wrecked, it was not recovery, it was extra training in disguise.</li>
+        <li><b>What helps:</b> a 20–30 minute walk, five minutes of mobility for the hips and shoulders, a light stretch after a warm shower. What is just extra training in disguise: a &ldquo;recovery&rdquo; run that leaves you breathless, a second workout labelled &ldquo;mobility&rdquo;, or a weekend hike that is really a mountain.</li>
+      </ul>
+      <p>Deload on schedule, and you will rarely need one in a panic. Skip them, and the body schedules one for you — usually as an injury, right when things were going well.</p>
+    </div>
+    <div class="hok-fg-locked" id="hok-fg-p2-lock">
+      <div class="hok-fg-lock-crown">♛</div>
+      <div class="hok-fg-lock-eyebrow">Locked · Phase 2</div>
+      <h3>The Deload Protocol and Active Recovery</h3>
+      <p class="hok-fg-lock-lede">Behind this door: <b>the full deload protocol</b> — when to step back, what to halve and what to keep — plus active recovery that actually recovers. It opens at <b>Squire</b>, a 7-day reading streak.</p>
+      <div class="hok-fg-lockbar"><i id="hok-fg-p2-fill"></i></div>
+      <p class="hok-fg-lock-progress" id="hok-fg-p2-progress"></p>
+      <p class="hok-fg-lock-note">Read one post a day to build your streak. Your streak lives in <b>this browser only</b> — it does not follow you to another device, and clearing your browser data starts it over.</p>
+    </div>
+
+    <div class="hok-fg-phase" id="hok-fg-p3" hidden>
+      <span class="hok-fg-phase-tag">Phase 3 · Knight</span>
+      <h3>Soreness Versus Injury — and When to Back Off</h3>
+      <p>Soreness is normal. Injury is not. Knowing which one you are feeling is the skill that keeps you training for years instead of months.</p>
+      <ul>
+        <li><b>Soreness (DOMS):</b> a dull, even ache across the muscle you worked. It arrives 24–72 hours after a hard session, it <b>fades with light movement</b>, and it is worst when a movement is new or after a deload. A walk or a warm-up set usually loosens it. It is uncomfortable, not dangerous.</li>
+        <li><b>Injury:</b> sharp pain, pain in one exact spot, pain that changes how you move — a limp, a shoulder you cannot lift, a back that will not bend. Pain that does not fade with movement, pain that is still there a week later, or any numbness or tingling. That is not soreness. <b>See a doctor.</b></li>
+        <li><b>The one-week rule:</b> soreness fades within days. Anything still hurting after a week of normal rest has earned a professional opinion, not another training session.</li>
+      </ul>
+      <p><b>When to back off — the signs:</b></p>
+      <ul>
+        <li><b>Strength dropping two sessions running.</b> Same lift, same food, same sleep — and the bar feels heavier. That is fatigue, not weakness.</li>
+        <li><b>Sleep wrecked.</b> Lying awake, waking at 3am, sleeping nine hours and still exhausted. Overtraining shows up in the bedroom before it shows up in the gym.</li>
+        <li><b>Mood flat.</b> Irritable, unmotivated, dreading sessions you used to enjoy. The brain recovers too — and it is telling you it has not.</li>
+        <li><b>Joints aching.</b> Knees, elbows, shoulders that ache outside training, not just during it. Muscle recovers in days; joints take longer and complain later.</li>
+      </ul>
+      <p><b>What to do:</b> take a deload now, not a breakdown later. Halve the volume for a week, sleep properly, eat properly, and see how the signs look after seven days. If they are still there, see a doctor. A week off costs you nothing. A forced month off costs you everything you built.</p>
+    </div>
+    <div class="hok-fg-locked" id="hok-fg-p3-lock">
+      <div class="hok-fg-lock-crown">♛</div>
+      <div class="hok-fg-lock-eyebrow">Locked · Phase 3</div>
+      <h3>Soreness Versus Injury — and When to Back Off</h3>
+      <p class="hok-fg-lock-lede">Behind this door: <b>the full soreness-versus-injury guide</b> and the four signs that say back off now — before your body makes the decision for you. It opens at <b>Knight</b>, a 30-day reading streak.</p>
+      <div class="hok-fg-lockbar"><i id="hok-fg-p3-fill"></i></div>
+      <p class="hok-fg-lock-progress" id="hok-fg-p3-progress"></p>
+      <p class="hok-fg-lock-note">Read one post a day to build your streak. Your streak lives in <b>this browser only</b> — it does not follow you to another device, and clearing your browser data starts it over.</p>
+    </div>
+
+    <div class="hok-fg-phase" id="hok-fg-fm" hidden>
+      <span class="hok-fg-phase-tag ember">Forge Master · Silverback</span>
+      <h3>The Full Recovery System — a Yearly Rhythm</h3>
+      <p>You have read a hundred days straight, so here is the whole system put together. Recovery is not a list of tips — it is a rhythm that runs all year, and the four pieces fit together like this:</p>
+      <ul>
+        <li><b>Sleep is the base, every night.</b> Seven to nine hours, same wake time, dark and cool. Everything else is built on this. If sleep slips, nothing else compensates — not food, not supplements, not willpower.</li>
+        <li><b>Rest days are in the programme.</b> Three a week on Build, and they stay rest days. The yearly view is simple: roughly 150 training days and 200 recovery days. The recovery days are not the empty space between the work — they are half the work.</li>
+        <li><b>Deloads are scheduled, not earned.</b> Every 4–6 weeks, half the volume, same movements. Write the deload week into the calendar when you start the block, before you feel like you need it. By the time you feel like you need one, you needed it a week ago.</li>
+        <li><b>Food and water match the phase.</b> Building? Eat the surplus and the protein — the meal plans on <a href="https://projectdlab.blogspot.com/p/kong-nutrition-bulking.html" style="color:#f5d76e">Kong Nutrition — Bulking</a> cover it. Cutting? Do not cut so hard that recovery stalls — if strength is falling and sleep is wrecked, the cut is too steep; the <a href="https://projectdlab.blogspot.com/p/kong-nutrition-cutting.html" style="color:#f5d76e">Cutting meal plan</a> is the floor, not a dare. Maintenance weeks between blocks are recovery too — see the <a href="https://projectdlab.blogspot.com/p/kong-nutrition-maintenance.html" style="color:#f5d76e">Maintenance plan</a>.</li>
+        <li><b>Backing off is a skill, not a failure.</b> The four signs from Phase 3 are your early-warning system. A lifter who deloads early trains for ten years. A lifter who never backs off trains for ten months, then spends a year injured and calls it bad luck.</li>
+      </ul>
+      <p>The yearly rhythm, in one line: <b>train hard, sleep long, eat enough, deload on schedule, back off early.</b> Do that for a year and you will not recognise the person in the mirror — or the numbers in the notebook.</p>
+    </div>
+    <div class="hok-fg-locked" id="hok-fg-fm-lock">
+      <div class="hok-fg-lock-crown">♛</div>
+      <div class="hok-fg-lock-eyebrow">Locked · Forge Master</div>
+      <h3>The Full Recovery System</h3>
+      <p class="hok-fg-lock-lede">Behind this door: <b>sleep, deload, nutrition and backing off, put together into a yearly rhythm</b> — the system for people who train for decades, not months. It opens at <b>Silverback</b>, a 100-day reading streak.</p>
+      <div class="hok-fg-lockbar"><i id="hok-fg-fm-fill"></i></div>
+      <p class="hok-fg-lock-progress" id="hok-fg-fm-progress"></p>
+      <p class="hok-fg-lock-note">Read one post a day to build your streak. Your streak lives in <b>this browser only</b> — it does not follow you to another device, and clearing your browser data starts it over.</p>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>Food and water are recovery</h2>
+    <p class="hok-fg-sub">The body rebuilds with what you give it.</p>
+    <p class="hok-fg-intro">Recovery is not only rest — it is also supply. <b>Protein after training</b> gives the body the material to repair muscle: aim for a protein-rich meal within a couple of hours of the session, and hit your daily target of <b>1.6–2.2&nbsp;g per kg of bodyweight</b>. Water matters too — even mild dehydration makes soreness feel worse and sessions feel harder. Keep a bottle at your desk and drink through the day, not just in the gym.</p>
+    <div class="hok-fg-panel">
+      <h3>The recovery plate</h3>
+      <ul>
+        <li><b>Protein first.</b> Every meal has a protein source — meat, fish, eggs, dairy, beans, tofu. The daily target is the number that matters; the exact timing is secondary.</li>
+        <li><b>Enough food.</b> Cutting too hard stalls recovery: strength falls, sleep suffers, mood flattens. If the signs in Phase 3 show up during a cut, the cut is too steep — eat more, not less, and let the fat loss slow down.</li>
+        <li><b>Carbs are not the enemy.</b> They refill the fuel the session burned. A training day is a carb day.</li>
+        <li><b>Water through the day.</b> Thirst is a late signal. A glass with every meal and a bottle on the desk covers most people.</li>
+      </ul>
+      <p>The full day-of-eating plans live on <a href="https://projectdlab.blogspot.com/p/kong-nutrition.html" style="color:#f5d76e">Kong Nutrition</a> — <a href="https://projectdlab.blogspot.com/p/kong-nutrition-bulking.html" style="color:#f5d76e">Bulking</a>, <a href="https://projectdlab.blogspot.com/p/kong-nutrition-cutting.html" style="color:#f5d76e">Cutting</a> and <a href="https://projectdlab.blogspot.com/p/kong-nutrition-maintenance.html" style="color:#f5d76e">Maintenance</a> — and the <a href="https://projectdlab.blogspot.com/p/kong-nutrition-food-rules.html" style="color:#f5d76e">Kong Food Rules</a> keep it simple.</p>
+    </div>
+    <div class="hok-fg-panel">
+      <h3>Menopause and recovery</h3>
+      <p>Menopause changes recovery: sleep gets lighter, muscle is harder to keep, and the body holds on to fat differently. <b>Strength training matters more now, not less</b> — it is the best tool there is for keeping muscle and bone through the change. Keep the protein target, keep the sessions, and expect progress to be slower and less linear than it was. If hot flushes are wrecking your sleep, or anything feels wrong rather than just different, talk to a doctor — that is a medical question, not a training one.</p>
+    </div>
+    <p class="hok-fg-note">Training around your cycle? Your strength and energy move with it — and knowing the shape of it beats fighting it. The full guide lives in the cycle section of <a href="https://projectdlab.blogspot.com/p/kong-training-build.html" style="color:#f5d76e">Kong Training — Build</a>, including when to drop the weight about 10% and keep the session anyway. This page does not repeat it — go and read it there.</p>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>This week&rsquo;s recovery focus</h2>
+    <p class="hok-fg-sub">One focus a week, four in rotation — recovery is a habit, not a one-off.</p>
+    <p class="hok-fg-week-banner" id="hok-fg-week-banner">The weekly rotation follows the calendar — one recovery focus live each week, the others on their way back.</p>
+    <div class="hok-fg-week-grid">
+      <div class="hok-fg-week-card" data-variant="0">
+        <h3>Week A</h3>
+        <p><b>Sleep focus.</b> Same wake time every day, dark and cool room, no screens in the last hour. Track it for a week — you cannot fix what you do not measure.</p>
+        <span class="hok-fg-week-return" data-variant="0"></span>
+      </div>
+      <div class="hok-fg-week-card" data-variant="1">
+        <h3>Week B</h3>
+        <p><b>Deload focus.</b> If this is your deload week, halve the volume and keep the movements. If it is not, plan the next one — put it in the calendar now.</p>
+        <span class="hok-fg-week-return" data-variant="1"></span>
+      </div>
+      <div class="hok-fg-week-card" data-variant="2">
+        <h3>Week C</h3>
+        <p><b>Mobility and active recovery focus.</b> A walk every day, five minutes of hip and shoulder mobility, one gentle stretch after a warm shower. Light, easy, better after than before.</p>
+        <span class="hok-fg-week-return" data-variant="2"></span>
+      </div>
+      <div class="hok-fg-week-card" data-variant="3">
+        <h3>Week D</h3>
+        <p><b>Nutrition and hydration focus.</b> Protein at every meal, water through the day, and an honest check: are you eating enough for the training you are doing?</p>
+        <span class="hok-fg-week-return" data-variant="3"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>Latest in the Forge</h2>
+    <p class="hok-fg-sub">New Forge posts, fresh from the feed.</p>
+    <div id="hok-fg-latest-list">
+      <p class="hok-fg-latest-empty">Finding the latest Forge posts…</p>
+    </div>
+    <div class="hok-fg-links">
+      <a class="ghost" href="https://projectdlab.blogspot.com/search/label/THE%20FORGE">See all Forge posts →</a>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <div class="hok-fg-next">
+      <div class="hok-fg-crown">♛</div>
+      <h3>What&rsquo;s next?</h3>
+      <p>Recovery only matters if there is training to recover from. Put it to work: <b>Kong Training — Build</b> is where the muscle gets made, and <b>Kong Training — Shredded</b> is where it gets revealed.</p>
+      <div class="hok-fg-links">
+        <a class="gold" href="https://projectdlab.blogspot.com/p/kong-training-build.html">Kong Training — Build →</a>
+        <a class="gold" href="https://projectdlab.blogspot.com/p/kong-training-shredded.html">Kong Training — Shredded →</a>
+        <a class="ghost" href="https://projectdlab.blogspot.com/p/the-kings-ledger.html">Log it in the King&rsquo;s Ledger</a>
+        <button type="button" class="gold" id="hok-fg-save">♛ Save this page in My Court</button>
+      </div>
+    </div>
+    <p class="hok-fg-ties">The Forge ties together:
+      <a href="https://projectdlab.blogspot.com/p/kong-training.html">Kong Training</a> ·
+      <a href="https://projectdlab.blogspot.com/p/kong-nutrition.html">Kong Nutrition</a> ·
+      <a href="https://projectdlab.blogspot.com/p/kong-strength-standard.html">Kong Strength Standard</a> ·
+      <a href="https://projectdlab.blogspot.com/p/the-kings-ledger.html">The King&rsquo;s Ledger</a> ·
+      <a href="https://projectdlab.blogspot.com/p/the-great-lock-in-30-day-challenge.html">The Great Lock-In</a> ·
+      <a href="https://projectdlab.blogspot.com/p/my-court.html">My Court</a>
+    </p>
+  </div>
+
+  <div class="hok-fg-foot">House of Kong · Project D Lab · Culture · Movement · Dominance · Est. July 2019</div>
+</div>
+<script>
+//<![CDATA[
+(function () {
+  /* ---- Streak reader: copied verbatim from the Kong Strength Calculators
+     page. Same localStorage key (hok-streak), same gap rule: a gap of
+     more than one missed day resets the count, unless a Streak Freeze
+     covers the missed day (the widget spends freezes; this page only
+     reads). ---- */
+  function streakCount() {
+    var s = { count: 0, lastDate: "" };
+    try {
+      var p = JSON.parse(localStorage.getItem("hok-streak") || "null");
+      if (p && typeof p.count === "number") s.count = Math.max(0, p.count);
+      if (p && typeof p.lastDate === "string") s.lastDate = p.lastDate;
+    } catch (e) { return 0; }
+    if (!s.lastDate) return 0;
+    var parts = s.lastDate.split("-");
+    if (parts.length !== 3) return 0;
+    var last = new Date(+parts[0], +parts[1] - 1, +parts[2]);
+    if (isNaN(last.getTime())) return 0;
+    var today = new Date();
+    var gap = Math.round((Date.UTC(today.getFullYear(), today.getMonth(), today.getDate())
+      - Date.UTC(last.getFullYear(), last.getMonth(), last.getDate())) / 86400000);
+    if (gap <= 1) return s.count;
+    if (gap === 2) {
+      var missed = new Date(last.getFullYear(), last.getMonth(), last.getDate() + 1);
+      var mk = "hok-streak-freeze-" + missed.getFullYear() + "-"
+        + (missed.getMonth() + 1 < 10 ? "0" : "") + (missed.getMonth() + 1);
+      try { return localStorage.getItem(mk) === "available" ? s.count : 0; }
+      catch (e) { return 0; }
+    }
+    return 0;
+  }
+  var STREAK = streakCount();
+  function gatePhase(contentId, lockId, fillId, progId, need, rank) {
+    var content = document.getElementById(contentId);
+    var lock = document.getElementById(lockId);
+    if (!content || !lock) return;
+    if (STREAK >= need) { content.hidden = false; lock.hidden = true; return; }
+    content.hidden = true; lock.hidden = false;
+    var fill = document.getElementById(fillId);
+    if (fill) fill.style.width = Math.min(100, Math.round(STREAK / need * 100)) + "%";
+    var prog = document.getElementById(progId);
+    if (prog) {
+      prog.textContent = STREAK <= 0
+        ? "You haven\u2019t started your streak yet. Read one post today, and day one begins."
+        : "You\u2019re on day " + STREAK + " \u2014 " + (need - STREAK) + " more day"
+          + ((need - STREAK) === 1 ? "" : "s") + " to " + rank + ".";
+    }
+  }
+  gatePhase("hok-fg-p2", "hok-fg-p2-lock", "hok-fg-p2-fill", "hok-fg-p2-progress", 7, "Squire");
+  gatePhase("hok-fg-p3", "hok-fg-p3-lock", "hok-fg-p3-fill", "hok-fg-p3-progress", 30, "Knight");
+  gatePhase("hok-fg-fm", "hok-fg-fm-lock", "hok-fg-fm-fill", "hok-fg-fm-progress", 100, "Silverback");
+
+  /* ---- Weekly rotation: ISO week number, variant = week % 4 ---- */
+  function isoWeek(d) {
+    var t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+    var day = t.getUTCDay() || 7;
+    t.setUTCDate(t.getUTCDate() + 4 - day);
+    var y0 = new Date(Date.UTC(t.getUTCFullYear(), 0, 1));
+    return Math.ceil((((t - y0) / 86400000) + 1) / 7);
+  }
+  var WEEK_N = isoWeek(new Date());
+  var VARIANT = WEEK_N % 4;
+  var VARIANT_NAMES = ["A", "B", "C", "D"];
+  var banner = document.getElementById("hok-fg-week-banner");
+  if (banner) {
+    banner.innerHTML = "This is ISO week <b>" + WEEK_N + "</b> \u2014 <b>Week "
+      + VARIANT_NAMES[VARIANT] + "</b> is live. The other three return on their own weeks, below.";
+  }
+  var cards = document.querySelectorAll(".hok-fg-week-card");
+  cards.forEach(function (card) {
+    var idx = parseInt(card.getAttribute("data-variant"), 10);
+    var ret = card.querySelector(".hok-fg-week-return");
+    if (isNaN(idx)) return;
+    if (idx === VARIANT) {
+      card.classList.add("hok-fg-week-now");
+      if (ret) ret.textContent = "\u2605 This week";
+    } else if (ret) {
+      var n = (idx - VARIANT + 4) % 4;
+      ret.textContent = "Returns in " + n + " week" + (n === 1 ? "" : "s");
+    }
+  });
+
+  /* ---- Latest in the Forge: JSONP label feed ---- */
+  function escapeHtml(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+  var FEED_DONE = false;
+  function feedFallback(slot) {
+    slot.innerHTML = '<p class="hok-fg-latest-empty">The Forge feed didn\u2019t load just now. '
+      + '<a href="https://projectdlab.blogspot.com/search/label/THE%20FORGE">Browse every Forge post \u2192</a></p>';
+  }
+  window.hokFgRecoveryLatest = function (data) {
+    FEED_DONE = true;
+    var slot = document.getElementById("hok-fg-latest-list");
+    if (!slot) return;
+    var entries = (data && data.feed && data.feed.entry) || [];
+    if (!entries.length) { feedFallback(slot); return; }
+    var html = "";
+    entries.slice(0, 3).forEach(function (e) {
+      var url = "";
+      (e.link || []).forEach(function (l) { if (l.rel === "alternate") url = l.href; });
+      var title = (e.title && e.title.$t) || "Untitled";
+      var date = "";
+      if (e.published && e.published.$t) {
+        var d = new Date(e.published.$t);
+        if (!isNaN(d.getTime())) date = d.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+      }
+      if (url) {
+        html += '<div class="hok-fg-latest-item"><a href="' + url + '">' + escapeHtml(title) + "</a>"
+          + (date ? '<span class="hok-fg-latest-date">' + escapeHtml(date) + "</span>" : "") + "</div>";
+      }
+    });
+    if (html) slot.innerHTML = html; else feedFallback(slot);
+  };
+  setTimeout(function () {
+    if (!FEED_DONE) {
+      var slot = document.getElementById("hok-fg-latest-list");
+      if (slot) feedFallback(slot);
+    }
+  }, 8000);
+
+  /* ---- Save this page in My Court (same hok-court shape as the
+     My Court page: newest first, max 50, deduped by URL). ---- */
+  function initSave() {
+    var btn = document.getElementById("hok-fg-save");
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      var list = [];
+      try { list = JSON.parse(localStorage.getItem("hok-court") || "[]") || []; } catch (e) { list = []; }
+      var url = location.href;
+      var exists = false;
+      for (var i = 0; i < list.length; i++) { if (list[i] && list[i].url === url) exists = true; }
+      if (!exists) {
+        list.unshift({ title: "Kong Training \u2014 Recovery", url: url, blog: "Project D Lab", date: new Date().toISOString() });
+        if (list.length > 50) list.length = 50;
+        try { localStorage.setItem("hok-court", JSON.stringify(list)); } catch (e) {}
+        try { window.dispatchEvent(new CustomEvent("hok-court-changed")); } catch (e) {}
+      }
+      btn.textContent = "Saved in My Court \u265b";
+      btn.disabled = true;
+    });
+  }
+  initSave();
+})();
+//]]>
+</script>
+<script src="https://projectdlab.blogspot.com/feeds/posts/default/-/THE%20FORGE?alt=json-in-script&amp;max-results=3&amp;callback=hokFgRecoveryLatest"></script>

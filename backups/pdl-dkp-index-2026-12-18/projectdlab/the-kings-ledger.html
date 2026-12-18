@@ -1,0 +1,391 @@
+<!-- ============================================================================
+HOUSE OF KONG — The King's Ledger
+============================================================================
+HOW TO INSTALL (on Project D Lab only):
+  1. Blogger → Pages → New page. Title it "The King's Ledger".
+  2. In the page editor, switch to HTML view and paste this WHOLE file.
+  3. Publish. The page will live at:
+       https://projectdlab.blogspot.com/p/the-kings-ledger.html
+  A 30-day habit × day grid. The reader picks up to 5 habits (the labels
+  are editable — click a habit name to rename it) and ticks each day off.
+  Ticks are saved in this browser only (localStorage key hok-ledger),
+  with a per-habit streak and a count of active days. The "Print my
+  ledger" button prints a clean black-on-white grid. Nothing here
+  touches your posts. Your posts go out exactly as written.
+  LOCKED 2 Dec 2026 (Dee's decision): this page opens at Knight — a
+  30-day reading streak (localStorage key hok-streak, the same key the
+  King's Streak widget uses). Below 30 days the reader sees a locked
+  room: the rank it takes, how many days they have, and what waits
+  behind the door. The lock is the reader's browser only — it does not
+  follow them across devices, and clearing browser data starts the
+  streak over. When the book opens, the crest above the grid reads the
+  reader's rank: Knight's Ledger at 30 days, Silverback's at 100,
+  Kong's at 365 (rank-ladder addition 1, built with the lock).
+============================================================================= -->
+<style>
+  #hok-ledger{font-family:Georgia,'Times New Roman',serif;color:#f2f2f2;
+    background:#121212;border:1px solid #3a3a3a;border-radius:14px;
+    overflow:hidden;margin:0 auto;max-width:980px}
+  #hok-ledger *{box-sizing:border-box}
+  .hok-lg-hero{position:relative;text-align:center;padding:2.8em 1.5em 2.2em;overflow:hidden;
+    background:radial-gradient(ellipse 75% 60% at 50% 26%,rgba(212,175,55,.17),transparent 70%)}
+  .hok-lg-crown{font-size:2.6em;line-height:1;color:#d4af37;
+    text-shadow:0 0 24px rgba(212,175,55,.8)}
+  .hok-lg-eyebrow{font-size:.82em;letter-spacing:.35em;color:#d4af37;text-transform:uppercase;
+    font-family:Arial,Helvetica,sans-serif;margin:1.4em 0 0}
+  .hok-lg-hero h1{margin:.2em 0 .15em;font-size:2.3em;letter-spacing:.08em;
+    color:#f5d76e;text-transform:uppercase;
+    background:linear-gradient(100deg,#8a6d1f,#f5d76e 40%,#fff2b0 50%,#f5d76e 60%,#8a6d1f);
+    background-size:200% 100%;-webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;animation:hok-lg-shimmer 6s ease-in-out infinite}
+  @keyframes hok-lg-shimmer{0%,100%{background-position:120% 0}50%{background-position:-20% 0}}
+  .hok-lg-tag{font-size:1.05em;color:#e6e6e6;font-style:italic}
+  .hok-lg-mission{max-width:620px;margin:1.2em auto 0;font-size:1.1em;line-height:1.6;color:#f2f2f2}
+  .hok-lg-mission b{color:#f5d76e}
+  .hok-lg-mascot{width:130px;height:143px;margin:1.4em auto 0;overflow:hidden;border-radius:12px;
+    border:2px solid #d4af37;box-shadow:0 8px 24px rgba(0,0,0,.5),0 0 30px rgba(212,175,55,.25)}
+  .hok-lg-mascot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+  .hok-lg-body{padding:2em 1.6em;border-top:1px solid #2e2e2e}
+  .hok-lg-quest{max-width:720px;margin:0 auto 1.6em;text-align:center;background:#1c1a17;
+    border:1px solid #d4af37;border-radius:10px;padding:1em 1.2em}
+  .hok-lg-quest .hok-lg-qlabel{font-family:Arial,Helvetica,sans-serif;font-size:.8em;
+    letter-spacing:.28em;text-transform:uppercase;color:#d4af37}
+  .hok-lg-quest .hok-lg-qtext{font-size:1.15em;color:#f5d76e;margin-top:.35em;line-height:1.5}
+  .hok-lg-stats{display:flex;flex-wrap:wrap;justify-content:center;gap:.8em;margin-bottom:1.6em}
+  .hok-lg-stat{background:#1c1a17;border:1px solid #3a3a3a;border-radius:10px;
+    padding:.8em 1.2em;text-align:center;min-width:130px}
+  .hok-lg-stat b{display:block;font-size:1.6em;color:#f5d76e}
+  .hok-lg-stat span{font-family:Arial,Helvetica,sans-serif;font-size:.8em;letter-spacing:.14em;
+    text-transform:uppercase;color:#bdbdbd}
+  .hok-lg-scroll{overflow-x:auto;border:1px solid #3a3a3a;border-radius:10px}
+  .hok-lg-table{border-collapse:collapse;width:100%;min-width:760px;
+    font-family:Arial,Helvetica,sans-serif;font-size:.9em}
+  .hok-lg-table th,.hok-lg-table td{border:1px solid #2e2e2e;padding:.35em;text-align:center}
+  .hok-lg-table thead th{background:#1c1a17;color:#d4af37;font-size:.78em}
+  .hok-lg-table thead th.today{background:#d4af37;color:#141414}
+  .hok-lg-table td.habit{text-align:left;min-width:170px;padding:.45em .7em}
+  .hok-lg-table td.habit input{width:100%;background:none;border:0;border-bottom:1px dashed transparent;
+    color:#f2f2f2;font-family:Arial,Helvetica,sans-serif;font-size:.95em;padding:.2em 0}
+  .hok-lg-table td.habit input:hover,.hok-lg-table td.habit input:focus{border-bottom-color:#d4af37;outline:none}
+  .hok-lg-table td.streak{font-weight:700;color:#f5d76e;white-space:nowrap;padding:.45em .6em}
+  .hok-lg-table td.cell{cursor:pointer;font-size:1.05em;color:#5a5a5a;min-width:26px}
+  .hok-lg-table td.cell:hover{background:#241f18;color:#d4af37}
+  .hok-lg-table td.cell.done{color:#d4af37;background:rgba(212,175,55,.14)}
+  .hok-lg-table td.cell.today{box-shadow:inset 0 0 0 1px #d4af37}
+  .hok-lg-table td.cell.future{opacity:.45;cursor:not-allowed}
+  .hok-lg-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:.7em;margin-top:1.6em}
+  .hok-lg-actions button{padding:.7em 1.3em;border-radius:999px;cursor:pointer;
+    font-family:Arial,Helvetica,sans-serif;font-size:.92em;font-weight:700}
+  .hok-lg-print{background:#d4af37;border:1px solid #d4af37;color:#141414}
+  .hok-lg-print:hover{background:#f5d76e}
+  .hok-lg-clear{background:none;border:1px solid #d4af37;color:#f5d76e}
+  .hok-lg-clear:hover{background:#241f18}
+  .hok-lg-note{max-width:720px;margin:1.6em auto 0;font-family:Arial,Helvetica,sans-serif;
+    font-size:.88em;line-height:1.65;color:#bdbdbd;font-style:italic;text-align:center}
+  .hok-lg-links{margin-top:1.4em;display:flex;flex-wrap:wrap;justify-content:center;gap:.7em}
+  .hok-lg-links a{display:inline-block;padding:.7em 1.3em;border-radius:999px;text-decoration:none;
+    font-family:Arial,Helvetica,sans-serif;font-size:.92em;font-weight:700}
+  .hok-lg-links a.gold{background:#d4af37;color:#141414}
+  .hok-lg-links a.gold:hover{background:#f5d76e}
+  .hok-lg-links a.ghost{border:1px solid #d4af37;color:#f5d76e}
+  .hok-lg-links a.ghost:hover{background:#241f18}
+  .hok-lg-foot{text-align:center;padding:1.6em;color:#8a8a8a;font-size:.85em;
+    font-family:Arial,Helvetica,sans-serif;border-top:1px solid #2e2e2e}
+  /* ---- Rank lock: below Knight (30-day streak) the body hides and the
+     locked room below shows instead. The crest reads the reader's rank
+     once the book is open. ---- */
+  #hok-ledger.hok-locked .hok-lg-body{display:none}
+  .hok-lg-crest{text-align:center;font-size:1.4em;letter-spacing:.12em;color:#f5d76e;
+    text-transform:uppercase;margin:0 auto 1.4em}
+  .hok-lg-crest[hidden]{display:none}
+  .hok-lg-lock{padding:2.4em 1.6em 2.6em;text-align:center;border-top:1px solid #2e2e2e;
+    background:radial-gradient(ellipse 75% 60% at 50% 26%,rgba(212,175,55,.12),transparent 70%)}
+  .hok-lg-lock[hidden]{display:none}
+  .hok-lg-lock-crown{font-size:2.2em;line-height:1;color:#d4af37}
+  .hok-lg-lock-eyebrow{font-size:.82em;letter-spacing:.35em;color:#d4af37;text-transform:uppercase;
+    font-family:Arial,Helvetica,sans-serif;margin:1em 0 0}
+  .hok-lg-lock h2{margin:.3em 0 .5em;font-size:1.7em;letter-spacing:.08em;color:#f5d76e;
+    text-transform:uppercase}
+  .hok-lg-lock-lede{max-width:620px;margin:0 auto 1.4em;font-size:1.08em;line-height:1.65;color:#f2f2f2}
+  .hok-lg-lock-lede b{color:#f5d76e}
+  .hok-lg-lockbar{max-width:420px;height:10px;margin:0 auto;background:#2c2c2c;border-radius:99px;
+    overflow:hidden;border:1px solid #3a3a3a}
+  .hok-lg-lockbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8a6d1f,#d4af37,#f5d76e)}
+  .hok-lg-lock-progress{font-family:Arial,Helvetica,sans-serif;font-size:1em;color:#f5d76e;
+    margin:.8em 0 0}
+  .hok-lg-lock-note{max-width:620px;margin:1.4em auto 0;font-family:Arial,Helvetica,sans-serif;
+    font-size:.92em;line-height:1.65;color:#bdbdbd}
+  .hok-lg-lock-note b{color:#f5d76e}
+  @media (max-width:600px){.hok-lg-hero h1{font-size:1.8em}.hok-lg-body{padding:1.6em 1em}}
+  @media print{
+    body{background:#fff !important}
+    #hok-ledger{background:#fff;color:#000;border:0;border-radius:0;max-width:none}
+    #hok-ledger .hok-lg-hero,#hok-ledger .hok-lg-actions,#hok-ledger .hok-lg-links,
+    #hok-ledger .hok-lg-foot,#hok-ledger .hok-lg-mascot,#hok-ledger .hok-lg-lock{display:none !important}
+    #hok-ledger .hok-lg-body{padding:0;border:0}
+    #hok-ledger .hok-lg-quest{background:#fff;border:1px solid #000;color:#000}
+    #hok-ledger .hok-lg-quest .hok-lg-qlabel{color:#000}
+    #hok-ledger .hok-lg-quest .hok-lg-qtext{color:#000}
+    #hok-ledger .hok-lg-stat{background:#fff;border:1px solid #000;color:#000}
+    #hok-ledger .hok-lg-stat b,#hok-ledger .hok-lg-stat span{color:#000}
+    #hok-ledger .hok-lg-scroll{overflow:visible;border:1px solid #000}
+    #hok-ledger .hok-lg-table{min-width:0}
+    #hok-ledger .hok-lg-table th,#hok-ledger .hok-lg-table td{border-color:#000;color:#000}
+    #hok-ledger .hok-lg-table thead th{background:#fff}
+    #hok-ledger .hok-lg-table td.cell.done{color:#000;background:#eee}
+    #hok-ledger .hok-lg-table td.habit input{color:#000}
+    #hok-ledger .hok-lg-note{color:#000}
+  }
+</style>
+<div id="hok-ledger">
+  <div class="hok-lg-hero">
+    <div class="hok-lg-crown">♛</div>
+    <div class="hok-lg-eyebrow">Project D Lab · The Becoming Room</div>
+    <div class="hok-lg-mascot"><img src="https://drive.google.com/thumbnail?id=1U58_MwqxkezJakB8XzcATA8km2sMAlzt&amp;sz=w512" alt="Project D Lab mascot"></div>
+    <h1>The King&rsquo;s Ledger</h1>
+    <div class="hok-lg-tag">Thirty days. Five habits. One honest record.</div>
+    <p class="hok-lg-mission">A king keeps his books. <b>Pick up to five habits — click any name to make it yours — and tick a box every day you do the habit.</b> Ticking is the habit; the grid is the proof. Thirty days of gold squares is a record nobody can argue with, including you. Print it when you are done: the paper is the portable version, because the ledger itself lives in this browser only.</p>
+  </div>
+  <div class="hok-lg-lock" id="hok-lg-lock" hidden>
+    <div class="hok-lg-lock-crown">♛</div>
+    <div class="hok-lg-lock-eyebrow">Locked room</div>
+    <h2>This room opens at Knight</h2>
+    <p class="hok-lg-lock-lede">Behind this door is The King&rsquo;s Ledger — a 30-day grid for up to
+      five habits, one tick a day, thirty days of gold squares. It opens after <b>30 days of showing
+      up</b>: read one House of Kong post a day, thirty days in a row, and the book opens. The
+      Ledger is the long game — the grid itself runs thirty days, and the crest above it reads
+      Knight&rsquo;s Ledger at 30, Silverback&rsquo;s at 100, Kong&rsquo;s at 365.</p>
+    <div class="hok-lg-lockbar"><i id="hok-lg-lockbar-fill"></i></div>
+    <p class="hok-lg-lock-progress" id="hok-lg-lock-progress"></p>
+    <p class="hok-lg-lock-note">The crown is earned daily; the paper is the proof. Print your
+      ledger when you&rsquo;re done — the printout is the portable version, because the ledger itself
+      lives in this browser only.</p>
+    <p class="hok-lg-lock-note">Your streak lives in this browser only. It doesn&rsquo;t follow you
+      to another device, and clearing your browser data starts it over. That&rsquo;s the deal with
+      every rank in the House — a velvet rope, not a vault.</p>
+    <div class="hok-lg-links">
+      <a class="gold" href="https://projectdlab.blogspot.com/">Read today&rsquo;s post →</a>
+      <a class="ghost" href="https://projectdlab.blogspot.com/p/begin-your-journey-here.html">Start Here — Project D Lab</a>
+    </div>
+  </div>
+  <div class="hok-lg-body">
+    <div class="hok-lg-crest" id="hok-lg-crest" hidden></div>
+    <div class="hok-lg-quest">
+      <div class="hok-lg-qlabel">Today&rsquo;s quest</div>
+      <div class="hok-lg-qtext" id="hok-lg-quest">—</div>
+    </div>
+    <div class="hok-lg-stats" id="hok-lg-stats"></div>
+    <div class="hok-lg-scroll">
+      <table class="hok-lg-table" id="hok-lg-table"></table>
+    </div>
+    <div class="hok-lg-actions">
+      <button type="button" class="hok-lg-print" id="hok-lg-print">⎙ Print my ledger</button>
+      <button type="button" class="hok-lg-clear" id="hok-lg-clear">Start a fresh 30 days</button>
+    </div>
+    <p class="hok-lg-note">Your ledger is saved in this browser only — print it to keep it. If you clear your browser data, switch devices or open a private window, the ledger starts empty again. The crown is earned daily; the paper is the proof.</p>
+    <p class="hok-lg-note">Click a habit name to rename it. Click a gold square to tick a day — today and past days only; tomorrow cannot be ticked early. A streak counts consecutive ticked days ending today.</p>
+    <div class="hok-lg-links">
+      <a class="gold" href="https://projectdlab.blogspot.com/p/the-great-lock-in-30-day-challenge.html">♛ Take the Great Lock-In →</a>
+      <a class="ghost" href="https://projectdlab.blogspot.com/p/trophy-room.html">The Trophy Room</a>
+      <a class="ghost" href="https://projectdlab.blogspot.com/p/begin-your-journey-here.html">Start Here — Project D Lab</a>
+    </div>
+  </div>
+  <div class="hok-lg-foot">House of Kong · Project D Lab · Culture · Movement · Dominance · Est. July 2019</div>
+</div>
+<script>
+(function () {
+  /* ---- Rank lock (added 2 Dec 2026, Dee's decision) ----
+     This page opens at Knight: a 30-day reading streak, read from the
+     same localStorage key (hok-streak) the King's Streak widget uses,
+     with the same gap rule \u2014 a gap of more than one missed day resets
+     the count, unless a Streak Freeze covers the missed day (the widget
+     spends freezes; this page only reads). Below 30 days the body stays
+     hidden and the locked room above shows instead. When the book opens,
+     the crest above the grid reads the reader's rank (Knight's Ledger at
+     30, Silverback's at 100, Kong's at 365). */
+  var LOCK_MIN = 30, LOCK_RANK = "Knight";
+  function streakCount() {
+    var s = { count: 0, lastDate: "" };
+    try {
+      var p = JSON.parse(localStorage.getItem("hok-streak") || "null");
+      if (p && typeof p.count === "number") s.count = Math.max(0, p.count);
+      if (p && typeof p.lastDate === "string") s.lastDate = p.lastDate;
+    } catch (e) { return 0; }
+    if (!s.lastDate) return 0;
+    var parts = s.lastDate.split("-");
+    if (parts.length !== 3) return 0;
+    var last = new Date(+parts[0], +parts[1] - 1, +parts[2]);
+    if (isNaN(last.getTime())) return 0;
+    var today = new Date();
+    var gap = Math.round((Date.UTC(today.getFullYear(), today.getMonth(), today.getDate())
+      - Date.UTC(last.getFullYear(), last.getMonth(), last.getDate())) / 86400000);
+    if (gap <= 1) return s.count;
+    if (gap === 2) {
+      var missed = new Date(last.getFullYear(), last.getMonth(), last.getDate() + 1);
+      var mk = "hok-streak-freeze-" + missed.getFullYear() + "-"
+        + (missed.getMonth() + 1 < 10 ? "0" : "") + (missed.getMonth() + 1);
+      try { return localStorage.getItem(mk) === "available" ? s.count : 0; }
+      catch (e) { return 0; }
+    }
+    return 0;
+  }
+  var STREAK_N = streakCount();
+  var UNLOCKED = STREAK_N >= LOCK_MIN;
+  var root = document.getElementById("hok-ledger");
+  if (UNLOCKED) {
+    if (root) root.classList.remove("hok-locked");
+    var crest = document.getElementById("hok-lg-crest");
+    if (crest) {
+      crest.textContent = STREAK_N >= 365 ? "\u265b Kong's Ledger \u265b"
+        : STREAK_N >= 100 ? "\u265b Silverback's Ledger \u265b" : "\u265b Knight's Ledger \u265b";
+      crest.hidden = false;
+    }
+  } else {
+    if (root) root.classList.add("hok-locked");
+    var panel = document.getElementById("hok-lg-lock");
+    if (panel) {
+      panel.hidden = false;
+      var fill = document.getElementById("hok-lg-lockbar-fill");
+      if (fill) fill.style.width = Math.min(100, Math.round(STREAK_N / LOCK_MIN * 100)) + "%";
+      var prog = document.getElementById("hok-lg-lock-progress");
+      if (prog) {
+        prog.textContent = STREAK_N <= 0
+          ? "You haven't started your streak yet. Read one post today, and day one begins."
+          : "You're on day " + STREAK_N + " \u2014 " + (LOCK_MIN - STREAK_N) + " more day"
+            + ((LOCK_MIN - STREAK_N) === 1 ? "" : "s") + " to " + LOCK_RANK + ".";
+      }
+    }
+    return;
+  }
+  var KEY = "hok-ledger";
+  var DAYS = 30, MAX_HABITS = 5;
+  var DEFAULTS = ["20 push-ups", "10 pages read", "1 post read", "10-minute walk", "8 glasses of water"];
+  var QUESTS = [
+    "Do your hardest habit first, before anything else.",
+    "Read 10 pages \u2014 then write one line about what they meant.",
+    "Walk 10 minutes with no phone in your hand.",
+    "Drink a glass of water before your next coffee.",
+    "Do 20 push-ups in one set. Rest. Do 10 more.",
+    "Read one House of Kong post all the way to the end.",
+    "Go to bed 30 minutes earlier tonight. The crown needs sleep.",
+    "Write down the one thing you are avoiding \u2014 then do the smallest part of it.",
+    "Train today, even if it is only 10 minutes. Ten beats zero.",
+    "Tell someone one thing you learned this week.",
+    "No phone for the first hour after waking. See what the morning is like.",
+    "Cook one real meal instead of ordering in.",
+    "Stretch for 5 minutes. Your future self is already thanking you.",
+    "Re-read yesterday\u2019s ledger. Fill the gap you left."
+  ];
+  function dayKey(d) {
+    return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+  }
+  function today() { var d = new Date(); d.setHours(0, 0, 0, 0); return d; }
+  function dayOfYear(d) {
+    var start = new Date(d.getFullYear(), 0, 0);
+    return Math.floor((d - start) / 86400000);
+  }
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) {
+        var data = JSON.parse(raw);
+        if (data && Array.isArray(data.habits) && data.ticks) return data;
+      }
+    } catch (e) { /* corrupted or private mode: start fresh */ }
+    return { habits: DEFAULTS.slice(), ticks: {} };
+  }
+  function save(data) {
+    try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) { /* private mode */ }
+  }
+  var data = load();
+  while (data.habits.length < MAX_HABITS) data.habits.push("");
+  data.habits = data.habits.slice(0, MAX_HABITS);
+  var startDate = today();
+  startDate.setDate(startDate.getDate() - (DAYS - 1));
+  function days() {
+    var list = [];
+    for (var i = 0; i < DAYS; i++) {
+      var d = new Date(startDate);
+      d.setDate(startDate.getDate() + i);
+      list.push(d);
+    }
+    return list;
+  }
+  function isTicked(h, d) { return !!data.ticks[h + "|" + dayKey(d)]; }
+  function streak(h) {
+    var n = 0, d = today();
+    while (n < DAYS) {
+      if (isTicked(h, d)) { n++; d.setDate(d.getDate() - 1); }
+      else break;
+    }
+    return n;
+  }
+  function activeDays() {
+    var set = {};
+    Object.keys(data.ticks).forEach(function (k) {
+      if (data.ticks[k]) set[k.split("|")[1]] = true;
+    });
+    return Object.keys(set).length;
+  }
+  function totalTicks() {
+    var n = 0;
+    Object.keys(data.ticks).forEach(function (k) { if (data.ticks[k]) n++; });
+    return n;
+  }
+  function render() {
+    var list = days(), t = today();
+    document.getElementById("hok-lg-quest").textContent = QUESTS[dayOfYear(t) % QUESTS.length];
+    var html = "<thead><tr><th>Habit \u2014 click to rename</th>";
+    list.forEach(function (d) {
+      var isToday = dayKey(d) === dayKey(t);
+      html += '<th class="' + (isToday ? "today" : "") + '">' + d.getDate() + "<br>" +
+        ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][d.getMonth()] + "</th>";
+    });
+    html += "<th>Streak</th></tr></thead><tbody>";
+    data.habits.forEach(function (label, h) {
+      html += '<tr><td class="habit"><input type="text" maxlength="40" value="'
+        + label.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;")
+        + '" placeholder="Habit ' + (h + 1) + ' \u2014 type your own" data-h="' + h + '"></td>';
+      list.forEach(function (d) {
+        var k = dayKey(d), done = isTicked(h, d);
+        var cls = "cell" + (done ? " done" : "") + (k === dayKey(t) ? " today" : "");
+        html += '<td class="' + cls + '" data-h="' + h + '" data-d="' + k + '">' + (done ? "\u265b" : "\u00b7") + "</td>";
+      });
+      html += '<td class="streak">\ud83d\udd25 ' + streak(h) + " day" + (streak(h) === 1 ? "" : "s") + "</td></tr>";
+    });
+    html += "</tbody>";
+    document.getElementById("hok-lg-table").innerHTML = html;
+    document.getElementById("hok-lg-stats").innerHTML =
+      '<div class="hok-lg-stat"><b>' + activeDays() + " / " + DAYS + "</b><span>Days active</span></div>"
+      + '<div class="hok-lg-stat"><b>' + totalTicks() + "</b><span>Total ticks</span></div>"
+      + '<div class="hok-lg-stat"><b>' + Math.max.apply(null, data.habits.map(function (l, h) { return streak(h); })) + "</b><span>Best streak</span></div>";
+    document.querySelectorAll("#hok-lg-table td.cell").forEach(function (cell) {
+      cell.addEventListener("click", function () {
+        var h = parseInt(cell.getAttribute("data-h"), 10);
+        var k = cell.getAttribute("data-d");
+        var tickKey = h + "|" + k;
+        if (data.ticks[tickKey]) delete data.ticks[tickKey];
+        else data.ticks[tickKey] = true;
+        save(data);
+        render();
+      });
+    });
+    document.querySelectorAll("#hok-lg-table td.habit input").forEach(function (input) {
+      input.addEventListener("change", function () {
+        data.habits[parseInt(input.getAttribute("data-h"), 10)] = input.value.trim();
+        save(data);
+        render();
+      });
+    });
+  }
+  document.getElementById("hok-lg-print").addEventListener("click", function () { window.print(); });
+  document.getElementById("hok-lg-clear").addEventListener("click", function () {
+    if (window.confirm("Start a fresh 30 days? This erases every tick in this browser.")) {
+      data = { habits: DEFAULTS.slice(), ticks: {} };
+      save(data);
+      render();
+    }
+  });
+  render();
+})();
+</script>

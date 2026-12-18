@@ -1,0 +1,477 @@
+<!-- ============================================================================
+HOUSE OF KONG — Kong Combat: After an Incident (The Forge, Project D Lab)
+============================================================================
+HOW TO INSTALL:
+  1. Blogger → Project D Lab → Pages → New page.
+  2. Title it exactly "Kong Combat — After an Incident".
+  3. In the page editor, switch to HTML view and paste this WHOLE file.
+  4. Publish. The page will live at:
+       https://projectdlab.blogspot.com/p/kong-combat-after-incident.html
+HOW IT WORKS:
+  The legal and practical aftermath of self-defence, in plain words:
+  safety first, call 000, write it down the same night, see a doctor,
+  keep evidence, and get legal advice before giving a formal statement.
+  Australian self-defence law is covered in general terms only: the
+  law allows reasonable force, judged on what was reasonable in the
+  moment, but the exact rules vary by state and territory and a court
+  decides, not this page. Phase 1 is always open. Phase 2 unlocks at
+  Squire (7-day reading streak), Phase 3 at Knight (30 days), and the
+  Forge Master variation at Silverback (100 days), all read from
+  localStorage key hok-streak in this browser only. The "Be ready"
+  checklist rotates on the ISO week number (Week A/B/C/D). "Latest in
+  the Forge" reads the THE FORGE label feed live. Nothing here touches
+  your posts. Your posts go out exactly as written.
+============================================================================= -->
+<style>
+  #hok-fg-after-incident{font-family:Georgia,'Times New Roman',serif;color:#f2f2f2;
+    background:#121212;border:1px solid #3a3a3a;border-radius:14px;
+    overflow:hidden;margin:0 auto;max-width:860px}
+  #hok-fg-after-incident *{box-sizing:border-box}
+  #hok-fg-after-incident [hidden]{display:none !important}
+  .hok-fg-hero{position:relative;text-align:center;padding:2.8em 1.5em 2.2em;overflow:hidden;
+    background:radial-gradient(ellipse 75% 60% at 50% 26%,rgba(212,175,55,.17),transparent 70%)}
+  .hok-fg-crown{font-size:2.6em;line-height:1;color:#d4af37;
+    text-shadow:0 0 24px rgba(212,175,55,.8)}
+  .hok-fg-eyebrow{font-size:.82em;letter-spacing:.35em;color:#d4af37;text-transform:uppercase;
+    font-family:Arial,Helvetica,sans-serif;margin:1.4em 0 0}
+  .hok-fg-hero h1{margin:.2em 0 .15em;font-size:2.3em;letter-spacing:.08em;
+    color:#f5d76e;text-transform:uppercase;
+    background:linear-gradient(100deg,#8a6d1f,#f5d76e 40%,#fff2b0 50%,#f5d76e 60%,#8a6d1f);
+    background-size:200% 100%;-webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;animation:hok-fg-shimmer 6s ease-in-out infinite}
+  @keyframes hok-fg-shimmer{0%,100%{background-position:120% 0}50%{background-position:-20% 0}}
+  .hok-fg-tag{font-size:1.05em;color:#e6e6e6;font-style:italic}
+  .hok-fg-section{padding:2.2em 1.6em;border-top:1px solid #2e2e2e}
+  .hok-fg-section h2{text-align:center;margin:0 0 .3em;font-size:1.5em;
+    letter-spacing:.08em;color:#d4af37;text-transform:uppercase}
+  .hok-fg-sub{text-align:center;color:#bdbdbd;font-style:italic;margin:0 0 1.6em;font-size:.98em}
+  .hok-fg-intro{max-width:720px;margin:0 auto 1.6em;text-align:center;font-size:1.05em;
+    line-height:1.65;color:#e0e0e0}
+  .hok-fg-intro b{color:#f5d76e}
+  .hok-fg-panel{max-width:720px;margin:0 auto 1.2em;background:#1c1a17;border:1px solid #3a3a3a;
+    border-radius:10px;padding:1.2em 1.4em}
+  .hok-fg-panel h3{margin:0 0 .5em;color:#f5d76e;font-size:1.15em;letter-spacing:.05em;text-transform:uppercase}
+  .hok-fg-panel p{margin:.5em 0;font-family:Arial,Helvetica,sans-serif;font-size:.95em;line-height:1.65;color:#d8d8d8}
+  .hok-fg-panel p b{color:#f5d76e}
+  .hok-fg-panel ul{margin:.5em 0;padding-left:1.3em;font-family:Arial,Helvetica,sans-serif;
+    font-size:.95em;line-height:1.7;color:#d8d8d8}
+  .hok-fg-panel ul b{color:#f5d76e}
+  .hok-fg-disclaimer{max-width:720px;margin:0 auto 1.2em;background:#1c1a17;border:1px solid #ff7a1a;
+    border-left:4px solid #ff7a1a;border-radius:10px;padding:1.2em 1.4em;text-align:center}
+  .hok-fg-disclaimer h3{margin:0 0 .4em;color:#ff7a1a;font-size:1.1em;letter-spacing:.06em;text-transform:uppercase}
+  .hok-fg-disclaimer p{margin:.5em 0;font-family:Arial,Helvetica,sans-serif;font-size:1em;line-height:1.65;color:#e0e0e0}
+  .hok-fg-disclaimer p b{color:#f5d76e}
+  .hok-fg-note{max-width:720px;margin:1.6em auto 0;font-family:Arial,Helvetica,sans-serif;
+    font-size:.88em;line-height:1.65;color:#bdbdbd;font-style:italic;text-align:center}
+  .hok-fg-links{margin-top:1.4em;display:flex;flex-wrap:wrap;justify-content:center;gap:.7em}
+  .hok-fg-links a,.hok-fg-links button{display:inline-block;padding:.7em 1.3em;border-radius:999px;text-decoration:none;
+    font-family:Arial,Helvetica,sans-serif;font-size:.92em;font-weight:700;min-height:44px;line-height:1.4;cursor:pointer}
+  .hok-fg-links a.gold,.hok-fg-links button.gold{background:#d4af37;color:#141414;border:1px solid #d4af37}
+  .hok-fg-links a.gold:hover,.hok-fg-links button.gold:hover{background:#f5d76e}
+  .hok-fg-links a.ghost{border:1px solid #d4af37;color:#f5d76e}
+  .hok-fg-links a.ghost:hover{background:#241f18}
+  .hok-fg-links button:disabled{opacity:.65;cursor:default}
+  /* ---- Phases: Phase 1 always open; 2, 3 and Forge Master unlock on streak ---- */
+  .hok-fg-phase{max-width:720px;margin:0 auto 1.2em;background:#1c1a17;border:1px solid #3a3a3a;
+    border-radius:10px;padding:1.2em 1.4em}
+  .hok-fg-phase[hidden]{display:none}
+  .hok-fg-phase-tag{display:inline-block;font-family:Arial,Helvetica,sans-serif;font-size:.75em;
+    font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#141414;
+    background:#d4af37;border-radius:999px;padding:.35em 1em;margin-bottom:.7em}
+  .hok-fg-phase-tag.ember{background:#ff7a1a;color:#141414}
+  .hok-fg-phase h3{margin:0 0 .5em;color:#f5d76e;font-size:1.2em;letter-spacing:.05em;text-transform:uppercase}
+  .hok-fg-phase p{margin:.5em 0;font-family:Arial,Helvetica,sans-serif;font-size:.95em;line-height:1.65;color:#d8d8d8}
+  .hok-fg-phase p b{color:#f5d76e}
+  .hok-fg-phase ul{margin:.5em 0;padding-left:1.3em;font-family:Arial,Helvetica,sans-serif;
+    font-size:.95em;line-height:1.7;color:#d8d8d8}
+  .hok-fg-phase ul b{color:#f5d76e}
+  .hok-fg-locked{max-width:720px;margin:0 auto 1.2em;padding:1.8em 1.4em;text-align:center;
+    border:1px solid #3a3a3a;border-radius:10px;
+    background:radial-gradient(ellipse 75% 60% at 50% 26%,rgba(212,175,55,.12),transparent 70%)}
+  .hok-fg-locked[hidden]{display:none}
+  .hok-fg-lock-crown{font-size:2em;line-height:1;color:#d4af37}
+  .hok-fg-lock-eyebrow{font-size:.78em;letter-spacing:.3em;color:#d4af37;text-transform:uppercase;
+    font-family:Arial,Helvetica,sans-serif;margin:1em 0 0}
+  .hok-fg-locked h3{margin:.3em 0 .5em;font-size:1.3em;letter-spacing:.06em;color:#f5d76e;text-transform:uppercase}
+  .hok-fg-lock-lede{max-width:560px;margin:0 auto 1.2em;font-size:1em;line-height:1.6;color:#e0e0e0}
+  .hok-fg-lock-lede b{color:#f5d76e}
+  .hok-fg-lockbar{max-width:420px;height:10px;margin:0 auto;background:#2c2c2c;border-radius:99px;
+    overflow:hidden;border:1px solid #3a3a3a}
+  .hok-fg-lockbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8a6d1f,#d4af37,#f5d76e)}
+  .hok-fg-lock-progress{font-family:Arial,Helvetica,sans-serif;font-size:1em;color:#f5d76e;margin:.8em 0 0}
+  .hok-fg-lock-note{max-width:560px;margin:1.2em auto 0;font-family:Arial,Helvetica,sans-serif;
+    font-size:.9em;line-height:1.6;color:#bdbdbd}
+  .hok-fg-lock-note b{color:#f5d76e}
+  /* ---- Be ready checklist rotation ---- */
+  .hok-fg-week-banner{max-width:720px;margin:0 auto 1.4em;text-align:center;font-size:1.05em;
+    line-height:1.6;color:#f2f2f2}
+  .hok-fg-week-banner b{color:#f5d76e}
+  .hok-fg-week-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.9em;
+    max-width:720px;margin:0 auto}
+  .hok-fg-week-card{background:#1c1a17;border:1px solid #3a3a3a;border-radius:10px;padding:1.1em 1.2em;text-align:center}
+  .hok-fg-week-card h3{margin:0 0 .4em;color:#f5d76e;font-size:1.05em;letter-spacing:.06em;text-transform:uppercase}
+  .hok-fg-week-card p{margin:.4em 0 0;font-family:Arial,Helvetica,sans-serif;font-size:.9em;line-height:1.6;color:#d8d8d8}
+  .hok-fg-week-return{display:inline-block;margin-top:.7em;font-family:Arial,Helvetica,sans-serif;
+    font-size:.8em;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#bdbdbd}
+  .hok-fg-week-card.hok-fg-week-now{border:2px solid #ff7a1a;
+    box-shadow:0 0 24px rgba(255,122,26,.3)}
+  .hok-fg-week-card.hok-fg-week-now .hok-fg-week-return{color:#ff7a1a}
+  /* ---- Latest in the Forge ---- */
+  .hok-fg-latest-item{display:flex;flex-wrap:wrap;gap:.4em .8em;align-items:baseline;
+    max-width:720px;margin:0 auto;padding:.8em 0;border-top:1px solid #2c2c2c;
+    font-family:Arial,Helvetica,sans-serif}
+  .hok-fg-latest-item a{flex:1;color:#e8e8e8;text-decoration:none;font-size:1em;line-height:1.5}
+  .hok-fg-latest-item a:hover{color:#d4af37;text-decoration:underline}
+  .hok-fg-latest-date{color:#bdbdbd;font-size:.85em;white-space:nowrap}
+  .hok-fg-latest-empty{max-width:720px;margin:0 auto;padding:.8em 0;text-align:center;
+    font-family:Arial,Helvetica,sans-serif;font-size:.95em;color:#bdbdbd}
+  .hok-fg-latest-empty a{color:#f5d76e}
+  /* ---- What's next ---- */
+  .hok-fg-next{max-width:720px;margin:0 auto;background:radial-gradient(ellipse 80% 70% at 50% 20%,rgba(212,175,55,.2),transparent 70%),#1c1a17;
+    border:1px solid #d4af37;border-radius:12px;padding:1.8em 1.4em;text-align:center}
+  .hok-fg-next h3{margin:0 0 .4em;font-size:1.4em;letter-spacing:.06em;color:#f5d76e;text-transform:uppercase}
+  .hok-fg-next p{margin:.5em auto;max-width:560px;font-size:1.02em;line-height:1.65;color:#e0e0e0}
+  .hok-fg-next p b{color:#f5d76e}
+  .hok-fg-foot{text-align:center;padding:1.6em;color:#8a8a8a;font-size:.85em;
+    font-family:Arial,Helvetica,sans-serif;border-top:1px solid #2e2e2e}
+  @media (max-width:640px){
+    .hok-fg-hero h1{font-size:1.8em}
+    .hok-fg-section{padding:1.8em 1em}
+    .hok-fg-week-grid{grid-template-columns:1fr}
+    .hok-fg-links a,.hok-fg-links button{width:100%;text-align:center}
+  }
+</style>
+<div id="hok-fg-after-incident">
+  <div class="hok-fg-hero">
+    <div class="hok-fg-crown">♛</div>
+    <div class="hok-fg-eyebrow">Project D Lab · The Forge · Combat</div>
+    <h1>Kong Combat — After an Incident</h1>
+    <div class="hok-fg-tag">The fight is over. What you do next matters as much as what you did.</div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>Read this first</h2>
+    <p class="hok-fg-sub">Calm, serious, practical — in that order.</p>
+    <div class="hok-fg-disclaimer">
+      <h3>General information, not legal advice</h3>
+      <p>This page is general information only. It is <b>not legal advice</b>. If you are in a legal process, talk to a lawyer.</p>
+    </div>
+    <p class="hok-fg-intro">If something just happened and you are reading this page, slow down. <b>Safety comes first, everything else can wait.</b> Get somewhere safe. If there is still danger, or anyone is hurt, call <b>000</b> now. The rest of this page will still be here when the danger has passed.</p>
+    <div class="hok-fg-panel">
+      <h3>The first five minutes</h3>
+      <ul>
+        <li><b>Get somewhere safe.</b> Move away from the person, the place, the situation. A shop, a friend&rsquo;s house, a busy street — anywhere with people and light.</li>
+        <li><b>Call 000</b> if there is still danger, or if anyone is hurt — including you, even if you think it is minor.</li>
+        <li><b>Do not leave the scene unnecessarily.</b> If you must leave, for safety, note where you went and why — that note matters later.</li>
+        <li><b>Check yourself and the other person.</b> Adrenaline hides injuries. Bleeding, dizziness, a sore head or a sore neck — say so, and get checked.</li>
+      </ul>
+    </div>
+    <div class="hok-fg-panel">
+      <h3>Write it down — tonight</h3>
+      <p>Memory fades fast. <b>A note written the same night is worth ten times a memory a week later.</b> As soon as you are safe, write down what happened: the time, the place, what was said, what you did, and who saw it. Keep it factual — what happened, in the order it happened. Keep the note. Do not tidy it up later; a plain note written at the time is worth more than a polished one written a week after.</p>
+    </div>
+    <div class="hok-fg-panel">
+      <h3>Do not post about it</h3>
+      <p>Do not discuss it on social media. Do not post about it, and do not message about it — beyond telling someone you trust that you are safe. <b>Anything you write can be read later by people you never intended to read it.</b> Tell one person you trust that you are safe, and keep the details for the people who need them: a doctor, a lawyer, the police.</p>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>Afterwards, in phases</h2>
+    <p class="hok-fg-sub">Phase 1 is yours today. The rest open as you keep showing up to read.</p>
+    <p class="hok-fg-intro">An incident does not end when the danger ends. There is a first hour, a first week, and a process after that. <b>Take them in order, and do not rush the ones that need a professional.</b> Your reading streak opens the next phase, and the streak lives in this browser only: read one House of Kong post a day and the door opens. No account, no app, no cross-device magic.</p>
+
+    <div class="hok-fg-phase">
+      <span class="hok-fg-phase-tag">Phase 1 · Open now</span>
+      <h3>The First Hour — Safety, 000, the Note</h3>
+      <p>Everything in the first section of this page is Phase 1, and it is all yours now: <b>get safe, call 000 if there is danger or anyone is hurt, and write the note tonight</b> — times, places, what was said, what you did, who saw it. If you had to leave the scene for safety, write down where you went and why. That is the whole of Phase 1, and it is the most important phase on this page. Nothing below it matters if the note does not get written.</p>
+    </div>
+
+    <div class="hok-fg-phase" id="hok-fg-p2" hidden>
+      <span class="hok-fg-phase-tag">Phase 2 · Squire</span>
+      <h3>The First Week — Doctor, Evidence, Witnesses</h3>
+      <p><b>See a doctor — even if you feel fine.</b> Some injuries show up late: head knocks, neck pain, bruising that blooms a day later. A doctor checks you properly, and a medical record also matters if there is a later process. Tell the doctor plainly what happened.</p>
+      <p><b>Keep the evidence.</b> Torn clothing, in a bag, not washed. Photos of any injuries, dated — take them now and again in a day or two, because bruises change. The note you wrote on the night. The names of anyone who saw what happened, and how to reach them. Put it all in one place and do not throw anything away.</p>
+      <p><b>Speak to witnesses while memories are fresh.</b> Ask the people who were there to write down what they saw, in their own words, and to keep it. Do not coach them, do not agree a story together — just ask them to write what they remember, while they still remember it.</p>
+    </div>
+    <div class="hok-fg-locked" id="hok-fg-p2-lock">
+      <div class="hok-fg-lock-crown">♛</div>
+      <div class="hok-fg-lock-eyebrow">Locked · Phase 2</div>
+      <h3>The First Week</h3>
+      <p class="hok-fg-lock-lede">Behind this door: <b>the doctor, the evidence and the witnesses</b> — what to keep, what to photograph, and who to ask while memories are still fresh. It opens at <b>Squire</b>, a 7-day reading streak.</p>
+      <div class="hok-fg-lockbar"><i id="hok-fg-p2-fill"></i></div>
+      <p class="hok-fg-lock-progress" id="hok-fg-p2-progress"></p>
+      <p class="hok-fg-lock-note">Read one post a day to build your streak. Your streak lives in <b>this browser only</b> — it does not follow you to another device, and clearing your browser data starts it over.</p>
+    </div>
+
+    <div class="hok-fg-phase" id="hok-fg-p3" hidden>
+      <span class="hok-fg-phase-tag">Phase 3 · Knight</span>
+      <h3>Statements and Legal Advice</h3>
+      <p><b>Get legal advice before giving a formal statement.</b> You can say you need a lawyer. That is not an admission of anything — it is what a careful person does. A lawyer tells you what a statement should and should not contain, and what the process ahead looks like.</p>
+      <p>When you do give a statement, keep it <b>short, factual and true</b> — what happened, in the order it happened, in your own words. Do not guess, do not fill gaps, do not exaggerate. If you do not remember something, say so. A plain, honest statement beats a dramatic one every time.</p>
+      <p>Expect the process to be slow. Reports, statements, decisions about whether anything proceeds — each step takes its own time, and nobody on this page can tell you how long yours will take. That is one more reason to have a lawyer: they know where your matter sits, and what comes next.</p>
+    </div>
+    <div class="hok-fg-locked" id="hok-fg-p3-lock">
+      <div class="hok-fg-lock-crown">♛</div>
+      <div class="hok-fg-lock-eyebrow">Locked · Phase 3</div>
+      <h3>Statements and Legal Advice</h3>
+      <p class="hok-fg-lock-lede">Behind this door: <b>how to handle a formal statement</b> — why you take advice first, what a good statement looks like, and what the process ahead holds. It opens at <b>Knight</b>, a 30-day reading streak.</p>
+      <div class="hok-fg-lockbar"><i id="hok-fg-p3-fill"></i></div>
+      <p class="hok-fg-lock-progress" id="hok-fg-p3-progress"></p>
+      <p class="hok-fg-lock-note">Read one post a day to build your streak. Your streak lives in <b>this browser only</b> — it does not follow you to another device, and clearing your browser data starts it over.</p>
+    </div>
+
+    <div class="hok-fg-phase" id="hok-fg-fm" hidden>
+      <span class="hok-fg-phase-tag ember">Forge Master · Silverback</span>
+      <h3>Aftercare — Helping Someone Else Through It</h3>
+      <p>One hundred days in, you have read enough to know the shape of this: the first hour, the first week, the process. <b>The long view is that an incident stays with a person longer than the bruises do.</b> Sleep, nerves, flinching at a raised voice — that is normal, and it is not weakness. If it lingers, talk to a doctor or a counsellor. Getting help is part of handling it well, not a failure to handle it.</p>
+      <p>And if someone you know goes through it, the most useful thing you can do is pass on what this page says: get safe, write it down tonight, see a doctor, keep the evidence, and get advice before a formal statement. <b>You do not need to be their lawyer. You need to be the person who tells them to call one.</b></p>
+    </div>
+    <div class="hok-fg-locked" id="hok-fg-fm-lock">
+      <div class="hok-fg-lock-crown">♛</div>
+      <div class="hok-fg-lock-eyebrow">Locked · Forge Master</div>
+      <h3>Aftercare</h3>
+      <p class="hok-fg-lock-lede">Behind this door: <b>the long view</b> — what an incident leaves behind, when to get help, and how to guide someone else through the same steps. It opens at <b>Silverback</b>, a 100-day reading streak.</p>
+      <div class="hok-fg-lockbar"><i id="hok-fg-fm-fill"></i></div>
+      <p class="hok-fg-lock-progress" id="hok-fg-fm-progress"></p>
+      <p class="hok-fg-lock-note">Read one post a day to build your streak. Your streak lives in <b>this browser only</b> — it does not follow you to another device, and clearing your browser data starts it over.</p>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>The law, in general terms</h2>
+    <p class="hok-fg-sub">What the law allows — and what it does not say on this page.</p>
+    <div class="hok-fg-panel">
+      <p>In Australia, the law allows <b>reasonable force to defend yourself or another person</b> — judged on what was reasonable in the moment, in the circumstances as you believed them to be. What counts as reasonable depends on the situation: the threat, the force used, and whether there was a way out. But <b>the exact rules vary by state and territory</b>, and a court decides what was reasonable — not this page, and not you in the moment. This page states no statutes, no sections, and no case outcomes. If the question matters to you, it matters enough to ask a lawyer.</p>
+    </div>
+    <div class="hok-fg-panel">
+      <h3>What if you are the one reported?</h3>
+      <ul>
+        <li><b>Stay calm.</b> Panic makes every decision worse. Slow down, breathe, say little.</li>
+        <li><b>Say little.</b> You can say you need a lawyer before you answer questions. Do that, and then wait for the lawyer.</li>
+        <li><b>Get a lawyer.</b> Before any statement, before any interview. This is the same advice as above — it applies to everyone.</li>
+        <li><b>Do not delete anything.</b> Do not delete messages, photos, posts or anything else connected to what happened. Deleting looks worse than whatever was in them, and it can be a problem of its own.</li>
+        <li><b>Write your own note</b> — the same note as above, the same night, the same facts: times, places, what was said, what you did, who saw it. Then keep it for your lawyer.</li>
+      </ul>
+    </div>
+    <p class="hok-fg-note">General information, not legal advice. If you are in a legal process, talk to a lawyer.</p>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>Be ready</h2>
+    <p class="hok-fg-sub">One small check a week, so you are never starting from nothing.</p>
+    <p class="hok-fg-week-banner" id="hok-fg-week-banner">The readiness checklist rotates with the calendar — one check live each week, the others on their way back.</p>
+    <div class="hok-fg-week-grid">
+      <div class="hok-fg-week-card" data-variant="0">
+        <h3>Week A</h3>
+        <p><b>Know your local legal aid number.</b> Look it up now, while nothing is happening, and save it in your phone. The night you need it is not the night to start searching.</p>
+        <span class="hok-fg-week-return" data-variant="0"></span>
+      </div>
+      <div class="hok-fg-week-card" data-variant="1">
+        <h3>Week B</h3>
+        <p><b>Phone charged, emergency contacts set.</b> Charge the phone before you go out, and make sure your emergency contacts are set in it. A dead phone helps nobody.</p>
+        <span class="hok-fg-week-return" data-variant="1"></span>
+      </div>
+      <div class="hok-fg-week-card" data-variant="2">
+        <h3>Week C</h3>
+        <p><b>First-aid kit check.</b> Open the kit. Anything expired, anything missing, anything you do not know how to use — fix it this week, not after you need it.</p>
+        <span class="hok-fg-week-return" data-variant="2"></span>
+      </div>
+      <div class="hok-fg-week-card" data-variant="3">
+        <h3>Week D</h3>
+        <p><b>Tell someone your plan.</b> Where you are going, when you expect to be back, who you are with. One message to one person. It costs ten seconds.</p>
+        <span class="hok-fg-week-return" data-variant="3"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>Latest in the Forge</h2>
+    <p class="hok-fg-sub">New Forge posts, fresh from the feed.</p>
+    <div id="hok-fg-latest-list">
+      <p class="hok-fg-latest-empty">Finding the latest Forge posts…</p>
+    </div>
+    <div class="hok-fg-links">
+      <a class="ghost" href="https://projectdlab.blogspot.com/search/label/THE%20FORGE">See all Forge posts →</a>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <div class="hok-fg-next">
+      <h3>What&rsquo;s next?</h3>
+      <p>After an incident, the best next step is prevention. <b>Kong Combat — Situations</b> is the other half of combat: avoiding, leaving, and what to do when you can&rsquo;t. And when the body needs mending, <b>Kong Training — Recovery</b> is where it starts.</p>
+      <div class="hok-fg-links">
+        <a class="gold" href="https://projectdlab.blogspot.com/p/kong-combat-situations.html">Next: Kong Combat — Situations →</a>
+        <a class="ghost" href="https://projectdlab.blogspot.com/p/kong-training-recovery.html">Kong Training — Recovery</a>
+        <a class="ghost" href="https://projectdlab.blogspot.com/p/the-kings-ledger.html">Log it in the King&rsquo;s Ledger</a>
+        <button type="button" class="gold" id="hok-fg-save">♛ Save this page in My Court</button>
+      </div>
+    </div>
+    <div class="hok-fg-links">
+      <a class="ghost" href="https://projectdlab.blogspot.com/p/kong-training.html">Kong Training</a>
+      <a class="ghost" href="https://projectdlab.blogspot.com/p/kong-nutrition.html">Kong Nutrition</a>
+      <a class="ghost" href="https://projectdlab.blogspot.com/p/kong-combat_01261028937.html">Kong Combat</a>
+      <a class="ghost" href="https://projectdlab.blogspot.com/p/my-court.html">My Court</a>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <div class="hok-fg-disclaimer">
+      <h3>General information, not legal advice</h3>
+      <p>This page is general information only. It is <b>not legal advice</b>. If you are in a legal process, talk to a lawyer.</p>
+    </div>
+  </div>
+
+  <div class="hok-fg-foot">House of Kong · Project D Lab · Culture · Movement · Dominance · Est. July 2019</div>
+</div>
+<script>
+//<![CDATA[
+(function () {
+  /* ---- Streak reader: copied verbatim from the Kong Strength Calculators
+     page. Same localStorage key (hok-streak), same gap rule: a gap of
+     more than one missed day resets the count, unless a Streak Freeze
+     covers the missed day (the widget spends freezes; this page only
+     reads). ---- */
+  function streakCount() {
+    var s = { count: 0, lastDate: "" };
+    try {
+      var p = JSON.parse(localStorage.getItem("hok-streak") || "null");
+      if (p && typeof p.count === "number") s.count = Math.max(0, p.count);
+      if (p && typeof p.lastDate === "string") s.lastDate = p.lastDate;
+    } catch (e) { return 0; }
+    if (!s.lastDate) return 0;
+    var parts = s.lastDate.split("-");
+    if (parts.length !== 3) return 0;
+    var last = new Date(+parts[0], +parts[1] - 1, +parts[2]);
+    if (isNaN(last.getTime())) return 0;
+    var today = new Date();
+    var gap = Math.round((Date.UTC(today.getFullYear(), today.getMonth(), today.getDate())
+      - Date.UTC(last.getFullYear(), last.getMonth(), last.getDate())) / 86400000);
+    if (gap <= 1) return s.count;
+    if (gap === 2) {
+      var missed = new Date(last.getFullYear(), last.getMonth(), last.getDate() + 1);
+      var mk = "hok-streak-freeze-" + missed.getFullYear() + "-"
+        + (missed.getMonth() + 1 < 10 ? "0" : "") + (missed.getMonth() + 1);
+      try { return localStorage.getItem(mk) === "available" ? s.count : 0; }
+      catch (e) { return 0; }
+    }
+    return 0;
+  }
+  var STREAK = streakCount();
+  function gatePhase(contentId, lockId, fillId, progId, need, rank) {
+    var content = document.getElementById(contentId);
+    var lock = document.getElementById(lockId);
+    if (!content || !lock) return;
+    if (STREAK >= need) { content.hidden = false; lock.hidden = true; return; }
+    content.hidden = true; lock.hidden = false;
+    var fill = document.getElementById(fillId);
+    if (fill) fill.style.width = Math.min(100, Math.round(STREAK / need * 100)) + "%";
+    var prog = document.getElementById(progId);
+    if (prog) {
+      prog.textContent = STREAK <= 0
+        ? "You haven\u2019t started your streak yet. Read one post today, and day one begins."
+        : "You\u2019re on day " + STREAK + " \u2014 " + (need - STREAK) + " more day"
+          + ((need - STREAK) === 1 ? "" : "s") + " to " + rank + ".";
+    }
+  }
+  gatePhase("hok-fg-p2", "hok-fg-p2-lock", "hok-fg-p2-fill", "hok-fg-p2-progress", 7, "Squire");
+  gatePhase("hok-fg-p3", "hok-fg-p3-lock", "hok-fg-p3-fill", "hok-fg-p3-progress", 30, "Knight");
+  gatePhase("hok-fg-fm", "hok-fg-fm-lock", "hok-fg-fm-fill", "hok-fg-fm-progress", 100, "Silverback");
+
+  /* ---- Be ready checklist: ISO week number, variant = week % 4 ---- */
+  function isoWeek(d) {
+    var t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+    var day = t.getUTCDay() || 7;
+    t.setUTCDate(t.getUTCDate() + 4 - day);
+    var y0 = new Date(Date.UTC(t.getUTCFullYear(), 0, 1));
+    return Math.ceil((((t - y0) / 86400000) + 1) / 7);
+  }
+  var WEEK_N = isoWeek(new Date());
+  var VARIANT = WEEK_N % 4;
+  var VARIANT_NAMES = ["A", "B", "C", "D"];
+  var banner = document.getElementById("hok-fg-week-banner");
+  if (banner) {
+    banner.innerHTML = "This is ISO week <b>" + WEEK_N + "</b> \u2014 <b>Week "
+      + VARIANT_NAMES[VARIANT] + "</b> is this week\u2019s check. The other three return on their own weeks, below.";
+  }
+  var cards = document.querySelectorAll(".hok-fg-week-card");
+  cards.forEach(function (card) {
+    var idx = parseInt(card.getAttribute("data-variant"), 10);
+    var ret = card.querySelector(".hok-fg-week-return");
+    if (isNaN(idx)) return;
+    if (idx === VARIANT) {
+      card.classList.add("hok-fg-week-now");
+      if (ret) ret.textContent = "\u2605 This week";
+    } else if (ret) {
+      var n = (idx - VARIANT + 4) % 4;
+      ret.textContent = "Returns in " + n + " week" + (n === 1 ? "" : "s");
+    }
+  });
+
+  /* ---- Latest in the Forge: JSONP label feed ---- */
+  function escapeHtml(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+  var FEED_DONE = false;
+  function feedFallback(slot) {
+    slot.innerHTML = '<p class="hok-fg-latest-empty">The Forge feed didn\u2019t load just now. '
+      + '<a href="https://projectdlab.blogspot.com/search/label/THE%20FORGE">Browse every Forge post \u2192</a></p>';
+  }
+  window.hokFgAfterIncidentLatest = function (data) {
+    FEED_DONE = true;
+    var slot = document.getElementById("hok-fg-latest-list");
+    if (!slot) return;
+    var entries = (data && data.feed && data.feed.entry) || [];
+    if (!entries.length) { feedFallback(slot); return; }
+    var html = "";
+    entries.slice(0, 3).forEach(function (e) {
+      var url = "";
+      (e.link || []).forEach(function (l) { if (l.rel === "alternate") url = l.href; });
+      var title = (e.title && e.title.$t) || "Untitled";
+      var date = "";
+      if (e.published && e.published.$t) {
+        var d = new Date(e.published.$t);
+        if (!isNaN(d.getTime())) date = d.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+      }
+      if (url) {
+        html += '<div class="hok-fg-latest-item"><a href="' + url + '">' + escapeHtml(title) + "</a>"
+          + (date ? '<span class="hok-fg-latest-date">' + escapeHtml(date) + "</span>" : "") + "</div>";
+      }
+    });
+    if (html) slot.innerHTML = html; else feedFallback(slot);
+  };
+  setTimeout(function () {
+    if (!FEED_DONE) {
+      var slot = document.getElementById("hok-fg-latest-list");
+      if (slot) feedFallback(slot);
+    }
+  }, 8000);
+
+  /* ---- Save this page in My Court (same hok-court shape as the
+     My Court page: newest first, max 50, deduped by URL). ---- */
+  function initSave() {
+    var btn = document.getElementById("hok-fg-save");
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      var list = [];
+      try { list = JSON.parse(localStorage.getItem("hok-court") || "[]") || []; } catch (e) { list = []; }
+      var url = location.href;
+      var exists = false;
+      for (var i = 0; i < list.length; i++) { if (list[i] && list[i].url === url) exists = true; }
+      if (!exists) {
+        list.unshift({ title: "Kong Combat \u2014 After an Incident", url: url, blog: "Project D Lab", date: new Date().toISOString() });
+        if (list.length > 50) list.length = 50;
+        try { localStorage.setItem("hok-court", JSON.stringify(list)); } catch (e) {}
+        try { window.dispatchEvent(new CustomEvent("hok-court-changed")); } catch (e) {}
+      }
+      btn.textContent = "Saved in My Court \u265b";
+      btn.disabled = true;
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initSave);
+  else initSave();
+})();
+//]]>
+</script>
+<script src="https://projectdlab.blogspot.com/feeds/posts/default/-/THE%20FORGE?alt=json-in-script&amp;max-results=3&amp;callback=hokFgAfterIncidentLatest"></script>

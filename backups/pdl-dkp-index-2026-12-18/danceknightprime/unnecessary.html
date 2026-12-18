@@ -1,0 +1,245 @@
+<!-- UNNECESSARY | danceknightprime.blogspot.com | Neal Lloyd | Paste into Blogger HTML view -->
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel:wght@400;600&family=Cormorant+Garamond:wght@300;400;600&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+#unc-root{--bg:#0a0a0c;--bg2:#111116;--bg3:#18181f;--gold:#c9a84c;--gold-dim:#a88b3a;--glow:rgba(201,168,76,.25);--text:#e8e4d9;--dim:#9a9588;--line:rgba(201,168,76,.18);--card:#121218;font-family:'Cormorant Garamond',Georgia,serif;font-size:16px;line-height:1.55;color:var(--text);background:var(--bg);max-width:1100px;margin:0 auto;padding:0 16px 40px}
+#unc-root *{box-sizing:border-box}
+#unc-root a{text-decoration:none;color:inherit}
+#unc-root img{max-width:100%;display:block}
+#unc-root h1,h2,h3,h4,p{color:var(--text);background:none;border:0;padding:0;text-transform:none}
+#unc-root .wc-ticker{overflow:hidden;white-space:nowrap;border-bottom:1px solid var(--line);font:10px 'Space Mono',monospace;letter-spacing:.18em;color:var(--gold)}
+#unc-root .topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 4px;border-bottom:1px solid var(--line)}
+#unc-root .logo,#unc-root .flogo{font:400 24px 'Bebas Neue',sans-serif;letter-spacing:.06em}
+#unc-root em{font-style:normal;color:var(--gold)}
+#unc-root .byline,#unc-root .eyebrow{font:11px 'Space Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-dim)}
+#unc-root .hero{text-align:center;padding:56px 4px 40px;background:radial-gradient(ellipse 480px 320px at 50% 0,var(--glow),transparent 70%)}
+#unc-root .ring{width:190px;height:190px;margin:0 auto 30px;border-radius:50%;border:1px solid rgba(201,168,76,.2);padding:8px;position:relative;box-shadow:0 0 70px rgba(201,168,76,.28),0 0 140px rgba(201,168,76,.08)}
+#unc-root .ring::before,#unc-root .ring::after{content:'';position:absolute;top:50%;width:50px;height:1px;background:var(--gold);opacity:.4}
+#unc-root .ring::before{left:-62px}
+#unc-root .ring::after{right:-62px}
+#unc-root .ring-mid{width:100%;height:100%;border-radius:50%;border:1px solid rgba(201,168,76,.4);padding:5px}
+#unc-root .mascot-frame{width:100%;height:100%;border-radius:50%;border:2px solid var(--gold);overflow:hidden}
+#unc-root .mascot-frame img{width:100%;height:100%;object-fit:cover}
+#unc-root .title{font:400 clamp(46px,9vw,80px)/1 'Bebas Neue',sans-serif;letter-spacing:.04em;margin:10px 0 12px}
+#unc-root .tagline{font:15px 'Cinzel',serif;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+#unc-root .tagline::after{content:'';display:block;width:60px;height:1px;margin:22px auto;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+#unc-root .authored{font:11px 'Space Mono',monospace;letter-spacing:.1em;color:var(--dim)}
+#unc-root .tagrow{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding-bottom:36px;margin-bottom:40px;border-bottom:1px solid var(--line)}
+#unc-root .tagrow span{font:11px 'Space Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);border:1px solid var(--line);border-radius:2px;padding:8px 16px}
+#unc-root .section-label{font:400 14px 'Cinzel',serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+#unc-root .latest-card{margin-bottom:48px}
+#unc-root .featured{display:grid;grid-template-columns:220px 1fr;background:var(--card);border:1px solid var(--line);border-radius:4px;overflow:hidden;transition:.25s}
+#unc-root .featured:hover{border-color:var(--gold);box-shadow:0 0 30px var(--glow)}
+#unc-root .fimg{min-height:220px;position:relative;background:var(--bg3)}
+#unc-root .fimg img{position:absolute;width:100%;height:100%;object-fit:cover}
+#unc-root .fbody{padding:28px}
+#unc-root .latest-meta,#unc-root .daytag{font:10px 'Space Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+#unc-root .latest-author{display:flex;align-items:center;gap:10px;margin:12px 0;font:10px 'Space Mono',monospace;color:var(--dim)}
+#unc-root .latest-author img{width:32px;height:32px;border-radius:50%;object-fit:cover;border:1px solid var(--line)}
+#unc-root .latest-title-text{font:600 22px/1.3 'Cinzel',serif;margin-bottom:12px}
+#unc-root .latest-excerpt{font-size:15px;font-weight:300;color:var(--dim);margin-bottom:16px}
+#unc-root .latest-arrow{font-size:24px;color:var(--gold)}
+#unc-root .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+#unc-root .card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:4px;overflow:hidden;transition:.25s}
+#unc-root .card:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 8px 28px rgba(0,0,0,.4)}
+#unc-root .thumb{height:140px;position:relative;background:var(--bg3)}
+#unc-root .thumb img{width:100%;height:100%;object-fit:cover}
+#unc-root .thumb .daytag{position:absolute;top:10px;left:10px;background:rgba(10,10,12,.85);border:1px solid var(--line);padding:4px 8px}
+#unc-root .cbody{flex:1;display:flex;flex-direction:column;padding:16px}
+#unc-root .card-title-text{font:600 15px/1.35 'Cinzel',serif;margin-bottom:8px}
+#unc-root .card-excerpt{font-size:13px;font-weight:300;color:var(--dim);margin-bottom:12px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#unc-root .card-foot{display:flex;justify-content:space-between;gap:8px;margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font:9px 'Space Mono',monospace;color:var(--dim)}
+#unc-root .loading,#unc-root .empty{grid-column:1/-1;text-align:center;padding:24px;font:12px 'Space Mono',monospace;color:var(--dim)}
+#unc-root .pagination{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;margin-top:36px}
+#unc-root #pageNumbers{display:contents}
+#unc-root button{font:11px 'Space Mono',monospace;letter-spacing:.08em;text-transform:uppercase;background:transparent;border:1px solid var(--line);border-radius:2px;color:var(--dim);padding:8px 12px;min-width:36px;cursor:pointer}
+#unc-root button:hover:not(:disabled){border-color:var(--gold);color:var(--gold)}
+#unc-root button.active,#unc-root button.active:hover:not(:disabled){background:var(--gold);border-color:var(--gold);color:var(--bg)}
+#unc-root button:disabled{opacity:.35;cursor:default}
+#unc-root .page-status{font:11px 'Space Mono',monospace;color:var(--dim)}
+#unc-root .about{margin:48px 0 40px;padding:36px 24px;text-align:center;background:var(--bg2);border:1px solid var(--line);border-radius:4px}
+#unc-root .about h3{font:400 14px 'Cinzel',serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:0 0 14px}
+#unc-root .about p{max-width:560px;margin:0 auto 16px;color:var(--dim);font-size:17px}
+#unc-root .sched{font:10px 'Space Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+#unc-root footer{text-align:center;padding-top:40px;border-top:1px solid var(--line)}
+#unc-root .ftag,#unc-root .fauthor,#unc-root .fcopy{font:10px 'Space Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-top:8px}
+@media(max-width:680px){#unc-root .featured{grid-template-columns:1fr}}
+
+#unc-root h1,#unc-root h2,#unc-root h3,#unc-root p{color:var(--text);background:none;border:0;padding:0;text-transform:none}
+#unc-root .tick{overflow:hidden;white-space:nowrap;border-bottom:1px solid var(--line);padding:9px 0;margin-bottom:24px;font:10px 'Space Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+#unc-root .tick span{display:inline-block;animation:hk-tick 55s linear infinite}
+@keyframes hk-tick{from{transform:translateX(100vw)}to{transform:translateX(-100%)}}
+#unc-root p.tagline,#unc-root p.authored{color:var(--dim)}
+#unc-root p.intro{color:var(--dim);font-style:italic;font-size:20px;text-align:center;max-width:680px;margin:0 auto 24px}
+#unc-root .count{text-align:center;margin-bottom:32px;font:11px 'Space Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+#unc-root .section-label{margin-top:40px}
+#unc-root .soon{opacity:.6;border-style:dashed}
+#unc-root .soon:hover{transform:none;box-shadow:none}
+#unc-root .links .card{padding:16px}
+#unc-root .person{display:flex;align-items:center;gap:24px;margin-top:48px;padding:28px 24px;background:var(--bg2);border:1px solid var(--line);border-radius:4px}
+#unc-root .person img{width:96px;height:96px;flex-shrink:0;border-radius:50%;object-fit:cover;border:1px solid var(--gold)}
+#unc-root .person p{color:var(--dim)}
+#unc-root .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:24px;text-align:center}
+#unc-root .stats div{background:var(--bg2);border:1px solid var(--line);border-radius:4px;padding:14px;font:10px 'Space Mono',monospace;color:var(--dim)}
+#unc-root .stats b{display:block;font:400 28px 'Bebas Neue',sans-serif;color:var(--gold)}
+#unc-root .foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin:18px 0;font:11px 'Space Mono',monospace;color:var(--gold)}
+#unc-root .tools{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:20px}
+#unc-root .tools button,#unc-root .tools input{background:var(--bg2);color:var(--dim);border:1px solid var(--line);border-radius:3px;padding:8px 14px;font:11px 'Space Mono',monospace;text-transform:uppercase;cursor:pointer}
+#unc-root .tools input{text-transform:none;cursor:text;color:var(--text);max-width:100%}
+#unc-root .tools button.active{background:var(--gold);color:var(--bg);border-color:var(--gold)}
+#unc-root .grid.list{grid-template-columns:1fr}
+#unc-root .grid.list .thumb{display:none}
+#unc-root .grid .empty{grid-column:1/-1}
+@media(max-width:680px){#unc-root .person{flex-direction:column;text-align:center}}
+</style>
+<div id="unc-root">
+<div class="topbar"><div class="logo">UNNE<em>CESSARY</em></div><div class="byline">Authored by Neal Lloyd</div></div>
+<div class="hero"><div class="ring"><div class="ring-mid"><div class="mascot-frame"><img alt="Unnecessary Mascot" src="https://blogger.googleusercontent.com/img/a/AVvXsEgTM4xM4e9NdbhQCT3THCrXKldAli0KJDW07eILrofd1QP7pJ1m5_a7Hvd7E6kSz11KxiTX-khLqsMRkj0_7L1k1iwMkSnl35Smcoo6Zk0sec8qIFF9bkNktuhCmXZ4E-h7GHNCxfHxR8GU6BG6-EkbhIyy8XDzl1vwUs2Z2O32R4FEegi91MNIPaLa4vLO"></div></div></div>
+<div class="eyebrow">A House of Kong Series</div><h1 class="title">Un<em>necessary</em></h1><p class="tagline">Things nobody asked for — collected, curated, and published anyway</p><p class="authored">Authored &amp; Curated by <b>Neal Lloyd</b></p></div>
+<div class="tick"><span>Unnecessary &nbsp;&nbsp;◆&nbsp;&nbsp; By Neal Lloyd &nbsp;&nbsp;◆&nbsp;&nbsp; House of Kong &nbsp;&nbsp;◆&nbsp;&nbsp; Completely Optional Reading &nbsp;&nbsp;◆&nbsp;&nbsp; Take It Or Leave It &nbsp;&nbsp;◆&nbsp;&nbsp; Unnecessary &nbsp;&nbsp;◆&nbsp;&nbsp; By Neal Lloyd &nbsp;&nbsp;◆&nbsp;&nbsp; House of Kong &nbsp;&nbsp;◆&nbsp;&nbsp;</span></div>
+
+<div class="section-label">Latest Post</div><div class="latest-card" data-hk="latest"><div class="loading">Loading latest…</div></div>
+<div class="section-label" data-hk="anchor">All Articles</div><div class="grid" data-hk="grid"><div class="loading">Loading articles…</div></div>
+<div class="pagination" data-hk="pages"></div>
+<div data-hk="soon"></div>
+<div class="section-label">More From House of Kong</div><div class="grid links"><a class="card" href="https://projectdlab.blogspot.com/" target="_blank" rel="noopener"><div class="daytag">projectdlab.blogspot.com</div><div class="card-title-text">His World — the main index for Neal Lloyd's writing</div></a><a class="card" href="https://emdexter.blogspot.com/" target="_blank" rel="noopener"><div class="daytag">emdexter.blogspot.com</div><div class="card-title-text">Switched On — technology and the EMD network</div></a><a class="card" href="https://chimpmagnettrillionaireclub.blogspot.com/" target="_blank" rel="noopener"><div class="daytag">Art Gallery</div><div class="card-title-text">Chimp Magnet Trillionaire Club — the digital art gallery</div></a><a class="card" href="https://www.instagram.com/chimp_magnettrillionaireclub/" target="_blank" rel="noopener"><div class="daytag">Instagram</div><div class="card-title-text">@chimp_magnettrillionaireclub</div></a></div><div class="about"><h3>◆ About Unnecessary</h3><p>A running collection of things that didn't need to be made, said, or published — but were anyway. Filed here so nobody has to go looking for it.</p><div class="sched">Authored &amp; Curated by Neal Lloyd</div></div><footer><div class="flogo">Un<em>necessary</em></div><div class="ftag">Things nobody asked for, published anyway</div><div class="ftag">Authored &amp; Curated by Neal Lloyd</div><div class="ftag">© 2026 Unnecessary · All Articles · Published by House of Kong</div></footer>
+</div>
+<script>
+//<![CDATA[
+(function(){
+  var C = {"root": "unc-root", "blog": "danceknightprime.blogspot.com", "label": "UNNECESSARY", "cat": "Unnecessary", "unit": "Entry ", "mascot": "https://blogger.googleusercontent.com/img/a/AVvXsEgTM4xM4e9NdbhQCT3THCrXKldAli0KJDW07eILrofd1QP7pJ1m5_a7Hvd7E6kSz11KxiTX-khLqsMRkj0_7L1k1iwMkSnl35Smcoo6Zk0sec8qIFF9bkNktuhCmXZ4E-h7GHNCxfHxR8GU6BG6-EkbhIyy8XDzl1vwUs2Z2O32R4FEegi91MNIPaLa4vLO", "avatar": null, "soon": [["Something Nobody Requested", "It exists now. That is the whole pitch.", "Unnecessary", "Coming Soon"], ["Another Thing You Can Skip", "Filed here regardless of demand.", "Unnecessary", "Coming Soon"]], "numre": "(?:Day|Issue|Entry)\\s*0*(\\d+)", "strip": "Day|Issue|Entry"};
+  C.avatar = C.avatar || C.mascot;
+  var posts = [], page = 1, calls = 0, filter = 'all', query = '', list = false;
+  var root = document.getElementById(C.root);
+  function $(k){ return root.querySelector('[data-hk="' + k + '"]'); }
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function clean(s){ return s.replace(/\s+/g,' ').trim(); }
+  function norm(s){ return s.toLowerCase().replace(/[^a-z0-9]/g,''); }
+
+  function add(e){
+    var url = '#';
+    (e.link || []).forEach(function(l){ if (l.rel === 'alternate') url = l.href; });
+    var doc = new DOMParser().parseFromString((e.content || e.summary || {$t:''}).$t, 'text/html');
+    Array.prototype.forEach.call(doc.querySelectorAll('style,script,noscript,template'), function(n){ n.parentNode.removeChild(n); });
+    var all = clean(doc.body.textContent || '');
+    // start at the first real paragraph, skipping any header the posts repeat
+    var para = Array.prototype.map.call(doc.querySelectorAll('p'), function(p){ return clean(p.textContent); })
+      .filter(function(t){ return t.length >= 100; })[0];
+    var text = para || all;
+    var img = doc.querySelector('img[src]');
+    var cats = (e.category || []).map(function(c){ return c.term; }).filter(function(t){ return t.toUpperCase() !== C.label; });
+    var title = e.title.$t, num = null;
+    if (C.numre) {
+      var m = title.match(new RegExp(C.numre, 'i'));
+      if (m) num = Number(m[1]);
+      title = title.replace(new RegExp('^(?:' + C.strip + ')\\s*\\d+\\s*[\u2014\u2013:\\-]*\\s*', 'i'), '') || title;
+    }
+    posts.push({
+      num: num, text: (e.title.$t + ' ' + all).toLowerCase(),
+      url: url, iso: e.published.$t, title: title,
+      excerpt: text.length > 160 ? text.slice(0,160) + '…' : text,
+      image: img ? img.getAttribute('src') : C.mascot,
+      cat: cats[0] || C.cat,
+      mins: Math.max(1, Math.round(all.split(' ').length / 200)) + ' min read'
+    });
+  }
+
+  // Blogger can return fewer posts than asked for, so keep requesting until all are in
+  function load(start){
+    var name = C.root.replace(/\W/g,'') + 'Feed' + (calls++), s = document.createElement('script');
+    window[name] = function(data){
+      var entries = data.feed.entry || [], total = data.feed.openSearch$totalResults;
+      entries.forEach(add);
+      s.parentNode.removeChild(s);
+      render();
+      var next = start + entries.length;
+      if (entries.length && !(total && next > Number(total.$t))) load(next); else if (!posts.length) empty('No posts yet. Check back soon.');
+    };
+    s.onerror = function(){ if (!posts.length) empty('Could not load posts. Please refresh.'); };
+    s.src = 'https://' + C.blog + '/feeds/posts/default/-/' + encodeURIComponent(C.label)
+      + '?alt=json-in-script&max-results=150&orderby=published&start-index=' + start + '&callback=' + name;
+    document.body.appendChild(s);
+  }
+
+  function empty(message){
+    $('latest').innerHTML = '';
+    $('grid').innerHTML = '<div class="empty">' + message + '</div>';
+    Array.prototype.forEach.call(root.querySelectorAll('[data-hk="count"]'), function(n){ n.textContent = '0'; });
+    soon();
+  }
+
+  function soon(){
+    var box = $('soon');
+    if (!box) return;
+    var live = posts.map(function(p){ return norm(p.title); });
+    var list = C.soon.filter(function(c){ return live.indexOf(norm(c[0])) < 0; });
+    box.innerHTML = !list.length ? '' : '<div class="section-label">Coming Soon</div><div class="grid">' + list.map(function(c){
+      return '<div class="card soon"><div class="cbody"><div class="daytag">Coming Soon</div><div class="card-title-text">' + esc(c[0])
+        + '</div><div class="card-excerpt">' + esc(c[1]) + '</div><div class="card-foot"><span>' + esc(c[2]) + '</span><span>' + esc(c[3]) + '</span></div></div></div>';
+    }).join('') + '</div>';
+  }
+
+  function date(iso){ return new Date(iso).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}); }
+  function number(p){ var n = p.num || posts.length - posts.indexOf(p); return C.unit + (n < 10 ? '0' + n : n); }
+
+  function render(){
+    if (!posts.length) return;
+    posts.sort(function(a,b){ return new Date(b.iso) - new Date(a.iso); });
+    var f = posts[0];
+    var shown = posts.filter(function(p, i){
+      if (filter === 'latest') { if (i >= 6) return false; }
+      else if (filter !== 'all' && p.text.indexOf(filter) < 0) return false;
+      return !query || p.text.indexOf(query) >= 0;
+    });
+    var total = Math.ceil(shown.length / 8);
+    if (page > total) page = Math.max(1, total);
+    var stamp = $('latestdate'); if (stamp) stamp.textContent = date(f.iso);
+    $('grid').className = list ? 'grid list' : 'grid';
+    Array.prototype.forEach.call(root.querySelectorAll('[data-hk="count"]'), function(n){ n.textContent = posts.length; });
+    $('latest').innerHTML = '<div class="featured"><a class="fimg" href="' + esc(f.url) + '"><img src="' + esc(f.image) + '" alt="' + esc(f.title) + '"></a>'
+      + '<div class="fbody"><div class="latest-meta">Latest · ' + number(f) + ' · ' + esc(f.cat) + '</div>'
+      + '<div class="latest-author"><img src="' + C.avatar + '" alt="Neal Lloyd"><span>Neal Lloyd · ' + date(f.iso) + ' · ' + f.mins + '</span></div>'
+      + '<a href="' + esc(f.url) + '"><div class="latest-title-text">' + esc(f.title) + '</div></a>'
+      + '<div class="latest-excerpt">' + esc(f.excerpt) + '</div><a class="latest-arrow" href="' + esc(f.url) + '">→</a></div></div>';
+    $('grid').innerHTML = !shown.length ? '<div class="empty">No issues found matching your filter.</div>' : shown.slice((page-1)*8, page*8).map(function(p){
+      return '<a class="card" href="' + esc(p.url) + '"><div class="thumb"><img loading="lazy" src="' + esc(p.image) + '" alt=""><span class="daytag">' + number(p) + '</span></div>'
+        + '<div class="cbody"><div class="card-title-text">' + esc(p.title) + '</div><div class="card-excerpt">' + esc(p.excerpt) + '</div>'
+        + '<div class="card-foot"><span>' + esc(p.cat) + '</span><span>' + date(p.iso) + '</span><span>' + p.mins + '</span></div></div></a>';
+    }).join('');
+    function btn(n, label, off){
+      return '<button type="button" data-page="' + n + '"' + (!label && n === page ? ' class="active"' : '') + (off ? ' disabled' : '') + '>' + (label || n) + '</button>';
+    }
+    var out = '', last = 0;
+    if (total > 1) {
+      out = btn(page-1, '← Prev', page === 1);
+      for (var n = 1; n <= total; n++) {
+        if (n !== 1 && n !== total && Math.abs(n-page) > 2) continue;
+        if (n - last > 1) out += '<span class="page-status">…</span>';
+        out += btn(n); last = n;
+      }
+      out += btn(page+1, 'Next →', page === total) + '<span class="page-status">Page ' + page + ' of ' + total + '</span>';
+    }
+    $('pages').innerHTML = out;
+    soon();
+  }
+
+  $('pages').addEventListener('click', function(ev){
+    var b = ev.target.closest('button');
+    if (!b || b.disabled) return;
+    page = Number(b.getAttribute('data-page'));
+    render();
+    $('anchor').scrollIntoView({behavior:'smooth'});
+  });
+  Array.prototype.forEach.call(root.querySelectorAll('img[data-mascot]'), function(i){ i.src = C.mascot; });
+  root.addEventListener('click', function(ev){
+    var b = ev.target.closest('[data-filter],[data-view]');
+    if (!b) return;
+    var key = b.hasAttribute('data-filter') ? 'data-filter' : 'data-view';
+    Array.prototype.forEach.call(root.querySelectorAll('[' + key + ']'), function(n){ n.classList.toggle('active', n === b); });
+    if (key === 'data-filter') { filter = b.getAttribute(key); query = ''; $('search').value = ''; } else list = b.getAttribute(key) === 'list';
+    page = 1; render();
+  });
+  if ($('search')) $('search').addEventListener('input', function(){ query = this.value.toLowerCase().trim(); page = 1; render(); });
+  load(1);
+})();
+//]]>
+</script>

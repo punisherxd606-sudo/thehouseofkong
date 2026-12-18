@@ -1,0 +1,532 @@
+<!-- ============================================================================
+HOUSE OF KONG — Kong Training: Start Here (The Forge, Project D Lab)
+============================================================================
+HOW TO INSTALL:
+  1. Blogger → Project D Lab → Pages → New page.
+  2. Title it exactly "Kong Training — Start Here".
+  3. In the page editor, switch to HTML view and paste this WHOLE file.
+  4. Publish. The page will live at:
+       https://projectdlab.blogspot.com/p/kong-training-start.html
+HOW IT WORKS:
+  The on-ramp for people who have never trained: a 2-week, 3-sessions-a-week
+  bodyweight and dumbbell plan, how to start, sore vs hurt, and form over
+  weight. Phase 1 is always open. Phase 2 unlocks at Squire (7-day reading
+  streak), Phase 3 at Knight (30 days), and the Forge Master variation at
+  Silverback (100 days), all read from localStorage key hok-streak in this
+  browser only. The weekly rotation (Week A/B/C/D) follows the ISO week
+  number. "Latest in the Forge" reads the THE FORGE label feed live.
+  Nothing here touches your posts. Your posts go out exactly as written.
+============================================================================= -->
+<style>
+  #hok-fg-start{font-family:Georgia,'Times New Roman',serif;color:#f2f2f2;
+    background:#121212;border:1px solid #3a3a3a;border-radius:14px;
+    overflow:hidden;margin:0 auto;max-width:860px}
+  #hok-fg-start *{box-sizing:border-box}
+  .hok-fg-hero{position:relative;text-align:center;padding:2.8em 1.5em 2.2em;overflow:hidden;
+    background:radial-gradient(ellipse 75% 60% at 50% 26%,rgba(212,175,55,.17),transparent 70%)}
+  .hok-fg-crown{font-size:2.6em;line-height:1;color:#d4af37;
+    text-shadow:0 0 24px rgba(212,175,55,.8)}
+  .hok-fg-eyebrow{font-size:.82em;letter-spacing:.35em;color:#d4af37;text-transform:uppercase;
+    font-family:Arial,Helvetica,sans-serif;margin:1.4em 0 0}
+  .hok-fg-hero h1{margin:.2em 0 .15em;font-size:2.3em;letter-spacing:.08em;
+    color:#f5d76e;text-transform:uppercase;
+    background:linear-gradient(100deg,#8a6d1f,#f5d76e 40%,#fff2b0 50%,#f5d76e 60%,#8a6d1f);
+    background-size:200% 100%;-webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;animation:hok-fg-shimmer 6s ease-in-out infinite}
+  @keyframes hok-fg-shimmer{0%,100%{background-position:120% 0}50%{background-position:-20% 0}}
+  .hok-fg-tag{font-size:1.05em;color:#e6e6e6;font-style:italic}
+  .hok-fg-section{padding:2.2em 1.6em;border-top:1px solid #2e2e2e}
+  .hok-fg-section h2{text-align:center;margin:0 0 .3em;font-size:1.5em;
+    letter-spacing:.08em;color:#d4af37;text-transform:uppercase}
+  .hok-fg-sub{text-align:center;color:#bdbdbd;font-style:italic;margin:0 0 1.6em;font-size:.98em}
+  .hok-fg-intro{max-width:720px;margin:0 auto 1.6em;text-align:center;font-size:1.05em;
+    line-height:1.65;color:#e0e0e0}
+  .hok-fg-intro b{color:#f5d76e}
+  .hok-fg-panel{max-width:720px;margin:0 auto 1.2em;background:#1c1a17;border:1px solid #3a3a3a;
+    border-radius:10px;padding:1.2em 1.4em}
+  .hok-fg-panel h3{margin:0 0 .5em;color:#f5d76e;font-size:1.15em;letter-spacing:.05em;text-transform:uppercase}
+  .hok-fg-panel p{margin:.5em 0;font-family:Arial,Helvetica,sans-serif;font-size:.95em;line-height:1.65;color:#d8d8d8}
+  .hok-fg-panel p b{color:#f5d76e}
+  .hok-fg-panel ul{margin:.5em 0;padding-left:1.3em;font-family:Arial,Helvetica,sans-serif;
+    font-size:.95em;line-height:1.7;color:#d8d8d8}
+  .hok-fg-panel ul b{color:#f5d76e}
+  .hok-fg-formula{max-width:720px;margin:1.4em auto 0;background:#1c1a17;border:1px solid #3a3a3a;
+    border-radius:10px;padding:1em 1.2em;font-family:Arial,Helvetica,sans-serif;
+    font-size:.92em;line-height:1.65;color:#d8d8d8}
+  .hok-fg-formula b{color:#f5d76e}
+  .hok-fg-scroll{overflow-x:auto;max-width:720px;margin:1.4em auto 0}
+  .hok-fg-table{width:100%;border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;font-size:.9em}
+  .hok-fg-table th,.hok-fg-table td{border:1px solid #3a3a3a;padding:.55em .6em;text-align:left}
+  .hok-fg-table th{background:#1c1a17;color:#f5d76e}
+  .hok-fg-table td:first-child{font-weight:700;color:#f5d76e}
+  .hok-fg-note{max-width:720px;margin:1.6em auto 0;font-family:Arial,Helvetica,sans-serif;
+    font-size:.88em;line-height:1.65;color:#bdbdbd;font-style:italic;text-align:center}
+  .hok-fg-links{margin-top:1.4em;display:flex;flex-wrap:wrap;justify-content:center;gap:.7em}
+  .hok-fg-links a{display:inline-block;padding:.7em 1.3em;border-radius:999px;text-decoration:none;
+    font-family:Arial,Helvetica,sans-serif;font-size:.92em;font-weight:700;min-height:44px;line-height:1.4}
+  .hok-fg-links a.gold{background:#d4af37;color:#141414}
+  .hok-fg-links a.gold:hover{background:#f5d76e}
+  .hok-fg-links a.ghost{border:1px solid #d4af37;color:#f5d76e}
+  .hok-fg-links a.ghost:hover{background:#241f18}
+  /* ---- Phases: Phase 1 always open; 2, 3 and Forge Master unlock on streak ---- */
+  .hok-fg-phase{max-width:720px;margin:0 auto 1.2em;background:#1c1a17;border:1px solid #3a3a3a;
+    border-radius:10px;padding:1.2em 1.4em}
+  .hok-fg-phase[hidden]{display:none}
+  .hok-fg-phase-tag{display:inline-block;font-family:Arial,Helvetica,sans-serif;font-size:.75em;
+    font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#141414;
+    background:#d4af37;border-radius:999px;padding:.35em 1em;margin-bottom:.7em}
+  .hok-fg-phase-tag.ember{background:#ff7a1a;color:#141414}
+  .hok-fg-phase h3{margin:0 0 .5em;color:#f5d76e;font-size:1.2em;letter-spacing:.05em;text-transform:uppercase}
+  .hok-fg-phase p{margin:.5em 0;font-family:Arial,Helvetica,sans-serif;font-size:.95em;line-height:1.65;color:#d8d8d8}
+  .hok-fg-phase p b{color:#f5d76e}
+  .hok-fg-phase ul{margin:.5em 0;padding-left:1.3em;font-family:Arial,Helvetica,sans-serif;
+    font-size:.95em;line-height:1.7;color:#d8d8d8}
+  .hok-fg-phase ul b{color:#f5d76e}
+  .hok-fg-locked{max-width:720px;margin:0 auto 1.2em;padding:1.8em 1.4em;text-align:center;
+    border:1px solid #3a3a3a;border-radius:10px;
+    background:radial-gradient(ellipse 75% 60% at 50% 26%,rgba(212,175,55,.12),transparent 70%)}
+  .hok-fg-locked[hidden]{display:none}
+  .hok-fg-lock-crown{font-size:2em;line-height:1;color:#d4af37}
+  .hok-fg-lock-eyebrow{font-size:.78em;letter-spacing:.3em;color:#d4af37;text-transform:uppercase;
+    font-family:Arial,Helvetica,sans-serif;margin:1em 0 0}
+  .hok-fg-locked h3{margin:.3em 0 .5em;font-size:1.3em;letter-spacing:.06em;color:#f5d76e;text-transform:uppercase}
+  .hok-fg-lock-lede{max-width:560px;margin:0 auto 1.2em;font-size:1em;line-height:1.6;color:#e0e0e0}
+  .hok-fg-lock-lede b{color:#f5d76e}
+  .hok-fg-lockbar{max-width:420px;height:10px;margin:0 auto;background:#2c2c2c;border-radius:99px;
+    overflow:hidden;border:1px solid #3a3a3a}
+  .hok-fg-lockbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8a6d1f,#d4af37,#f5d76e)}
+  .hok-fg-lock-progress{font-family:Arial,Helvetica,sans-serif;font-size:1em;color:#f5d76e;margin:.8em 0 0}
+  .hok-fg-lock-note{max-width:560px;margin:1.2em auto 0;font-family:Arial,Helvetica,sans-serif;
+    font-size:.9em;line-height:1.6;color:#bdbdbd}
+  .hok-fg-lock-note b{color:#f5d76e}
+  /* ---- Weekly rotation ---- */
+  .hok-fg-week-banner{max-width:720px;margin:0 auto 1.4em;text-align:center;font-size:1.05em;
+    line-height:1.6;color:#f2f2f2}
+  .hok-fg-week-banner b{color:#f5d76e}
+  .hok-fg-week-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.9em;
+    max-width:720px;margin:0 auto}
+  .hok-fg-week-card{background:#1c1a17;border:1px solid #3a3a3a;border-radius:10px;padding:1.1em 1.2em;text-align:center}
+  .hok-fg-week-card h3{margin:0 0 .4em;color:#f5d76e;font-size:1.05em;letter-spacing:.06em;text-transform:uppercase}
+  .hok-fg-week-card p{margin:.4em 0 0;font-family:Arial,Helvetica,sans-serif;font-size:.9em;line-height:1.6;color:#d8d8d8}
+  .hok-fg-week-return{display:inline-block;margin-top:.7em;font-family:Arial,Helvetica,sans-serif;
+    font-size:.8em;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#bdbdbd}
+  .hok-fg-week-card.hok-fg-week-now{border:2px solid #ff7a1a;
+    box-shadow:0 0 24px rgba(255,122,26,.3)}
+  .hok-fg-week-card.hok-fg-week-now .hok-fg-week-return{color:#ff7a1a}
+  /* ---- Clips ---- */
+  .hok-fg-clip{max-width:720px;margin:0 auto 1.8em}
+  .hok-fg-clip h3{margin:0 0 .3em;color:#f5d76e;font-size:1.1em;letter-spacing:.04em}
+  .hok-fg-clip .hok-fg-clip-by{margin:0 0 .8em;font-family:Arial,Helvetica,sans-serif;
+    font-size:.88em;color:#bdbdbd;font-style:italic}
+  .hok-fg-clip img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid #3a3a3a}
+  .hok-fg-clip-embed{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;
+    max-width:100%;margin:16px 0 0}
+  .hok-fg-clip-embed iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
+  /* ---- Latest in the Forge ---- */
+  .hok-fg-latest-item{display:flex;flex-wrap:wrap;gap:.4em .8em;align-items:baseline;
+    max-width:720px;margin:0 auto;padding:.8em 0;border-top:1px solid #2c2c2c;
+    font-family:Arial,Helvetica,sans-serif}
+  .hok-fg-latest-item a{flex:1;color:#e8e8e8;text-decoration:none;font-size:1em;line-height:1.5}
+  .hok-fg-latest-item a:hover{color:#d4af37;text-decoration:underline}
+  .hok-fg-latest-date{color:#bdbdbd;font-size:.85em;white-space:nowrap}
+  .hok-fg-latest-empty{max-width:720px;margin:0 auto;padding:.8em 0;text-align:center;
+    font-family:Arial,Helvetica,sans-serif;font-size:.95em;color:#bdbdbd}
+  .hok-fg-latest-empty a{color:#f5d76e}
+  /* ---- What's next ---- */
+  .hok-fg-next{max-width:720px;margin:0 auto;background:radial-gradient(ellipse 80% 70% at 50% 20%,rgba(212,175,55,.2),transparent 70%),#1c1a17;
+    border:1px solid #d4af37;border-radius:12px;padding:1.8em 1.4em;text-align:center}
+  .hok-fg-next h3{margin:0 0 .4em;font-size:1.4em;letter-spacing:.06em;color:#f5d76e;text-transform:uppercase}
+  .hok-fg-next p{margin:.5em auto;max-width:560px;font-size:1.02em;line-height:1.65;color:#e0e0e0}
+  .hok-fg-next p b{color:#f5d76e}
+  .hok-fg-foot{text-align:center;padding:1.6em;color:#8a8a8a;font-size:.85em;
+    font-family:Arial,Helvetica,sans-serif;border-top:1px solid #2e2e2e}
+  @media (max-width:640px){
+    .hok-fg-hero h1{font-size:1.8em}
+    .hok-fg-section{padding:1.8em 1em}
+    .hok-fg-week-grid{grid-template-columns:1fr}
+  }
+</style>
+<div id="hok-fg-start">
+  <div class="hok-fg-hero">
+    <div class="hok-fg-crown">♛</div>
+    <div class="hok-fg-eyebrow">Project D Lab · The Forge · Training</div>
+    <h1>Kong Training — Start Here</h1>
+    <div class="hok-fg-tag">Never trained before? Good. Everybody starts at zero — the only wrong move is waiting for a perfect day.</div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>Before you lift a thing</h2>
+    <p class="hok-fg-sub">Thirty seconds of honesty that saves you thirty days of regret.</p>
+    <p class="hok-fg-intro">Training is for nearly everyone — but not everyone starts from the same place. <b>If you have a medical condition, an old injury that still talks to you, you are pregnant, or you are under 18, talk to a doctor first.</b> This page is not a coach and not medical advice. It is a plan for a healthy adult who has never trained, and it assumes you cleared the starting line before you showed up.</p>
+    <div class="hok-fg-panel">
+      <h3>The one rule that matters</h3>
+      <p><b>Form over weight. Always.</b> A goblet squat done beautifully with a 6&nbsp;kg dumbbell beats a wobbly one with 20&nbsp;kg every single time — the first builds you, the second bills you. If the weight changes how you move, it is too heavy. Put it down, take a lighter one, and keep your pride intact. The weight will be there next week. Your knees would like to still be there too.</p>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>Your first two weeks</h2>
+    <p class="hok-fg-sub">Three sessions a week. Forty-five minutes. Two sessions, alternated.</p>
+    <p class="hok-fg-intro">No barbell yet, no machines to queue for, no programme with forty exercises. <b>Two sessions, A and B, three times a week, with a rest day between.</b> Week 1 goes A, B, A. Week 2 goes B, A, B. That is the whole plan — and it works because you will actually do it.</p>
+    <div class="hok-fg-scroll">
+      <table class="hok-fg-table">
+        <tr><th>Session A — Squat &amp; Push</th><th>Sets × Reps</th><th>How it should feel</th></tr>
+        <tr><td>Goblet squat (dumbbell at chest)</td><td>3 × 8</td><td>Last 2 reps hard, chest stays tall</td></tr>
+        <tr><td>Knee push-up (or full push-up)</td><td>3 × 8</td><td>Body straight as a plank, elbows at 45°</td></tr>
+        <tr><td>One-arm dumbbell row</td><td>3 × 10 each side</td><td>Pull the elbow to your hip, no twisting</td></tr>
+        <tr><td>Glute bridge</td><td>3 × 12</td><td>Squeeze the top for a full second</td></tr>
+        <tr><td>Plank</td><td>3 × 20 seconds</td><td>Belly tight, hips level, breathe</td></tr>
+      </table>
+    </div>
+    <div class="hok-fg-scroll">
+      <table class="hok-fg-table">
+        <tr><th>Session B — Hinge &amp; Lunge</th><th>Sets × Reps</th><th>How it should feel</th></tr>
+        <tr><td>Dumbbell Romanian deadlift</td><td>3 × 10</td><td>Hips back, back flat, hamstrings stretch</td></tr>
+        <tr><td>Incline push-up (hands on a bench)</td><td>3 × 10</td><td>Same straight body, easier angle</td></tr>
+        <tr><td>Reverse lunge</td><td>3 × 8 each leg</td><td>Step back, front knee tracks over toes</td></tr>
+        <tr><td>Dumbbell overhead press (seated)</td><td>3 × 8</td><td>Press up, ribs down, no arching</td></tr>
+        <tr><td>Dead bug</td><td>3 × 8 each side</td><td>Low back glued to the floor the whole time</td></tr>
+      </table>
+    </div>
+    <div class="hok-fg-panel">
+      <h3>How to start, step by step</h3>
+      <ul>
+        <li><b>Warm up for five minutes.</b> Walk, then leg swings, arm circles, ten easy bodyweight squats. Cold muscles are a complaint waiting to happen.</li>
+        <li><b>Pick a dumbbell you can lift well for the full set.</b> The test: the last two reps are hard, but your form does not change. If it does, go lighter.</li>
+        <li><b>Rest 60–90 seconds between sets.</b> Long enough to breathe, short enough to stay warm. Put the phone down.</li>
+        <li><b>Stop each set two reps before failure.</b> You are learning the movements, not testing your soul. There will be time for that later.</li>
+        <li><b>Finish with a five-minute walk.</b> Then write down what you did — weight, reps, how it felt. That notebook is your programme.</li>
+      </ul>
+    </div>
+    <div class="hok-fg-panel">
+      <h3>Pelvic floor — the muscle nobody mentions</h3>
+      <p>Everyone has a pelvic floor — it holds everything in, and it is part of every squat, hinge and carry you will ever do. <b>Wake it up before your sessions:</b> squeeze and lift as if stopping the flow of urine, hold five seconds, release slowly — 10 slow squeezes — then 10 quick flicks, squeeze and let go. Once a day is enough. It matters most after childbirth, and it matters for lifters of every sex: a pelvic floor that works keeps the brace honest. If you cannot feel it working, or you leak, or anything hurts — <b>see a doctor or a pelvic-health physio first</b>, before you load it.</p>
+    </div>
+    <p class="hok-fg-note">Everyone runs the exact same on-ramp. The movements do not care who you are — only that you do them. Starting weights will differ, and that is fine: the right weight is the one you can move well.</p>
+    <p class="hok-fg-note">One honest difference worth knowing: if you menstruate, your strength and energy will rise and fall with your cycle — the <a href="https://projectdlab.blogspot.com/p/kong-training-build.html" style="color:#f5d76e">Build page</a> has a full section on training around it. The rule here is simple: adjust the weight, not the attendance.</p>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>Eat for the on-ramp</h2>
+    <p class="hok-fg-sub">Food is half the programme. Here are the numbers — yours will differ, so run the calculator.</p>
+    <p class="hok-fg-intro">These are <b>worked examples, not your numbers</b> — moderately active, age 30, men 175&nbsp;cm, women 165&nbsp;cm, Mifflin-St Jeor. Your exact TDEE comes from the <a href="https://projectdlab.blogspot.com/p/kong-strength-standard.html" style="color:#f5d76e">TDEE calculator</a>: type in your own weight, height and age and it does the maths.</p>
+    <div class="hok-fg-scroll">
+      <table class="hok-fg-table">
+        <tr><th></th><th>TDEE (holds you steady)</th><th>Build (TDEE + 300)</th><th>Cut (TDEE − 500)</th></tr>
+        <tr><td>Man, 60&nbsp;kg</td><td>2,400 kcal</td><td>2,700 kcal</td><td>1,900 kcal</td></tr>
+        <tr><td>Man, 80&nbsp;kg</td><td>2,700 kcal</td><td>3,000 kcal</td><td>2,200 kcal</td></tr>
+        <tr><td>Man, 100&nbsp;kg</td><td>3,000 kcal</td><td>3,300 kcal</td><td>2,500 kcal</td></tr>
+        <tr><td>Woman, 60&nbsp;kg</td><td>2,050 kcal</td><td>2,350 kcal</td><td>1,550 kcal</td></tr>
+        <tr><td>Woman, 80&nbsp;kg</td><td>2,350 kcal</td><td>2,650 kcal</td><td>1,850 kcal</td></tr>
+        <tr><td>Woman, 100&nbsp;kg</td><td>2,650 kcal</td><td>2,950 kcal</td><td>2,150 kcal</td></tr>
+      </table>
+    </div>
+    <div class="hok-fg-panel">
+      <h3>Protein — the one number to remember</h3>
+      <p><b>1.6–2.2&nbsp;g of protein per kg of bodyweight, every day</b> — building or cutting. An 80&nbsp;kg lifter eats 130–175&nbsp;g; a 60&nbsp;kg lifter eats 96–130&nbsp;g. On a cut, stay at the top of the range: protein is what keeps the muscle while the fat comes off. The rest of the calories can be carbs or fat — whichever keeps you sane.</p>
+    </div>
+    <div class="hok-fg-links">
+      <a class="gold" href="https://projectdlab.blogspot.com/p/kong-strength-standard.html">TDEE calculator — your numbers →</a>
+      <a class="ghost" href="https://projectdlab.blogspot.com/p/kong-nutrition-bulking.html">Bulking meal plan</a>
+      <a class="ghost" href="https://projectdlab.blogspot.com/p/kong-nutrition-cutting.html">Cutting meal plan</a>
+      <a class="ghost" href="https://projectdlab.blogspot.com/p/kong-nutrition-maintenance.html">Maintenance meal plan</a>
+      <a class="ghost" href="https://projectdlab.blogspot.com/p/kong-nutrition-food-rules.html">Kong Food Rules</a>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>Sore vs hurt</h2>
+    <p class="hok-fg-sub">Your body will talk to you this week. Learn the two voices.</p>
+    <p class="hok-fg-intro">After your first sessions you will feel muscles you forgot you owned. <b>That is normal, and it is not damage.</b> What is not normal is sharp pain in one spot. Here is how to tell them apart.</p>
+    <div class="hok-fg-scroll">
+      <table class="hok-fg-table">
+        <tr><th></th><th>Sore (DOMS — delayed onset muscle soreness)</th><th>Hurt (stop and get checked)</th></tr>
+        <tr><td>What it feels like</td><td>Dull ache, stiff, tender to touch</td><td>Sharp, stabbing, or pinching in one spot</td></tr>
+        <tr><td>Where</td><td>Both sides, in the muscles you worked</td><td>One joint, one tendon, one exact point</td></tr>
+        <tr><td>When</td><td>Starts 12–24 hours after, peaks day 2</td><td>During the exercise, or suddenly</td></tr>
+        <tr><td>What helps</td><td>Gentle movement, walking, sleep</td><td>Rest — and a doctor if it does not settle in a few days</td></tr>
+        <tr><td>How long</td><td>Gone by day 3 or 4, less each week</td><td>Lingers, or gets worse instead of better</td></tr>
+      </table>
+    </div>
+    <p class="hok-fg-note">Soreness is a receipt for work done. Pain is a warning light. Never train through a warning light — see a doctor, fix the problem, come back stronger.</p>
+    <p class="hok-fg-note">Aches that keep coming back have their own page: <a href="https://projectdlab.blogspot.com/p/kong-training-common-aches.html" style="color:#f5d76e">Common Kong Aches</a> covers the shoulder, the low back, the knees and tight hips — plus a 4-week warm-up routine that stops most of them showing up at all.</p>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>The on-ramp, in phases</h2>
+    <p class="hok-fg-sub">Phase 1 is yours today. The rest open as you keep showing up to read.</p>
+    <p class="hok-fg-intro">The Forge does not hand you everything on day one — it rewards the readers who keep coming back. <b>Your reading streak opens the next phase</b>, and the streak lives in this browser only: read one House of Kong post a day and the door opens. No account, no app, no cross-device magic.</p>
+
+    <div class="hok-fg-phase">
+      <span class="hok-fg-phase-tag">Phase 1 · Open now</span>
+      <h3>The On-Ramp — Weeks 1–2</h3>
+      <p>Sessions A and B, three times a week, exactly as written above. Your only job is to <b>finish all six sessions</b>. Do not add exercises, do not skip the warm-up, do not jump ahead to the barbell. Two weeks of showing up is the whole qualification for Phase 2 — and it is a bigger deal than it sounds, because most people never finish week one.</p>
+    </div>
+
+    <div class="hok-fg-phase" id="hok-fg-p2" hidden>
+      <span class="hok-fg-phase-tag">Phase 2 · Squire</span>
+      <h3>First Real Programme — Weeks 3–6</h3>
+      <p>Four weeks, three full-body sessions a week, still with dumbbells — but now the weights go up. <b>The rule: when you hit every rep of every set, add the smallest weight you can next session</b> (usually 1–2&nbsp;kg on upper body, 2–4&nbsp;kg on lower body). Add a fourth movement to each session: a carry. Farmer&rsquo;s carry, 3 × 30 metres, dumbbells at your sides, shoulders down. Grip, posture and traps in one walk.</p>
+      <ul>
+        <li><b>Session A:</b> Goblet squat 3 × 10, push-up 3 × 10, one-arm row 3 × 12, farmer&rsquo;s carry 3 × 30 m</li>
+        <li><b>Session B:</b> Romanian deadlift 3 × 12, incline push-up 3 × 12, reverse lunge 3 × 10, plank 3 × 30 s</li>
+        <li><b>Session C:</b> Goblet squat 3 × 8 (heavier), dumbbell bench press 3 × 10, dumbbell row 3 × 10, dead bug 3 × 10</li>
+      </ul>
+    </div>
+    <div class="hok-fg-locked" id="hok-fg-p2-lock">
+      <div class="hok-fg-lock-crown">♛</div>
+      <div class="hok-fg-lock-eyebrow">Locked · Phase 2</div>
+      <h3>First Real Programme</h3>
+      <p class="hok-fg-lock-lede">Behind this door: <b>four weeks of full-body training</b> with the weights going up every session, plus the farmer&rsquo;s carry — the simplest grip and posture builder in the gym. It opens at <b>Squire</b>, a 7-day reading streak.</p>
+      <div class="hok-fg-lockbar"><i id="hok-fg-p2-fill"></i></div>
+      <p class="hok-fg-lock-progress" id="hok-fg-p2-progress"></p>
+      <p class="hok-fg-lock-note">Read one post a day to build your streak. Your streak lives in <b>this browser only</b> — it does not follow you to another device, and clearing your browser data starts it over.</p>
+    </div>
+
+    <div class="hok-fg-phase" id="hok-fg-p3" hidden>
+      <span class="hok-fg-phase-tag">Phase 3 · Knight</span>
+      <h3>Barbell Basics — Weeks 7–12</h3>
+      <p>Six weeks, and now the barbell enters the room. <b>The big four, with an empty bar first:</b> back squat, bench press, deadlift, overhead press. Three sessions a week, one big lift per session plus two dumbbell accessories. Add 2.5&nbsp;kg to the bar each week on upper-body lifts and 5&nbsp;kg on lower-body lifts — and only when every rep moved cleanly. By the end of week 12 you will know your starting weights for the <a href="https://projectdlab.blogspot.com/p/kong-strength-standard.html" style="color:#f5d76e">Kong Strength Standard</a>, and the Build programme will be waiting.</p>
+      <ul>
+        <li><b>Day 1:</b> Back squat 3 × 5, goblet squat 2 × 10, plank 3 × 30 s</li>
+        <li><b>Day 2:</b> Bench press 3 × 5, one-arm row 3 × 10, push-up 2 × 10</li>
+        <li><b>Day 3:</b> Deadlift 3 × 5, overhead press 3 × 5, farmer&rsquo;s carry 3 × 40 m</li>
+      </ul>
+    </div>
+    <div class="hok-fg-locked" id="hok-fg-p3-lock">
+      <div class="hok-fg-lock-crown">♛</div>
+      <div class="hok-fg-lock-eyebrow">Locked · Phase 3</div>
+      <h3>Barbell Basics</h3>
+      <p class="hok-fg-lock-lede">Behind this door: <b>the big four lifts with a barbell</b> — squat, bench, deadlift, overhead press — six weeks that turn a beginner into a lifter. It opens at <b>Knight</b>, a 30-day reading streak.</p>
+      <div class="hok-fg-lockbar"><i id="hok-fg-p3-fill"></i></div>
+      <p class="hok-fg-lock-progress" id="hok-fg-p3-progress"></p>
+      <p class="hok-fg-lock-note">Read one post a day to build your streak. Your streak lives in <b>this browser only</b> — it does not follow you to another device, and clearing your browser data starts it over.</p>
+    </div>
+
+    <div class="hok-fg-phase" id="hok-fg-fm" hidden>
+      <span class="hok-fg-phase-tag ember">Forge Master · Silverback</span>
+      <h3>The Weighted On-Ramp</h3>
+      <p>You have read a hundred days straight, so here is the honest version: <b>the same two weeks, wearing a weighted vest</b> — 10% of your bodyweight, no more. Same sessions, same reps, same rest. The vest changes nothing about the plan and everything about how it feels. It is the on-ramp, done the hard way, for people who have earned the right to make easy things hard.</p>
+    </div>
+    <div class="hok-fg-locked" id="hok-fg-fm-lock">
+      <div class="hok-fg-lock-crown">♛</div>
+      <div class="hok-fg-lock-eyebrow">Locked · Forge Master</div>
+      <h3>The Weighted On-Ramp</h3>
+      <p class="hok-fg-lock-lede">Behind this door: <b>the on-ramp again, wearing a weighted vest</b> — the same two weeks, done the hard way. It opens at <b>Silverback</b>, a 100-day reading streak.</p>
+      <div class="hok-fg-lockbar"><i id="hok-fg-fm-fill"></i></div>
+      <p class="hok-fg-lock-progress" id="hok-fg-fm-progress"></p>
+      <p class="hok-fg-lock-note">Read one post a day to build your streak. Your streak lives in <b>this browser only</b> — it does not follow you to another device, and clearing your browser data starts it over.</p>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>This week&rsquo;s rotation</h2>
+    <p class="hok-fg-sub">The on-ramp changes its flavour every week — the plan stays the same.</p>
+    <p class="hok-fg-week-banner" id="hok-fg-week-banner">The weekly rotation follows the calendar — one flavour live each week, the others on their way back.</p>
+    <div class="hok-fg-week-grid">
+      <div class="hok-fg-week-card" data-variant="0">
+        <h3>Week A</h3>
+        <p><b>Bodyweight focus.</b> Drop the dumbbells for one session: bodyweight squats, push-ups, lunges and planks only. Learn the shapes before you load them.</p>
+        <span class="hok-fg-week-return" data-variant="0"></span>
+      </div>
+      <div class="hok-fg-week-card" data-variant="1">
+        <h3>Week B</h3>
+        <p><b>Dumbbell focus.</b> Every movement with a dumbbell in hand. Same sessions, same reps — just more iron in the picture.</p>
+        <span class="hok-fg-week-return" data-variant="1"></span>
+      </div>
+      <div class="hok-fg-week-card" data-variant="2">
+        <h3>Week C</h3>
+        <p><b>Slow tempo.</b> Three seconds down, one second up, on every rep. Half the weight, twice the honesty. Your muscles will notice.</p>
+        <span class="hok-fg-week-return" data-variant="2"></span>
+      </div>
+      <div class="hok-fg-week-card" data-variant="3">
+        <h3>Week D</h3>
+        <p><b>Test week.</b> Re-test your plank hold, your best set of push-ups, and your goblet squat reps. Write the numbers down — that is your starting line.</p>
+        <span class="hok-fg-week-return" data-variant="3"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>Watch and learn</h2>
+    <p class="hok-fg-sub">Two guides worth your time before your first session.</p>
+    <div class="hok-fg-clip">
+      <h3>Step by Step Beginner Gym Guide (Full Training Plan + All You Need To Know)</h3>
+      <p class="hok-fg-clip-by">trainer winny · 12:14 — the whole first month, explained in one video.</p>
+      <a href="https://www.youtube.com/watch?v=U9ENCvFf9yQ" target="_blank" rel="noopener">
+        <img src="https://i.ytimg.com/vi_webp/U9ENCvFf9yQ/maxresdefault.webp" alt="Step by Step Beginner Gym Guide (Full Training Plan + All You Need To Know)" />
+      </a>
+      <div class="hok-fg-clip-embed">
+        <iframe src="https://www.youtube.com/embed/U9ENCvFf9yQ" title="Step by Step Beginner Gym Guide (Full Training Plan + All You Need To Know)" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+    </div>
+    <div class="hok-fg-clip">
+      <h3>How To Squat - Any Style</h3>
+      <p class="hok-fg-clip-by">Alan Thrall (Untamed Strength) · 13:04 — the squat is the first lift you learn, so learn it properly.</p>
+      <a href="https://www.youtube.com/watch?v=UFs6E3Ti1jg" target="_blank" rel="noopener">
+        <img src="https://i.ytimg.com/vi_webp/UFs6E3Ti1jg/hqdefault.webp" alt="How To Squat - Any Style" />
+      </a>
+      <div class="hok-fg-clip-embed">
+        <iframe src="https://www.youtube.com/embed/UFs6E3Ti1jg" title="How To Squat - Any Style" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>Latest in the Forge</h2>
+    <p class="hok-fg-sub">New Forge posts, fresh from the feed.</p>
+    <div id="hok-fg-latest-list">
+      <p class="hok-fg-latest-empty">Finding the latest Forge posts…</p>
+    </div>
+    <div class="hok-fg-links">
+      <a class="ghost" href="https://projectdlab.blogspot.com/search/label/THE%20FORGE">See all Forge posts →</a>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <div class="hok-fg-next">
+      <h3>What&rsquo;s next?</h3>
+      <p>You finished the on-ramp — that puts you ahead of almost everyone who ever said &ldquo;one day.&rdquo; The next step is <b>Kong Training — Build</b>: four days a week, the big lifts, muscle on purpose.</p>
+      <div class="hok-fg-links">
+        <a class="gold" href="https://projectdlab.blogspot.com/p/kong-training-build.html">Next: Kong Training — Build →</a>
+        <a class="ghost" href="https://projectdlab.blogspot.com/p/the-kings-ledger.html">Log it in the King&rsquo;s Ledger</a>
+        <a class="ghost" href="https://projectdlab.blogspot.com/p/my-court.html">Keep this plan in My Court</a>
+      </div>
+    </div>
+    <div class="hok-fg-links">
+      <a class="ghost" href="https://projectdlab.blogspot.com/p/kong-strength-standard.html">Kong Strength Standard + TDEE</a>
+      <a class="ghost" href="https://projectdlab.blogspot.com/p/kong-nutrition.html">Kong Nutrition</a>
+      <a class="ghost" href="https://projectdlab.blogspot.com/p/kong-combat_01261028937.html">Kong Combat</a>
+      <a class="ghost" href="https://projectdlab.blogspot.com/p/the-great-lock-in-30-day-challenge.html">The Great Lock-In</a>
+    </div>
+  </div>
+
+  <div class="hok-fg-foot">House of Kong · Project D Lab · Culture · Movement · Dominance · Est. July 2019</div>
+</div>
+<script>
+//<![CDATA[
+(function () {
+  /* ---- Streak reader: copied verbatim from the Kong Strength Calculators
+     page. Same localStorage key (hok-streak), same gap rule: a gap of
+     more than one missed day resets the count, unless a Streak Freeze
+     covers the missed day (the widget spends freezes; this page only
+     reads). ---- */
+  function streakCount() {
+    var s = { count: 0, lastDate: "" };
+    try {
+      var p = JSON.parse(localStorage.getItem("hok-streak") || "null");
+      if (p && typeof p.count === "number") s.count = Math.max(0, p.count);
+      if (p && typeof p.lastDate === "string") s.lastDate = p.lastDate;
+    } catch (e) { return 0; }
+    if (!s.lastDate) return 0;
+    var parts = s.lastDate.split("-");
+    if (parts.length !== 3) return 0;
+    var last = new Date(+parts[0], +parts[1] - 1, +parts[2]);
+    if (isNaN(last.getTime())) return 0;
+    var today = new Date();
+    var gap = Math.round((Date.UTC(today.getFullYear(), today.getMonth(), today.getDate())
+      - Date.UTC(last.getFullYear(), last.getMonth(), last.getDate())) / 86400000);
+    if (gap <= 1) return s.count;
+    if (gap === 2) {
+      var missed = new Date(last.getFullYear(), last.getMonth(), last.getDate() + 1);
+      var mk = "hok-streak-freeze-" + missed.getFullYear() + "-"
+        + (missed.getMonth() + 1 < 10 ? "0" : "") + (missed.getMonth() + 1);
+      try { return localStorage.getItem(mk) === "available" ? s.count : 0; }
+      catch (e) { return 0; }
+    }
+    return 0;
+  }
+  var STREAK = streakCount();
+  function gatePhase(contentId, lockId, fillId, progId, need, rank) {
+    var content = document.getElementById(contentId);
+    var lock = document.getElementById(lockId);
+    if (!content || !lock) return;
+    if (STREAK >= need) { content.hidden = false; lock.hidden = true; return; }
+    content.hidden = true; lock.hidden = false;
+    var fill = document.getElementById(fillId);
+    if (fill) fill.style.width = Math.min(100, Math.round(STREAK / need * 100)) + "%";
+    var prog = document.getElementById(progId);
+    if (prog) {
+      prog.textContent = STREAK <= 0
+        ? "You haven\u2019t started your streak yet. Read one post today, and day one begins."
+        : "You\u2019re on day " + STREAK + " \u2014 " + (need - STREAK) + " more day"
+          + ((need - STREAK) === 1 ? "" : "s") + " to " + rank + ".";
+    }
+  }
+  gatePhase("hok-fg-p2", "hok-fg-p2-lock", "hok-fg-p2-fill", "hok-fg-p2-progress", 7, "Squire");
+  gatePhase("hok-fg-p3", "hok-fg-p3-lock", "hok-fg-p3-fill", "hok-fg-p3-progress", 30, "Knight");
+  gatePhase("hok-fg-fm", "hok-fg-fm-lock", "hok-fg-fm-fill", "hok-fg-fm-progress", 100, "Silverback");
+
+  /* ---- Weekly rotation: ISO week number, variant = week % 4 ---- */
+  function isoWeek(d) {
+    var t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+    var day = t.getUTCDay() || 7;
+    t.setUTCDate(t.getUTCDate() + 4 - day);
+    var y0 = new Date(Date.UTC(t.getUTCFullYear(), 0, 1));
+    return Math.ceil((((t - y0) / 86400000) + 1) / 7);
+  }
+  var WEEK_N = isoWeek(new Date());
+  var VARIANT = WEEK_N % 4;
+  var VARIANT_NAMES = ["A", "B", "C", "D"];
+  var banner = document.getElementById("hok-fg-week-banner");
+  if (banner) {
+    banner.innerHTML = "This is ISO week <b>" + WEEK_N + "</b> \u2014 <b>Week "
+      + VARIANT_NAMES[VARIANT] + "</b> is live. The other three return on their own weeks, below.";
+  }
+  var cards = document.querySelectorAll(".hok-fg-week-card");
+  cards.forEach(function (card) {
+    var idx = parseInt(card.getAttribute("data-variant"), 10);
+    var ret = card.querySelector(".hok-fg-week-return");
+    if (isNaN(idx)) return;
+    if (idx === VARIANT) {
+      card.classList.add("hok-fg-week-now");
+      if (ret) ret.textContent = "\u2605 This week";
+    } else if (ret) {
+      var n = (idx - VARIANT + 4) % 4;
+      ret.textContent = "Returns in " + n + " week" + (n === 1 ? "" : "s");
+    }
+  });
+
+  /* ---- Latest in the Forge: JSONP label feed ---- */
+  function escapeHtml(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+  var FEED_DONE = false;
+  function feedFallback(slot) {
+    slot.innerHTML = '<p class="hok-fg-latest-empty">The Forge feed didn\u2019t load just now. '
+      + '<a href="https://projectdlab.blogspot.com/search/label/THE%20FORGE">Browse every Forge post \u2192</a></p>';
+  }
+  window.hokFgStartLatest = function (data) {
+    FEED_DONE = true;
+    var slot = document.getElementById("hok-fg-latest-list");
+    if (!slot) return;
+    var entries = (data && data.feed && data.feed.entry) || [];
+    if (!entries.length) { feedFallback(slot); return; }
+    var html = "";
+    entries.slice(0, 3).forEach(function (e) {
+      var url = "";
+      (e.link || []).forEach(function (l) { if (l.rel === "alternate") url = l.href; });
+      var title = (e.title && e.title.$t) || "Untitled";
+      var date = "";
+      if (e.published && e.published.$t) {
+        var d = new Date(e.published.$t);
+        if (!isNaN(d.getTime())) date = d.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+      }
+      if (url) {
+        html += '<div class="hok-fg-latest-item"><a href="' + url + '">' + escapeHtml(title) + "</a>"
+          + (date ? '<span class="hok-fg-latest-date">' + escapeHtml(date) + "</span>" : "") + "</div>";
+      }
+    });
+    if (html) slot.innerHTML = html; else feedFallback(slot);
+  };
+  setTimeout(function () {
+    if (!FEED_DONE) {
+      var slot = document.getElementById("hok-fg-latest-list");
+      if (slot) feedFallback(slot);
+    }
+  }, 8000);
+})();
+//]]>
+</script>
+<script src="https://projectdlab.blogspot.com/feeds/posts/default/-/THE%20FORGE?alt=json-in-script&amp;max-results=3&amp;callback=hokFgStartLatest"></script>

@@ -1,0 +1,886 @@
+<!-- ============================================================
+     HOUSE OF KONG — SELF IMPROVEMENT CORNER  (v2: loads ALL posts)
+     Paste this entire snippet into Blogger → HTML view
+     ============================================================ -->
+
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel:wght@400;600;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+/* ========== ROOT & RESET ========== */
+#hok-sic-root {
+  --bg: #0a0a0c;
+  --bg2: #111116;
+  --bg3: #18181f;
+  --gold: #c9a84c;
+  --gold-dim: #a88b3a;
+  --gold-glow: rgba(201, 168, 76, 0.25);
+  --text: #e8e4d9;
+  --text-dim: #9a9588;
+  --border: rgba(201, 168, 76, 0.18);
+  --card: #121218;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.55;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px 60px;
+  box-sizing: border-box;
+}
+#hok-sic-root *, #hok-sic-root *::before, #hok-sic-root *::after {
+  box-sizing: border-box;
+}
+#hok-sic-root a { color: inherit; text-decoration: none; }
+#hok-sic-root img { max-width: 100%; display: block; }
+
+/* ========== HERO ========== */
+.sic-hero {
+  position: relative;
+  text-align: center;
+  padding: 56px 20px 48px;
+  overflow: hidden;
+}
+.sic-hero-glow {
+  position: absolute;
+  top: -80px; left: 50%;
+  transform: translateX(-50%);
+  width: 480px; height: 320px;
+  background: radial-gradient(ellipse, var(--gold-glow) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+.sic-mascot {
+  position: relative;
+  z-index: 10;
+  margin-top: 20px;
+  margin-bottom: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.sic-mascot-pulse {
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  border: 1px solid rgba(201,168,76,0.2);
+  padding: 8px;
+  box-shadow: 0 0 0 1px rgba(201,168,76,0.06), 0 0 70px rgba(201,168,76,0.28), 0 0 140px rgba(201,168,76,0.08);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.sic-mascot-pulse::before,
+.sic-mascot-pulse::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  height: 1px;
+  width: 50px;
+  background: #c9a84c;
+  opacity: 0.4;
+  z-index: 1;
+}
+.sic-mascot-pulse::before { left: -62px; }
+.sic-mascot-pulse::after  { right: -62px; }
+.sic-mascot-mid {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 1px solid rgba(201,168,76,0.4);
+  padding: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.sic-mascot-ring {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 2px solid #c9a84c;
+  overflow: hidden;
+  box-shadow: inset 0 0 20px rgba(0,0,0,0.5);
+}
+.sic-mascot-ring img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 12%;
+  display: block;
+}
+.sic-mascot-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 0.38em;
+  color: #8a6f2e;
+  text-transform: uppercase;
+  margin-top: 14px;
+  white-space: nowrap;
+  text-align: center;
+}
+.sic-hero-eyebrow {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  color: var(--gold-dim);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  position: relative; z-index: 1;
+}
+.sic-hero-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(42px, 8vw, 72px);
+  letter-spacing: 0.04em;
+  line-height: 1;
+  color: var(--text);
+  margin: 0 0 8px;
+  position: relative; z-index: 1;
+}
+.sic-hero-title span { color: var(--gold); }
+.sic-hero-sub {
+  font-family: 'Cinzel', serif;
+  font-size: 15px;
+  letter-spacing: 0.12em;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  margin-bottom: 22px;
+  position: relative; z-index: 1;
+}
+.sic-divider {
+  width: 60px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 0 auto 22px;
+  position: relative; z-index: 1;
+}
+.sic-hero-desc {
+  max-width: 520px;
+  margin: 0 auto 28px;
+  font-size: 17px;
+  color: var(--text-dim);
+  font-weight: 300;
+  position: relative; z-index: 1;
+}
+.sic-byline {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--text-dim);
+  position: relative; z-index: 1;
+}
+.sic-byline-avatar {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.sic-byline-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ========== FILTER BAR ========== */
+.sic-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 0 36px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 40px;
+}
+.sic-filter-btn {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  padding: 8px 16px;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.sic-filter-btn:hover { border-color: var(--gold); color: var(--gold); }
+.sic-filter-btn.active {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #0a0a0c;
+}
+
+/* ========== PILLARS ========== */
+.sic-pillars { margin-bottom: 48px; }
+.sic-pillars-inner {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 32px 24px;
+}
+.sic-pillars-title {
+  font-family: 'Cinzel', serif;
+  font-size: 14px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-align: center;
+  margin-bottom: 28px;
+}
+.sic-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 20px;
+}
+.sic-pillar { text-align: center; padding: 12px 8px; }
+.sic-pillar-icon { display: block; font-size: 22px; margin-bottom: 8px; }
+.sic-pillar-name {
+  display: block;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 18px;
+  letter-spacing: 0.06em;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+.sic-pillar-desc {
+  display: block;
+  font-size: 13px;
+  color: var(--text-dim);
+  font-weight: 300;
+  line-height: 1.4;
+}
+
+/* ========== FEATURED ========== */
+.sic-featured { margin-bottom: 48px; }
+.sic-featured-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+.sic-status {
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  color: var(--text-dim);
+  padding: 24px 0;
+  text-align: center;
+}
+.sic-featured-card {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 0;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.sic-featured-card:hover {
+  border-color: var(--gold);
+  box-shadow: 0 0 30px var(--gold-glow);
+}
+.sic-featured-img {
+  position: relative;
+  background: var(--bg3);
+  min-height: 200px;
+}
+.sic-featured-img img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  opacity: 0.85;
+}
+.sic-featured-body {
+  padding: 28px 28px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.sic-card-tag {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+.sic-card-title {
+  font-family: 'Cinzel', serif;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: 12px;
+  color: var(--text);
+}
+.sic-card-excerpt {
+  font-size: 15px;
+  color: var(--text-dim);
+  font-weight: 300;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+.sic-card-meta {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+  margin-bottom: 14px;
+}
+.sic-read-link {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+/* ========== GRID ========== */
+.sic-grid-section { margin-bottom: 32px; }
+.sic-section-header { margin-bottom: 8px; }
+.sic-section-title {
+  font-family: 'Cinzel', serif;
+  font-size: 14px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.sic-page-info {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: var(--text-dim);
+  margin-bottom: 20px;
+}
+.sic-page-info span { color: var(--gold); }
+.sic-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+}
+.sic-post-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+  display: flex;
+  flex-direction: column;
+}
+.sic-post-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 28px rgba(0,0,0,0.4);
+}
+.sic-card-thumb {
+  position: relative;
+  height: 140px;
+  background: var(--bg3);
+  overflow: hidden;
+}
+.sic-card-thumb img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  opacity: 0.75;
+}
+.sic-card-thumb-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, var(--card) 0%, transparent 60%);
+}
+.sic-card-thumb-badge {
+  position: absolute;
+  top: 10px; left: 10px;
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: rgba(10,10,12,0.85);
+  border: 1px solid var(--border);
+  color: var(--gold);
+  padding: 4px 8px;
+  border-radius: 2px;
+}
+.sic-card-content {
+  padding: 16px 16px 18px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.sic-post-title {
+  font-family: 'Cinzel', serif;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+  margin-bottom: 8px;
+  color: var(--text);
+}
+.sic-post-excerpt {
+  font-size: 13px;
+  color: var(--text-dim);
+  font-weight: 300;
+  line-height: 1.45;
+  flex: 1;
+  margin-bottom: 12px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.sic-post-meta {
+  display: flex;
+  justify-content: space-between;
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--text-dim);
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+}
+
+/* ========== PAGINATION ========== */
+.sic-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 36px 0 48px;
+}
+.sic-page-btn {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  padding: 8px 12px;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 36px;
+}
+.sic-page-btn:hover:not(.disabled) { border-color: var(--gold); color: var(--gold); }
+.sic-page-btn.active {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #0a0a0c;
+}
+.sic-page-btn.disabled { opacity: 0.35; cursor: default; }
+.sic-page-btn-wide { min-width: 80px; }
+.sic-page-ellipsis {
+  font-family: 'Space Mono', monospace;
+  color: var(--text-dim);
+  padding: 8px 4px;
+  font-size: 12px;
+}
+
+/* ========== FOOTER ========== */
+.sic-footer {
+  text-align: center;
+  padding: 40px 0 20px;
+  border-top: 1px solid var(--border);
+}
+.sic-footer-mascot {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin: 0 auto 16px;
+  border: 1px solid var(--border);
+}
+.sic-footer-mascot img { width: 100%; height: 100%; object-fit: cover; }
+.sic-footer-brand {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px;
+  letter-spacing: 0.06em;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+.sic-footer-brand span { color: var(--gold); }
+.sic-footer-sub {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--text-dim);
+  text-transform: uppercase;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 680px) {
+  .sic-featured-card { grid-template-columns: 1fr; }
+  .sic-featured-img { min-height: 160px; }
+  .sic-hero { padding: 40px 12px 36px; }
+  .sic-pillars-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 420px) {
+  .sic-pillars-grid { grid-template-columns: 1fr; }
+  .sic-filter-btn { padding: 7px 12px; font-size: 10px; }
+}
+</style>
+
+<div id="hok-sic-root">
+
+  <div class="sic-hero">
+    <div class="sic-hero-glow"></div>
+    <div class="sic-mascot">
+      <div class="sic-mascot-pulse">
+        <div class="sic-mascot-mid">
+          <div class="sic-mascot-ring">
+            <img alt="House of Kong" src="https://blogger.googleusercontent.com/img/a/AVvXsEiQHXt4xNLbBV8fyYQXXo9gVkCkF-Tune3kgz8KgJaI0lh1D_QfKEaItGBUlsn0lCB8pI48eEEPFmHCfNIJCcefX6-BJhcMjyRg3s_MkeY4aA7a2heKX7ujhgbJmB_bZ6I5Isl82MUK7_qeos22m87p0FMTtFbechWBQMYYH-kUzkU5MpYIPBQuAVZ1lRc" />
+          </div>
+        </div>
+      </div>
+      <div class="sic-mascot-label">House of Kong &nbsp;/&nbsp; Neal Lloyd</div>
+    </div>
+    <div class="sic-hero-eyebrow">House of Kong &nbsp;/&nbsp; The Vault</div>
+    <div class="sic-hero-title">Self<span>Improvement</span>Corner</div>
+    <div class="sic-hero-sub">The Premier Destination for Human Elevation</div>
+    <div class="sic-divider"></div>
+    <div class="sic-hero-desc">Where the relentless pursuit of a better self is not a trend — it is a way of life. Physical. Mental. Emotional. Spiritual. Every dimension explored without compromise.</div>
+    <div class="sic-byline">
+      <div class="sic-byline-avatar"><img alt="Neal Lloyd" src="https://blogger.googleusercontent.com/img/a/AVvXsEhJnGiMmOsMh17K7wKFHBiMtZbmCXTybkGdW-ox5RDr7i5QEPX8fj1MJrcZciSzfFnT9BG1BTfskL0Vljw1ARdsyaMDVzddTXM7Naeq0yoXoDSC7nDYsFbsa0QWZ0UVXysxWbFSU6KNhXHGySUaWQFg3O93MA9xLny5vnebxqmt7rhSxIIq2P3EnM7ORkQ" /></div>
+      Authored &amp; Curated by Neal Lloyd &nbsp;/&nbsp; House of Kong
+    </div>
+  </div>
+
+  <div class="sic-filter-bar">
+    <button class="sic-filter-btn active" onclick="hkSicFilter('all',this)">All Posts</button>
+    <button class="sic-filter-btn" onclick="hkSicFilter('physical',this)">Physical</button>
+    <button class="sic-filter-btn" onclick="hkSicFilter('mental',this)">Mental</button>
+    <button class="sic-filter-btn" onclick="hkSicFilter('emotional',this)">Emotional</button>
+    <button class="sic-filter-btn" onclick="hkSicFilter('spiritual',this)">Spiritual</button>
+    <button class="sic-filter-btn" onclick="hkSicFilter('productivity',this)">Productivity</button>
+    <button class="sic-filter-btn" onclick="hkSicFilter('nutrition',this)">Nutrition</button>
+    <button class="sic-filter-btn" onclick="hkSicFilter('debate',this)">Debates</button>
+    <button class="sic-filter-btn" onclick="hkSicFilter('identity',this)">Identity</button>
+    <button class="sic-filter-btn" onclick="hkSicFilter('general',this)">Other</button>
+  </div>
+
+  <div class="sic-pillars">
+    <div class="sic-pillars-inner">
+      <div class="sic-pillars-title">The Five Pillars of Elevation</div>
+      <div class="sic-pillars-grid">
+        <div class="sic-pillar"><span class="sic-pillar-icon">⚔️</span><span class="sic-pillar-name">Physical</span><span class="sic-pillar-desc">Forge the body. Training science, nutrition, performance.</span></div>
+        <div class="sic-pillar"><span class="sic-pillar-icon">🧠</span><span class="sic-pillar-name">Mental</span><span class="sic-pillar-desc">Sharpen the mind. Mindset, psychology, mastery.</span></div>
+        <div class="sic-pillar"><span class="sic-pillar-icon">❤️</span><span class="sic-pillar-name">Emotional</span><span class="sic-pillar-desc">Master the inner world. Intelligence and resilience.</span></div>
+        <div class="sic-pillar"><span class="sic-pillar-icon">✨</span><span class="sic-pillar-name">Spiritual</span><span class="sic-pillar-desc">Transcend. Purpose, depth, meaning, identity.</span></div>
+        <div class="sic-pillar"><span class="sic-pillar-icon">🔥</span><span class="sic-pillar-name">Identity</span><span class="sic-pillar-desc">Become who you are designed to be.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sic-featured" id="sic-featured">
+    <div class="sic-featured-label">Latest &amp; Featured</div>
+    <div class="sic-status" id="sic-feat-status">Loading featured post…</div>
+  </div>
+
+  <div class="sic-grid-section" id="sic-grid-section">
+    <div class="sic-section-header"><span class="sic-section-title">All Posts</span></div>
+    <div class="sic-page-info" id="sic-page-info"></div>
+    <div class="sic-status" id="sic-grid-status">Loading posts from the vault…</div>
+    <div class="sic-grid" id="sic-grid"></div>
+  </div>
+
+  <div class="sic-pagination" id="sic-pagination"></div>
+
+  <div class="sic-footer">
+    <div class="sic-footer-mascot"><img alt="House of Kong" src="https://blogger.googleusercontent.com/img/a/AVvXsEiR53HQrGdpY43k03ABwRY3yu545K3TG-8HMsfuuZTp9yqOqQlbA1oZuDwcdvg4YcW-DbGHA9bdfIUcBSmK99ssfJ7dtoZeBJgB5YbI3pr8BPiqbTYBYICfPSILlXf7urWzk7LzJ55TiA-mf5-WPLLiXhK_6aEL2Wudr-ZBRQJUYN3IGWANjf2ndSkd8pE" /></div>
+    <div class="sic-footer-brand">House of <span>Kong</span></div>
+    <div class="sic-footer-sub">Self Improvement Corner &nbsp;·&nbsp; Authored &amp; Curated by Neal Lloyd</div>
+  </div>
+
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+(function(){
+  'use strict';
+
+  var BLOG_URL = 'https://projectdlab.blogspot.com';
+  var LABEL    = 'SELF IMPROVEMENT CORNER';
+  var PPG      = 16;     // posts per page on the grid
+  var BATCH    = 150;    // posts requested per feed call (Blogger allows up to 150)
+
+  // Fallback image when a post has no picture: the House of Kong mascot
+  var MSRC = 'https://blogger.googleusercontent.com/img/a/AVvXsEiQHXt4xNLbBV8fyYQXXo9gVkCkF-Tune3kgz8KgJaI0lh1D_QfKEaItGBUlsn0lCB8pI48eEEPFmHCfNIJCcefX6-BJhcMjyRg3s_MkeY4aA7a2heKX7ujhgbJmB_bZ6I5Isl82MUK7_qeos22m87p0FMTtFbechWBQMYYH-kUzkU5MpYIPBQuAVZ1lRc';
+
+  var allPosts   = [];
+  var seen       = {};
+  var filtered   = [];
+  var curPage    = 1;
+  var totalPages = 1;
+  var cbCount    = 0;
+
+  /* ---------- helpers ---------- */
+  function el(id)   { return document.getElementById(id); }
+  function hide(id) { var e = el(id); if (e) e.style.display = 'none'; }
+  function setStatus(w, m) {
+    var e = el(w === 'feat' ? 'sic-feat-status' : 'sic-grid-status');
+    if (e) { e.innerHTML = m; e.style.display = ''; }
+  }
+  function esc(s) {
+    return String(s)
+      .replace(/&/g,'&amp;')
+      .replace(/</g,'&lt;')
+      .replace(/>/g,'&gt;')
+      .replace(/"/g,'&quot;');
+  }
+
+  function getPillar(tags, title) {
+    var t = (tags.join(' ') + ' ' + title).toLowerCase();
+    if (/productivity|habit|routine|procrastinat|goal|time management|busy|start when/.test(t)) return 'productivity';
+    if (/physical|workout|training|fitness|exercise|body|muscle|cardio|hiit|strength/.test(t))   return 'physical';
+    if (/mental|mindset|psychology|brain|focus|mind|cognitive|discipline/.test(t))               return 'mental';
+    if (/emotion|feeling|resilience|stress|anxiety|heart|inner|heal/.test(t))                    return 'emotional';
+    if (/spiritual|soul|purpose|meaning|transcend|consciousness|faith|meditation/.test(t))       return 'spiritual';
+    if (/nutrition|diet|eat|food|supplement|protein|calorie|keto|fast/.test(t))                  return 'nutrition';
+    if (/debate|versus|argument|controversy|politics/.test(t))                                    return 'debate';
+    if (/identity|character|self|become|authentic|personality|reckoning/.test(t))                return 'identity';
+    return 'general';
+  }
+
+  function getDay(title) {
+    var m = title.match(/Day\s*(\d+)/i);
+    if (!m) return '';
+    var n = parseInt(m[1], 10);
+    return 'Day ' + (n < 10 ? '0' + n : n);
+  }
+
+  /* ---------- feed loading (fetches EVERY post with the label) ---------- */
+  function parseEntries(entries) {
+    for (var i = 0; i < entries.length; i++) {
+      var e = entries[i], p = {};
+
+      p.title = e.title && e.title.$t ? e.title.$t : 'Untitled';
+      p.date  = e.published && e.published.$t ? e.published.$t.slice(0,10) : '';
+      p.url   = '#';
+      if (e.link) {
+        for (var j = 0; j < e.link.length; j++) {
+          if (e.link[j].rel === 'alternate') { p.url = e.link[j].href; break; }
+        }
+      }
+
+      // skip duplicates
+      if (seen[p.url]) continue;
+      seen[p.url] = true;
+
+      var html = (e.content && e.content.$t) ? e.content.$t : ((e.summary && e.summary.$t) || '');
+      var tmp = document.createElement('div');
+      tmp.innerHTML = html;
+      var txt = (tmp.textContent || tmp.innerText || '').replace(/\s+/g,' ').trim();
+      p.excerpt = txt.length > 155 ? txt.slice(0,155) + '…' : txt;
+
+      // thumbnail: Blogger thumbnail → first image in post → mascot
+      var th = '';
+      if (e.media$thumbnail && e.media$thumbnail.url) {
+        th = e.media$thumbnail.url.replace(/\/s\d+(-c)?\//, '/s400/');
+      } else {
+        var m = html.match(/<img[^>]+src=["']([^"']+)["']/i);
+        if (m) th = m[1];
+      }
+      p.thumb = th || MSRC;
+
+      p.tags = [];
+      if (e.category) {
+        for (var k = 0; k < e.category.length; k++) {
+          if (e.category[k].term) p.tags.push(e.category[k].term.toLowerCase());
+        }
+      }
+      p.pillar   = getPillar(p.tags, p.title);
+      p.dayLabel = getDay(p.title);
+      allPosts.push(p);
+    }
+  }
+
+  function loadAll(startIndex, done) {
+    var name = 'hkSicFeed' + (++cbCount);
+    var s = document.createElement('script');
+
+    window[name] = function(data) {
+      var entries = (data && data.feed && data.feed.entry) ? data.feed.entry : [];
+      var total   = (data && data.feed && data.feed.openSearch$totalResults)
+        ? parseInt(data.feed.openSearch$totalResults.$t, 10) : 0;
+
+      parseEntries(entries);
+      if (s.parentNode) s.parentNode.removeChild(s);
+      try { delete window[name]; } catch (x) { window[name] = undefined; }
+
+      var next = startIndex + entries.length;
+      if (entries.length > 0 && next <= total) {
+        setStatus('grid', 'Loading posts… ' + allPosts.length + ' of ' + total);
+        loadAll(next, done);   // fetch next batch
+      } else {
+        done();
+      }
+    };
+
+    s.onerror = function() { done(); };
+    s.src = BLOG_URL + '/feeds/posts/default/-/' + encodeURIComponent(LABEL)
+      + '?alt=json-in-script'
+      + '&max-results=' + BATCH
+      + '&start-index=' + startIndex
+      + '&orderby=published'
+      + '&callback=' + name;
+    document.body.appendChild(s);
+  }
+
+  /* ---------- render ---------- */
+  function renderFeatured(post) {
+    var wrap = el('sic-featured');
+    if (!wrap) return;
+    var tag = post.dayLabel
+      ? post.dayLabel + ' &nbsp;/&nbsp; ' + post.pillar.toUpperCase()
+      : post.pillar.toUpperCase();
+    wrap.innerHTML =
+      '<div class="sic-featured-label">Latest &amp; Featured</div>'
+      + '<a class="sic-featured-card" href="' + post.url + '">'
+        + '<div class="sic-featured-img">'
+          + '<img src="' + esc(post.thumb) + '" alt="' + esc(post.title) + '" onerror="this.onerror=null;this.src=\'' + MSRC + '\';"/>'
+        + '</div>'
+        + '<div class="sic-featured-body">'
+          + '<span class="sic-card-tag">' + tag + '</span>'
+          + '<div class="sic-card-title">' + esc(post.title) + '</div>'
+          + '<div class="sic-card-excerpt">' + esc(post.excerpt) + '</div>'
+          + '<div class="sic-card-meta">Published ' + post.date + ' &nbsp;&middot;&nbsp; Neal Lloyd</div>'
+          + '<span class="sic-read-link">Read the full post &rarr;</span>'
+        + '</div>'
+      + '</a>';
+  }
+
+  function renderGrid() {
+    var grid   = el('sic-grid');
+    var statEl = el('sic-grid-status');
+    var pgInfo = el('sic-page-info');
+    var posts  = filtered;
+    if (!grid) return;
+
+    if (posts.length === 0) {
+      if (statEl) { statEl.textContent = 'No posts in this category yet.'; statEl.style.display = ''; }
+      grid.innerHTML = '';
+      renderPagination(0, 0);
+      if (pgInfo) pgInfo.innerHTML = '';
+      return;
+    }
+    if (statEl) statEl.style.display = 'none';
+
+    totalPages = Math.ceil(posts.length / PPG);
+    if (curPage > totalPages) curPage = 1;
+
+    var start = (curPage - 1) * PPG;
+    var end   = Math.min(start + PPG, posts.length);
+    var page  = posts.slice(start, end);
+
+    if (pgInfo) {
+      pgInfo.innerHTML =
+        'Showing <span>' + (start+1) + '&ndash;' + end + '</span>'
+        + ' of <span>' + posts.length + '</span>'
+        + ' &nbsp;&middot;&nbsp; Page <span>' + curPage + '</span>'
+        + ' of <span>' + totalPages + '</span>';
+    }
+
+    var html = '';
+    for (var i = 0; i < page.length; i++) {
+      var p = page[i];
+      var badge = p.dayLabel ? p.dayLabel : p.pillar.toUpperCase();
+      html +=
+        '<a class="sic-post-card" href="' + p.url + '">'
+          + '<div class="sic-card-thumb">'
+            + '<img loading="lazy" src="' + esc(p.thumb) + '" alt="' + esc(p.title) + '" onerror="this.onerror=null;this.src=\'' + MSRC + '\';"/>'
+            + '<div class="sic-card-thumb-overlay"></div>'
+            + '<span class="sic-card-thumb-badge">' + esc(badge) + '</span>'
+          + '</div>'
+          + '<div class="sic-card-content">'
+            + '<div class="sic-post-title">' + esc(p.title) + '</div>'
+            + '<div class="sic-post-excerpt">' + esc(p.excerpt) + '</div>'
+            + '<div class="sic-post-meta">'
+              + '<span>' + p.date + '</span>'
+              + '<span>' + p.pillar.toUpperCase() + '</span>'
+            + '</div>'
+          + '</div>'
+        + '</a>';
+    }
+    grid.innerHTML = html;
+    renderPagination(curPage, totalPages);
+  }
+
+  function renderPagination(cur, total) {
+    var wrap = el('sic-pagination');
+    if (!wrap) return;
+    if (total <= 1) { wrap.innerHTML = ''; return; }
+
+    var html = '';
+    var pd = cur === 1 ? ' disabled' : '';
+    html += '<button class="sic-page-btn sic-page-btn-wide' + pd + '"'
+          + (cur > 1 ? ' onclick="hkSicGoPage(' + (cur-1) + ')"' : '')
+          + '>&larr; Prev</button>';
+
+    var range = pageRange(cur, total);
+    for (var i = 0; i < range.length; i++) {
+      var pg = range[i];
+      if (pg === 'e') { html += '<span class="sic-page-ellipsis">&hellip;</span>'; continue; }
+      var ac = pg === cur ? ' active' : '';
+      html += '<button class="sic-page-btn' + ac + '" onclick="hkSicGoPage(' + pg + ')">' + pg + '</button>';
+    }
+
+    var nd = cur === total ? ' disabled' : '';
+    html += '<button class="sic-page-btn sic-page-btn-wide' + nd + '"'
+          + (cur < total ? ' onclick="hkSicGoPage(' + (cur+1) + ')"' : '')
+          + '>Next &rarr;</button>';
+
+    wrap.innerHTML = html;
+  }
+
+  function pageRange(cur, total) {
+    if (total <= 7) {
+      var a = [];
+      for (var i = 1; i <= total; i++) a.push(i);
+      return a;
+    }
+    var show = {};
+    show[1] = true; show[total] = true;
+    for (var d = -2; d <= 2; d++) {
+      var pg = cur + d;
+      if (pg >= 1 && pg <= total) show[pg] = true;
+    }
+    var sorted = Object.keys(show).map(Number).sort(function(a,b){return a-b;});
+    var result = [];
+    for (var i = 0; i < sorted.length; i++) {
+      if (i > 0 && sorted[i] - sorted[i-1] > 1) result.push('e');
+      result.push(sorted[i]);
+    }
+    return result;
+  }
+
+  /* ---------- public handlers ---------- */
+  window.hkSicGoPage = function(page) {
+    if (page < 1 || page > totalPages) return;
+    curPage = page;
+    renderGrid();
+    var sec = el('sic-grid-section');
+    if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  window.hkSicFilter = function(cat, btn) {
+    curPage = 1;
+    var btns = document.querySelectorAll('#hok-sic-root .sic-filter-btn');
+    for (var i = 0; i < btns.length; i++) btns[i].classList.remove('active');
+    if (btn) btn.classList.add('active');
+    // "All Posts" shows every post except the featured one (newest)
+    filtered = (cat === 'all')
+      ? allPosts.slice(1)
+      : allPosts.slice(1).filter(function(p) { return p.pillar === cat; });
+    renderGrid();
+  };
+
+  /* ---------- init ---------- */
+  loadAll(1, function() {
+    if (allPosts.length > 0) {
+      renderFeatured(allPosts[0]);
+      filtered = allPosts.slice(1);
+      curPage  = 1;
+      renderGrid();
+    } else {
+      setStatus('feat', 'No posts found. Publish posts with the label &ldquo;' + LABEL + '&rdquo;.');
+      hide('sic-grid-status');
+    }
+  });
+
+})();
+//]]>
+</script>

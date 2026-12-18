@@ -1,0 +1,316 @@
+<!-- ============================================================================
+HOUSE OF KONG — Which Room Are You? Quiz
+============================================================================
+HOW TO INSTALL (on EMDEXTER only):
+  1. Blogger → Pages → New page. Title it "Find Your Room".
+  2. In the page editor, switch to HTML view and paste this WHOLE file.
+  3. Publish. The page will live at:
+       https://emdexter.blogspot.com/p/find-your-room.html
+  4. Link it from the header/menu of ALL THREE blogs, so every reader
+     can find their room. Use the absolute address above for the links
+     on Project D Lab and DanceKnightPrime.
+  Six questions, one room (or the whole House). Your result is saved in
+  this browser only (localStorage key hok-quiz-result) so the page
+  remembers your room when you come back. Nothing here touches your
+  posts. Your posts go out exactly as written.
+============================================================================= -->
+<style>
+  #hok-quiz{font-family:Georgia,'Times New Roman',serif;color:#f2f2f2;
+    background:#121212;border:1px solid #3a3a3a;border-radius:14px;
+    overflow:hidden;margin:0 auto;max-width:980px}
+  #hok-quiz *{box-sizing:border-box}
+  .hok-qz-hero{position:relative;text-align:center;padding:2.8em 1.5em 2.2em;overflow:hidden;
+    background:radial-gradient(ellipse 75% 60% at 50% 26%,rgba(212,175,55,.17),transparent 70%)}
+  .hok-qz-crown{font-size:2.6em;line-height:1;color:#d4af37;
+    text-shadow:0 0 24px rgba(212,175,55,.8)}
+  .hok-qz-eyebrow{font-size:.82em;letter-spacing:.35em;color:#d4af37;text-transform:uppercase;
+    font-family:Arial,Helvetica,sans-serif;margin:1.4em 0 0}
+  .hok-qz-hero h1{margin:.2em 0 .15em;font-size:2.3em;letter-spacing:.08em;
+    color:#f5d76e;text-transform:uppercase;
+    background:linear-gradient(100deg,#8a6d1f,#f5d76e 40%,#fff2b0 50%,#f5d76e 60%,#8a6d1f);
+    background-size:200% 100%;-webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;animation:hok-qz-shimmer 6s ease-in-out infinite}
+  @keyframes hok-qz-shimmer{0%,100%{background-position:120% 0}50%{background-position:-20% 0}}
+  .hok-qz-tag{font-size:1.05em;color:#e6e6e6;font-style:italic}
+  .hok-qz-mission{max-width:620px;margin:1.2em auto 0;font-size:1.1em;line-height:1.6;color:#f2f2f2}
+  .hok-qz-mission b{color:#f5d76e}
+  .hok-qz-body{padding:2em 1.6em;border-top:1px solid #2e2e2e}
+  .hok-qz-progress{height:8px;background:#2c2c2c;border-radius:99px;overflow:hidden;margin-bottom:1.8em}
+  .hok-qz-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8a6d1f,#d4af37,#f5d76e);
+    transition:width .4s ease}
+  .hok-qz-count{font-family:Arial,Helvetica,sans-serif;font-size:.85em;letter-spacing:.22em;
+    text-transform:uppercase;color:#d4af37;text-align:center;margin-bottom:1em}
+  .hok-qz-q{font-size:1.45em;text-align:center;margin:0 0 1.2em;line-height:1.4;color:#f5d76e}
+  .hok-qz-answers{display:grid;gap:.8em;max-width:640px;margin:0 auto}
+  .hok-qz-answers button{display:block;width:100%;text-align:left;background:#1c1a17;
+    border:1px solid #3a3a3a;border-radius:10px;padding:1em 1.2em;cursor:pointer;
+    color:#f2f2f2;font-family:Arial,Helvetica,sans-serif;font-size:1em;line-height:1.5}
+  .hok-qz-answers button:hover{border-color:#d4af37;background:#241f18}
+  .hok-qz-answers button b{color:#f5d76e}
+  .hok-qz-back{display:block;margin:1.4em auto 0;background:none;border:0;color:#bdbdbd;
+    font-family:Arial,Helvetica,sans-serif;font-size:.9em;cursor:pointer;text-decoration:underline;
+    text-underline-offset:3px}
+  .hok-qz-back:hover{color:#f5d76e}
+  .hok-qz-result{text-align:center}
+  .hok-qz-mascots{display:flex;justify-content:center;gap:.8em;margin:1em 0}
+  .hok-qz-mascot{width:150px;height:165px;overflow:hidden;border-radius:12px;
+    border:2px solid #d4af37;box-shadow:0 8px 24px rgba(0,0,0,.5),0 0 30px rgba(212,175,55,.25)}
+  .hok-qz-mascot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+  .hok-qz-mascot.king{border-color:#f5d76e}
+  .hok-qz-result h2{margin:.4em 0 .2em;font-size:2em;letter-spacing:.06em;color:#f5d76e;text-transform:uppercase}
+  .hok-qz-room{font-family:Arial,Helvetica,sans-serif;font-size:.85em;letter-spacing:.3em;
+    text-transform:uppercase;color:#d4af37}
+  .hok-qz-pitch{max-width:600px;margin:1.1em auto;font-size:1.1em;line-height:1.65;color:#e0e0e0}
+  .hok-qz-pitch b{color:#f5d76e}
+  .hok-qz-links{display:flex;flex-wrap:wrap;justify-content:center;gap:.7em;margin:1.6em 0 .4em}
+  .hok-qz-links a{display:inline-block;padding:.7em 1.3em;border-radius:999px;text-decoration:none;
+    font-family:Arial,Helvetica,sans-serif;font-size:.92em;font-weight:700}
+  .hok-qz-links a.gold{background:#d4af37;color:#141414}
+  .hok-qz-links a.gold:hover{background:#f5d76e}
+  .hok-qz-links a.ghost{border:1px solid #d4af37;color:#f5d76e}
+  .hok-qz-links a.ghost:hover{background:#241f18}
+  .hok-qz-actions{margin-top:1.6em;display:flex;flex-wrap:wrap;justify-content:center;gap:.7em}
+  .hok-qz-actions button{padding:.7em 1.3em;border-radius:999px;cursor:pointer;
+    font-family:Arial,Helvetica,sans-serif;font-size:.92em;font-weight:700}
+  .hok-qz-share{background:#d4af37;border:1px solid #d4af37;color:#141414}
+  .hok-qz-share:hover{background:#f5d76e}
+  .hok-qz-retake{background:none;border:1px solid #d4af37;color:#f5d76e}
+  .hok-qz-retake:hover{background:#241f18}
+  .hok-qz-note{font-family:Arial,Helvetica,sans-serif;font-size:.85em;color:#8a8a8a;
+    margin-top:1.6em;line-height:1.6}
+  .hok-qz-foot{text-align:center;padding:1.6em;color:#8a8a8a;font-size:.85em;
+    font-family:Arial,Helvetica,sans-serif;border-top:1px solid #2e2e2e}
+  @media (max-width:600px){.hok-qz-hero h1{font-size:1.8em}
+    .hok-qz-body{padding:1.6em 1em}.hok-qz-mascot{width:110px;height:122px}}
+</style>
+<div id="hok-quiz">
+  <div class="hok-qz-hero">
+    <div class="hok-qz-crown">♛</div>
+    <div class="hok-qz-eyebrow">House of Kong</div>
+    <h1>Which Room Are You?</h1>
+    <div class="hok-qz-tag">Three rooms. One House. Six questions to find your door.</div>
+    <p class="hok-qz-mission">Every Kong belongs somewhere.&nbsp;<b>EMDEXTER</b>&nbsp;thinks,&nbsp;<b>Project D Lab</b>&nbsp;becomes,&nbsp;<b>DanceKnightPrime</b>&nbsp;plays — and a rare few belong to all three. Six honest questions, two minutes, and you get your room and your first post — the <b>Crown Jewel</b> to start with — so the first three things you read are the right ones. There are no wrong answers, only honest ones.</p>
+  </div>
+  <div class="hok-qz-body" id="hok-qz-body">
+    <!-- Quiz renders here. -->
+  </div>
+  <div class="hok-qz-foot">House of Kong · Culture · Movement · Dominance · Est. July 2019</div>
+</div>
+<script>
+(function () {
+  /* Scoring: every answer gives 3 points to its main room and sometimes
+     1 point to a second room. Six questions, so the most any room can
+     score is 18. THE KING is crowned when the top room scores 13 or
+     more (you answered at least four questions its way), or when two
+     or three rooms tie at the top with 10 or more (you belong to the
+     whole House, not one room). Anything below that takes the top room. */
+  var KING_THRESHOLD = 13, KING_TIE_THRESHOLD = 10;
+  var PAGE_URL = "https://emdexter.blogspot.com/p/find-your-room.html";
+  var CROWN_JEWEL_URL = "https://emdexter.blogspot.com/2026/11/burn-multiple-reality-after-easy-money.html";
+  var MASCOT = {
+    emd: "https://drive.google.com/thumbnail?id=1atg7DlHo-PUsh1AdUZr5aR7ZCVIYK3-_&sz=w512",
+    pdl: "https://drive.google.com/thumbnail?id=1U58_MwqxkezJakB8XzcATA8km2sMAlzt&sz=w512",
+    dkp: "https://drive.google.com/thumbnail?id=1JX2QI7Pl7tLqybsuOpjb-Gk5nEtlHHgW&sz=w512"
+  };
+  var QUESTIONS = [
+    { q: "Your perfect morning starts with\u2026",
+      a: [
+        { t: "Coffee, headlines, and a market chart", s: { emd: 3 } },
+        { t: "A workout before the world wakes up", s: { pdl: 3 } },
+        { t: "A playlist \u2014 and a game that rewards patience", s: { dkp: 3 } },
+        { t: "A notebook and a plan for the day", s: { pdl: 2, emd: 1 } }
+      ] },
+    { q: "What do you argue about with friends?",
+      a: [
+        { t: "Whether AI is taking jobs \u2014 or making new ones", s: { emd: 3 } },
+        { t: "Whether discipline beats motivation", s: { pdl: 3 } },
+        { t: "Which game, card or artist is actually underrated", s: { dkp: 3 } },
+        { t: "Money \u2014 how to make it, and how to keep it", s: { emd: 2, pdl: 1 } }
+      ] },
+    { q: "Pick a superpower for the week.",
+      a: [
+        { t: "See five years into a market", s: { emd: 3 } },
+        { t: "Never need sleep, never miss a workout", s: { pdl: 3 } },
+        { t: "Perfect focus for six hours straight", s: { dkp: 2, pdl: 1 } },
+        { t: "Read any room in ten seconds flat", s: { dkp: 3 } }
+      ] },
+    { q: "Your idea of a good Saturday:",
+      a: [
+        { t: "Building something \u2014 a side project, a system, a prompt stack", s: { emd: 3 } },
+        { t: "Training, cooking well, early night", s: { pdl: 3 } },
+        { t: "A tournament, a battle, or a deep gaming session", s: { dkp: 3 } },
+        { t: "A long walk and a book that changes your mind", s: { pdl: 2, dkp: 1 } }
+      ] },
+    { q: "What are you trying to get better at right now?",
+      a: [
+        { t: "Thinking clearly about AI, money and business", s: { emd: 3 } },
+        { t: "My body \u2014 and the habits that run it", s: { pdl: 3 } },
+        { t: "My craft \u2014 dance, gaming, taste", s: { dkp: 3 } },
+        { t: "All of it, honestly. That is why I am here", s: { emd: 1, pdl: 1, dkp: 1 } }
+      ] },
+    { q: "The House motto is \u201cCulture \u00b7 Movement \u00b7 Dominance\u201d. Which word is yours?",
+      a: [
+        { t: "Culture \u2014 taste is a skill", s: { dkp: 3 } },
+        { t: "Movement \u2014 the body leads, the mind follows", s: { pdl: 3 } },
+        { t: "Dominance \u2014 win the room, then win the day", s: { emd: 3 } },
+        { t: "All three. I want the whole House", s: { emd: 1, pdl: 1, dkp: 1 } }
+      ] }
+  ];
+  var RESULTS = {
+    emd: { name: "EMDEXTER", room: "The Thinking Room", mascot: MASCOT.emd,
+      pitch: "You think in systems and you argue with numbers, not vibes. <b>EMDEXTER is your room</b> \u2014 AI, business and money, with the maths shown and the hype stripped out. Come in, get sharper, and leave thinking differently.",
+      share: "I'm an EMDEXTER Kong \u2014 find your room at " + PAGE_URL,
+      links: [
+        { t: "Enter EMDEXTER \u2192", u: "https://emdexter.blogspot.com/p/begin-your-journey-here.html", c: "gold" },
+        { t: "\u265b The Trophy Room", u: "https://emdexter.blogspot.com/p/trophy-room.html", c: "ghost" },
+        { t: "Read the Crown Jewel", u: CROWN_JEWEL_URL, c: "ghost" }
+      ] },
+    pdl: { name: "Project D Lab", room: "The Becoming Room", mascot: MASCOT.pdl,
+      pitch: "You believe a better version of yourself is built, not wished for \u2014 one habit, one session, one honest log at a time. <b>Project D Lab is your room</b>. Take one habit home today. That is the deal.",
+      share: "I'm a Project D Lab Kong \u2014 find your room at " + PAGE_URL,
+      links: [
+        { t: "Enter Project D Lab \u2192", u: "https://projectdlab.blogspot.com/p/begin-your-journey-here.html", c: "gold" },
+        { t: "\u265b The Trophy Room", u: "https://projectdlab.blogspot.com/p/trophy-room.html", c: "ghost" }
+      ] },
+    dkp: { name: "DanceKnightPrime", room: "The Culture Room", mascot: MASCOT.dkp,
+      pitch: "You learn sideways \u2014 through dance, games, music and the market \u2014 and your attention is trained like a skill. <b>DanceKnightPrime is your room</b>. Come in and see culture like a player.",
+      share: "I'm a DanceKnightPrime Kong \u2014 find your room at " + PAGE_URL,
+      links: [
+        { t: "Enter DanceKnightPrime \u2192", u: "https://danceknightprime.blogspot.com/p/begin-your-journey-here.html", c: "gold" },
+        { t: "\u265b The Trophy Room", u: "https://danceknightprime.blogspot.com/p/trophy-room.html", c: "ghost" }
+      ] },
+    king: { name: "The King", room: "The Whole House Is Yours", mascot: null,
+      pitch: "You did not pick a room. <b>You picked the House.</b> Thinker, builder, player \u2014 you want all three, and you scored high enough in more than one room to prove it. The crown is yours. Wear it in every room.",
+      share: "I'm the King of the House of Kong \u2014 find your room at " + PAGE_URL,
+      links: [
+        { t: "Enter EMDEXTER \u2192", u: "https://emdexter.blogspot.com/p/begin-your-journey-here.html", c: "gold" },
+        { t: "Enter Project D Lab \u2192", u: "https://projectdlab.blogspot.com/p/begin-your-journey-here.html", c: "ghost" },
+        { t: "Enter DanceKnightPrime \u2192", u: "https://danceknightprime.blogspot.com/p/begin-your-journey-here.html", c: "ghost" },
+        { t: "\u265b The Trophy Room", u: "https://emdexter.blogspot.com/p/trophy-room.html", c: "ghost" },
+        { t: "Read the Crown Jewel", u: CROWN_JEWEL_URL, c: "ghost" }
+      ] }
+  };
+  var KEY = "hok-quiz-result";
+  var body = document.getElementById("hok-qz-body");
+  var answers = [];
+  function escapeHtml(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+  function loadSaved() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) { return null; }
+  }
+  function saveResult(key, scores) {
+    try {
+      localStorage.setItem(KEY, JSON.stringify({ result: key, scores: scores, date: new Date().toISOString().slice(0, 10) }));
+    } catch (e) { /* private mode: the quiz still works, it just won't remember. */ }
+  }
+  function renderQuestion(i) {
+    var q = QUESTIONS[i];
+    var html = '<div class="hok-qz-progress"><i style="width:' + Math.round(i / QUESTIONS.length * 100) + '%"></i></div>'
+      + '<div class="hok-qz-count">Question ' + (i + 1) + " of " + QUESTIONS.length + "</div>"
+      + '<p class="hok-qz-q">' + escapeHtml(q.q) + "</p>"
+      + '<div class="hok-qz-answers">';
+    q.a.forEach(function (opt, j) {
+      html += '<button type="button" data-i="' + j + '">' + escapeHtml(opt.t) + "</button>";
+    });
+    html += "</div>";
+    if (i > 0) html += '<button type="button" class="hok-qz-back" id="hok-qz-back">\u2190 Back a question</button>';
+    body.innerHTML = html;
+    var btns = body.querySelectorAll(".hok-qz-answers button");
+    btns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        answers[i] = parseInt(b.getAttribute("data-i"), 10);
+        if (i + 1 < QUESTIONS.length) renderQuestion(i + 1);
+        else showResult();
+      });
+    });
+    var back = document.getElementById("hok-qz-back");
+    if (back) back.addEventListener("click", function () { renderQuestion(i - 1); });
+  }
+  function scoreAll() {
+    var scores = { emd: 0, pdl: 0, dkp: 0 };
+    answers.forEach(function (ai, qi) {
+      var s = QUESTIONS[qi].a[ai].s;
+      Object.keys(s).forEach(function (k) { scores[k] += s[k]; });
+    });
+    return scores;
+  }
+  function pickResult(scores) {
+    var keys = ["emd", "pdl", "dkp"];
+    var top = keys[0];
+    keys.forEach(function (k) { if (scores[k] > scores[top]) top = k; });
+    var tied = keys.filter(function (k) { return scores[k] === scores[top]; });
+    if (scores[top] >= KING_THRESHOLD) return "king";
+    if (tied.length > 1 && scores[top] >= KING_TIE_THRESHOLD) return "king";
+    return top;
+  }
+  function showResult(key, scores) {
+    if (!key) {
+      scores = scoreAll();
+      key = pickResult(scores);
+      saveResult(key, scores);
+    }
+    var r = RESULTS[key];
+    var mascots = "";
+    if (key === "king") {
+      mascots = '<div class="hok-qz-mascots">'
+        + '<div class="hok-qz-mascot king"><img src="' + MASCOT.emd + '" alt="EMDEXTER mascot"></div>'
+        + '<div class="hok-qz-mascot king"><img src="' + MASCOT.pdl + '" alt="Project D Lab mascot"></div>'
+        + '<div class="hok-qz-mascot king"><img src="' + MASCOT.dkp + '" alt="DanceKnightPrime mascot"></div>'
+        + "</div>";
+    } else {
+      mascots = '<div class="hok-qz-mascots"><div class="hok-qz-mascot"><img src="'
+        + r.mascot + '" alt="' + escapeHtml(r.name) + ' mascot"></div></div>';
+    }
+    var links = "";
+    r.links.forEach(function (l) {
+      links += '<a class="' + l.c + '" href="' + l.u + '">' + escapeHtml(l.t) + "</a>";
+    });
+    var scoreLine = scores
+      ? "<p class=\"hok-qz-note\">Your scores \u2014 EMDEXTER " + scores.emd + " \u00b7 Project D Lab " + scores.pdl
+        + " \u00b7 DanceKnightPrime " + scores.dkp + " (out of 18 each).</p>" : "";
+    body.innerHTML = '<div class="hok-qz-result">' + mascots
+      + '<div class="hok-qz-crown">\u265b</div>'
+      + '<h2>' + escapeHtml(r.name) + "</h2>"
+      + '<div class="hok-qz-room">' + escapeHtml(r.room) + "</div>"
+      + '<p class="hok-qz-pitch">' + r.pitch + "</p>"
+      + '<div class="hok-qz-links">' + links + "</div>"
+      + '<div class="hok-qz-actions">'
+      + '<button type="button" class="hok-qz-share" id="hok-qz-share">Share your result</button>'
+      + '<button type="button" class="hok-qz-retake" id="hok-qz-retake">Retake the quiz</button>'
+      + "</div>"
+      + scoreLine
+      + '<p class="hok-qz-note">Your result is saved in this browser only, so this page remembers your room when you come back. Clear your browser data and it forgets \u2014 the House will not.</p>'
+      + "</div>";
+    document.getElementById("hok-qz-retake").addEventListener("click", function () {
+      answers = [];
+      try { localStorage.removeItem(KEY); } catch (e) { /* ignore */ }
+      renderQuestion(0);
+    });
+    document.getElementById("hok-qz-share").addEventListener("click", function () {
+      var btn = document.getElementById("hok-qz-share");
+      function done(msg) { btn.textContent = msg; setTimeout(function () { btn.textContent = "Share your result"; }, 2500); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(r.share).then(function () { done("Copied \u2014 go and crown yourself \u2713"); },
+          function () { fallbackCopy(); });
+      } else { fallbackCopy(); }
+      function fallbackCopy() {
+        var ta = document.createElement("textarea");
+        ta.value = r.share;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); done("Copied \u2014 go and crown yourself \u2713"); }
+        catch (e) { done("Copy this: " + r.share); }
+        document.body.removeChild(ta);
+      }
+    });
+  }
+  var saved = loadSaved();
+  if (saved && saved.result && RESULTS[saved.result]) showResult(saved.result, saved.scores);
+  else renderQuestion(0);
+})();
+</script>

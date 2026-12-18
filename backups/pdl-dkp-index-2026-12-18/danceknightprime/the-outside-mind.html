@@ -1,0 +1,634 @@
+<!-- THE OUTSIDE MIND | VIP INDEX | danceknightprime.blogspot.com | Neal Lloyd -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+#tom-root { all: initial; display: block !important; }
+#tom-inner {
+  display: block !important; max-width: 920px !important;
+  margin: 0 auto !important; background: #07070a !important;
+  color: #f5f0e6 !important;
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-size: 18px !important; line-height: 1.75 !important;
+  box-sizing: border-box !important; overflow: hidden !important;
+  border-top: 1px solid rgba(212,175,55,0.35) !important;
+  border-bottom: 1px solid rgba(212,175,55,0.35) !important;
+}
+#tom-inner *, #tom-inner *::before, #tom-inner *::after { box-sizing: border-box !important; }
+
+.tom-topbar {
+  background: #000 !important; padding: 0.85rem 1.75rem !important;
+  display: flex !important; justify-content: space-between !important; align-items: center !important;
+  border-bottom: 1px solid rgba(212,175,55,0.18) !important;
+}
+.tom-topbar-brand {
+  font-family: 'Cinzel', serif !important; font-size: 0.95rem !important; font-weight: 600 !important;
+  color: #f5f0e6 !important; letter-spacing: 0.18em !important; text-transform: uppercase !important;
+}
+.tom-topbar-brand em { color: #d4af37 !important; font-style: normal !important; }
+.tom-topbar-meta {
+  font-family: 'JetBrains Mono', monospace !important; font-size: 0.55rem !important;
+  letter-spacing: 0.22em !important; color: #d4af37 !important; text-transform: uppercase !important;
+}
+
+.tom-hero {
+  background: #07070a !important; text-align: center !important; position: relative !important;
+  padding: 0 !important; overflow: hidden !important;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(212,175,55,0.09), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 80% 100%, rgba(107,76,154,0.06), transparent 60%) !important;
+}
+.tom-hero-inner { position: relative !important; z-index: 1 !important; padding: 48px 28px 40px !important; }
+
+.tom-portrait-wrap {
+  margin: 0 auto 28px !important; width: 310px !important; height: 310px !important;
+  position: relative !important;
+}
+.tom-portrait {
+  width: 100% !important; height: 100% !important; object-fit: cover !important;
+  border-radius: 4px !important;
+  border: 1px solid rgba(212,175,55,0.55) !important;
+  box-shadow:
+    0 0 0 6px rgba(212,175,55,0.08),
+    0 20px 50px rgba(0,0,0,0.7),
+    0 0 40px rgba(212,175,55,0.12) !important;
+  display: block !important;
+}
+.tom-portrait-frame {
+  position: absolute !important; inset: -10px !important;
+  border: 1px solid rgba(212,175,55,0.25) !important;
+  pointer-events: none !important;
+}
+
+.tom-eyebrow {
+  font-family: 'JetBrains Mono', monospace !important; font-size: 9px !important;
+  letter-spacing: 0.42em !important; text-transform: uppercase !important;
+  color: #d4af37 !important; margin-bottom: 16px !important; font-weight: 500 !important;
+  display: flex !important; align-items: center !important; justify-content: center !important; gap: 16px !important;
+}
+.tom-eyebrow::before, .tom-eyebrow::after {
+  content: '' !important; width: 40px !important; height: 1px !important; background: #d4af37 !important; opacity: 0.5 !important;
+}
+
+.tom-title {
+  font-family: 'Cinzel', serif !important; font-size: clamp(38px, 8vw, 72px) !important;
+  font-weight: 600 !important; letter-spacing: 0.04em !important; color: #f5f0e6 !important;
+  line-height: 1.05 !important; margin-bottom: 12px !important; text-transform: uppercase !important;
+}
+.tom-title em { color: #d4af37 !important; font-style: normal !important; }
+
+.tom-tagline {
+  font-family: 'Cormorant Garamond', serif !important; font-style: italic !important;
+  font-size: clamp(17px, 2.4vw, 22px) !important; color: rgba(245,240,230,0.55) !important;
+  margin-bottom: 8px !important; max-width: 480px !important; margin-left: auto !important; margin-right: auto !important;
+}
+.tom-byline {
+  font-family: 'JetBrains Mono', monospace !important; font-size: 9px !important;
+  letter-spacing: 0.28em !important; text-transform: uppercase !important;
+  color: rgba(245,240,230,0.28) !important; padding-bottom: 28px !important;
+}
+.tom-byline strong { color: #d4af37 !important; font-weight: 600 !important; }
+
+.tom-ticker {
+  background: linear-gradient(90deg, #0a0908, #11100c, #0a0908) !important;
+  border-top: 1px solid rgba(212,175,55,0.25) !important;
+  border-bottom: 1px solid rgba(212,175,55,0.25) !important;
+  padding: 10px 0 !important; overflow: hidden !important; white-space: nowrap !important;
+}
+.tom-ticker-inner {
+  display: inline-block !important; animation: tom-tick 52s linear infinite !important;
+  font-family: 'JetBrains Mono', monospace !important; font-size: 9px !important;
+  letter-spacing: 0.28em !important; text-transform: uppercase !important;
+  color: #d4af37 !important; font-weight: 500 !important;
+}
+@keyframes tom-tick { from { transform: translateX(100vw) } to { transform: translateX(-100%) } }
+
+.tom-zone { background: #0c0b0f !important; padding: 52px 28px 72px !important; }
+
+.tom-section-label {
+  font-family: 'JetBrains Mono', monospace !important; font-size: 9px !important;
+  letter-spacing: 0.38em !important; text-transform: uppercase !important;
+  color: rgba(212,175,55,0.7) !important; display: flex !important; align-items: center !important;
+  gap: 16px !important; margin-bottom: 22px !important; font-weight: 500 !important;
+}
+.tom-section-label::after {
+  content: '' !important; flex: 1 !important; height: 1px !important;
+  background: linear-gradient(90deg, rgba(212,175,55,0.25), transparent) !important;
+}
+
+.tom-featured {
+  background: #0f0e13 !important; color: #f5f0e6 !important; padding: 42px !important;
+  margin-bottom: 6px !important; text-decoration: none !important; display: block !important;
+  position: relative !important; overflow: hidden !important;
+  border: 1px solid rgba(212,175,55,0.18) !important;
+  transition: border-color 0.25s, background 0.25s !important;
+}
+.tom-featured:hover {
+  background: #12111a !important; border-color: rgba(212,175,55,0.45) !important;
+}
+.tom-featured-inner { position: relative !important; z-index: 1 !important; }
+
+.tom-featured-badges { display: flex !important; align-items: center !important; gap: 12px !important; margin-bottom: 20px !important; flex-wrap: wrap !important; }
+.tom-badge-latest {
+  font-family: 'JetBrains Mono', monospace !important; font-size: 8px !important;
+  letter-spacing: 0.28em !important; text-transform: uppercase !important;
+  background: #d4af37 !important; color: #07070a !important; padding: 5px 12px !important; font-weight: 600 !important;
+}
+.tom-badge-entry {
+  font-family: 'JetBrains Mono', monospace !important; font-size: 9px !important;
+  letter-spacing: 0.22em !important; text-transform: uppercase !important; color: #d4af37 !important; font-weight: 500 !important;
+}
+
+.tom-featured-author { display: flex !important; align-items: center !important; gap: 12px !important; margin-bottom: 18px !important; }
+.tom-featured-avatar {
+  width: 38px !important; height: 38px !important; border-radius: 2px !important;
+  border: 1px solid rgba(212,175,55,0.5) !important; overflow: hidden !important; flex-shrink: 0 !important;
+}
+.tom-featured-avatar img { width: 100% !important; height: 100% !important; object-fit: cover !important; display: block !important; }
+.tom-featured-author-name {
+  font-family: 'JetBrains Mono', monospace !important; font-size: 9px !important;
+  letter-spacing: 0.2em !important; text-transform: uppercase !important; color: rgba(245,240,230,0.45) !important;
+}
+
+.tom-featured-title {
+  font-family: 'Cinzel', serif !important; font-size: clamp(24px, 4.2vw, 38px) !important;
+  font-weight: 600 !important; line-height: 1.15 !important; letter-spacing: 0.02em !important;
+  color: #f5f0e6 !important; margin-bottom: 14px !important; text-transform: uppercase !important;
+}
+.tom-featured-sub {
+  font-family: 'Cormorant Garamond', serif !important; font-style: italic !important;
+  font-size: clamp(16px, 2vw, 19px) !important; color: rgba(245,240,230,0.5) !important;
+  line-height: 1.55 !important; margin-bottom: 24px !important; max-width: 580px !important;
+}
+.tom-featured-meta { display: flex !important; align-items: center !important; gap: 20px !important; flex-wrap: wrap !important; }
+.tom-featured-cat {
+  font-family: 'JetBrains Mono', monospace !important; font-size: 9px !important;
+  letter-spacing: 0.2em !important; text-transform: uppercase !important; color: #d4af37 !important;
+  border-left: 2px solid #d4af37 !important; padding-left: 10px !important; font-weight: 500 !important;
+}
+.tom-featured-date {
+  font-family: 'JetBrains Mono', monospace !important; font-size: 9px !important; color: rgba(245,240,230,0.28) !important;
+}
+.tom-featured-arrow {
+  position: absolute !important; bottom: 38px !important; right: 42px !important;
+  font-size: 26px !important; color: #d4af37 !important; opacity: 0.45 !important;
+  transition: all 0.25s !important; z-index: 1 !important;
+}
+.tom-featured:hover .tom-featured-arrow { opacity: 1 !important; transform: translateX(5px) !important; }
+
+.tom-grid {
+  display: grid !important; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)) !important;
+  gap: 3px !important; margin-bottom: 0 !important;
+}
+
+.tom-card {
+  background: #12111a !important; color: #f5f0e6 !important; padding: 26px !important;
+  text-decoration: none !important; display: block !important;
+  border: 1px solid transparent !important; transition: all 0.22s !important; position: relative !important;
+}
+.tom-card:hover {
+  background: #0f0e13 !important; border-color: rgba(212,175,55,0.35) !important;
+}
+.tom-card-header { display: flex !important; align-items: center !important; gap: 10px !important; margin-bottom: 12px !important; }
+.tom-card-avatar {
+  width: 28px !important; height: 28px !important; border-radius: 2px !important;
+  border: 1px solid rgba(212,175,55,0.4) !important; overflow: hidden !important; flex-shrink: 0 !important;
+}
+.tom-card-avatar img { width: 100% !important; height: 100% !important; object-fit: cover !important; display: block !important; }
+.tom-card-entry {
+  font-family: 'JetBrains Mono', monospace !important; font-size: 9px !important;
+  letter-spacing: 0.22em !important; text-transform: uppercase !important; color: #d4af37 !important; font-weight: 500 !important;
+}
+.tom-card-title {
+  font-family: 'Cinzel', serif !important; font-size: 17px !important; font-weight: 600 !important;
+  line-height: 1.3 !important; color: #f5f0e6 !important; margin-bottom: 10px !important;
+  text-transform: uppercase !important; letter-spacing: 0.02em !important;
+}
+.tom-card-sub {
+  font-family: 'Cormorant Garamond', serif !important; font-style: italic !important;
+  font-size: 15px !important; color: rgba(245,240,230,0.42) !important; line-height: 1.45 !important; margin-bottom: 16px !important;
+}
+.tom-card-footer { display: flex !important; align-items: center !important; justify-content: space-between !important; flex-wrap: wrap !important; gap: 6px !important; }
+.tom-card-cat, .tom-card-date {
+  font-family: 'JetBrains Mono', monospace !important; font-size: 8px !important;
+  letter-spacing: 0.16em !important; text-transform: uppercase !important; color: rgba(245,240,230,0.32) !important;
+}
+.tom-card:hover .tom-card-cat, .tom-card:hover .tom-card-date { color: #d4af37 !important; }
+
+.tom-card-soon {
+  background: #0c0b0f !important; border: 1px dashed rgba(212,175,55,0.15) !important;
+  opacity: 0.55 !important; cursor: default !important;
+}
+.tom-card-soon:hover { background: #0c0b0f !important; border-color: rgba(212,175,55,0.15) !important; }
+.tom-soon-tag {
+  font-family: 'JetBrains Mono', monospace !important; font-size: 8px !important;
+  letter-spacing: 0.22em !important; text-transform: uppercase !important; color: rgba(212,175,55,0.6) !important;
+  border: 1px solid rgba(212,175,55,0.2) !important; padding: 3px 9px !important;
+  display: inline-block !important; margin-bottom: 12px !important;
+}
+
+.tom-pagination {
+  display: flex !important; align-items: center !important; justify-content: center !important;
+  gap: 8px !important; padding: 36px 0 0 !important; flex-wrap: wrap !important;
+}
+.tom-page-btn {
+  font-family: 'JetBrains Mono', monospace !important; font-size: 9px !important;
+  letter-spacing: 0.2em !important; text-transform: uppercase !important;
+  background: none !important; border: 1px solid rgba(212,175,55,0.25) !important;
+  color: rgba(245,240,230,0.5) !important; padding: 9px 16px !important; cursor: pointer !important;
+  transition: all 0.18s !important; font-weight: 500 !important;
+}
+.tom-page-btn:hover {
+  background: #d4af37 !important; color: #07070a !important; border-color: #d4af37 !important;
+}
+.tom-page-btn.tom-page-active {
+  background: #d4af37 !important; color: #07070a !important; border-color: #d4af37 !important;
+}
+.tom-page-btn:disabled { opacity: 0.2 !important; cursor: default !important; pointer-events: none !important; }
+.tom-page-info {
+  font-family: 'JetBrains Mono', monospace !important; font-size: 9px !important;
+  letter-spacing: 0.16em !important; color: rgba(245,240,230,0.32) !important; text-transform: uppercase !important;
+}
+
+.tom-news-grid {
+  display: grid !important; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)) !important; gap: 3px !important;
+}
+.tom-news-card {
+  background: #12111a !important; color: #f5f0e6 !important; padding: 24px !important;
+  text-decoration: none !important; display: block !important;
+  border: 1px solid transparent !important; transition: all 0.22s !important;
+}
+.tom-news-card:hover { background: #0f0e13 !important; border-color: rgba(212,175,55,0.3) !important; }
+.tom-news-source {
+  font-family: 'JetBrains Mono', monospace !important; font-size: 8px !important;
+  letter-spacing: 0.25em !important; text-transform: uppercase !important; color: #d4af37 !important;
+  margin-bottom: 11px !important; font-weight: 500 !important;
+}
+.tom-news-title {
+  font-family: 'Cinzel', serif !important; font-size: 15px !important; font-weight: 600 !important;
+  line-height: 1.35 !important; color: #f5f0e6 !important; text-transform: uppercase !important; letter-spacing: 0.02em !important;
+}
+.tom-news-loading {
+  padding: 2rem !important; text-align: center !important;
+  font-family: 'JetBrains Mono', monospace !important; font-size: 9px !important;
+  letter-spacing: 0.22em !important; color: rgba(245,240,230,0.35) !important; text-transform: uppercase !important;
+  grid-column: 1/-1 !important;
+}
+
+.tom-creed {
+  background: #07070a !important; color: #f5f0e6 !important; padding: 52px 28px !important;
+  text-align: center !important; margin-top: 52px !important;
+  border-top: 1px solid rgba(212,175,55,0.15) !important;
+}
+.tom-creed-label {
+  font-family: 'JetBrains Mono', monospace !important; font-size: 9px !important;
+  letter-spacing: 0.38em !important; text-transform: uppercase !important; color: #d4af37 !important;
+  margin-bottom: 16px !important; display: block !important; font-weight: 500 !important;
+}
+.tom-creed-text {
+  font-family: 'Cormorant Garamond', serif !important; font-style: italic !important;
+  font-size: clamp(17px, 2.3vw, 21px) !important; color: rgba(245,240,230,0.55) !important;
+  line-height: 1.65 !important; max-width: 540px !important; margin: 0 auto 18px !important;
+}
+.tom-creed-author {
+  font-family: 'JetBrains Mono', monospace !important; font-size: 9px !important;
+  letter-spacing: 0.28em !important; text-transform: uppercase !important; color: #d4af37 !important; font-weight: 500 !important;
+}
+
+.tom-footer {
+  background: #000 !important; padding: 40px 28px !important; text-align: center !important;
+  border-top: 1px solid rgba(212,175,55,0.18) !important;
+}
+.tom-footer-title {
+  font-family: 'Cinzel', serif !important; font-size: 22px !important; font-weight: 600 !important;
+  color: #d4af37 !important; margin-bottom: 6px !important; letter-spacing: 0.08em !important; text-transform: uppercase !important;
+}
+.tom-footer-sub {
+  font-family: 'Cormorant Garamond', serif !important; font-style: italic !important;
+  font-size: 15px !important; color: rgba(245,240,230,0.32) !important; margin-bottom: 16px !important;
+}
+.tom-footer-rule {
+  width: 36px !important; height: 1px !important; background: #d4af37 !important;
+  margin: 14px auto !important; opacity: 0.4 !important;
+}
+.tom-footer-author {
+  font-family: 'JetBrains Mono', monospace !important; font-size: 9px !important;
+  letter-spacing: 0.28em !important; text-transform: uppercase !important; color: #d4af37 !important; font-weight: 500 !important;
+}
+.tom-footer-copy {
+  font-family: 'JetBrains Mono', monospace !important; font-size: 8px !important;
+  letter-spacing: 0.16em !important; color: rgba(245,240,230,0.15) !important; margin-top: 22px !important; display: block !important;
+}
+
+.tom-loading {
+  padding: 3.2rem 1.5rem !important; text-align: center !important;
+  font-family: 'JetBrains Mono', monospace !important; font-size: 9px !important;
+  letter-spacing: 0.22em !important; color: #d4af37 !important; text-transform: uppercase !important;
+}
+.tom-error {
+  padding: 2rem !important; text-align: center !important;
+  font-family: 'Cormorant Garamond', serif !important; font-size: 1.1rem !important;
+  color: #c9a227 !important; font-style: italic !important;
+}
+
+@media(max-width:600px){
+  .tom-hero-inner { padding: 36px 18px 32px !important; }
+  .tom-portrait-wrap { width: 240px !important; height: 240px !important; }
+  .tom-featured { padding: 28px !important; }
+  .tom-featured-arrow { bottom: 22px !important; right: 22px !important; }
+  .tom-grid, .tom-news-grid { grid-template-columns: 1fr !important; }
+  .tom-zone { padding: 36px 18px 56px !important; }
+  .tom-creed { padding: 40px 18px !important; }
+  .tom-pagination { gap: 5px !important; }
+  .tom-page-btn { padding: 7px 12px !important; }
+}
+</style>
+
+<div id="tom-root"><div id="tom-inner">
+
+  <div class="tom-topbar">
+    <div class="tom-topbar-brand">THE <em>OUTSIDE</em> MIND</div>
+    <div class="tom-topbar-meta">Private Collection - Neal Lloyd</div>
+  </div>
+
+  <div class="tom-hero">
+    <div class="tom-hero-inner">
+      <div class="tom-portrait-wrap">
+        <div class="tom-portrait-frame"></div>
+        <img class="tom-portrait" src="https://drive.google.com/thumbnail?id=1AnYjwouwwfJhZmfyAZjV6uWP92nxJa4o&sz=w1600" alt="The Outside Mind">
+      </div>
+      <div class="tom-eyebrow">A Private Salon for Independent Thought</div>
+      <h2 class="tom-title">THE <em>OUTSIDE</em> MIND</h2>
+      <p class="tom-tagline">For the ones who refuse the consensus script</p>
+      <p class="tom-byline">Curated and Written by <strong>Neal Lloyd</strong></p>
+    </div>
+  </div>
+
+  <div class="tom-ticker">
+    <span class="tom-ticker-inner">
+      THE OUTSIDE MIND &nbsp;&nbsp;*&nbsp;&nbsp; Independent Thought &nbsp;&nbsp;*&nbsp;&nbsp; Unconventional Perspectives &nbsp;&nbsp;*&nbsp;&nbsp; By Neal Lloyd &nbsp;&nbsp;*&nbsp;&nbsp; Private Dispatches &nbsp;&nbsp;*&nbsp;&nbsp; Mind - Creativity - Identity &nbsp;&nbsp;*&nbsp;&nbsp; Members Only Atmosphere &nbsp;&nbsp;*&nbsp;&nbsp; THE OUTSIDE MIND &nbsp;&nbsp;*&nbsp;&nbsp; Neal Lloyd &nbsp;&nbsp;*&nbsp;&nbsp;
+    </span>
+  </div>
+
+  
+  <div class="tom-intro">
+    <div class="tom-intro-inner">
+      <p>This is a private editorial series written from slightly outside the usual conversation. It is not advice, not self-improvement, and not content for the crowd. It is a record of what it feels like to live with a mind that does not fully belong to the common weather.</p>
+      <p class="tom-intro-sig">Neal Lloyd</p>
+    </div>
+  </div>
+
+  <div class="tom-zone" id="tom-zone-anchor">
+
+    <div class="tom-section-label">Tonight's Dispatch</div>
+    <div id="tom-featured-slot"><div class="tom-loading">Opening the latest dispatch...</div></div>
+
+    <div class="tom-section-label" style="margin-top:44px!important;" id="tom-articles-label">The Archive</div>
+    <div class="tom-grid" id="tom-grid-slot">
+      <div class="tom-loading">Loading the collection...</div>
+    </div>
+
+    <div class="tom-section-label" style="margin-top:52px!important;">Signals from the Perimeter</div>
+    <div class="tom-news-grid" id="tom-news-slot">
+      <div class="tom-news-loading">Gathering signals...</div>
+    </div>
+
+    <div class="tom-creed">
+      <span class="tom-creed-label">* The Creed</span>
+      <p class="tom-creed-text">This is not content for the crowd. It is a private room for the minds that stand slightly outside - the ones who notice the script and decide, quietly, to write their own.</p>
+      <div class="tom-creed-author">Neal Lloyd - House of Kong</div>
+    </div>
+
+  </div>
+
+  <div class="tom-footer">
+    <div class="tom-footer-title">THE <em>OUTSIDE</em> MIND</div>
+    <div class="tom-footer-sub">A private salon for independent thought</div>
+    <div class="tom-footer-rule"></div>
+    <div class="tom-footer-author">Curated and Written by Neal Lloyd</div>
+    <span class="tom-footer-copy">Copyright 2026 The Outside Mind - House of Kong</span>
+  </div>
+
+</div></div>
+
+<script>
+(function(){
+  var BLOG      = 'https://danceknightprime.blogspot.com';
+  var LABEL     = 'THE OUTSIDE MIND';
+  var FEED      = BLOG + '/feeds/posts/default/-/' + encodeURIComponent(LABEL) + '?alt=json&callback=tomRender&max-results=50';
+  var PER_PAGE  = 16;
+  var allEntries = [];
+  var currentPage = 1;
+
+  function getPortraitSrc(){
+    var el = document.querySelector('#tom-inner .tom-portrait');
+    return el ? el.getAttribute('src') : '';
+  }
+
+  function fmt(iso){
+    return new Date(iso).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  }
+
+  function entryNum(title, idx){
+    var m = title.match(/(?:Day|Issue|Entry|Dispatch)\s*0*(\d+)/i);
+    return m ? m[1].padStart(2,'0') : String(idx+1).padStart(2,'0');
+  }
+
+  function stripPrefix(t){
+    return t.replace(/^(?:Day|Issue|Entry|Dispatch)\s*\d+\s*[\u2014\-:]\s*/i,'');
+  }
+
+  function getCategory(entry){
+    var cats = entry.category||[];
+    for(var i=0;i<cats.length;i++){
+      if(cats[i].term.toUpperCase() !== LABEL) return cats[i].term;
+    }
+    return 'The Outside Mind';
+  }
+
+  function getUrl(entry){
+    var links = entry.link||[];
+    for(var i=0;i<links.length;i++){
+      if(links[i].rel==='alternate') return links[i].href;
+    }
+    return '#';
+  }
+
+  function avatar(cls){
+    var src = getPortraitSrc();
+    return '<div class="'+cls+'"><img src="'+src+'" alt="Neal Lloyd"></div>';
+  }
+
+  function buildFeatured(entry, idx){
+    var t   = entry.title.$t;
+    var url = getUrl(entry);
+    var num = entryNum(t, idx);
+    var cat = getCategory(entry);
+    var dt  = fmt(entry.published.$t);
+    var sub = entry.summary ? entry.summary.$t.substring(0,170)+'...' : '';
+    return '<a class="tom-featured" href="'+url+'">' +
+      '<div class="tom-featured-inner">' +
+        '<div class="tom-featured-badges">' +
+          '<span class="tom-badge-latest">Tonight\'s Dispatch</span>' +
+          '<span class="tom-badge-entry">Entry '+num+'</span>' +
+        '</div>' +
+        '<div class="tom-featured-author">'+avatar('tom-featured-avatar')+'<span class="tom-featured-author-name">Neal Lloyd</span></div>' +
+        '<div class="tom-featured-title">'+stripPrefix(t)+'</div>' +
+        '<div class="tom-featured-sub">'+sub+'</div>' +
+        '<div class="tom-featured-meta">' +
+          '<span class="tom-featured-cat">'+cat+'</span>' +
+          '<span class="tom-featured-date">'+dt+'</span>' +
+        '</div>' +
+      '</div>' +
+      '<div class="tom-featured-arrow">&rarr;</div>' +
+    '</a>';
+  }
+
+  function buildCard(entry, i){
+    var t   = entry.title.$t;
+    var url = getUrl(entry);
+    var num = entryNum(t, i);
+    var cat = getCategory(entry);
+    var dt  = fmt(entry.published.$t);
+    var sub = entry.summary ? entry.summary.$t.substring(0,105)+(entry.summary.$t.length>105?'...':'') : '';
+    return '<a class="tom-card" href="'+url+'">' +
+      '<div class="tom-card-header">'+avatar('tom-card-avatar')+'<span class="tom-card-entry">Entry '+num+'</span></div>' +
+      '<div class="tom-card-title">'+stripPrefix(t)+'</div>' +
+      (sub?'<div class="tom-card-sub">'+sub+'</div>':'')+
+      '<div class="tom-card-footer"><span class="tom-card-cat">'+cat+'</span><span class="tom-card-date">'+dt+'</span></div>' +
+    '</a>';
+  }
+
+  function buildComingSoon(){
+    return [
+      {num:'Next',cat:'Perspective',title:'The Quiet Refusal',sub:'Why the most powerful act is often the decision not to participate.',date:'Coming Soon'},
+      {num:'Next',cat:'Identity',title:'Writing Outside the Room',sub:'How to keep your voice when every system wants you fluent in theirs.',date:'Coming Soon'}
+    ].map(function(item){
+      return '<div class="tom-card tom-card-soon">' +
+        '<div class="tom-soon-tag">Coming Soon</div>' +
+        '<div class="tom-card-header"><span class="tom-card-entry">'+item.num+'</span></div>' +
+        '<div class="tom-card-title">'+item.title+'</div>' +
+        '<div class="tom-card-sub">'+item.sub+'</div>' +
+        '<div class="tom-card-footer"><span class="tom-card-cat">'+item.cat+'</span><span class="tom-card-date">'+item.date+'</span></div>' +
+      '</div>';
+    }).join('');
+  }
+
+  function buildPagination(total, page){
+    var totalPages = Math.ceil(total / PER_PAGE);
+    if(totalPages <= 1) return '';
+
+    var html = '<div class="tom-pagination">';
+    html += '<button class="tom-page-btn" '+(page===1?'disabled':'')+' onclick="tomGoTo('+(page-1)+')">&larr; Prev</button>';
+
+    var start = Math.max(1, page-2);
+    var end   = Math.min(totalPages, page+2);
+    if(start > 1) html += '<button class="tom-page-btn" onclick="tomGoTo(1)">1</button>' + (start>2?'<span class="tom-page-info">...</span>':'');
+    for(var p=start; p<=end; p++){
+      html += '<button class="tom-page-btn'+(p===page?' tom-page-active':'')+'" onclick="tomGoTo('+p+')">'+p+'</button>';
+    }
+    if(end < totalPages) html += (end<totalPages-1?'<span class="tom-page-info">...</span>':'') + '<button class="tom-page-btn" onclick="tomGoTo('+totalPages+')">'+totalPages+'</button>';
+
+    html += '<button class="tom-page-btn" '+(page===totalPages?'disabled':'')+' onclick="tomGoTo('+(page+1)+')">Next &rarr;</button>';
+    html += '<span class="tom-page-info">Page '+page+' of '+totalPages+'</span>';
+    html += '</div>';
+    return html;
+  }
+
+  function renderPage(page){
+    currentPage = page;
+    var total = allEntries.length;
+    var start = (page-1) * PER_PAGE;
+    var end   = Math.min(start + PER_PAGE, total);
+    var pageEntries = allEntries.slice(start, end);
+
+    var featuredEl = document.getElementById('tom-featured-slot');
+    if(page === 1){
+      featuredEl.style.display = '';
+      featuredEl.innerHTML = buildFeatured(allEntries[allEntries.length-1], allEntries.length-1);
+    } else {
+      featuredEl.style.display = 'none';
+    }
+
+    var labelEl = document.getElementById('tom-articles-label');
+    if(page === 1){
+      labelEl.textContent = 'The Archive';
+    } else {
+      labelEl.textContent = 'Page ' + page + ' of ' + Math.ceil(total/PER_PAGE);
+    }
+
+    var cards = pageEntries.map(function(e,i){ return buildCard(e, start+i); }).join('');
+
+    var isLastPage = end >= total;
+    if(isLastPage) cards += buildComingSoon();
+
+    var pagination = buildPagination(total, page);
+
+    document.getElementById('tom-grid-slot').innerHTML = cards + pagination;
+
+    var zone = document.getElementById('tom-zone-anchor');
+    if(zone) zone.scrollIntoView({behavior:'smooth', block:'start'});
+  }
+
+  window.tomGoTo = function(page){ renderPage(page); };
+
+  window.tomRender = function(data){
+    var entries = (data.feed.entry||[]);
+    if(!entries.length){
+      document.getElementById('tom-featured-slot').innerHTML='';
+      document.getElementById('tom-grid-slot').innerHTML='<p class="tom-error">The collection is still empty. Check back soon.</p>';
+      return;
+    }
+    entries.sort(function(a,b){ return new Date(a.published.$t)-new Date(b.published.$t); });
+    allEntries = entries;
+    renderPage(1);
+  };
+
+  var s = document.createElement('script');
+  s.src = FEED;
+  s.onerror = function(){
+    document.getElementById('tom-featured-slot').innerHTML='';
+    document.getElementById('tom-grid-slot').innerHTML='<p class="tom-error">Could not open the archive. Please refresh.</p>';
+  };
+  document.body.appendChild(s);
+
+  // Signals from the Perimeter - live feeds from multiple labels
+  var signalFeeds = [
+    {blog:'https://danceknightprime.blogspot.com', label:'HIPHOP DANCE', source:'HIPHOP DANCE'},
+    {blog:'https://danceknightprime.blogspot.com', label:'GAMING', source:'GAMING'},
+    {blog:'https://projectdlab.blogspot.com', label:'WEALTH CREATION', source:'WEALTH CREATION'},
+    {blog:'https://projectdlab.blogspot.com', label:'SELF IMPROVEMENT', source:'SELF IMPROVEMENT'},
+    {blog:'https://danceknightprime.blogspot.com', label:'HOUSE OF KONG THOUGHTS', source:'HOUSE OF KONG'},
+    {blog:'https://danceknightprime.blogspot.com', label:'FOUR EMPIRES', source:'FOUR EMPIRES'}
+  ];
+
+  var signalCards = [];
+  var loaded = 0;
+
+  function loadSignals(){
+    signalFeeds.forEach(function(feed, idx){
+      var url = feed.blog + '/feeds/posts/default/-/' + encodeURIComponent(feed.label) + '?alt=json&callback=tomSignal'+idx+'&max-results=1';
+      window['tomSignal'+idx] = function(data){
+        var e = data.feed.entry && data.feed.entry[0];
+        if(e){
+          var title = e.title.$t;
+          var link = (e.link||[]).filter(function(l){return l.rel==='alternate';})[0];
+          var href = link ? link.href : '#';
+          signalCards.push('<a class="tom-news-card" href="'+href+'" target="_blank" rel="noopener">' +
+            '<div class="tom-news-source">'+feed.source+'</div>' +
+            '<div class="tom-news-title">'+title+'</div>' +
+          '</a>');
+        }
+        loaded++;
+        if(loaded === signalFeeds.length){
+          document.getElementById('tom-news-slot').innerHTML = signalCards.join('') || '<div class="tom-news-loading">No signals found.</div>';
+        }
+      };
+      var sc = document.createElement('script');
+      sc.src = url;
+      document.body.appendChild(sc);
+    });
+  }
+
+  loadSignals();
+})();
+</script>

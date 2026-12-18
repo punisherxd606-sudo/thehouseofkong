@@ -1,0 +1,1002 @@
+<!-- ============================================================================
+HOUSE OF KONG — Kong Training: Cut (The Forge, Project D Lab)
+============================================================================
+HOW TO INSTALL:
+  1. Blogger → Project D Lab → Pages → New page.
+  2. Title it exactly "Kong Training — Cut".
+  3. In the page editor, switch to HTML view and paste this WHOLE file.
+  4. Publish. The page will live at:
+       https://projectdlab.blogspot.com/p/kong-training-cut.html
+HOW IT WORKS:
+  The weight-loss programme: keep muscle while losing fat — lift heavy,
+  protein, walking, the deficit explained (TDEE minus 500), what to expect
+  week to week, and plateaus. No crash diets, no extreme restriction.
+  Phase 1 is always open. Phase 2 unlocks at Squire (7-day reading
+  streak), Phase 3 at Knight (30 days), and the Forge Master variation at
+  Silverback (100 days), all read from localStorage key hok-streak in this<!-- ============================================================================
+HOUSE OF KONG — Kong Training: Cut (The Forge, Project D Lab)
+============================================================================
+HOW TO INSTALL:
+  1. Blogger → Project D Lab → Pages → New page.
+  2. Title it exactly "Kong Training — Cut".
+  3. In the page editor, switch to HTML view and paste this WHOLE file.
+  4. Publish. The page will live at:
+       https://projectdlab.blogspot.com/p/kong-training-cut.html
+HOW IT WORKS:
+  The weight-loss programme: keep muscle while losing fat — lift heavy,
+  protein, walking, the deficit explained (TDEE minus 500), what to expect
+  week to week, and plateaus. No crash diets, no extreme restriction.
+  Phase 1 is always open. Phase 2 unlocks at Squire (7-day reading
+  streak), Phase 3 at Knight (30 days), and the Forge Master variation at
+  Silverback (100 days), all read from localStorage key hok-streak in this
+  browser only. The weekly rotation (Week A/B/C/D) follows the ISO week
+  number. "Latest in the Forge" reads the THE FORGE label feed live.
+  Nothing here touches your posts. Your posts go out exactly as written.
+============================================================================= -->
+<style>
+  #hok-fg-cut{font-family:Georgia,'Times New Roman',serif;color:#f2f2f2;
+    background:#121212;border:1px solid #3a3a3a;border-radius:14px;
+    overflow:hidden;margin:0 auto;max-width:860px}
+  #hok-fg-cut *{box-sizing:border-box}
+  .hok-fg-hero{position:relative;text-align:center;padding:2.8em 1.5em 2.2em;overflow:hidden;
+    background:radial-gradient(ellipse 75% 60% at 50% 26%,rgba(212,175,55,.17),transparent 70%)}
+  .hok-fg-crown{font-size:2.6em;line-height:1;color:#d4af37;
+    text-shadow:0 0 24px rgba(212,175,55,.8)}
+  .hok-fg-eyebrow{font-size:.82em;letter-spacing:.35em;color:#d4af37;text-transform:uppercase;
+    font-family:Arial,Helvetica,sans-serif;margin:1.4em 0 0}
+  .hok-fg-hero h1{margin:.2em 0 .15em;font-size:2.3em;letter-spacing:.08em;
+    color:#f5d76e;text-transform:uppercase;
+    background:linear-gradient(100deg,#8a6d1f,#f5d76e 40%,#fff2b0 50%,#f5d76e 60%,#8a6d1f);
+    background-size:200% 100%;-webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;animation:hok-fg-shimmer 6s ease-in-out infinite}
+  @keyframes hok-fg-shimmer{0%,100%{background-position:120% 0}50%{background-position:-20% 0}}
+  .hok-fg-tag{font-size:1.05em;color:#e6e6e6;font-style:italic}
+  .hok-fg-section{padding:2.2em 1.6em;border-top:1px solid #2e2e2e}
+  .hok-fg-section h2{text-align:center;margin:0 0 .3em;font-size:1.5em;
+    letter-spacing:.08em;color:#d4af37;text-transform:uppercase}
+  .hok-fg-sub{text-align:center;color:#bdbdbd;font-style:italic;margin:0 0 1.6em;font-size:.98em}
+  .hok-fg-intro{max-width:720px;margin:0 auto 1.6em;text-align:center;font-size:1.05em;
+    line-height:1.65;color:#e0e0e0}
+  .hok-fg-intro b{color:#f5d76e}
+  .hok-fg-panel{max-width:720px;margin:0 auto 1.2em;background:#1c1a17;border:1px solid #3a3a3a;
+    border-radius:10px;padding:1.2em 1.4em}
+  .hok-fg-panel h3{margin:0 0 .5em;color:#f5d76e;font-size:1.15em;letter-spacing:.05em;text-transform:uppercase}
+  .hok-fg-panel p{margin:.5em 0;font-family:Arial,Helvetica,sans-serif;font-size:.95em;line-height:1.65;color:#d8d8d8}
+  .hok-fg-panel p b{color:#f5d76e}
+  .hok-fg-panel ul{margin:.5em 0;padding-left:1.3em;font-family:Arial,Helvetica,sans-serif;
+    font-size:.95em;line-height:1.7;color:#d8d8d8}
+  .hok-fg-panel ul b{color:#f5d76e}
+  .hok-fg-formula{max-width:720px;margin:1.4em auto 0;background:#1c1a17;border:1px solid #3a3a3a;
+    border-radius:10px;padding:1em 1.2em;font-family:Arial,Helvetica,sans-serif;
+    font-size:.92em;line-height:1.65;color:#d8d8d8}
+  .hok-fg-formula b{color:#f5d76e}
+  .hok-fg-scroll{overflow-x:auto;max-width:720px;margin:1.4em auto 0}
+  .hok-fg-table{width:100%;border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;font-size:.9em}
+  .hok-fg-table th,.hok-fg-table td{border:1px solid #3a3a3a;padding:.55em .6em;text-align:left}
+  .hok-fg-table th{background:#1c1a17;color:#f5d76e}
+  .hok-fg-table td:first-child{font-weight:700;color:#f5d76e}
+  .hok-fg-note{max-width:720px;margin:1.6em auto 0;font-family:Arial,Helvetica,sans-serif;
+    font-size:.88em;line-height:1.65;color:#bdbdbd;font-style:italic;text-align:center}
+  .hok-fg-links{margin-top:1.4em;display:flex;flex-wrap:wrap;justify-content:center;gap:.7em}
+  .hok-fg-links a{display:inline-block;padding:.7em 1.3em;border-radius:999px;text-decoration:none;
+    font-family:Arial,Helvetica,sans-serif;font-size:.92em;font-weight:700;min-height:44px;line-height:1.4}
+  .hok-fg-links a.gold{background:#d4af37;color:#141414}
+  .hok-fg-links a.gold:hover{background:#f5d76e}
+  .hok-fg-links a.ghost{border:1px solid #d4af37;color:#f5d76e}
+  .hok-fg-links a.ghost:hover{background:#241f18}
+  /* ---- Phases: Phase 1 always open; 2, 3 and Forge Master unlock on streak ---- */
+  .hok-fg-phase{max-width:720px;margin:0 auto 1.2em;background:#1c1a17;border:1px solid #3a3a3a;
+    border-radius:10px;padding:1.2em 1.4em}
+  .hok-fg-phase[hidden]{display:none}
+  .hok-fg-phase-tag{display:inline-block;font-family:Arial,Helvetica,sans-serif;font-size:.75em;
+    font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#141414;
+    background:#d4af37;border-radius:999px;padding:.35em 1em;margin-bottom:.7em}
+  .hok-fg-phase-tag.ember{background:#ff7a1a;color:#141414}
+  .hok-fg-phase h3{margin:0 0 .5em;color:#f5d76e;font-size:1.2em;letter-spacing:.05em;text-transform:uppercase}
+  .hok-fg-phase p{margin:.5em 0;font-family:Arial,Helvetica,sans-serif;font-size:.95em;line-height:1.65;color:#d8d8d8}
+  .hok-fg-phase p b{color:#f5d76e}
+  .hok-fg-phase ul{margin:.5em 0;padding-left:1.3em;font-family:Arial,Helvetica,sans-serif;
+    font-size:.95em;line-height:1.7;color:#d8d8d8}
+  .hok-fg-phase ul b{color:#f5d76e}
+  .hok-fg-locked{max-width:720px;margin:0 auto 1.2em;padding:1.8em 1.4em;text-align:center;
+    border:1px solid #3a3a3a;border-radius:10px;
+    background:radial-gradient(ellipse 75% 60% at 50% 26%,rgba(212,175,55,.12),transparent 70%)}
+  .hok-fg-locked[hidden]{display:none}
+  .hok-fg-lock-crown{font-size:2em;line-height:1;color:#d4af37}
+  .hok-fg-lock-eyebrow{font-size:.78em;letter-spacing:.3em;color:#d4af37;text-transform:uppercase;
+    font-family:Arial,Helvetica,sans-serif;margin:1em 0 0}
+  .hok-fg-locked h3{margin:.3em 0 .5em;font-size:1.3em;letter-spacing:.06em;color:#f5d76e;text-transform:uppercase}
+  .hok-fg-lock-lede{max-width:560px;margin:0 auto 1.2em;font-size:1em;line-height:1.6;color:#e0e0e0}
+  .hok-fg-lock-lede b{color:#f5d76e}
+  .hok-fg-lockbar{max-width:420px;height:10px;margin:0 auto;background:#2c2c2c;border-radius:99px;
+    overflow:hidden;border:1px solid #3a3a3a}
+  .hok-fg-lockbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8a6d1f,#d4af37,#f5d76e)}
+  .hok-fg-lock-progress{font-family:Arial,Helvetica,sans-serif;font-size:1em;color:#f5d76e;margin:.8em 0 0}
+  .hok-fg-lock-note{max-width:560px;margin:1.2em auto 0;font-family:Arial,Helvetica,sans-serif;
+    font-size:.9em;line-height:1.6;color:#bdbdbd}
+  .hok-fg-lock-note b{color:#f5d76e}
+  /* ---- Weekly rotation ---- */
+  .hok-fg-week-banner{max-width:720px;margin:0 auto 1.4em;text-align:center;font-size:1.05em;
+    line-height:1.6;color:#f2f2f2}
+  .hok-fg-week-banner b{color:#f5d76e}
+  .hok-fg-week-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.9em;
+    max-width:720px;margin:0 auto}
+  .hok-fg-week-card{background:#1c1a17;border:1px solid #3a3a3a;border-radius:10px;padding:1.1em 1.2em;text-align:center}
+  .hok-fg-week-card h3{margin:0 0 .4em;color:#f5d76e;font-size:1.05em;letter-spacing:.06em;text-transform:uppercase}
+  .hok-fg-week-card p{margin:.4em 0 0;font-family:Arial,Helvetica,sans-serif;font-size:.9em;line-height:1.6;color:#d8d8d8}
+  .hok-fg-week-return{display:inline-block;margin-top:.7em;font-family:Arial,Helvetica,sans-serif;
+    font-size:.8em;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#bdbdbd}
+  .hok-fg-week-card.hok-fg-week-now{border:2px solid #ff7a1a;
+    box-shadow:0 0 24px rgba(255,122,26,.3)}
+  .hok-fg-week-card.hok-fg-week-now .hok-fg-week-return{color:#ff7a1a}
+  /* ---- Clips ---- */
+  .hok-fg-clip{max-width:720px;margin:0 auto 1.8em}
+  .hok-fg-clip h3{margin:0 0 .3em;color:#f5d76e;font-size:1.1em;letter-spacing:.04em}
+  .hok-fg-clip .hok-fg-clip-by{margin:0 0 .8em;font-family:Arial,Helvetica,sans-serif;
+    font-size:.88em;color:#bdbdbd;font-style:italic}
+  .hok-fg-clip img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid #3a3a3a}
+  .hok-fg-clip-embed{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;
+    max-width:100%;margin:16px 0 0}
+  .hok-fg-clip-embed iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
+  /* ---- Latest in the Forge ---- */
+  .hok-fg-latest-item{display:flex;flex-wrap:wrap;gap:.4em .8em;align-items:baseline;
+    max-width:720px;margin:0 auto;padding:.8em 0;border-top:1px solid #2c2c2c;
+    font-family:Arial,Helvetica,sans-serif}
+  .hok-fg-latest-item a{flex:1;color:#e8e8e8;text-decoration:none;font-size:1em;line-height:1.5}
+  .hok-fg-latest-item a:hover{color:#d4af37;text-decoration:underline}
+  .hok-fg-latest-date{color:#bdbdbd;font-size:.85em;white-space:nowrap}
+  .hok-fg-latest-empty{max-width:720px;margin:0 auto;padding:.8em 0;text-align:center;
+    font-family:Arial,Helvetica,sans-serif;font-size:.95em;color:#bdbdbd}
+  .hok-fg-latest-empty a{color:#f5d76e}
+  /* ---- What's next ---- */
+  .hok-fg-next{max-width:720px;margin:0 auto;background:radial-gradient(ellipse 80% 70% at 50% 20%,rgba(212,175,55,.2),transparent 70%),#1c1a17;
+    border:1px solid #d4af37;border-radius:12px;padding:1.8em 1.4em;text-align:center}
+  .hok-fg-next h3{margin:0 0 .4em;font-size:1.4em;letter-spacing:.06em;color:#f5d76e;text-transform:uppercase}
+  .hok-fg-next p{margin:.5em auto;max-width:560px;font-size:1.02em;line-height:1.65;color:#e0e0e0}
+  .hok-fg-next p b{color:#f5d76e}
+  .hok-fg-foot{text-align:center;padding:1.6em;color:#8a8a8a;font-size:.85em;
+    font-family:Arial,Helvetica,sans-serif;border-top:1px solid #2e2e2e}
+  @media (max-width:640px){
+    .hok-fg-hero h1{font-size:1.8em}
+    .hok-fg-section{padding:1.8em 1em}
+    .hok-fg-week-grid{grid-template-columns:1fr}
+  }
+</style>
+<div id="hok-fg-cut">
+  <div class="hok-fg-hero">
+    <div class="hok-fg-crown">♛</div>
+    <div class="hok-fg-eyebrow">Project D Lab · The Forge · Training</div>
+    <h1>Kong Training — Cut</h1>
+    <div class="hok-fg-tag">Lose the fat, keep the muscle. The deficit does the cutting — the barbell decides what stays.</div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>The deficit, explained</h2>
+    <p class="hok-fg-sub">Fat loss is maths. Boring, honest maths.</p>
+    <p class="hok-fg-intro">Your body burns a certain number of calories a day just existing and moving — that is your <b>TDEE</b>. Eat less than it, and the shortfall comes out of your fat stores. Eat <b>500 calories less a day</b> and you lose roughly half a kilo a week. That is the whole mechanism. There is no food that burns fat, no hour of the day that burns fat, and no tea that burns fat. There is only the deficit.</p>
+    <div class="hok-fg-formula"><b>The formula:</b> TDEE − 500 kcal = your cutting target. An 80&nbsp;kg man with a TDEE of 2,600 eats 2,100. A 65&nbsp;kg woman with a TDEE of 2,100 eats 1,600. Find your own number with the <a href="https://projectdlab.blogspot.com/p/kong-strength-standard.html" style="color:#f5d76e">TDEE calculator</a> — do not copy someone else&rsquo;s, because their body is not yours.</div>
+    <p class="hok-fg-note">If you have a medical condition, are pregnant, are under 18, or have a history of disordered eating, talk to a doctor or dietitian before cutting. If you have never trained, start with <a href="https://projectdlab.blogspot.com/p/kong-training-start.html" style="color:#f5d76e">Kong Training — Start Here</a> — a cut works best on a body that already lifts.</p>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>Lift heavy — on purpose</h2>
+    <p class="hok-fg-sub">The diet cuts the fat. The barbell keeps the muscle.</p>
+    <p class="hok-fg-intro">The biggest mistake on a cut is switching to light weights and endless reps &ldquo;to tone.&rdquo; <b>Light weights tell your body the muscle is no longer needed — and a body in a deficit will happily get rid of it.</b> Heavy weights tell it the opposite: this muscle is still being used, keep it. So keep lifting the same weights you built with. Your strength may dip slightly as you get leaner; that is normal. What you are protecting is the muscle underneath.</p>
+    <div class="hok-fg-panel">
+      <h3>The cut training week</h3>
+      <ul>
+        <li><b>3–4 lifting days</b> — run the <a href="https://projectdlab.blogspot.com/p/kong-training-build.html" style="color:#f5d76e">Build split</a> as written, or the Start Here full-body sessions if you are newer. Same lifts, same heavy sets.</li>
+        <li><b>Do not add extra gym sessions</b> to &ldquo;burn more.&rdquo; Extra training in a deficit mostly buys fatigue, not fat loss.</li>
+        <li><b>Expect the last reps to feel harder.</b> That is the deficit talking, not weakness. Keep the weights, accept the grind.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>Protein — the bodyguard</h2>
+    <p class="hok-fg-sub">Eat like your muscle depends on it. It does.</p>
+    <p class="hok-fg-intro">On a cut, protein is not a suggestion — it is the bodyguard standing between your muscle and the deficit. <b>2–2.2&nbsp;g of protein per kg of bodyweight, every day.</b> An 80&nbsp;kg lifter eats 160–175&nbsp;g; a 65&nbsp;kg lifter eats 130–145&nbsp;g. Protein also keeps you full, which is the difference between a cut you finish and a cut you abandon at 9&nbsp;pm in front of the fridge. Spread it across the day, anchor every meal with a protein source, and the rest of the calories can be carbs or fat — whichever keeps you sane.</p>
+    <div class="hok-fg-formula"><b>What 150&nbsp;g of protein looks like:</b> eggs at breakfast, chicken or fish at lunch, Greek yoghurt as a snack, beef or tofu at dinner. The full day-of-eating plans for cutting live on <a href="https://projectdlab.blogspot.com/p/kong-nutrition.html" style="color:#f5d76e">Kong Nutrition</a>.</div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>Walking — the quiet fat-burner</h2>
+    <p class="hok-fg-sub">No extra gym time. Just steps.</p>
+    <p class="hok-fg-intro">The most underrated tool in fat loss is walking. <b>8,000–10,000 steps a day</b> burns a meaningful chunk of calories without making you hungry, without hurting your recovery, and without needing a single extra hour in the gym. It is the only form of cardio that has never ruined anyone&rsquo;s lifting. Walk to the shops, take the stairs, take a call on foot, do a twenty-minute walk after dinner. The steps add up the way interest does — quietly, then all at once.</p>
+    <p class="hok-fg-note">Everyone: same step target, same protein rule, same deficit. Where people differ is the starting point — a 100&nbsp;kg man&rsquo;s TDEE and a 60&nbsp;kg woman&rsquo;s TDEE are different numbers, so their cutting targets differ. Run your own numbers; never copy a plan built for a different body. During a cut, the scale also moves with the cycle — water retention in the days before a period can add 1–2 kg overnight. That is water, not fat; judge the cut by the weekly average across a full cycle, never by one morning.</p>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>What to expect, week to week</h2>
+    <p class="hok-fg-sub">The scale lies in the short term. Here is the honest timeline.</p>
+    <div class="hok-fg-scroll">
+      <table class="hok-fg-table">
+        <tr><th>When</th><th>What happens</th><th>What to do</th></tr>
+        <tr><td>Week 1</td><td>Scale drops fast — 1–2 kg. Mostly water and glycogen, not fat. Do not celebrate yet.</td><td>Keep going. Weigh yourself 3–4 mornings a week, same time, and watch the weekly average, not one morning.</td></tr>
+        <tr><td>Weeks 2–4</td><td>Steady loss, about 0.5 kg a week. Hunger is manageable, training feels normal.</td><td>Nothing changes. This is the cut working exactly as designed.</td></tr>
+        <tr><td>Weeks 5–8</td><td>Loss slows. Hunger gets louder. Sleep matters more — tired bodies hold weight and crave sugar.</td><td>Protect sleep (7–9 hours). Keep protein high. Do not cut calories further yet.</td></tr>
+        <tr><td>Week 8+</td><td>You are leaner, lighter, and probably a little bored of the whole thing.</td><td>Assess: keep going, or take a 2-week maintenance break and start again. Both are valid. Quitting is not a plan.</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>Plateaus</h2>
+    <p class="hok-fg-sub">A stall is data, not failure. Read it properly.</p>
+    <p class="hok-fg-intro">A real plateau is <b>two full weeks with no change in weight and no change in measurements</b> — waist, photos, how clothes fit. One flat week is noise. Before you change anything, check the honest suspects first.</p>
+    <div class="hok-fg-panel">
+      <h3>Fix them in this order</h3>
+      <ul>
+        <li><b>1. Tracking honesty.</b> Are you weighing food, or guessing? A &ldquo;splash&rdquo; of oil is 120 calories. The weekend counts too.</li>
+        <li><b>2. Add 2,000 steps a day.</b> The gentlest fix, and usually enough.</li>
+        <li><b>3. Cut 200 calories.</b> Small, not dramatic. Never slash 1,000 at once — that is how a cut becomes a crash.</li>
+        <li><b>4. Wait two more weeks.</b> Then reassess. Fat loss is a slow conversation with your body, not a negotiation you win by shouting.</li>
+        <li><b>5. Try a refeed day.</b> One day a week at maintenance calories, mostly carbs — a planned reset, not a cheat day. The <a href="https://projectdlab.blogspot.com/p/kong-nutrition-cutting.html" style="color:#f5d76e">Cutting meal plan</a> has the refeed and carb-timing rules.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>What this page will never tell you</h2>
+    <p class="hok-fg-sub">The lines the Forge does not cross.</p>
+    <div class="hok-fg-panel">
+      <h3>No crash diets. No extreme restriction.</h3>
+      <p><b>Never eat below 1,200 calories (women) or 1,500 calories (men) without a clinician supervising you.</b> No juice cleanses, no 800-calorie plans, no &ldquo;detox&rdquo; anything. Crash diets do not burn fat faster — they burn muscle, wreck your hormones, and hand the weight back with interest. A cut that takes twelve weeks and lasts is worth ten crash diets that take two weeks and fail. If food and body image are a struggle for you, talk to a professional first — strength is built on a steady foundation, not a war with yourself.</p>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>The cut, in phases</h2>
+    <p class="hok-fg-sub">Phase 1 is yours today. The rest open as you keep showing up to read.</p>
+    <p class="hok-fg-intro">A cut has a beginning, a middle, and an end — and the end matters as much as the start. <b>Your reading streak opens the next phase</b>, and the streak lives in this browser only: read one House of Kong post a day and the door opens. No account, no app, no cross-device magic.</p>
+
+    <div class="hok-fg-phase">
+      <span class="hok-fg-phase-tag">Phase 1 · Open now</span>
+      <h3>First Cut — Weeks 1–6</h3>
+      <p>Six weeks at TDEE minus 500, protein at 2&nbsp;g/kg, lifting 3–4 days a week, walking 8,000–10,000 steps a day. <b>Weigh in 3–4 mornings a week and take a waist measurement every Sunday.</b> That is the whole job. Expect 2–3&nbsp;kg of real fat loss in six weeks — and if the scale drops faster than that, eat a little more, because you are losing muscle with it.</p>
+    </div>
+
+    <div class="hok-fg-phase" id="hok-fg-p2" hidden>
+      <span class="hok-fg-phase-tag">Phase 2 · Squire</span>
+      <h3>The Slow Burn — Weeks 7–12</h3>
+      <p>Six more weeks, same deficit — but now with a <b>refeed day once a week</b>: one day at maintenance calories, mostly extra carbs, same protein. It is not a cheat day; it is a planned, tracked day that keeps your hormones and your sanity in the game. Hunger gets louder in this phase, so anchor every meal with protein, keep the steps up, and protect your sleep like it is part of the programme — because it is.</p>
+    </div>
+    <div class="hok-fg-locked" id="hok-fg-p2-lock">
+      <div class="hok-fg-lock-crown">♛</div>
+      <div class="hok-fg-lock-eyebrow">Locked · Phase 2</div>
+      <h3>The Slow Burn</h3>
+      <p class="hok-fg-lock-lede">Behind this door: <b>six more weeks with a weekly refeed day</b> — a planned day at maintenance that keeps the cut sustainable when hunger gets loud. It opens at <b>Squire</b>, a 7-day reading streak.</p>
+      <div class="hok-fg-lockbar"><i id="hok-fg-p2-fill"></i></div>
+      <p class="hok-fg-lock-progress" id="hok-fg-p2-progress"></p>
+      <p class="hok-fg-lock-note">Read one post a day to build your streak. Your streak lives in <b>this browser only</b> — it does not follow you to another device, and clearing your browser data starts it over.</p>
+    </div>
+
+    <div class="hok-fg-phase" id="hok-fg-p3" hidden>
+      <span class="hok-fg-phase-tag">Phase 3 · Knight</span>
+      <h3>The Final Push — Weeks 13–16</h3>
+      <p>The last four weeks. <b>Tighter tracking, no unlogged bites, steps up to 12,000 a day.</b> This is the phase where the last stubborn kilos come off — and where discipline matters more than motivation, because motivation left three weeks ago. Finish it with a two-week maintenance break: eat at TDEE, keep lifting, let your body settle at its new weight before you decide what is next.</p>
+    </div>
+    <div class="hok-fg-locked" id="hok-fg-p3-lock">
+      <div class="hok-fg-lock-crown">♛</div>
+      <div class="hok-fg-lock-eyebrow">Locked · Phase 3</div>
+      <h3>The Final Push</h3>
+      <p class="hok-fg-lock-lede">Behind this door: <b>the last four weeks</b> — tighter tracking, 12,000 steps, and a two-week maintenance break to lock the new weight in. It opens at <b>Knight</b>, a 30-day reading streak.</p>
+      <div class="hok-fg-lockbar"><i id="hok-fg-p3-fill"></i></div>
+      <p class="hok-fg-lock-progress" id="hok-fg-p3-progress"></p>
+      <p class="hok-fg-lock-note">Read one post a day to build your streak. Your streak lives in <b>this browser only</b> — it does not follow you to another device, and clearing your browser data starts it over.</p>
+    </div>
+
+    <div class="hok-fg-phase" id="hok-fg-fm" hidden>
+      <span class="hok-fg-phase-tag ember">Forge Master · Silverback</span>
+      <h3>Maintenance Master</h3>
+      <p>You have read a hundred days straight, so here is the truth most cutters never learn: <b>the cut was the easy part — maintenance is the skill.</b> Hold your new weight for three months without tracking every gram: weigh in twice a week, keep protein high, keep lifting, keep walking. If the scale creeps up two kilos, tighten up for two weeks. That is the whole system, and it is the one that keeps the weight off for years instead of weeks.</p>
+    </div>
+    <div class="hok-fg-locked" id="hok-fg-fm-lock">
+      <div class="hok-fg-lock-crown">♛</div>
+      <div class="hok-fg-lock-eyebrow">Locked · Forge Master</div>
+      <h3>Maintenance Master</h3>
+      <p class="hok-fg-lock-lede">Behind this door: <b>how to hold the weight off without tracking forever</b> — the skill that makes the cut permanent. It opens at <b>Silverback</b>, a 100-day reading streak.</p>
+      <div class="hok-fg-lockbar"><i id="hok-fg-fm-fill"></i></div>
+      <p class="hok-fg-lock-progress" id="hok-fg-fm-progress"></p>
+      <p class="hok-fg-lock-note">Read one post a day to build your streak. Your streak lives in <b>this browser only</b> — it does not follow you to another device, and clearing your browser data starts it over.</p>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>This week&rsquo;s rotation</h2>
+    <p class="hok-fg-sub">The lifting stays the same — the movement around it rotates every week.</p>
+    <p class="hok-fg-week-banner" id="hok-fg-week-banner">The weekly rotation follows the calendar — one focus live each week, the others on their way back.</p>
+    <div class="hok-fg-week-grid">
+      <div class="hok-fg-week-card" data-variant="0">
+        <h3>Week A</h3>
+        <p><b>Steps focus.</b> 12,000 steps a day. No extra gym work — just walk more. Take the long way everywhere.</p>
+        <span class="hok-fg-week-return" data-variant="0"></span>
+      </div>
+      <div class="hok-fg-week-card" data-variant="1">
+        <h3>Week B</h3>
+        <p><b>Intervals.</b> Two 15-minute sessions: 30 seconds hard, 90 seconds easy, on a bike, rower or road. Short, sharp, done.</p>
+        <span class="hok-fg-week-return" data-variant="1"></span>
+      </div>
+      <div class="hok-fg-week-card" data-variant="2">
+        <h3>Week C</h3>
+        <p><b>Circuits.</b> Two 20-minute bodyweight circuits after lifting — the <a href="https://projectdlab.blogspot.com/p/kong-training-shredded.html" style="color:#f5d76e">Shredded sessions</a>, light version.</p>
+        <span class="hok-fg-week-return" data-variant="2"></span>
+      </div>
+      <div class="hok-fg-week-card" data-variant="3">
+        <h3>Week D</h3>
+        <p><b>Recovery week.</b> Steps back to 8,000, no intervals, no circuits. Sleep, stretch, and let the deficit do its quiet work.</p>
+        <span class="hok-fg-week-return" data-variant="3"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>Watch and learn</h2>
+    <p class="hok-fg-sub">Two guides worth your time before you change a single meal.</p>
+    <div class="hok-fg-clip">
+      <h3>How To Get Lean &amp; STAY Lean Forever (Using Science)</h3>
+      <p class="hok-fg-clip-by">Jeff Nippard · 14:42 — fat loss that lasts, and why most diets fail after the diet ends.</p>
+      <a href="https://www.youtube.com/watch?v=roHQ3F7d9YQ" target="_blank" rel="noopener">
+        <img src="https://i.ytimg.com/vi_webp/roHQ3F7d9YQ/maxresdefault.webp" alt="How To Get Lean &amp; STAY Lean Forever (Using Science)" />
+      </a>
+      <div class="hok-fg-clip-embed">
+        <iframe src="https://www.youtube.com/embed/roHQ3F7d9YQ" title="How To Get Lean &amp; STAY Lean Forever (Using Science)" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+    </div>
+    <div class="hok-fg-clip">
+      <h3>How To Lose MORE Fat And KEEP/BUILD Muscle (3 WORST Dieting Mistakes You Need To Avoid)</h3>
+      <p class="hok-fg-clip-by">Jeremy Ethier · 8:22 — the three mistakes that cost people their muscle on a cut.</p>
+      <a href="https://www.youtube.com/watch?v=8VTRHpnTNYc" target="_blank" rel="noopener">
+        <img src="https://i.ytimg.com/vi_webp/8VTRHpnTNYc/maxresdefault.webp" alt="How To Lose MORE Fat And KEEP/BUILD Muscle (3 WORST Dieting Mistakes You Need To Avoid)" />
+      </a>
+      <div class="hok-fg-clip-embed">
+        <iframe src="https://www.youtube.com/embed/8VTRHpnTNYc" title="How To Lose MORE Fat And KEEP/BUILD Muscle (3 WORST Dieting Mistakes You Need To Avoid)" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>Latest in the Forge</h2>
+    <p class="hok-fg-sub">New Forge posts, fresh from the feed.</p>
+    <div id="hok-fg-latest-list">
+      <p class="hok-fg-latest-empty">Finding the latest Forge posts…</p>
+    </div>
+    <div class="hok-fg-links">
+      <a class="ghost" href="https://projectdlab.blogspot.com/search/label/THE%20FORGE">See all Forge posts →</a>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <div class="hok-fg-next">
+      <h3>What&rsquo;s next?</h3>
+      <p>Leaner, stronger, still standing — now give that body an engine. The next step is <b>Kong Training — Shredded</b>: conditioning, circuits, and the Forge session.</p>
+      <div class="hok-fg-links">
+        <a class="gold" href="https://projectdlab.blogspot.com/p/kong-training-shredded.html">Next: Kong Training — Shredded →</a>
+        <a class="ghost" href="https://projectdlab.blogspot.com/p/forge-log.html">Log your first session →</a>
+        <a class="ghost" href="https://projectdlab.blogspot.com/p/the-kings-ledger.html">Log it in the King&rsquo;s Ledger</a>
+        <a class="ghost" href="https://projectdlab.blogspot.com/p/my-court.html">Keep this plan in My Court</a>
+      </div>
+    </div>
+    <div class="hok-fg-links">
+      <a class="ghost" href="https://projectdlab.blogspot.com/p/kong-strength-standard.html">Kong Strength Standard + TDEE</a>
+      <a class="ghost" href="https://projectdlab.blogspot.com/p/kong-nutrition.html">Kong Nutrition</a>
+      <a class="ghost" href="https://projectdlab.blogspot.com/p/kong-combat_01261028937.html">Kong Combat</a>
+      <a class="ghost" href="https://projectdlab.blogspot.com/p/the-great-lock-in-30-day-challenge.html">The Great Lock-In</a>
+    </div>
+  </div>
+
+  <div class="hok-fg-foot">House of Kong · Project D Lab · Culture · Movement · Dominance · Est. July 2019</div>
+</div>
+<script>
+//<![CDATA[
+(function () {
+  /* ---- Streak reader: copied verbatim from the Kong Strength Calculators
+     page. Same localStorage key (hok-streak), same gap rule: a gap of
+     more than one missed day resets the count, unless a Streak Freeze
+     covers the missed day (the widget spends freezes; this page only
+     reads). ---- */
+  function streakCount() {
+    var s = { count: 0, lastDate: "" };
+    try {
+      var p = JSON.parse(localStorage.getItem("hok-streak") || "null");
+      if (p && typeof p.count === "number") s.count = Math.max(0, p.count);
+      if (p && typeof p.lastDate === "string") s.lastDate = p.lastDate;
+    } catch (e) { return 0; }
+    if (!s.lastDate) return 0;
+    var parts = s.lastDate.split("-");
+    if (parts.length !== 3) return 0;
+    var last = new Date(+parts[0], +parts[1] - 1, +parts[2]);
+    if (isNaN(last.getTime())) return 0;
+    var today = new Date();
+    var gap = Math.round((Date.UTC(today.getFullYear(), today.getMonth(), today.getDate())
+      - Date.UTC(last.getFullYear(), last.getMonth(), last.getDate())) / 86400000);
+    if (gap <= 1) return s.count;
+    if (gap === 2) {
+      var missed = new Date(last.getFullYear(), last.getMonth(), last.getDate() + 1);
+      var mk = "hok-streak-freeze-" + missed.getFullYear() + "-"
+        + (missed.getMonth() + 1 < 10 ? "0" : "") + (missed.getMonth() + 1);
+      try { return localStorage.getItem(mk) === "available" ? s.count : 0; }
+      catch (e) { return 0; }
+    }
+    return 0;
+  }
+  var STREAK = streakCount();
+  function gatePhase(contentId, lockId, fillId, progId, need, rank) {
+    var content = document.getElementById(contentId);
+    var lock = document.getElementById(lockId);
+    if (!content || !lock) return;
+    if (STREAK >= need) { content.hidden = false; lock.hidden = true; return; }
+    content.hidden = true; lock.hidden = false;
+    var fill = document.getElementById(fillId);
+    if (fill) fill.style.width = Math.min(100, Math.round(STREAK / need * 100)) + "%";
+    var prog = document.getElementById(progId);
+    if (prog) {
+      prog.textContent = STREAK <= 0
+        ? "You haven\u2019t started your streak yet. Read one post today, and day one begins."
+        : "You\u2019re on day " + STREAK + " \u2014 " + (need - STREAK) + " more day"
+          + ((need - STREAK) === 1 ? "" : "s") + " to " + rank + ".";
+    }
+  }
+  gatePhase("hok-fg-p2", "hok-fg-p2-lock", "hok-fg-p2-fill", "hok-fg-p2-progress", 7, "Squire");
+  gatePhase("hok-fg-p3", "hok-fg-p3-lock", "hok-fg-p3-fill", "hok-fg-p3-progress", 30, "Knight");
+  gatePhase("hok-fg-fm", "hok-fg-fm-lock", "hok-fg-fm-fill", "hok-fg-fm-progress", 100, "Silverback");
+
+  /* ---- Weekly rotation: ISO week number, variant = week % 4 ---- */
+  function isoWeek(d) {
+    var t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+    var day = t.getUTCDay() || 7;
+    t.setUTCDate(t.getUTCDate() + 4 - day);
+    var y0 = new Date(Date.UTC(t.getUTCFullYear(), 0, 1));
+    return Math.ceil((((t - y0) / 86400000) + 1) / 7);
+  }
+  var WEEK_N = isoWeek(new Date());
+  var VARIANT = WEEK_N % 4;
+  var VARIANT_NAMES = ["A", "B", "C", "D"];
+  var banner = document.getElementById("hok-fg-week-banner");
+  if (banner) {
+    banner.innerHTML = "This is ISO week <b>" + WEEK_N + "</b> \u2014 <b>Week "
+      + VARIANT_NAMES[VARIANT] + "</b> is live. The other three return on their own weeks, below.";
+  }
+  var cards = document.querySelectorAll(".hok-fg-week-card");
+  cards.forEach(function (card) {
+    var idx = parseInt(card.getAttribute("data-variant"), 10);
+    var ret = card.querySelector(".hok-fg-week-return");
+    if (isNaN(idx)) return;
+    if (idx === VARIANT) {
+      card.classList.add("hok-fg-week-now");
+      if (ret) ret.textContent = "\u2605 This week";
+    } else if (ret) {
+      var n = (idx - VARIANT + 4) % 4;
+      ret.textContent = "Returns in " + n + " week" + (n === 1 ? "" : "s");
+    }
+  });
+
+  /* ---- Latest in the Forge: JSONP label feed ---- */
+  function escapeHtml(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+  var FEED_DONE = false;
+  function feedFallback(slot) {
+    slot.innerHTML = '<p class="hok-fg-latest-empty">The Forge feed didn\u2019t load just now. '
+      + '<a href="https://projectdlab.blogspot.com/search/label/THE%20FORGE">Browse every Forge post \u2192</a></p>';
+  }
+  window.hokFgCutLatest = function (data) {
+    FEED_DONE = true;
+    var slot = document.getElementById("hok-fg-latest-list");
+    if (!slot) return;
+    var entries = (data && data.feed && data.feed.entry) || [];
+    if (!entries.length) { feedFallback(slot); return; }
+    var html = "";
+    entries.slice(0, 3).forEach(function (e) {
+      var url = "";
+      (e.link || []).forEach(function (l) { if (l.rel === "alternate") url = l.href; });
+      var title = (e.title && e.title.$t) || "Untitled";
+      var date = "";
+      if (e.published && e.published.$t) {
+        var d = new Date(e.published.$t);
+        if (!isNaN(d.getTime())) date = d.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+      }
+      if (url) {
+        html += '<div class="hok-fg-latest-item"><a href="' + url + '">' + escapeHtml(title) + "</a>"
+          + (date ? '<span class="hok-fg-latest-date">' + escapeHtml(date) + "</span>" : "") + "</div>";
+      }
+    });
+    if (html) slot.innerHTML = html; else feedFallback(slot);
+  };
+  setTimeout(function () {
+    if (!FEED_DONE) {
+      var slot = document.getElementById("hok-fg-latest-list");
+      if (slot) feedFallback(slot);
+    }
+  }, 8000);
+})();
+//]]>
+</script>
+<script src="https://projectdlab.blogspot.com/feeds/posts/default/-/THE%20FORGE?alt=json-in-script&amp;max-results=3&amp;callback=hokFgCutLatest"></script>
+
+  browser only. The weekly rotation (Week A/B/C/D) follows the ISO week
+  number. "Latest in the Forge" reads the THE FORGE label feed live.
+  Nothing here touches your posts. Your posts go out exactly as written.
+============================================================================= -->
+<style>
+  #hok-fg-cut{font-family:Georgia,'Times New Roman',serif;color:#f2f2f2;
+    background:#121212;border:1px solid #3a3a3a;border-radius:14px;
+    overflow:hidden;margin:0 auto;max-width:860px}
+  #hok-fg-cut *{box-sizing:border-box}
+  .hok-fg-hero{position:relative;text-align:center;padding:2.8em 1.5em 2.2em;overflow:hidden;
+    background:radial-gradient(ellipse 75% 60% at 50% 26%,rgba(212,175,55,.17),transparent 70%)}
+  .hok-fg-crown{font-size:2.6em;line-height:1;color:#d4af37;
+    text-shadow:0 0 24px rgba(212,175,55,.8)}
+  .hok-fg-eyebrow{font-size:.82em;letter-spacing:.35em;color:#d4af37;text-transform:uppercase;
+    font-family:Arial,Helvetica,sans-serif;margin:1.4em 0 0}
+  .hok-fg-hero h1{margin:.2em 0 .15em;font-size:2.3em;letter-spacing:.08em;
+    color:#f5d76e;text-transform:uppercase;
+    background:linear-gradient(100deg,#8a6d1f,#f5d76e 40%,#fff2b0 50%,#f5d76e 60%,#8a6d1f);
+    background-size:200% 100%;-webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;animation:hok-fg-shimmer 6s ease-in-out infinite}
+  @keyframes hok-fg-shimmer{0%,100%{background-position:120% 0}50%{background-position:-20% 0}}
+  .hok-fg-tag{font-size:1.05em;color:#e6e6e6;font-style:italic}
+  .hok-fg-section{padding:2.2em 1.6em;border-top:1px solid #2e2e2e}
+  .hok-fg-section h2{text-align:center;margin:0 0 .3em;font-size:1.5em;
+    letter-spacing:.08em;color:#d4af37;text-transform:uppercase}
+  .hok-fg-sub{text-align:center;color:#bdbdbd;font-style:italic;margin:0 0 1.6em;font-size:.98em}
+  .hok-fg-intro{max-width:720px;margin:0 auto 1.6em;text-align:center;font-size:1.05em;
+    line-height:1.65;color:#e0e0e0}
+  .hok-fg-intro b{color:#f5d76e}
+  .hok-fg-panel{max-width:720px;margin:0 auto 1.2em;background:#1c1a17;border:1px solid #3a3a3a;
+    border-radius:10px;padding:1.2em 1.4em}
+  .hok-fg-panel h3{margin:0 0 .5em;color:#f5d76e;font-size:1.15em;letter-spacing:.05em;text-transform:uppercase}
+  .hok-fg-panel p{margin:.5em 0;font-family:Arial,Helvetica,sans-serif;font-size:.95em;line-height:1.65;color:#d8d8d8}
+  .hok-fg-panel p b{color:#f5d76e}
+  .hok-fg-panel ul{margin:.5em 0;padding-left:1.3em;font-family:Arial,Helvetica,sans-serif;
+    font-size:.95em;line-height:1.7;color:#d8d8d8}
+  .hok-fg-panel ul b{color:#f5d76e}
+  .hok-fg-formula{max-width:720px;margin:1.4em auto 0;background:#1c1a17;border:1px solid #3a3a3a;
+    border-radius:10px;padding:1em 1.2em;font-family:Arial,Helvetica,sans-serif;
+    font-size:.92em;line-height:1.65;color:#d8d8d8}
+  .hok-fg-formula b{color:#f5d76e}
+  .hok-fg-scroll{overflow-x:auto;max-width:720px;margin:1.4em auto 0}
+  .hok-fg-table{width:100%;border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;font-size:.9em}
+  .hok-fg-table th,.hok-fg-table td{border:1px solid #3a3a3a;padding:.55em .6em;text-align:left}
+  .hok-fg-table th{background:#1c1a17;color:#f5d76e}
+  .hok-fg-table td:first-child{font-weight:700;color:#f5d76e}
+  .hok-fg-note{max-width:720px;margin:1.6em auto 0;font-family:Arial,Helvetica,sans-serif;
+    font-size:.88em;line-height:1.65;color:#bdbdbd;font-style:italic;text-align:center}
+  .hok-fg-links{margin-top:1.4em;display:flex;flex-wrap:wrap;justify-content:center;gap:.7em}
+  .hok-fg-links a{display:inline-block;padding:.7em 1.3em;border-radius:999px;text-decoration:none;
+    font-family:Arial,Helvetica,sans-serif;font-size:.92em;font-weight:700;min-height:44px;line-height:1.4}
+  .hok-fg-links a.gold{background:#d4af37;color:#141414}
+  .hok-fg-links a.gold:hover{background:#f5d76e}
+  .hok-fg-links a.ghost{border:1px solid #d4af37;color:#f5d76e}
+  .hok-fg-links a.ghost:hover{background:#241f18}
+  /* ---- Phases: Phase 1 always open; 2, 3 and Forge Master unlock on streak ---- */
+  .hok-fg-phase{max-width:720px;margin:0 auto 1.2em;background:#1c1a17;border:1px solid #3a3a3a;
+    border-radius:10px;padding:1.2em 1.4em}
+  .hok-fg-phase[hidden]{display:none}
+  .hok-fg-phase-tag{display:inline-block;font-family:Arial,Helvetica,sans-serif;font-size:.75em;
+    font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#141414;
+    background:#d4af37;border-radius:999px;padding:.35em 1em;margin-bottom:.7em}
+  .hok-fg-phase-tag.ember{background:#ff7a1a;color:#141414}
+  .hok-fg-phase h3{margin:0 0 .5em;color:#f5d76e;font-size:1.2em;letter-spacing:.05em;text-transform:uppercase}
+  .hok-fg-phase p{margin:.5em 0;font-family:Arial,Helvetica,sans-serif;font-size:.95em;line-height:1.65;color:#d8d8d8}
+  .hok-fg-phase p b{color:#f5d76e}
+  .hok-fg-phase ul{margin:.5em 0;padding-left:1.3em;font-family:Arial,Helvetica,sans-serif;
+    font-size:.95em;line-height:1.7;color:#d8d8d8}
+  .hok-fg-phase ul b{color:#f5d76e}
+  .hok-fg-locked{max-width:720px;margin:0 auto 1.2em;padding:1.8em 1.4em;text-align:center;
+    border:1px solid #3a3a3a;border-radius:10px;
+    background:radial-gradient(ellipse 75% 60% at 50% 26%,rgba(212,175,55,.12),transparent 70%)}
+  .hok-fg-locked[hidden]{display:none}
+  .hok-fg-lock-crown{font-size:2em;line-height:1;color:#d4af37}
+  .hok-fg-lock-eyebrow{font-size:.78em;letter-spacing:.3em;color:#d4af37;text-transform:uppercase;
+    font-family:Arial,Helvetica,sans-serif;margin:1em 0 0}
+  .hok-fg-locked h3{margin:.3em 0 .5em;font-size:1.3em;letter-spacing:.06em;color:#f5d76e;text-transform:uppercase}
+  .hok-fg-lock-lede{max-width:560px;margin:0 auto 1.2em;font-size:1em;line-height:1.6;color:#e0e0e0}
+  .hok-fg-lock-lede b{color:#f5d76e}
+  .hok-fg-lockbar{max-width:420px;height:10px;margin:0 auto;background:#2c2c2c;border-radius:99px;
+    overflow:hidden;border:1px solid #3a3a3a}
+  .hok-fg-lockbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8a6d1f,#d4af37,#f5d76e)}
+  .hok-fg-lock-progress{font-family:Arial,Helvetica,sans-serif;font-size:1em;color:#f5d76e;margin:.8em 0 0}
+  .hok-fg-lock-note{max-width:560px;margin:1.2em auto 0;font-family:Arial,Helvetica,sans-serif;
+    font-size:.9em;line-height:1.6;color:#bdbdbd}
+  .hok-fg-lock-note b{color:#f5d76e}
+  /* ---- Weekly rotation ---- */
+  .hok-fg-week-banner{max-width:720px;margin:0 auto 1.4em;text-align:center;font-size:1.05em;
+    line-height:1.6;color:#f2f2f2}
+  .hok-fg-week-banner b{color:#f5d76e}
+  .hok-fg-week-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.9em;
+    max-width:720px;margin:0 auto}
+  .hok-fg-week-card{background:#1c1a17;border:1px solid #3a3a3a;border-radius:10px;padding:1.1em 1.2em;text-align:center}
+  .hok-fg-week-card h3{margin:0 0 .4em;color:#f5d76e;font-size:1.05em;letter-spacing:.06em;text-transform:uppercase}
+  .hok-fg-week-card p{margin:.4em 0 0;font-family:Arial,Helvetica,sans-serif;font-size:.9em;line-height:1.6;color:#d8d8d8}
+  .hok-fg-week-return{display:inline-block;margin-top:.7em;font-family:Arial,Helvetica,sans-serif;
+    font-size:.8em;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#bdbdbd}
+  .hok-fg-week-card.hok-fg-week-now{border:2px solid #ff7a1a;
+    box-shadow:0 0 24px rgba(255,122,26,.3)}
+  .hok-fg-week-card.hok-fg-week-now .hok-fg-week-return{color:#ff7a1a}
+  /* ---- Clips ---- */
+  .hok-fg-clip{max-width:720px;margin:0 auto 1.8em}
+  .hok-fg-clip h3{margin:0 0 .3em;color:#f5d76e;font-size:1.1em;letter-spacing:.04em}
+  .hok-fg-clip .hok-fg-clip-by{margin:0 0 .8em;font-family:Arial,Helvetica,sans-serif;
+    font-size:.88em;color:#bdbdbd;font-style:italic}
+  .hok-fg-clip img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid #3a3a3a}
+  .hok-fg-clip-embed{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;
+    max-width:100%;margin:16px 0 0}
+  .hok-fg-clip-embed iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
+  /* ---- Latest in the Forge ---- */
+  .hok-fg-latest-item{display:flex;flex-wrap:wrap;gap:.4em .8em;align-items:baseline;
+    max-width:720px;margin:0 auto;padding:.8em 0;border-top:1px solid #2c2c2c;
+    font-family:Arial,Helvetica,sans-serif}
+  .hok-fg-latest-item a{flex:1;color:#e8e8e8;text-decoration:none;font-size:1em;line-height:1.5}
+  .hok-fg-latest-item a:hover{color:#d4af37;text-decoration:underline}
+  .hok-fg-latest-date{color:#bdbdbd;font-size:.85em;white-space:nowrap}
+  .hok-fg-latest-empty{max-width:720px;margin:0 auto;padding:.8em 0;text-align:center;
+    font-family:Arial,Helvetica,sans-serif;font-size:.95em;color:#bdbdbd}
+  .hok-fg-latest-empty a{color:#f5d76e}
+  /* ---- What's next ---- */
+  .hok-fg-next{max-width:720px;margin:0 auto;background:radial-gradient(ellipse 80% 70% at 50% 20%,rgba(212,175,55,.2),transparent 70%),#1c1a17;
+    border:1px solid #d4af37;border-radius:12px;padding:1.8em 1.4em;text-align:center}
+  .hok-fg-next h3{margin:0 0 .4em;font-size:1.4em;letter-spacing:.06em;color:#f5d76e;text-transform:uppercase}
+  .hok-fg-next p{margin:.5em auto;max-width:560px;font-size:1.02em;line-height:1.65;color:#e0e0e0}
+  .hok-fg-next p b{color:#f5d76e}
+  .hok-fg-foot{text-align:center;padding:1.6em;color:#8a8a8a;font-size:.85em;
+    font-family:Arial,Helvetica,sans-serif;border-top:1px solid #2e2e2e}
+  @media (max-width:640px){
+    .hok-fg-hero h1{font-size:1.8em}
+    .hok-fg-section{padding:1.8em 1em}
+    .hok-fg-week-grid{grid-template-columns:1fr}
+  }
+</style>
+<div id="hok-fg-cut">
+  <div class="hok-fg-hero">
+    <div class="hok-fg-crown">♛</div>
+    <div class="hok-fg-eyebrow">Project D Lab · The Forge · Training</div>
+    <h1>Kong Training — Cut</h1>
+    <div class="hok-fg-tag">Lose the fat, keep the muscle. The deficit does the cutting — the barbell decides what stays.</div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>The deficit, explained</h2>
+    <p class="hok-fg-sub">Fat loss is maths. Boring, honest maths.</p>
+    <p class="hok-fg-intro">Your body burns a certain number of calories a day just existing and moving — that is your <b>TDEE</b>. Eat less than it, and the shortfall comes out of your fat stores. Eat <b>500 calories less a day</b> and you lose roughly half a kilo a week. That is the whole mechanism. There is no food that burns fat, no hour of the day that burns fat, and no tea that burns fat. There is only the deficit.</p>
+    <div class="hok-fg-formula"><b>The formula:</b> TDEE − 500 kcal = your cutting target. An 80&nbsp;kg man with a TDEE of 2,600 eats 2,100. A 65&nbsp;kg woman with a TDEE of 2,100 eats 1,600. Find your own number with the <a href="https://projectdlab.blogspot.com/p/kong-strength-standard.html" style="color:#f5d76e">TDEE calculator</a> — do not copy someone else&rsquo;s, because their body is not yours.</div>
+    <p class="hok-fg-note">If you have a medical condition, are pregnant, are under 18, or have a history of disordered eating, talk to a doctor or dietitian before cutting. If you have never trained, start with <a href="https://projectdlab.blogspot.com/p/kong-training-start.html" style="color:#f5d76e">Kong Training — Start Here</a> — a cut works best on a body that already lifts.</p>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>Lift heavy — on purpose</h2>
+    <p class="hok-fg-sub">The diet cuts the fat. The barbell keeps the muscle.</p>
+    <p class="hok-fg-intro">The biggest mistake on a cut is switching to light weights and endless reps &ldquo;to tone.&rdquo; <b>Light weights tell your body the muscle is no longer needed — and a body in a deficit will happily get rid of it.</b> Heavy weights tell it the opposite: this muscle is still being used, keep it. So keep lifting the same weights you built with. Your strength may dip slightly as you get leaner; that is normal. What you are protecting is the muscle underneath.</p>
+    <div class="hok-fg-panel">
+      <h3>The cut training week</h3>
+      <ul>
+        <li><b>3–4 lifting days</b> — run the <a href="https://projectdlab.blogspot.com/p/kong-training-build.html" style="color:#f5d76e">Build split</a> as written, or the Start Here full-body sessions if you are newer. Same lifts, same heavy sets.</li>
+        <li><b>Do not add extra gym sessions</b> to &ldquo;burn more.&rdquo; Extra training in a deficit mostly buys fatigue, not fat loss.</li>
+        <li><b>Expect the last reps to feel harder.</b> That is the deficit talking, not weakness. Keep the weights, accept the grind.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>Protein — the bodyguard</h2>
+    <p class="hok-fg-sub">Eat like your muscle depends on it. It does.</p>
+    <p class="hok-fg-intro">On a cut, protein is not a suggestion — it is the bodyguard standing between your muscle and the deficit. <b>2–2.2&nbsp;g of protein per kg of bodyweight, every day.</b> An 80&nbsp;kg lifter eats 160–175&nbsp;g; a 65&nbsp;kg lifter eats 130–145&nbsp;g. Protein also keeps you full, which is the difference between a cut you finish and a cut you abandon at 9&nbsp;pm in front of the fridge. Spread it across the day, anchor every meal with a protein source, and the rest of the calories can be carbs or fat — whichever keeps you sane.</p>
+    <div class="hok-fg-formula"><b>What 150&nbsp;g of protein looks like:</b> eggs at breakfast, chicken or fish at lunch, Greek yoghurt as a snack, beef or tofu at dinner. The full day-of-eating plans for cutting live on <a href="https://projectdlab.blogspot.com/p/kong-nutrition.html" style="color:#f5d76e">Kong Nutrition</a>.</div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>Walking — the quiet fat-burner</h2>
+    <p class="hok-fg-sub">No extra gym time. Just steps.</p>
+    <p class="hok-fg-intro">The most underrated tool in fat loss is walking. <b>8,000–10,000 steps a day</b> burns a meaningful chunk of calories without making you hungry, without hurting your recovery, and without needing a single extra hour in the gym. It is the only form of cardio that has never ruined anyone&rsquo;s lifting. Walk to the shops, take the stairs, take a call on foot, do a twenty-minute walk after dinner. The steps add up the way interest does — quietly, then all at once.</p>
+    <p class="hok-fg-note">Everyone: same step target, same protein rule, same deficit. Where people differ is the starting point — a 100&nbsp;kg man&rsquo;s TDEE and a 60&nbsp;kg woman&rsquo;s TDEE are different numbers, so their cutting targets differ. Run your own numbers; never copy a plan built for a different body. During a cut, the scale also moves with the cycle — water retention in the days before a period can add 1–2 kg overnight. That is water, not fat; judge the cut by the weekly average across a full cycle, never by one morning.</p>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>What to expect, week to week</h2>
+    <p class="hok-fg-sub">The scale lies in the short term. Here is the honest timeline.</p>
+    <div class="hok-fg-scroll">
+      <table class="hok-fg-table">
+        <tr><th>When</th><th>What happens</th><th>What to do</th></tr>
+        <tr><td>Week 1</td><td>Scale drops fast — 1–2 kg. Mostly water and glycogen, not fat. Do not celebrate yet.</td><td>Keep going. Weigh yourself 3–4 mornings a week, same time, and watch the weekly average, not one morning.</td></tr>
+        <tr><td>Weeks 2–4</td><td>Steady loss, about 0.5 kg a week. Hunger is manageable, training feels normal.</td><td>Nothing changes. This is the cut working exactly as designed.</td></tr>
+        <tr><td>Weeks 5–8</td><td>Loss slows. Hunger gets louder. Sleep matters more — tired bodies hold weight and crave sugar.</td><td>Protect sleep (7–9 hours). Keep protein high. Do not cut calories further yet.</td></tr>
+        <tr><td>Week 8+</td><td>You are leaner, lighter, and probably a little bored of the whole thing.</td><td>Assess: keep going, or take a 2-week maintenance break and start again. Both are valid. Quitting is not a plan.</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>Plateaus</h2>
+    <p class="hok-fg-sub">A stall is data, not failure. Read it properly.</p>
+    <p class="hok-fg-intro">A real plateau is <b>two full weeks with no change in weight and no change in measurements</b> — waist, photos, how clothes fit. One flat week is noise. Before you change anything, check the honest suspects first.</p>
+    <div class="hok-fg-panel">
+      <h3>Fix them in this order</h3>
+      <ul>
+        <li><b>1. Tracking honesty.</b> Are you weighing food, or guessing? A &ldquo;splash&rdquo; of oil is 120 calories. The weekend counts too.</li>
+        <li><b>2. Add 2,000 steps a day.</b> The gentlest fix, and usually enough.</li>
+        <li><b>3. Cut 200 calories.</b> Small, not dramatic. Never slash 1,000 at once — that is how a cut becomes a crash.</li>
+        <li><b>4. Wait two more weeks.</b> Then reassess. Fat loss is a slow conversation with your body, not a negotiation you win by shouting.</li>
+        <li><b>5. Try a refeed day.</b> One day a week at maintenance calories, mostly carbs — a planned reset, not a cheat day. The <a href="https://projectdlab.blogspot.com/p/kong-nutrition-cutting.html" style="color:#f5d76e">Cutting meal plan</a> has the refeed and carb-timing rules.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>What this page will never tell you</h2>
+    <p class="hok-fg-sub">The lines the Forge does not cross.</p>
+    <div class="hok-fg-panel">
+      <h3>No crash diets. No extreme restriction.</h3>
+      <p><b>Never eat below 1,200 calories (women) or 1,500 calories (men) without a clinician supervising you.</b> No juice cleanses, no 800-calorie plans, no &ldquo;detox&rdquo; anything. Crash diets do not burn fat faster — they burn muscle, wreck your hormones, and hand the weight back with interest. A cut that takes twelve weeks and lasts is worth ten crash diets that take two weeks and fail. If food and body image are a struggle for you, talk to a professional first — strength is built on a steady foundation, not a war with yourself.</p>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>The cut, in phases</h2>
+    <p class="hok-fg-sub">Phase 1 is yours today. The rest open as you keep showing up to read.</p>
+    <p class="hok-fg-intro">A cut has a beginning, a middle, and an end — and the end matters as much as the start. <b>Your reading streak opens the next phase</b>, and the streak lives in this browser only: read one House of Kong post a day and the door opens. No account, no app, no cross-device magic.</p>
+
+    <div class="hok-fg-phase">
+      <span class="hok-fg-phase-tag">Phase 1 · Open now</span>
+      <h3>First Cut — Weeks 1–6</h3>
+      <p>Six weeks at TDEE minus 500, protein at 2&nbsp;g/kg, lifting 3–4 days a week, walking 8,000–10,000 steps a day. <b>Weigh in 3–4 mornings a week and take a waist measurement every Sunday.</b> That is the whole job. Expect 2–3&nbsp;kg of real fat loss in six weeks — and if the scale drops faster than that, eat a little more, because you are losing muscle with it.</p>
+    </div>
+
+    <div class="hok-fg-phase" id="hok-fg-p2" hidden>
+      <span class="hok-fg-phase-tag">Phase 2 · Squire</span>
+      <h3>The Slow Burn — Weeks 7–12</h3>
+      <p>Six more weeks, same deficit — but now with a <b>refeed day once a week</b>: one day at maintenance calories, mostly extra carbs, same protein. It is not a cheat day; it is a planned, tracked day that keeps your hormones and your sanity in the game. Hunger gets louder in this phase, so anchor every meal with protein, keep the steps up, and protect your sleep like it is part of the programme — because it is.</p>
+    </div>
+    <div class="hok-fg-locked" id="hok-fg-p2-lock">
+      <div class="hok-fg-lock-crown">♛</div>
+      <div class="hok-fg-lock-eyebrow">Locked · Phase 2</div>
+      <h3>The Slow Burn</h3>
+      <p class="hok-fg-lock-lede">Behind this door: <b>six more weeks with a weekly refeed day</b> — a planned day at maintenance that keeps the cut sustainable when hunger gets loud. It opens at <b>Squire</b>, a 7-day reading streak.</p>
+      <div class="hok-fg-lockbar"><i id="hok-fg-p2-fill"></i></div>
+      <p class="hok-fg-lock-progress" id="hok-fg-p2-progress"></p>
+      <p class="hok-fg-lock-note">Read one post a day to build your streak. Your streak lives in <b>this browser only</b> — it does not follow you to another device, and clearing your browser data starts it over.</p>
+    </div>
+
+    <div class="hok-fg-phase" id="hok-fg-p3" hidden>
+      <span class="hok-fg-phase-tag">Phase 3 · Knight</span>
+      <h3>The Final Push — Weeks 13–16</h3>
+      <p>The last four weeks. <b>Tighter tracking, no unlogged bites, steps up to 12,000 a day.</b> This is the phase where the last stubborn kilos come off — and where discipline matters more than motivation, because motivation left three weeks ago. Finish it with a two-week maintenance break: eat at TDEE, keep lifting, let your body settle at its new weight before you decide what is next.</p>
+    </div>
+    <div class="hok-fg-locked" id="hok-fg-p3-lock">
+      <div class="hok-fg-lock-crown">♛</div>
+      <div class="hok-fg-lock-eyebrow">Locked · Phase 3</div>
+      <h3>The Final Push</h3>
+      <p class="hok-fg-lock-lede">Behind this door: <b>the last four weeks</b> — tighter tracking, 12,000 steps, and a two-week maintenance break to lock the new weight in. It opens at <b>Knight</b>, a 30-day reading streak.</p>
+      <div class="hok-fg-lockbar"><i id="hok-fg-p3-fill"></i></div>
+      <p class="hok-fg-lock-progress" id="hok-fg-p3-progress"></p>
+      <p class="hok-fg-lock-note">Read one post a day to build your streak. Your streak lives in <b>this browser only</b> — it does not follow you to another device, and clearing your browser data starts it over.</p>
+    </div>
+
+    <div class="hok-fg-phase" id="hok-fg-fm" hidden>
+      <span class="hok-fg-phase-tag ember">Forge Master · Silverback</span>
+      <h3>Maintenance Master</h3>
+      <p>You have read a hundred days straight, so here is the truth most cutters never learn: <b>the cut was the easy part — maintenance is the skill.</b> Hold your new weight for three months without tracking every gram: weigh in twice a week, keep protein high, keep lifting, keep walking. If the scale creeps up two kilos, tighten up for two weeks. That is the whole system, and it is the one that keeps the weight off for years instead of weeks.</p>
+    </div>
+    <div class="hok-fg-locked" id="hok-fg-fm-lock">
+      <div class="hok-fg-lock-crown">♛</div>
+      <div class="hok-fg-lock-eyebrow">Locked · Forge Master</div>
+      <h3>Maintenance Master</h3>
+      <p class="hok-fg-lock-lede">Behind this door: <b>how to hold the weight off without tracking forever</b> — the skill that makes the cut permanent. It opens at <b>Silverback</b>, a 100-day reading streak.</p>
+      <div class="hok-fg-lockbar"><i id="hok-fg-fm-fill"></i></div>
+      <p class="hok-fg-lock-progress" id="hok-fg-fm-progress"></p>
+      <p class="hok-fg-lock-note">Read one post a day to build your streak. Your streak lives in <b>this browser only</b> — it does not follow you to another device, and clearing your browser data starts it over.</p>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>This week&rsquo;s rotation</h2>
+    <p class="hok-fg-sub">The lifting stays the same — the movement around it rotates every week.</p>
+    <p class="hok-fg-week-banner" id="hok-fg-week-banner">The weekly rotation follows the calendar — one focus live each week, the others on their way back.</p>
+    <div class="hok-fg-week-grid">
+      <div class="hok-fg-week-card" data-variant="0">
+        <h3>Week A</h3>
+        <p><b>Steps focus.</b> 12,000 steps a day. No extra gym work — just walk more. Take the long way everywhere.</p>
+        <span class="hok-fg-week-return" data-variant="0"></span>
+      </div>
+      <div class="hok-fg-week-card" data-variant="1">
+        <h3>Week B</h3>
+        <p><b>Intervals.</b> Two 15-minute sessions: 30 seconds hard, 90 seconds easy, on a bike, rower or road. Short, sharp, done.</p>
+        <span class="hok-fg-week-return" data-variant="1"></span>
+      </div>
+      <div class="hok-fg-week-card" data-variant="2">
+        <h3>Week C</h3>
+        <p><b>Circuits.</b> Two 20-minute bodyweight circuits after lifting — the <a href="https://projectdlab.blogspot.com/p/kong-training-shredded.html" style="color:#f5d76e">Shredded sessions</a>, light version.</p>
+        <span class="hok-fg-week-return" data-variant="2"></span>
+      </div>
+      <div class="hok-fg-week-card" data-variant="3">
+        <h3>Week D</h3>
+        <p><b>Recovery week.</b> Steps back to 8,000, no intervals, no circuits. Sleep, stretch, and let the deficit do its quiet work.</p>
+        <span class="hok-fg-week-return" data-variant="3"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>Watch and learn</h2>
+    <p class="hok-fg-sub">Two guides worth your time before you change a single meal.</p>
+    <div class="hok-fg-clip">
+      <h3>How To Get Lean &amp; STAY Lean Forever (Using Science)</h3>
+      <p class="hok-fg-clip-by">Jeff Nippard · 14:42 — fat loss that lasts, and why most diets fail after the diet ends.</p>
+      <a href="https://www.youtube.com/watch?v=roHQ3F7d9YQ" target="_blank" rel="noopener">
+        <img src="https://i.ytimg.com/vi_webp/roHQ3F7d9YQ/maxresdefault.webp" alt="How To Get Lean &amp; STAY Lean Forever (Using Science)" />
+      </a>
+      <div class="hok-fg-clip-embed">
+        <iframe src="https://www.youtube.com/embed/roHQ3F7d9YQ" title="How To Get Lean &amp; STAY Lean Forever (Using Science)" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+    </div>
+    <div class="hok-fg-clip">
+      <h3>How To Lose MORE Fat And KEEP/BUILD Muscle (3 WORST Dieting Mistakes You Need To Avoid)</h3>
+      <p class="hok-fg-clip-by">Jeremy Ethier · 8:22 — the three mistakes that cost people their muscle on a cut.</p>
+      <a href="https://www.youtube.com/watch?v=8VTRHpnTNYc" target="_blank" rel="noopener">
+        <img src="https://i.ytimg.com/vi_webp/8VTRHpnTNYc/maxresdefault.webp" alt="How To Lose MORE Fat And KEEP/BUILD Muscle (3 WORST Dieting Mistakes You Need To Avoid)" />
+      </a>
+      <div class="hok-fg-clip-embed">
+        <iframe src="https://www.youtube.com/embed/8VTRHpnTNYc" title="How To Lose MORE Fat And KEEP/BUILD Muscle (3 WORST Dieting Mistakes You Need To Avoid)" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>Latest in the Forge</h2>
+    <p class="hok-fg-sub">New Forge posts, fresh from the feed.</p>
+    <div id="hok-fg-latest-list">
+      <p class="hok-fg-latest-empty">Finding the latest Forge posts…</p>
+    </div>
+    <div class="hok-fg-links">
+      <a class="ghost" href="https://projectdlab.blogspot.com/search/label/THE%20FORGE">See all Forge posts →</a>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <div class="hok-fg-next">
+      <h3>What&rsquo;s next?</h3>
+      <p>Leaner, stronger, still standing — now give that body an engine. The next step is <b>Kong Training — Shredded</b>: conditioning, circuits, and the Forge session.</p>
+      <div class="hok-fg-links">
+        <a class="gold" href="https://projectdlab.blogspot.com/p/kong-training-shredded.html">Next: Kong Training — Shredded →</a>
+        <a class="ghost" href="https://projectdlab.blogspot.com/p/forge-log.html">Log your first session →</a>
+        <a class="ghost" href="https://projectdlab.blogspot.com/p/the-kings-ledger.html">Log it in the King&rsquo;s Ledger</a>
+        <a class="ghost" href="https://projectdlab.blogspot.com/p/my-court.html">Keep this plan in My Court</a>
+      </div>
+    </div>
+    <div class="hok-fg-links">
+      <a class="ghost" href="https://projectdlab.blogspot.com/p/kong-strength-standard.html">Kong Strength Standard + TDEE</a>
+      <a class="ghost" href="https://projectdlab.blogspot.com/p/kong-nutrition.html">Kong Nutrition</a>
+      <a class="ghost" href="https://projectdlab.blogspot.com/p/kong-combat_01261028937.html">Kong Combat</a>
+      <a class="ghost" href="https://projectdlab.blogspot.com/p/the-great-lock-in-30-day-challenge.html">The Great Lock-In</a>
+    </div>
+  </div>
+
+  <div class="hok-fg-foot">House of Kong · Project D Lab · Culture · Movement · Dominance · Est. July 2019</div>
+</div>
+<script>
+//<![CDATA[
+(function () {
+  /* ---- Streak reader: copied verbatim from the Kong Strength Calculators
+     page. Same localStorage key (hok-streak), same gap rule: a gap of
+     more than one missed day resets the count, unless a Streak Freeze
+     covers the missed day (the widget spends freezes; this page only
+     reads). ---- */
+  function streakCount() {
+    var s = { count: 0, lastDate: "" };
+    try {
+      var p = JSON.parse(localStorage.getItem("hok-streak") || "null");
+      if (p && typeof p.count === "number") s.count = Math.max(0, p.count);
+      if (p && typeof p.lastDate === "string") s.lastDate = p.lastDate;
+    } catch (e) { return 0; }
+    if (!s.lastDate) return 0;
+    var parts = s.lastDate.split("-");
+    if (parts.length !== 3) return 0;
+    var last = new Date(+parts[0], +parts[1] - 1, +parts[2]);
+    if (isNaN(last.getTime())) return 0;
+    var today = new Date();
+    var gap = Math.round((Date.UTC(today.getFullYear(), today.getMonth(), today.getDate())
+      - Date.UTC(last.getFullYear(), last.getMonth(), last.getDate())) / 86400000);
+    if (gap <= 1) return s.count;
+    if (gap === 2) {
+      var missed = new Date(last.getFullYear(), last.getMonth(), last.getDate() + 1);
+      var mk = "hok-streak-freeze-" + missed.getFullYear() + "-"
+        + (missed.getMonth() + 1 < 10 ? "0" : "") + (missed.getMonth() + 1);
+      try { return localStorage.getItem(mk) === "available" ? s.count : 0; }
+      catch (e) { return 0; }
+    }
+    return 0;
+  }
+  var STREAK = streakCount();
+  function gatePhase(contentId, lockId, fillId, progId, need, rank) {
+    var content = document.getElementById(contentId);
+    var lock = document.getElementById(lockId);
+    if (!content || !lock) return;
+    if (STREAK >= need) { content.hidden = false; lock.hidden = true; return; }
+    content.hidden = true; lock.hidden = false;
+    var fill = document.getElementById(fillId);
+    if (fill) fill.style.width = Math.min(100, Math.round(STREAK / need * 100)) + "%";
+    var prog = document.getElementById(progId);
+    if (prog) {
+      prog.textContent = STREAK <= 0
+        ? "You haven\u2019t started your streak yet. Read one post today, and day one begins."
+        : "You\u2019re on day " + STREAK + " \u2014 " + (need - STREAK) + " more day"
+          + ((need - STREAK) === 1 ? "" : "s") + " to " + rank + ".";
+    }
+  }
+  gatePhase("hok-fg-p2", "hok-fg-p2-lock", "hok-fg-p2-fill", "hok-fg-p2-progress", 7, "Squire");
+  gatePhase("hok-fg-p3", "hok-fg-p3-lock", "hok-fg-p3-fill", "hok-fg-p3-progress", 30, "Knight");
+  gatePhase("hok-fg-fm", "hok-fg-fm-lock", "hok-fg-fm-fill", "hok-fg-fm-progress", 100, "Silverback");
+
+  /* ---- Weekly rotation: ISO week number, variant = week % 4 ---- */
+  function isoWeek(d) {
+    var t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+    var day = t.getUTCDay() || 7;
+    t.setUTCDate(t.getUTCDate() + 4 - day);
+    var y0 = new Date(Date.UTC(t.getUTCFullYear(), 0, 1));
+    return Math.ceil((((t - y0) / 86400000) + 1) / 7);
+  }
+  var WEEK_N = isoWeek(new Date());
+  var VARIANT = WEEK_N % 4;
+  var VARIANT_NAMES = ["A", "B", "C", "D"];
+  var banner = document.getElementById("hok-fg-week-banner");
+  if (banner) {
+    banner.innerHTML = "This is ISO week <b>" + WEEK_N + "</b> \u2014 <b>Week "
+      + VARIANT_NAMES[VARIANT] + "</b> is live. The other three return on their own weeks, below.";
+  }
+  var cards = document.querySelectorAll(".hok-fg-week-card");
+  cards.forEach(function (card) {
+    var idx = parseInt(card.getAttribute("data-variant"), 10);
+    var ret = card.querySelector(".hok-fg-week-return");
+    if (isNaN(idx)) return;
+    if (idx === VARIANT) {
+      card.classList.add("hok-fg-week-now");
+      if (ret) ret.textContent = "\u2605 This week";
+    } else if (ret) {
+      var n = (idx - VARIANT + 4) % 4;
+      ret.textContent = "Returns in " + n + " week" + (n === 1 ? "" : "s");
+    }
+  });
+
+  /* ---- Latest in the Forge: JSONP label feed ---- */
+  function escapeHtml(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+  var FEED_DONE = false;
+  function feedFallback(slot) {
+    slot.innerHTML = '<p class="hok-fg-latest-empty">The Forge feed didn\u2019t load just now. '
+      + '<a href="https://projectdlab.blogspot.com/search/label/THE%20FORGE">Browse every Forge post \u2192</a></p>';
+  }
+  window.hokFgCutLatest = function (data) {
+    FEED_DONE = true;
+    var slot = document.getElementById("hok-fg-latest-list");
+    if (!slot) return;
+    var entries = (data && data.feed && data.feed.entry) || [];
+    if (!entries.length) { feedFallback(slot); return; }
+    var html = "";
+    entries.slice(0, 3).forEach(function (e) {
+      var url = "";
+      (e.link || []).forEach(function (l) { if (l.rel === "alternate") url = l.href; });
+      var title = (e.title && e.title.$t) || "Untitled";
+      var date = "";
+      if (e.published && e.published.$t) {
+        var d = new Date(e.published.$t);
+        if (!isNaN(d.getTime())) date = d.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+      }
+      if (url) {
+        html += '<div class="hok-fg-latest-item"><a href="' + url + '">' + escapeHtml(title) + "</a>"
+          + (date ? '<span class="hok-fg-latest-date">' + escapeHtml(date) + "</span>" : "") + "</div>";
+      }
+    });
+    if (html) slot.innerHTML = html; else feedFallback(slot);
+  };
+  setTimeout(function () {
+    if (!FEED_DONE) {
+      var slot = document.getElementById("hok-fg-latest-list");
+      if (slot) feedFallback(slot);
+    }
+  }, 8000);
+})();
+//]]>
+</script>
+<script src="https://projectdlab.blogspot.com/feeds/posts/default/-/THE%20FORGE?alt=json-in-script&amp;max-results=3&amp;callback=hokFgCutLatest"></script>

@@ -1,0 +1,482 @@
+<!-- ============================================================================
+HOUSE OF KONG — Kong Nutrition: Supplements (The Forge, Project D Lab)
+============================================================================
+HOW TO INSTALL:
+  1. Blogger → Project D Lab → Pages → New page.
+  2. Title it exactly "Kong Nutrition — Supplements".
+  3. In the page editor, switch to HTML view and paste this WHOLE file.
+  4. Publish. The page will live at:
+       https://projectdlab.blogspot.com/p/kong-nutrition-supplements.html
+HOW IT WORKS:
+  The supplements guide: what is worth your money and what is not,
+  with the evidence stated plainly and the hype left out. Creatine,
+  protein powder and caffeine are the essentials. Gut health, timing,
+  what to skip and how to read a label follow in the later phases.
+  Phase 1 is always open. Phase 2 unlocks at Squire (7-day reading
+  streak), Phase 3 at Knight (30 days), and the Forge Master variation at
+  Silverback (100 days), all read from localStorage key hok-streak in this
+  browser only. The weekly rotation (Week A/B/C/D) follows the ISO week
+  number. "Latest in the Forge" reads the THE FORGE label feed live.
+  Nothing here touches your posts. Your posts go out exactly as written.
+============================================================================= -->
+<style>
+  #hok-fg-supplements{font-family:Georgia,'Times New Roman',serif;color:#f2f2f2;
+    background:#121212;border:1px solid #3a3a3a;border-radius:14px;
+    overflow:hidden;margin:0 auto;max-width:860px}
+  #hok-fg-supplements *{box-sizing:border-box}
+  #hok-fg-supplements [hidden]{display:none !important}
+  .hok-fg-hero{position:relative;text-align:center;padding:2.8em 1.5em 2.2em;overflow:hidden;
+    background:radial-gradient(ellipse 75% 60% at 50% 26%,rgba(212,175,55,.17),transparent 70%)}
+  .hok-fg-crown{font-size:2.6em;line-height:1;color:#d4af37;
+    text-shadow:0 0 24px rgba(212,175,55,.8)}
+  .hok-fg-eyebrow{font-size:.82em;letter-spacing:.35em;color:#d4af37;text-transform:uppercase;
+    font-family:Arial,Helvetica,sans-serif;margin:1.4em 0 0}
+  .hok-fg-hero h1{margin:.2em 0 .15em;font-size:2.3em;letter-spacing:.08em;
+    color:#f5d76e;text-transform:uppercase;
+    background:linear-gradient(100deg,#8a6d1f,#f5d76e 40%,#fff2b0 50%,#f5d76e 60%,#8a6d1f);
+    background-size:200% 100%;-webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;animation:hok-fg-shimmer 6s ease-in-out infinite}
+  @keyframes hok-fg-shimmer{0%,100%{background-position:120% 0}50%{background-position:-20% 0}}
+  .hok-fg-tag{font-size:1.05em;color:#e6e6e6;font-style:italic}
+  .hok-fg-section{padding:2.2em 1.6em;border-top:1px solid #2e2e2e}
+  .hok-fg-section h2{text-align:center;margin:0 0 .3em;font-size:1.5em;
+    letter-spacing:.08em;color:#d4af37;text-transform:uppercase}
+  .hok-fg-sub{text-align:center;color:#bdbdbd;font-style:italic;margin:0 0 1.6em;font-size:.98em}
+  .hok-fg-intro{max-width:720px;margin:0 auto 1.6em;text-align:center;font-size:1.05em;
+    line-height:1.65;color:#e0e0e0}
+  .hok-fg-intro b{color:#f5d76e}
+  .hok-fg-panel{max-width:720px;margin:0 auto 1.2em;background:#1c1a17;border:1px solid #3a3a3a;
+    border-radius:10px;padding:1.2em 1.4em}
+  .hok-fg-panel h3{margin:0 0 .5em;color:#f5d76e;font-size:1.15em;letter-spacing:.05em;text-transform:uppercase}
+  .hok-fg-panel p{margin:.5em 0;font-family:Arial,Helvetica,sans-serif;font-size:.95em;line-height:1.65;color:#d8d8d8}
+  .hok-fg-panel p b{color:#f5d76e}
+  .hok-fg-panel ul{margin:.5em 0;padding-left:1.3em;font-family:Arial,Helvetica,sans-serif;
+    font-size:.95em;line-height:1.7;color:#d8d8d8}
+  .hok-fg-panel ul b{color:#f5d76e}
+  .hok-fg-safety{max-width:720px;margin:0 auto 1.2em;background:#1c1a17;border:1px solid #ff7a1a;
+    border-left:4px solid #ff7a1a;border-radius:10px;padding:1.2em 1.4em}
+  .hok-fg-safety h3{margin:0 0 .4em;color:#ff7a1a;font-size:1.1em;letter-spacing:.06em;text-transform:uppercase}
+  .hok-fg-safety p{margin:.5em 0;font-family:Arial,Helvetica,sans-serif;font-size:.95em;line-height:1.65;color:#d8d8d8}
+  .hok-fg-safety p b{color:#f5d76e}
+  .hok-fg-note{max-width:720px;margin:1.6em auto 0;font-family:Arial,Helvetica,sans-serif;
+    font-size:.88em;line-height:1.65;color:#bdbdbd;font-style:italic;text-align:center}
+  .hok-fg-links{margin-top:1.4em;display:flex;flex-wrap:wrap;justify-content:center;gap:.7em}
+  .hok-fg-links a,.hok-fg-links button{display:inline-block;padding:.7em 1.3em;border-radius:999px;text-decoration:none;
+    font-family:Arial,Helvetica,sans-serif;font-size:.92em;font-weight:700;min-height:44px;line-height:1.4;cursor:pointer}
+  .hok-fg-links a.gold,.hok-fg-links button.gold{background:#d4af37;color:#141414;border:1px solid #d4af37}
+  .hok-fg-links a.gold:hover,.hok-fg-links button.gold:hover{background:#f5d76e}
+  .hok-fg-links a.ghost{border:1px solid #d4af37;color:#f5d76e}
+  .hok-fg-links a.ghost:hover{background:#241f18}
+  .hok-fg-links button:disabled{opacity:.65;cursor:default}
+  /* ---- Phases: Phase 1 always open; 2, 3 and Forge Master unlock on streak ---- */
+  .hok-fg-phase{max-width:720px;margin:0 auto 1.2em;background:#1c1a17;border:1px solid #3a3a3a;
+    border-radius:10px;padding:1.2em 1.4em}
+  .hok-fg-phase[hidden]{display:none}
+  .hok-fg-phase-tag{display:inline-block;font-family:Arial,Helvetica,sans-serif;font-size:.75em;
+    font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#141414;
+    background:#d4af37;border-radius:999px;padding:.35em 1em;margin-bottom:.7em}
+  .hok-fg-phase-tag.ember{background:#ff7a1a;color:#141414}
+  .hok-fg-phase h3{margin:0 0 .5em;color:#f5d76e;font-size:1.2em;letter-spacing:.05em;text-transform:uppercase}
+  .hok-fg-phase p{margin:.5em 0;font-family:Arial,Helvetica,sans-serif;font-size:.95em;line-height:1.65;color:#d8d8d8}
+  .hok-fg-phase p b{color:#f5d76e}
+  .hok-fg-phase ul{margin:.5em 0;padding-left:1.3em;font-family:Arial,Helvetica,sans-serif;
+    font-size:.95em;line-height:1.7;color:#d8d8d8}
+  .hok-fg-phase ul b{color:#f5d76e}
+  .hok-fg-locked{max-width:720px;margin:0 auto 1.2em;padding:1.8em 1.4em;text-align:center;
+    border:1px solid #3a3a3a;border-radius:10px;
+    background:radial-gradient(ellipse 75% 60% at 50% 26%,rgba(212,175,55,.12),transparent 70%)}
+  .hok-fg-locked[hidden]{display:none}
+  .hok-fg-lock-crown{font-size:2em;line-height:1;color:#d4af37}
+  .hok-fg-lock-eyebrow{font-size:.78em;letter-spacing:.3em;color:#d4af37;text-transform:uppercase;
+    font-family:Arial,Helvetica,sans-serif;margin:1em 0 0}
+  .hok-fg-locked h3{margin:.3em 0 .5em;font-size:1.3em;letter-spacing:.06em;color:#f5d76e;text-transform:uppercase}
+  .hok-fg-lock-lede{max-width:560px;margin:0 auto 1.2em;font-size:1em;line-height:1.6;color:#e0e0e0}
+  .hok-fg-lock-lede b{color:#f5d76e}
+  .hok-fg-lockbar{max-width:420px;height:10px;margin:0 auto;background:#2c2c2c;border-radius:99px;
+    overflow:hidden;border:1px solid #3a3a3a}
+  .hok-fg-lockbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8a6d1f,#d4af37,#f5d76e)}
+  .hok-fg-lock-progress{font-family:Arial,Helvetica,sans-serif;font-size:1em;color:#f5d76e;margin:.8em 0 0}
+  .hok-fg-lock-note{max-width:560px;margin:1.2em auto 0;font-family:Arial,Helvetica,sans-serif;
+    font-size:.9em;line-height:1.6;color:#bdbdbd}
+  .hok-fg-lock-note b{color:#f5d76e}
+  /* ---- Weekly rotation ---- */
+  .hok-fg-week-banner{max-width:720px;margin:0 auto 1.4em;text-align:center;font-size:1.05em;
+    line-height:1.6;color:#f2f2f2}
+  .hok-fg-week-banner b{color:#f5d76e}
+  .hok-fg-week-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.9em;
+    max-width:720px;margin:0 auto}
+  .hok-fg-week-card{background:#1c1a17;border:1px solid #3a3a3a;border-radius:10px;padding:1.1em 1.2em;text-align:center}
+  .hok-fg-week-card h3{margin:0 0 .4em;color:#f5d76e;font-size:1.05em;letter-spacing:.06em;text-transform:uppercase}
+  .hok-fg-week-card p{margin:.4em 0 0;font-family:Arial,Helvetica,sans-serif;font-size:.9em;line-height:1.6;color:#d8d8d8}
+  .hok-fg-week-return{display:inline-block;margin-top:.7em;font-family:Arial,Helvetica,sans-serif;
+    font-size:.8em;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#bdbdbd}
+  .hok-fg-week-card.hok-fg-week-now{border:2px solid #ff7a1a;
+    box-shadow:0 0 24px rgba(255,122,26,.3)}
+  .hok-fg-week-card.hok-fg-week-now .hok-fg-week-return{color:#ff7a1a}
+  /* ---- Latest in the Forge ---- */
+  .hok-fg-latest-item{display:flex;flex-wrap:wrap;gap:.4em .8em;align-items:baseline;
+    max-width:720px;margin:0 auto;padding:.8em 0;border-top:1px solid #2c2c2c;
+    font-family:Arial,Helvetica,sans-serif}
+  .hok-fg-latest-item a{flex:1;color:#e8e8e8;text-decoration:none;font-size:1em;line-height:1.5}
+  .hok-fg-latest-item a:hover{color:#d4af37;text-decoration:underline}
+  .hok-fg-latest-date{color:#bdbdbd;font-size:.85em;white-space:nowrap}
+  .hok-fg-latest-empty{max-width:720px;margin:0 auto;padding:.8em 0;text-align:center;
+    font-family:Arial,Helvetica,sans-serif;font-size:.95em;color:#bdbdbd}
+  .hok-fg-latest-empty a{color:#f5d76e}
+  /* ---- What's next ---- */
+  .hok-fg-next{max-width:720px;margin:0 auto;background:radial-gradient(ellipse 80% 70% at 50% 20%,rgba(212,175,55,.2),transparent 70%),#1c1a17;
+    border:1px solid #d4af37;border-radius:12px;padding:1.8em 1.4em;text-align:center}
+  .hok-fg-next h2{margin:.2em 0 .3em;font-size:1.4em;letter-spacing:.08em;color:#f5d76e;text-transform:uppercase}
+  .hok-fg-next p{margin:.5em auto 1.2em;max-width:560px;font-size:1.02em;line-height:1.65;color:#e0e0e0}
+  .hok-fg-next p b{color:#f5d76e}
+  .hok-fg-ties{max-width:720px;margin:1.6em auto 0;text-align:center;font-family:Arial,Helvetica,sans-serif;font-size:.92em;line-height:2;color:#bdbdbd}
+  .hok-fg-ties a{color:#f5d76e}
+  .hok-fg-foot{text-align:center;padding:1.6em;color:#8a8a8a;font-size:.85em;
+    font-family:Arial,Helvetica,sans-serif;border-top:1px solid #2e2e2e}
+  @media (max-width:640px){
+    .hok-fg-hero h1{font-size:1.8em}
+    .hok-fg-section{padding:1.8em 1em}
+    .hok-fg-week-grid{grid-template-columns:1fr}
+    .hok-fg-links a,.hok-fg-links button{width:100%;text-align:center}
+  }
+</style>
+<div id="hok-fg-supplements">
+  <div class="hok-fg-hero">
+    <div class="hok-fg-crown">♛</div>
+    <div class="hok-fg-eyebrow">Project D Lab · The Forge · Nutrition</div>
+    <h1>Kong Nutrition — Supplements</h1>
+    <div class="hok-fg-tag">Three things are worth your money. Everything else is mostly packaging.</div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>The idea in one paragraph</h2>
+    <p class="hok-fg-sub">Food first, training second, supplements a distant third — and only three earn their place.</p>
+    <p class="hok-fg-intro">No supplement builds muscle on its own. <b>Training builds muscle, food supplies the bricks, sleep does the repairs</b> — a supplement can only make that system run a little better. Most of what is sold in shiny tubs does nothing at all, and a few things do a little, reliably, for almost everyone. This page names the few, explains what they actually do, and tells you plainly what to leave on the shelf.</p>
+    <div class="hok-fg-safety">
+      <h3>General information, not medical advice</h3>
+      <p>Everything on this page is <b>general information</b>, not medical advice and not a prescription. If you are <b>pregnant, under 18, or on medication</b>, talk to a doctor before taking any supplement. The same goes if you have a kidney or liver condition, or you take anything that affects blood pressure or blood sugar. A supplement is never a substitute for a doctor&rsquo;s advice.</p>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>The short version</h2>
+    <p class="hok-fg-sub">The whole page in six panels. The phases below go deeper.</p>
+    <div class="hok-fg-panel">
+      <h3>Creatine — the one that works</h3>
+      <p><b>Creatine monohydrate, 3–5&nbsp;g a day, every day.</b> It is the most studied supplement there is, and the finding has held up for decades: a little more strength, a little more size, over months of training. Not a transformation. A small, real edge.</p>
+    </div>
+    <div class="hok-fg-panel">
+      <h3>Protein powder — convenience, not magic</h3>
+      <p>Powder is <b>food in a scoop</b>: useful when a meal is missed or when hitting your protein target from food alone is hard. It does nothing a chicken breast cannot do. Food first, powder when it helps.</p>
+    </div>
+    <div class="hok-fg-panel">
+      <h3>Caffeine — the honest pre-workout</h3>
+      <p><b>Around 200&nbsp;mg, 30–45 minutes before training</b> — about two cups of coffee. It sharpens focus and effort for a session. It is also, quietly, most of what is inside an expensive pre-workout tub.</p>
+    </div>
+    <div class="hok-fg-panel">
+      <h3>Gut health — feed the system</h3>
+      <p>Fibre from vegetables, oats and beans, fermented foods like yoghurt, kimchi and sauerkraut, and enough water. Probiotic capsules? <b>The evidence is mixed</b> — say so plainly, and do not buy the promise on the box.</p>
+    </div>
+    <div class="hok-fg-panel">
+      <h3>What to skip</h3>
+      <p><b>Testosterone boosters</b> have no good evidence behind them — save your money. <b>BCAAs</b> add nothing when your protein intake is already adequate. <b>Fat burners</b> are mostly caffeine at a markup, and the calorie deficit does the work, not the pill.</p>
+    </div>
+    <div class="hok-fg-panel">
+      <h3>How to read a label</h3>
+      <p>Check the <b>dose on the label</b>, not the front of the tub. No <b>proprietary blends</b> that hide the amounts. <b>Third-party testing</b> where you can get it. If a product will not tell you what is in it, do not buy it.</p>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>Supplements, in phases</h2>
+    <p class="hok-fg-sub">Phase 1 is yours today. The rest open as you keep showing up to read.</p>
+    <p class="hok-fg-intro">The essentials first, the fine print later. <b>Your reading streak opens the next phase</b>, and the streak lives in this browser only: read one House of Kong post a day and the door opens. No account, no app, no cross-device magic.</p>
+
+    <div class="hok-fg-phase">
+      <span class="hok-fg-phase-tag">Phase 1 · Open now</span>
+      <h3>The Essentials — Creatine, Protein, Caffeine</h3>
+      <p>Three supplements, three honest verdicts. If you take nothing else from this page, take this: <b>these three are the whole list of things worth buying</b>, and even they are small next to training, food and sleep.</p>
+      <p><b>Creatine monohydrate, 3–5&nbsp;g a day.</b> It is the most studied supplement there is — hundreds of trials, decades of use, and the same result every time: a little more strength and a little more size over months of training, in people who are actually training. It works by topping up the fuel your muscles use for short, hard efforts, so you squeeze out an extra rep or two, session after session, and those reps add up. What it does not do matters just as much: <b>it is not steroids</b>, it will not change how you look in a week, and it will not do the training for you. No loading phase is needed — 3–5&nbsp;g every day, and your muscles are full within about a month. Take it any time of day, with food or without; consistency matters, timing does not. The only common side effect is a kilo or two of water weight inside the muscle in the first weeks, which is not fat and not a problem. Plain creatine monohydrate is the one to buy — the fancy forms cost more and do the same job.</p>
+      <p><b>Protein powder: convenience, not magic.</b> Your muscles need protein — around 1.6–2.2&nbsp;g per kilo of bodyweight a day if you are training to build or keep muscle — and the source barely matters. A scoop of whey after training, or stirred into oats, is simply the easiest way to hit the number on a busy day. It is <b>food first, powder when a meal is missed</b> or when protein is hard to hit from meals alone. Whey vs plant, honestly: whey is a complete protein, cheap, and easy to digest for most people; plant blends (usually pea plus rice) match it well enough when they combine sources, and they are the right choice if dairy disagrees with you or you do not eat animal products. Either way, check the label for a full dose — about 20–30&nbsp;g of protein per serve — and skip the tubs that are mostly sugar and flavouring. Powder does not build muscle by itself. The training does that; the powder just helps you eat enough.</p>
+      <p><b>Caffeine, around 200&nbsp;mg before training.</b> Caffeine is the most reliable performance aid after creatine: it sharpens focus, dulls the feeling of effort, and helps you push a little harder for a session. The dose is about 200&nbsp;mg — roughly two cups of coffee — taken <b>30–45 minutes before training</b>, so it peaks as you start your first working set. A flat white from a cafe does the same job as a pre-workout tub, for a fraction of the price, and that is worth knowing: most pre-workout formulas are caffeine plus a long list of under-dosed extras. Keep it to training days if you can, and keep it out of the evening — caffeine late in the day costs you sleep, and sleep is worth more than any session. For the full pre-workout review, see <a href="https://projectdlab.blogspot.com/p/kong-nutrition-pre-workout.html" style="color:#f5d76e">Kong Nutrition — Pre-Workout</a>.</p>
+    </div>
+
+    <div class="hok-fg-phase" id="hok-fg-p2" hidden>
+      <span class="hok-fg-phase-tag">Phase 2 · Squire</span>
+      <h3>Gut Health Deep Dive — Plus Timing</h3>
+      <p>Your gut is where the food you eat becomes the muscle you build, so it earns a phase of its own. <b>Nothing here is a supplement you buy — it is food, water and habits.</b></p>
+      <ul>
+        <li><b>Fibre is the foundation.</b> Vegetables at every meal, oats for breakfast, beans and lentils through the week. Fibre feeds the bacteria that do the work, keeps digestion moving, and steadies appetite. Most people eat about half of what they should — add it gradually, not all at once, or your gut will complain.</li>
+        <li><b>Fermented foods, little and often.</b> Yoghurt, kimchi, sauerkraut, kefir — a spoonful or a small serve most days gives your gut a regular supply of live cultures, in real food, at food prices. They are the honest version of what probiotic capsules promise.</li>
+        <li><b>Hydration counts as gut health.</b> Water keeps fibre moving and digestion working. A glass with every meal and a bottle through training is the whole system — no special drink required.</li>
+        <li><b>Probiotics — the evidence is mixed.</b> Say it plainly: some trials show a small benefit for some people, others show nothing, and the effects rarely last once you stop taking them. They are not harmful for most healthy adults, but they are not a shortcut either. If your gut is already unhappy — bloating, pain, irregularity that will not settle — that is a doctor&rsquo;s conversation, not a capsule&rsquo;s.</li>
+      </ul>
+      <p><b>Timing, without the obsession.</b> Creatine: any time, every day — the muscle stays topped up, so the clock does not matter. Protein: spread it across the day, about 20–40&nbsp;g per meal, with one serve within a couple of hours after training — the famous &ldquo;anabolic window&rdquo; is hours wide, not minutes. Caffeine: 30–45 minutes before training, never late in the day. Everything else on the shelf can wait until you have these three habits steady for a month.</p>
+    </div>
+    <div class="hok-fg-locked" id="hok-fg-p2-lock">
+      <div class="hok-fg-lock-crown">♛</div>
+      <div class="hok-fg-lock-eyebrow">Locked · Phase 2</div>
+      <h3>Gut Health Deep Dive</h3>
+      <p class="hok-fg-lock-lede">Behind this door: <b>fibre, fermented foods and hydration</b> — the gut health that actually works — plus an honest word on probiotics and the timing rules for creatine, protein and caffeine. It opens at <b>Squire</b>, a 7-day reading streak.</p>
+      <div class="hok-fg-lockbar"><i id="hok-fg-p2-fill"></i></div>
+      <p class="hok-fg-lock-progress" id="hok-fg-p2-progress"></p>
+      <p class="hok-fg-lock-note">Read one post a day to build your streak. Your streak lives in <b>this browser only</b> — it does not follow you to another device, and clearing your browser data starts it over.</p>
+    </div>
+
+    <div class="hok-fg-phase" id="hok-fg-p3" hidden>
+      <span class="hok-fg-phase-tag">Phase 3 · Knight</span>
+      <h3>What to Skip — Plus Reading a Label</h3>
+      <p>The supplement industry makes its money on hope, and this phase is the antidote: <b>three things to leave on the shelf</b>, and the label-reading habit that keeps you from buying the next one.</p>
+      <ul>
+        <li><b>Testosterone boosters — skip them.</b> There is no good evidence that any over-the-counter &ldquo;test booster&rdquo; raises testosterone in a meaningful way, or that it builds muscle. The studies are small, short, often funded by the seller, and the effects vanish on a closer look. Save your money. If your testosterone is genuinely low, that is a blood test and a doctor, not a tub.</li>
+        <li><b>BCAAs — skip them when protein is already adequate.</b> Branched-chain amino acids are three of the amino acids already inside every complete protein you eat. If you are hitting your daily protein target, extra BCAAs add nothing — your food already delivered them. They only make sense in the rare case where total protein is low, and fixing the protein is cheaper anyway.</li>
+        <li><b>Fat burners — skip them.</b> Most fat burners are caffeine and green tea extract at a large markup, dressed up as a metabolism miracle. The calorie deficit does the work — the pill does not burn fat, it burns your money. A cup of coffee before a walk achieves the same thing, and the walk is doing the real work.</li>
+      </ul>
+      <p><b>How to read a label.</b> First, the dose: find the amount of each ingredient per serve and check it against what the research actually used — creatine 3–5&nbsp;g, caffeine around 200&nbsp;mg. If the dose is a tenth of the studied amount, the product is decoration. Second, <b>no proprietary blends</b>: if the label hides the amounts behind a &ldquo;blend&rdquo; total, you cannot tell whether anything is dosed properly — and that is the point. Third, <b>third-party testing</b> where you can get it: a seal from an independent tester means someone other than the seller checked what is in the tub. If a product will not tell you what is in it, in what amount, tested by whom — do not buy it.</p>
+    </div>
+    <div class="hok-fg-locked" id="hok-fg-p3-lock">
+      <div class="hok-fg-lock-crown">♛</div>
+      <div class="hok-fg-lock-eyebrow">Locked · Phase 3</div>
+      <h3>What to Skip</h3>
+      <p class="hok-fg-lock-lede">Behind this door: <b>testosterone boosters, BCAAs and fat burners</b> — why each one fails to earn its price — plus how to read a label so the next shiny tub cannot fool you. It opens at <b>Knight</b>, a 30-day reading streak.</p>
+      <div class="hok-fg-lockbar"><i id="hok-fg-p3-fill"></i></div>
+      <p class="hok-fg-lock-progress" id="hok-fg-p3-progress"></p>
+      <p class="hok-fg-lock-note">Read one post a day to build your streak. Your streak lives in <b>this browser only</b> — it does not follow you to another device, and clearing your browser data starts it over.</p>
+    </div>
+
+    <div class="hok-fg-phase" id="hok-fg-fm" hidden>
+      <span class="hok-fg-phase-tag ember">Forge Master · Silverback</span>
+      <h3>Putting It Together — The Full Stack</h3>
+      <p>You have read a hundred days straight, so here is the whole supplement shelf, decided once and for all — <b>what to take, and what to leave on the shelf</b>.</p>
+      <ul>
+        <li><b>Take: creatine monohydrate, 3–5&nbsp;g a day, every day.</b> Plain, unflavoured, cheapest per gram. One tub lasts months.</li>
+        <li><b>Take: protein powder, only when food falls short.</b> One scoop on the days a meal is missed or the protein target is out of reach. Whey if dairy suits you, a pea-and-rice blend if it does not.</li>
+        <li><b>Take: caffeine, around 200&nbsp;mg before training.</b> Coffee is fine. A pre-workout tub is fine too, if you have read its label and the caffeine is honestly dosed — but coffee is cheaper and does the same job.</li>
+        <li><b>Leave: testosterone boosters, BCAAs, fat burners.</b> No good evidence, nothing added when protein is adequate, and a deficit in a pill that is mostly caffeine.</li>
+        <li><b>Leave: everything else, until food and sleep are sorted.</b> No supplement rescues a diet of takeaway and five hours of sleep. Fix the plate and the bedtime first — that is where the real gains live.</li>
+      </ul>
+      <p>The full stack fits in one cupboard, costs less than a takeaway a week, and takes thirty seconds a day. That is the point. Supplements are the smallest room in the Forge — the training, the food and the sleep are the house.</p>
+    </div>
+    <div class="hok-fg-locked" id="hok-fg-fm-lock">
+      <div class="hok-fg-lock-crown">♛</div>
+      <div class="hok-fg-lock-eyebrow">Locked · Forge Master</div>
+      <h3>The Full Stack</h3>
+      <p class="hok-fg-lock-lede">Behind this door: <b>the whole shelf, decided</b> — what to take and what to leave, in one list, once and for all. It opens at <b>Silverback</b>, a 100-day reading streak.</p>
+      <div class="hok-fg-lockbar"><i id="hok-fg-fm-fill"></i></div>
+      <p class="hok-fg-lock-progress" id="hok-fg-fm-progress"></p>
+      <p class="hok-fg-lock-note">Read one post a day to build your streak. Your streak lives in <b>this browser only</b> — it does not follow you to another device, and clearing your browser data starts it over.</p>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>This week&rsquo;s rotation</h2>
+    <p class="hok-fg-sub">One supplement in focus each week — the whole shelf, four weeks at a time.</p>
+    <p class="hok-fg-week-banner" id="hok-fg-week-banner">The weekly rotation follows the calendar — one supplement in focus each week, the others on their way back.</p>
+    <div class="hok-fg-week-grid">
+      <div class="hok-fg-week-card" data-variant="0">
+        <h3>Week A</h3>
+        <p><b>Creatine.</b> 3–5&nbsp;g every day, same time if it helps you remember. The most studied supplement there is — a little more strength, a little more size, over months.</p>
+        <span class="hok-fg-week-return" data-variant="0"></span>
+      </div>
+      <div class="hok-fg-week-card" data-variant="1">
+        <h3>Week B</h3>
+        <p><b>Protein.</b> Food first, powder when a meal is missed. Check your daily total — 1.6–2.2&nbsp;g per kilo — before you buy another tub.</p>
+        <span class="hok-fg-week-return" data-variant="1"></span>
+      </div>
+      <div class="hok-fg-week-card" data-variant="2">
+        <h3>Week C</h3>
+        <p><b>Caffeine.</b> Around 200&nbsp;mg, 30–45 minutes before training. Coffee counts. Keep it out of the evening — sleep is worth more than a session.</p>
+        <span class="hok-fg-week-return" data-variant="2"></span>
+      </div>
+      <div class="hok-fg-week-card" data-variant="3">
+        <h3>Week D</h3>
+        <p><b>Gut health.</b> Fibre, fermented foods, water. No capsule required — vegetables, oats, beans, yoghurt and kimchi do the honest work.</p>
+        <span class="hok-fg-week-return" data-variant="3"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>Latest in the Forge</h2>
+    <p class="hok-fg-sub">New Forge posts, fresh from the feed.</p>
+    <div id="hok-fg-latest-list">
+      <p class="hok-fg-latest-empty">Finding the latest Forge posts…</p>
+    </div>
+    <div class="hok-fg-links">
+      <a class="ghost" href="https://projectdlab.blogspot.com/search/label/THE%20FORGE">See all Forge posts →</a>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <div class="hok-fg-next">
+      <div class="hok-fg-crown">♛</div>
+      <h2>What&rsquo;s Next</h2>
+      <p>The shelf is sorted. Now use it properly — the Pre-Workout page takes caffeine further, and the Food Rules are the plate all of this sits on.</p>
+      <div class="hok-fg-links">
+        <a class="gold" href="https://projectdlab.blogspot.com/p/kong-nutrition-pre-workout.html">Kong Nutrition — Pre-Workout →</a>
+        <a class="ghost" href="https://projectdlab.blogspot.com/p/kong-nutrition-food-rules.html">Kong Nutrition — Food Rules</a>
+        <button type="button" class="gold" id="hok-fg-save">♛ Save this page in My Court</button>
+      </div>
+    </div>
+    <p class="hok-fg-ties">The Forge ties together:
+      <a href="https://projectdlab.blogspot.com/p/kong-training.html">Kong Training</a> ·
+      <a href="https://projectdlab.blogspot.com/p/kong-nutrition.html">Kong Nutrition</a> ·
+      <a href="https://projectdlab.blogspot.com/p/kong-strength-standard.html">Kong Strength Standard</a> ·
+      <a href="https://projectdlab.blogspot.com/p/the-kings-ledger.html">The King&rsquo;s Ledger</a> ·
+      <a href="https://projectdlab.blogspot.com/p/the-great-lock-in-30-day-challenge.html">The Great Lock-In</a> ·
+      <a href="https://projectdlab.blogspot.com/p/my-court.html">My Court</a>
+    </p>
+  </div>
+
+  <div class="hok-fg-foot">House of Kong · Project D Lab · Culture · Movement · Dominance · Est. July 2019</div>
+</div>
+<script>
+//<![CDATA[
+(function () {
+  /* ---- Streak reader: copied verbatim from the Kong Strength Calculators
+     page. Same localStorage key (hok-streak), same gap rule: a gap of
+     more than one missed day resets the count, unless a Streak Freeze
+     covers the missed day (the widget spends freezes; this page only
+     reads). ---- */
+  function streakCount() {
+    var s = { count: 0, lastDate: "" };
+    try {
+      var p = JSON.parse(localStorage.getItem("hok-streak") || "null");
+      if (p && typeof p.count === "number") s.count = Math.max(0, p.count);
+      if (p && typeof p.lastDate === "string") s.lastDate = p.lastDate;
+    } catch (e) { return 0; }
+    if (!s.lastDate) return 0;
+    var parts = s.lastDate.split("-");
+    if (parts.length !== 3) return 0;
+    var last = new Date(+parts[0], +parts[1] - 1, +parts[2]);
+    if (isNaN(last.getTime())) return 0;
+    var today = new Date();
+    var gap = Math.round((Date.UTC(today.getFullYear(), today.getMonth(), today.getDate())
+      - Date.UTC(last.getFullYear(), last.getMonth(), last.getDate())) / 86400000);
+    if (gap <= 1) return s.count;
+    if (gap === 2) {
+      var missed = new Date(last.getFullYear(), last.getMonth(), last.getDate() + 1);
+      var mk = "hok-streak-freeze-" + missed.getFullYear() + "-"
+        + (missed.getMonth() + 1 < 10 ? "0" : "") + (missed.getMonth() + 1);
+      try { return localStorage.getItem(mk) === "available" ? s.count : 0; }
+      catch (e) { return 0; }
+    }
+    return 0;
+  }
+  var STREAK = streakCount();
+  function gatePhase(contentId, lockId, fillId, progId, need, rank) {
+    var content = document.getElementById(contentId);
+    var lock = document.getElementById(lockId);
+    if (!content || !lock) return;
+    if (STREAK >= need) { content.hidden = false; lock.hidden = true; return; }
+    content.hidden = true; lock.hidden = false;
+    var fill = document.getElementById(fillId);
+    if (fill) fill.style.width = Math.min(100, Math.round(STREAK / need * 100)) + "%";
+    var prog = document.getElementById(progId);
+    if (prog) {
+      prog.textContent = STREAK <= 0
+        ? "You haven\u2019t started your streak yet. Read one post today, and day one begins."
+        : "You\u2019re on day " + STREAK + " \u2014 " + (need - STREAK) + " more day"
+          + ((need - STREAK) === 1 ? "" : "s") + " to " + rank + ".";
+    }
+  }
+  gatePhase("hok-fg-p2", "hok-fg-p2-lock", "hok-fg-p2-fill", "hok-fg-p2-progress", 7, "Squire");
+  gatePhase("hok-fg-p3", "hok-fg-p3-lock", "hok-fg-p3-fill", "hok-fg-p3-progress", 30, "Knight");
+  gatePhase("hok-fg-fm", "hok-fg-fm-lock", "hok-fg-fm-fill", "hok-fg-fm-progress", 100, "Silverback");
+
+  /* ---- Weekly rotation: ISO week number, variant = week % 4 ---- */
+  function isoWeek(d) {
+    var t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+    var day = t.getUTCDay() || 7;
+    t.setUTCDate(t.getUTCDate() + 4 - day);
+    var y0 = new Date(Date.UTC(t.getUTCFullYear(), 0, 1));
+    return Math.ceil((((t - y0) / 86400000) + 1) / 7);
+  }
+  var WEEK_N = isoWeek(new Date());
+  var VARIANT = WEEK_N % 4;
+  var VARIANT_NAMES = ["A", "B", "C", "D"];
+  var banner = document.getElementById("hok-fg-week-banner");
+  if (banner) {
+    banner.innerHTML = "This is ISO week <b>" + WEEK_N + "</b> \u2014 <b>Week "
+      + VARIANT_NAMES[VARIANT] + "</b> is live. The other three return on their own weeks, below.";
+  }
+  var cards = document.querySelectorAll(".hok-fg-week-card");
+  cards.forEach(function (card) {
+    var idx = parseInt(card.getAttribute("data-variant"), 10);
+    var ret = card.querySelector(".hok-fg-week-return");
+    if (isNaN(idx)) return;
+    if (idx === VARIANT) {
+      card.classList.add("hok-fg-week-now");
+      if (ret) ret.textContent = "\u2605 This week";
+    } else if (ret) {
+      var n = (idx - VARIANT + 4) % 4;
+      ret.textContent = "Returns in " + n + " week" + (n === 1 ? "" : "s");
+    }
+  });
+
+  /* ---- Latest in the Forge: JSONP label feed ---- */
+  function escapeHtml(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+  var FEED_DONE = false;
+  function feedFallback(slot) {
+    slot.innerHTML = '<p class="hok-fg-latest-empty">The Forge feed didn\u2019t load just now. '
+      + '<a href="https://projectdlab.blogspot.com/search/label/THE%20FORGE">Browse every Forge post \u2192</a></p>';
+  }
+  window.hokFgSupplementsLatest = function (data) {
+    FEED_DONE = true;
+    var slot = document.getElementById("hok-fg-latest-list");
+    if (!slot) return;
+    var entries = (data && data.feed && data.feed.entry) || [];
+    if (!entries.length) { feedFallback(slot); return; }
+    var html = "";
+    entries.slice(0, 3).forEach(function (e) {
+      var url = "";
+      (e.link || []).forEach(function (l) { if (l.rel === "alternate") url = l.href; });
+      var title = (e.title && e.title.$t) || "Untitled";
+      var date = "";
+      if (e.published && e.published.$t) {
+        var d = new Date(e.published.$t);
+        if (!isNaN(d.getTime())) date = d.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+      }
+      if (url) {
+        html += '<div class="hok-fg-latest-item"><a href="' + url + '">' + escapeHtml(title) + "</a>"
+          + (date ? '<span class="hok-fg-latest-date">' + escapeHtml(date) + "</span>" : "") + "</div>";
+      }
+    });
+    if (html) slot.innerHTML = html; else feedFallback(slot);
+  };
+  setTimeout(function () {
+    if (!FEED_DONE) {
+      var slot = document.getElementById("hok-fg-latest-list");
+      if (slot) feedFallback(slot);
+    }
+  }, 8000);
+
+  /* ---- Save this page in My Court (same hok-court shape as the
+     My Court page: newest first, max 50, deduped by URL). ---- */
+  function initSave() {
+    var btn = document.getElementById("hok-fg-save");
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      var list = [];
+      try { list = JSON.parse(localStorage.getItem("hok-court") || "[]") || []; } catch (e) { list = []; }
+      var url = location.href;
+      var exists = false;
+      for (var i = 0; i < list.length; i++) { if (list[i] && list[i].url === url) exists = true; }
+      if (!exists) {
+        list.unshift({ title: "Kong Nutrition \u2014 Supplements", url: url, blog: "Project D Lab", date: new Date().toISOString() });
+        if (list.length > 50) list.length = 50;
+        try { localStorage.setItem("hok-court", JSON.stringify(list)); } catch (e) {}
+        try { window.dispatchEvent(new CustomEvent("hok-court-changed")); } catch (e) {}
+      }
+      btn.textContent = "Saved in My Court \u265b";
+      btn.disabled = true;
+    });
+  }
+  initSave();
+})();
+//]]>
+</script>
+<script src="https://projectdlab.blogspot.com/feeds/posts/default/-/THE%20FORGE?alt=json-in-script&amp;max-results=3&amp;callback=hokFgSupplementsLatest"></script>

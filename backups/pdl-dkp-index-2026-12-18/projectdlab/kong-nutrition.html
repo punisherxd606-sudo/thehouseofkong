@@ -1,0 +1,344 @@
+<!-- ============================================================================
+HOUSE OF KONG — Kong Nutrition (Project D Lab)
+============================================================================
+HOW TO INSTALL (on Project D Lab only):
+  1. Blogger → Pages → New page. Title it "Kong Nutrition".
+  2. In the page editor, switch to HTML view and paste this WHOLE file.
+  3. Publish. The page will live at:
+       https://projectdlab.blogspot.com/p/kong-nutrition.html
+  This is the Nutrition landing page of The Forge — the front door for
+  all four nutrition pages: Bulking, Cutting, Maintenance, Food Rules —
+  plus Supplements, Pre-Workout and Forge Resources. Each meal plan is
+  its own page (F8–F11 on the copy page). The landing page itself never
+  goes stale: the "Latest in the Forge" list fills itself from the
+  THE FORGE label feed, the week letter changes every Monday, and the
+  rank line reads the reader's own streak.
+  Nothing here touches your posts. Your posts go out exactly as written.
+============================================================================= -->
+<style>
+  #hok-fg-nutrition{font-family:Georgia,'Times New Roman',serif;color:#f2f2f2;
+    background:#121212;border:1px solid #3a3a3a;border-radius:14px;
+    overflow:hidden;margin:0 auto;max-width:980px}
+  #hok-fg-nutrition *{box-sizing:border-box}
+  .hok-fg-hero{position:relative;text-align:center;padding:2.8em 1.5em 2.2em;overflow:hidden;
+    background:radial-gradient(ellipse 75% 60% at 50% 26%,rgba(255,122,26,.14),rgba(212,175,55,.12) 55%,transparent 75%)}
+  .hok-fg-crown{font-size:2.6em;line-height:1;color:#d4af37;
+    text-shadow:0 0 24px rgba(212,175,55,.8)}
+  .hok-fg-eyebrow{font-size:.82em;letter-spacing:.35em;color:#ff7a1a;text-transform:uppercase;
+    font-family:Arial,Helvetica,sans-serif;margin:1.4em 0 0;font-weight:700}
+  .hok-fg-hero h1{margin:.2em 0 .15em;font-size:2.3em;letter-spacing:.08em;
+    color:#f5d76e;text-transform:uppercase;
+    background:linear-gradient(100deg,#8a6d1f,#f5d76e 40%,#fff2b0 50%,#f5d76e 60%,#8a6d1f);
+    background-size:200% 100%;-webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;animation:hok-fg-shimmer 6s ease-in-out infinite}
+  @keyframes hok-fg-shimmer{0%,100%{background-position:120% 0}50%{background-position:-20% 0}}
+  .hok-fg-tag{font-size:1.05em;color:#e6e6e6;font-style:italic}
+  .hok-fg-mission{max-width:640px;margin:1.2em auto 0;font-size:1.1em;line-height:1.6;color:#f2f2f2}
+  .hok-fg-mission b{color:#f5d76e}
+  .hok-fg-rank{max-width:640px;margin:1.4em auto 0;padding:.9em 1.2em;border:1px solid #d4af37;
+    border-radius:10px;background:#1c1a17;font-family:Arial,Helvetica,sans-serif;
+    font-size:.95em;line-height:1.6;color:#e0e0e0}
+  .hok-fg-rank b{color:#f5d76e}
+  .hok-fg-rank .hok-fg-week{color:#ff7a1a;font-weight:700}
+  .hok-fg-section{padding:2.2em 1.6em;border-top:1px solid #2e2e2e}
+  .hok-fg-section h2{text-align:center;margin:0 0 .3em;font-size:1.5em;
+    letter-spacing:.08em;color:#d4af37;text-transform:uppercase}
+  .hok-fg-sub{text-align:center;color:#bdbdbd;font-style:italic;margin:0 0 1.6em;font-size:.98em}
+  .hok-fg-intro{max-width:720px;margin:0 auto 1.6em;text-align:center;font-size:1.05em;
+    line-height:1.65;color:#e0e0e0}
+  .hok-fg-intro b{color:#f5d76e}
+  .hok-fg-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1em;
+    max-width:860px;margin:0 auto}
+  .hok-fg-card{background:#1c1a17;border:1px solid #3a3a3a;border-radius:12px;padding:1.4em 1.3em;
+    display:flex;flex-direction:column}
+  .hok-fg-card.hot{border-color:#d4af37}
+  .hok-fg-card .hok-fg-card-eyebrow{font-family:Arial,Helvetica,sans-serif;font-size:.75em;
+    letter-spacing:.22em;text-transform:uppercase;color:#ff7a1a;font-weight:700}
+  .hok-fg-card h3{margin:.4em 0 .4em;color:#f5d76e;font-size:1.25em;letter-spacing:.04em;
+    text-transform:uppercase}
+  .hok-fg-card p{margin:0 0 1em;font-family:Arial,Helvetica,sans-serif;font-size:.95em;
+    line-height:1.6;color:#d8d8d8;flex:1}
+  .hok-fg-card .hok-fg-phase{font-family:Arial,Helvetica,sans-serif;font-size:.82em;
+    line-height:1.55;color:#bdbdbd;margin:0 0 1em}
+  .hok-fg-card .hok-fg-phase b{color:#ff7a1a}
+  .hok-fg-btn{display:inline-block;padding:.7em 1.4em;border-radius:999px;text-decoration:none;
+    font-family:Arial,Helvetica,sans-serif;font-size:.92em;font-weight:700;
+    background:#d4af37;color:#141414;text-align:center}
+  .hok-fg-btn:hover{background:#f5d76e}
+  .hok-fg-btn.ghost{border:1px solid #d4af37;color:#f5d76e;background:transparent}
+  .hok-fg-btn.ghost:hover{background:#241f18}
+  .hok-fg-latest{max-width:720px;margin:0 auto;font-family:Arial,Helvetica,sans-serif}
+  .hok-fg-latest-item{padding:.8em 0;border-top:1px solid #2c2c2c}
+  .hok-fg-latest-item:first-child{border-top:0}
+  .hok-fg-latest-item a{color:#e8e8e8;text-decoration:none;font-size:1em;line-height:1.5}
+  .hok-fg-latest-item a:hover{color:#d4af37;text-decoration:underline}
+  .hok-fg-latest-item .hok-fg-latest-date{color:#bdbdbd;font-size:.85em}
+  .hok-fg-latest-empty{color:#bdbdbd;font-style:italic;text-align:center;padding:.5em 0}
+  .hok-fg-mech{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1em;
+    max-width:860px;margin:0 auto}
+  .hok-fg-mech-item{background:#1c1a17;border:1px solid #3a3a3a;border-radius:12px;
+    padding:1.2em 1.3em}
+  .hok-fg-mech-item .hok-fg-mech-n{display:inline-block;width:1.7em;height:1.7em;line-height:1.7em;
+    text-align:center;border:1px solid #ff7a1a;border-radius:50%;color:#ff7a1a;
+    font-weight:700;margin-right:.5em;font-family:Arial,Helvetica,sans-serif}
+  .hok-fg-mech-item h3{display:inline;color:#f5d76e;font-size:1.05em;letter-spacing:.04em;
+    text-transform:uppercase}
+  .hok-fg-mech-item p{margin:.6em 0 0;font-family:Arial,Helvetica,sans-serif;font-size:.92em;
+    line-height:1.6;color:#d8d8d8}
+  .hok-fg-mech-item p b{color:#f5d76e}
+  .hok-fg-links{margin-top:1.6em;display:flex;flex-wrap:wrap;justify-content:center;gap:.7em}
+  .hok-fg-note{max-width:720px;margin:1.6em auto 0;font-family:Arial,Helvetica,sans-serif;
+    font-size:.88em;line-height:1.65;color:#bdbdbd;font-style:italic;text-align:center}
+  .hok-fg-foot{text-align:center;padding:1.6em;color:#8a8a8a;font-size:.85em;
+    font-family:Arial,Helvetica,sans-serif;border-top:1px solid #2e2e2e}
+  @media (max-width:640px){
+    .hok-fg-hero h1{font-size:1.8em}
+    .hok-fg-section{padding:1.8em 1em}
+  }
+</style>
+<div id="hok-fg-nutrition">
+  <div class="hok-fg-hero">
+    <div class="hok-fg-crown">♛</div>
+    <div class="hok-fg-eyebrow">The Forge · Project D Lab</div>
+    <h1>Kong Nutrition</h1>
+    <p class="hok-fg-tag">Eat like you train. A full day of eating for every goal — no crash diets, no magic foods.</p>
+    <p class="hok-fg-mission">Training builds the body. <b>Food decides what it becomes.</b>
+      Every plan below is a full day of eating, written out meal by meal, with the numbers
+      shown — and the TDEE calculator does your numbers for you. Pick your goal, eat the day,
+      and come back: the menus rotate every week.</p>
+    <div class="hok-fg-rank" id="hok-fg-rank">Finding your streak…</div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>The meal plans</h2>
+    <p class="hok-fg-sub">One day, written out in full. Not a diet — a day of eating, on repeat, until it works.</p>
+    <div class="hok-fg-cards">
+      <div class="hok-fg-card hot">
+        <div class="hok-fg-card-eyebrow">Gain muscle</div>
+        <h3>Bulking</h3>
+        <p>A full day of eating for building muscle: the surplus is small on purpose, the
+          protein is high on purpose, and the food is cheap on purpose. Eat big, lift big.</p>
+        <p class="hok-fg-phase">Phase 1 open now · <b>Phase 2 at Squire</b> (7-day streak) ·
+          <b>Phase 3 at Knight</b> (30 days)</p>
+        <a class="hok-fg-btn" href="https://projectdlab.blogspot.com/p/kong-nutrition-bulking.html">Eat for muscle →</a>
+      </div>
+      <div class="hok-fg-card">
+        <div class="hok-fg-card-eyebrow">Lose fat</div>
+        <h3>Cutting</h3>
+        <p>A full day of eating for losing fat and keeping the muscle you built. The deficit
+          is small, the protein stays high, and hunger gets a plan instead of a pep talk.</p>
+        <p class="hok-fg-phase">Phase 1 open now · <b>Phase 2 at Squire</b> ·
+          <b>Phase 3 at Knight</b> · Forge Master at Silverback (100 days)</p>
+        <a class="hok-fg-btn" href="https://projectdlab.blogspot.com/p/kong-nutrition-cutting.html">Eat to cut →</a>
+      </div>
+      <div class="hok-fg-card">
+        <div class="hok-fg-card-eyebrow">Hold the result</div>
+        <h3>Maintenance</h3>
+        <p>A full day of eating at your maintenance calories. This is the plan nobody writes
+          about — the one that keeps the result after the hard part is done.</p>
+        <p class="hok-fg-phase">Phase 1 open now · <b>Phase 2 at Squire</b> ·
+          <b>Phase 3 at Knight</b> · Forge Master at Silverback (100 days)</p>
+        <a class="hok-fg-btn" href="https://projectdlab.blogspot.com/p/kong-nutrition-maintenance.html">Eat to hold →</a>
+      </div>
+      <div class="hok-fg-card">
+        <div class="hok-fg-card-eyebrow">The rules</div>
+        <h3>Food Rules</h3>
+        <p>The Kong food rules — short, memorable, and written to survive a bad day. Plus
+          what to keep in the kitchen and a shopping list that fits on one page.</p>
+        <p class="hok-fg-phase">Rules open now · <b>Advanced rules at Squire</b> ·
+          <b>Forge Master rules at Silverback</b></p>
+        <a class="hok-fg-btn" href="https://projectdlab.blogspot.com/p/kong-nutrition-food-rules.html">Read the rules →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>Beyond the plate</h2>
+    <p class="hok-fg-sub">What to take, what to skip, and the tools to plan it all.</p>
+    <div class="hok-fg-cards">
+      <div class="hok-fg-card">
+        <div class="hok-fg-card-eyebrow">What works</div>
+        <h3>Supplements</h3>
+        <p>Creatine, protein, caffeine — what the evidence actually says, what to skip,
+          and gut health, honestly. No miracle powders, no fairy tales.</p>
+        <p class="hok-fg-phase">Phase 1 open now · <b>Phase 2 at Squire</b> ·
+          <b>Phase 3 at Knight</b> · Forge Master at Silverback (100 days)</p>
+        <a class="hok-fg-btn" href="https://projectdlab.blogspot.com/p/kong-nutrition-supplements.html">Read the evidence →</a>
+      </div>
+      <div class="hok-fg-card">
+        <div class="hok-fg-card-eyebrow">Before training</div>
+        <h3>Pre-Workout</h3>
+        <p>The best pre-workouts you can actually buy in Australia — judged on dose, not
+          hype. Plus how to use them, and who should skip them entirely.</p>
+        <p class="hok-fg-phase">Phase 1 open now · <b>Phase 2 at Squire</b> ·
+          <b>Phase 3 at Knight</b> · Forge Master at Silverback (100 days)</p>
+        <a class="hok-fg-btn" href="https://projectdlab.blogspot.com/p/kong-nutrition-pre-workout.html">See the picks →</a>
+      </div>
+      <div class="hok-fg-card">
+        <div class="hok-fg-card-eyebrow">Print it</div>
+        <h3>Forge Resources</h3>
+        <p>Printable tools: a weekly meal planner, a budget planner, the Strength Standard
+          card and a pocket self-defence card. Print what you need, when you need it.</p>
+        <p class="hok-fg-phase">Open now · Print what you need, when you need it</p>
+        <a class="hok-fg-btn" href="https://projectdlab.blogspot.com/p/forge-resources.html">Get the tools →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>Latest in the Forge</h2>
+    <p class="hok-fg-sub">A new plan or variation drops every month. The newest ones land here on their own.</p>
+    <div class="hok-fg-latest" id="hok-fg-latest">
+      <p class="hok-fg-latest-empty">Finding the latest from the Forge…</p>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>Why the Forge keeps changing</h2>
+    <p class="hok-fg-intro">A meal plan you read once and never revisit is a poster, not a program.
+      The Forge is built to be <b>worth coming back to</b> — four ways.</p>
+    <div class="hok-fg-mech">
+      <div class="hok-fg-mech-item"><span class="hok-fg-mech-n">1</span><h3>Phases</h3>
+        <p>Every plan has <b>three phases</b>. Phase 1 is open to everyone; Phase 2 opens
+          at Squire (7 days reading), Phase 3 at Knight (30 days), and the Forge Master
+          variation at Silverback (100 days). Your streak is the key — in this browser only.</p></div>
+      <div class="hok-fg-mech-item"><span class="hok-fg-mech-n">2</span><h3>Weekly rotation</h3>
+        <p>Every meal plan runs <b>four day-menus, Week A to Week D</b>, rotating by calendar
+          week. Come back on Monday and the menu has changed — same goal, fresh food.</p></div>
+      <div class="hok-fg-mech-item"><span class="hok-fg-mech-n">3</span><h3>Monthly drops</h3>
+        <p>A <b>new plan or variation lands every month</b> under the label THE FORGE, and
+          the list above updates itself. The Forge grows; the page never goes stale.</p></div>
+      <div class="hok-fg-mech-item"><span class="hok-fg-mech-n">4</span><h3>What&rsquo;s next</h3>
+        <p>Finish a plan and the page <b>tells you what comes next</b> — bulk to cut to
+          hold, and the training program that each plan fuels. The cycle never ends,
+          because you don&rsquo;t.</p></div>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>The rest of the system</h2>
+    <p class="hok-fg-intro">Food is one corner of the Forge. The numbers, the training, and the
+      30-day challenge live next door.</p>
+    <div class="hok-fg-links">
+      <a class="hok-fg-btn" href="https://projectdlab.blogspot.com/p/kong-strength-standard.html">TDEE + macros →</a>
+      <a class="hok-fg-btn ghost" href="https://projectdlab.blogspot.com/p/kong-nutrition-supplements.html">Supplements →</a>
+      <a class="hok-fg-btn ghost" href="https://projectdlab.blogspot.com/p/kong-nutrition-pre-workout.html">Pre-Workout →</a>
+      <a class="hok-fg-btn ghost" href="https://projectdlab.blogspot.com/p/forge-resources.html">Forge Resources →</a>
+      <a class="hok-fg-btn ghost" href="https://projectdlab.blogspot.com/p/kong-training.html">Kong Training →</a>
+      <a class="hok-fg-btn ghost" href="https://projectdlab.blogspot.com/p/kong-combat_01261028937.html">Kong Combat →</a>
+      <a class="hok-fg-btn ghost" href="https://projectdlab.blogspot.com/p/the-kings-ledger.html">The Kings Ledger →</a>
+      <a class="hok-fg-btn ghost" href="https://projectdlab.blogspot.com/p/the-great-lock-in-30-day-challenge.html">The Great Lock-In →</a>
+      <a class="hok-fg-btn ghost" href="https://projectdlab.blogspot.com/p/my-court.html">Save this page ♛</a>
+    </div>
+    <p class="hok-fg-note">These plans are general information, not medical advice. If you
+      have a medical condition, are pregnant, or take medication that affects appetite or
+      weight, talk to a doctor before changing how you eat — and never crash-diet.</p>
+  </div>
+
+  <div class="hok-fg-foot">House of Kong · Project D Lab · Culture · Movement · Dominance · Est. July 2019</div>
+</div>
+<script>
+//<![CDATA[
+(function () {
+  /* ---- Streak read (same key and gap rule as the King's Streak widget
+     and the Kong Strength Standard page) ---- */
+  function streakCount() {
+    var s = { count: 0, lastDate: "" };
+    try {
+      var p = JSON.parse(localStorage.getItem("hok-streak") || "null");
+      if (p && typeof p.count === "number") s.count = Math.max(0, p.count);
+      if (p && typeof p.lastDate === "string") s.lastDate = p.lastDate;
+    } catch (e) { return 0; }
+    if (!s.lastDate) return 0;
+    var parts = s.lastDate.split("-");
+    if (parts.length !== 3) return 0;
+    var last = new Date(+parts[0], +parts[1] - 1, +parts[2]);
+    if (isNaN(last.getTime())) return 0;
+    var today = new Date();
+    var gap = Math.round((Date.UTC(today.getFullYear(), today.getMonth(), today.getDate())
+      - Date.UTC(last.getFullYear(), last.getMonth(), last.getDate())) / 86400000);
+    if (gap <= 1) return s.count;
+    if (gap === 2) {
+      var missed = new Date(last.getFullYear(), last.getMonth(), last.getDate() + 1);
+      var mk = "hok-streak-freeze-" + missed.getFullYear() + "-"
+        + (missed.getMonth() + 1 < 10 ? "0" : "") + (missed.getMonth() + 1);
+      try { return localStorage.getItem(mk) === "available" ? s.count : 0; }
+      catch (e) { return 0; }
+    }
+    return 0;
+  }
+  function rankName(n) {
+    if (n >= 365) return "Kong";
+    if (n >= 100) return "Silverback";
+    if (n >= 30) return "Knight";
+    if (n >= 7) return "Squire";
+    return "Newcomer";
+  }
+  function isoWeek(d) {
+    var t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+    var day = (t.getUTCDay() + 6) % 7;
+    t.setUTCDate(t.getUTCDate() - day + 3);
+    var first = new Date(Date.UTC(t.getUTCFullYear(), 0, 4));
+    var fday = (first.getUTCDay() + 6) % 7;
+    first.setUTCDate(first.getUTCDate() - fday + 3);
+    return 1 + Math.round((t - first) / 604800000);
+  }
+  function escapeHtml(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+  function renderRank() {
+    var slot = document.getElementById("hok-fg-rank");
+    if (!slot) return;
+    var n = streakCount();
+    var week = isoWeek(new Date());
+    var letter = ["A", "B", "C", "D"][week % 4];
+    var line;
+    if (n <= 0) {
+      line = "You haven\u2019t started your streak yet. Read one post today, and day one begins. " +
+        "Your streak is the key to the Forge: Phase 2 opens at <b>Squire</b> (7 days), " +
+        "Phase 3 at <b>Knight</b> (30 days), Forge Master at <b>Silverback</b> (100 days).";
+    } else {
+      line = "Your Forge rank: <b>" + rankName(n) + "</b> \u2014 day " + n + " of your reading streak. " +
+        (n >= 100 ? "Every phase is open to you, Forge Master." :
+         n >= 30 ? "Phase 3 is open. Forge Master unlocks at Silverback (100 days)." :
+         n >= 7 ? "Phase 2 is open. Phase 3 unlocks at Knight (30 days)." :
+         "Phase 2 opens at Squire (7 days) \u2014 " + (7 - n) + " more day" + (7 - n === 1 ? "" : "s") + " to go.");
+    }
+    slot.innerHTML = line + ' <span class="hok-fg-week">This week is Week ' + letter +
+      '</span> \u2014 every meal plan is running its Week ' + letter + ' menu. ' +
+      "Streaks live in this browser only.";
+  }
+  window.fgLatestNutrition = function (data) {
+    var slot = document.getElementById("hok-fg-latest");
+    if (!slot) return;
+    var entries = (data && data.feed && data.feed.entry) || [];
+    if (!entries.length) {
+      slot.innerHTML = '<p class="hok-fg-latest-empty">Nothing under THE FORGE yet \u2014 the first monthly drop lands here. ' +
+        '<a href="https://projectdlab.blogspot.com/search/label/THE%20FORGE">Browse the label \u2192</a></p>';
+      return;
+    }
+    var html = "";
+    entries.forEach(function (e) {
+      var url = "";
+      (e.link || []).forEach(function (l) { if (l.rel === "alternate") url = l.href; });
+      var date = "";
+      try {
+        var d = new Date((e.published && e.published.$t) || "");
+        if (!isNaN(d.getTime())) date = d.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+      } catch (err) {}
+      if (url) {
+        html += '<div class="hok-fg-latest-item"><a href="' + escapeHtml(url) + '">' +
+          escapeHtml((e.title && e.title.$t) || "Untitled") + "</a>" +
+          (date ? ' <span class="hok-fg-latest-date">\u2014 ' + escapeHtml(date) + "</span>" : "") + "</div>";
+      }
+    });
+    slot.innerHTML = html || '<p class="hok-fg-latest-empty">Nothing under THE FORGE yet.</p>';
+  };
+  function init() { renderRank(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+//]]>
+</script>
+<script src="https://projectdlab.blogspot.com/feeds/posts/default/-/THE%20FORGE?alt=json-in-script&amp;max-results=3&amp;callback=fgLatestNutrition"></script>

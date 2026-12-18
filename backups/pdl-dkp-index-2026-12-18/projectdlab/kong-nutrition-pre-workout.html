@@ -1,0 +1,599 @@
+<!-- ============================================================================
+HOUSE OF KONG — Kong Nutrition: Pre-Workout (The Forge, Project D Lab)
+============================================================================
+HOW TO INSTALL:
+  1. Blogger → Project D Lab → Pages → New page.
+  2. Title it exactly "Kong Nutrition — Pre-Workout".
+  3. In the page editor, switch to HTML view and paste this WHOLE file.
+  4. Publish. The page will live at:
+       https://projectdlab.blogspot.com/p/kong-nutrition-pre-workout.html
+HOW IT WORKS:
+  The honest guide to pre-workout: what it does and does not do, five
+  pre-workouts actually sold in Australia with their real doses and
+  real prices per serve, how to use them, how to read a label, and what
+  to skip. Phase 1 (the basics and the picks) is always open. Phase 2
+  (how to use it) unlocks at Squire (7-day reading streak), Phase 3
+  (reading labels and what to skip) at Knight (30 days), and the Forge
+  Master variation (the full comparison table and building your own
+  stack from single ingredients) at Silverback (100 days), all read
+  from localStorage key hok-streak in this browser only. The weekly
+  rotation (Week A/B/C/D) follows the ISO week number and features one
+  pick each week. "Latest in the Forge" reads the THE FORGE label feed
+  live. Prices and doses were checked against Australian stockists in
+  December 2026 and the page is stamped for review again in June 2027.
+  Nothing here touches your posts. Your posts go out exactly as written.
+============================================================================= -->
+<style>
+  #hok-fg-preworkout{font-family:Georgia,'Times New Roman',serif;color:#f2f2f2;
+    background:#121212;border:1px solid #3a3a3a;border-radius:14px;
+    overflow:hidden;margin:0 auto;max-width:860px}
+  #hok-fg-preworkout *{box-sizing:border-box}
+  .hok-fg-hero{position:relative;text-align:center;padding:2.8em 1.5em 2.2em;overflow:hidden;
+    background:radial-gradient(ellipse 75% 60% at 50% 26%,rgba(212,175,55,.17),transparent 70%)}
+  .hok-fg-crown{font-size:2.6em;line-height:1;color:#d4af37;
+    text-shadow:0 0 24px rgba(212,175,55,.8)}
+  .hok-fg-eyebrow{font-size:.82em;letter-spacing:.35em;color:#d4af37;text-transform:uppercase;
+    font-family:Arial,Helvetica,sans-serif;margin:1.4em 0 0}
+  .hok-fg-hero h1{margin:.2em 0 .15em;font-size:2.3em;letter-spacing:.08em;
+    color:#f5d76e;text-transform:uppercase;
+    background:linear-gradient(100deg,#8a6d1f,#f5d76e 40%,#fff2b0 50%,#f5d76e 60%,#8a6d1f);
+    background-size:200% 100%;-webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;animation:hok-fg-shimmer 6s ease-in-out infinite}
+  @keyframes hok-fg-shimmer{0%,100%{background-position:120% 0}50%{background-position:-20% 0}}
+  .hok-fg-tag{font-size:1.05em;color:#e6e6e6;font-style:italic}
+  .hok-fg-stamp{display:inline-block;margin-top:1.4em;padding:.55em 1.2em;border:1px solid #d4af37;
+    border-radius:999px;font-family:Arial,Helvetica,sans-serif;font-size:.85em;font-weight:700;
+    letter-spacing:.06em;color:#f5d76e;background:rgba(212,175,55,.08)}
+  .hok-fg-section{padding:2.2em 1.6em;border-top:1px solid #2e2e2e}
+  .hok-fg-section h2{text-align:center;margin:0 0 .3em;font-size:1.5em;
+    letter-spacing:.08em;color:#d4af37;text-transform:uppercase}
+  .hok-fg-sub{text-align:center;color:#bdbdbd;font-style:italic;margin:0 0 1.6em;font-size:.98em}
+  .hok-fg-intro{max-width:720px;margin:0 auto 1.6em;text-align:center;font-size:1.05em;
+    line-height:1.65;color:#e0e0e0}
+  .hok-fg-intro b{color:#f5d76e}
+  .hok-fg-panel{max-width:720px;margin:0 auto 1.2em;background:#1c1a17;border:1px solid #3a3a3a;
+    border-radius:10px;padding:1.2em 1.4em}
+  .hok-fg-panel h3{margin:0 0 .5em;color:#f5d76e;font-size:1.15em;letter-spacing:.05em;text-transform:uppercase}
+  .hok-fg-panel p{margin:.5em 0;font-family:Arial,Helvetica,sans-serif;font-size:.95em;line-height:1.65;color:#d8d8d8}
+  .hok-fg-panel p b{color:#f5d76e}
+  .hok-fg-panel ul{margin:.5em 0;padding-left:1.3em;font-family:Arial,Helvetica,sans-serif;
+    font-size:.95em;line-height:1.7;color:#d8d8d8}
+  .hok-fg-panel ul b{color:#f5d76e}
+  .hok-fg-safety{max-width:720px;margin:0 auto 1.2em;background:#1c1a17;border:1px solid #ff7a1a;
+    border-left:4px solid #ff7a1a;border-radius:10px;padding:1.2em 1.4em}
+  .hok-fg-safety h3{margin:0 0 .4em;color:#ff7a1a;font-size:1.1em;letter-spacing:.06em;text-transform:uppercase}
+  .hok-fg-safety p{margin:.5em 0;font-family:Arial,Helvetica,sans-serif;font-size:.95em;line-height:1.65;color:#d8d8d8}
+  .hok-fg-safety p b{color:#f5d76e}
+  .hok-fg-safety ul{margin:.5em 0;padding-left:1.3em;font-family:Arial,Helvetica,sans-serif;
+    font-size:.95em;line-height:1.7;color:#d8d8d8}
+  .hok-fg-safety ul b{color:#f5d76e}
+  .hok-fg-pick{max-width:720px;margin:0 auto 1.2em;background:#1c1a17;border:1px solid #3a3a3a;
+    border-radius:10px;padding:1.2em 1.4em}
+  .hok-fg-pick h3{margin:0 0 .2em;color:#f5d76e;font-size:1.2em;letter-spacing:.05em;text-transform:uppercase}
+  .hok-fg-pick-tag{margin:0 0 .8em;font-family:Arial,Helvetica,sans-serif;font-size:.9em;
+    font-weight:700;color:#ff7a1a}
+  .hok-fg-pick ul{margin:.5em 0;padding-left:1.3em;font-family:Arial,Helvetica,sans-serif;
+    font-size:.95em;line-height:1.7;color:#d8d8d8}
+  .hok-fg-pick ul b{color:#f5d76e}
+  .hok-fg-pick p{margin:.5em 0;font-family:Arial,Helvetica,sans-serif;font-size:.95em;line-height:1.65;color:#d8d8d8}
+  .hok-fg-pick p b{color:#f5d76e}
+  .hok-fg-pick-verdict{border-top:1px solid #2e2e2e;padding-top:.8em}
+  .hok-fg-scroll{overflow-x:auto;max-width:720px;margin:1.4em auto 0}
+  .hok-fg-table{width:100%;border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;font-size:.9em}
+  .hok-fg-table th,.hok-fg-table td{border:1px solid #3a3a3a;padding:.55em .6em;text-align:left}
+  .hok-fg-table th{background:#1c1a17;color:#f5d76e}
+  .hok-fg-table td:first-child{font-weight:700;color:#f5d76e}
+  .hok-fg-note{max-width:720px;margin:1.6em auto 0;font-family:Arial,Helvetica,sans-serif;
+    font-size:.88em;line-height:1.65;color:#bdbdbd;font-style:italic;text-align:center}
+  .hok-fg-stamp-row{max-width:720px;margin:1.6em auto 0;text-align:center}
+  .hok-fg-links{margin-top:1.4em;display:flex;flex-wrap:wrap;justify-content:center;gap:.7em}
+  .hok-fg-links a,.hok-fg-links button{display:inline-block;padding:.7em 1.3em;border-radius:999px;text-decoration:none;
+    font-family:Arial,Helvetica,sans-serif;font-size:.92em;font-weight:700;min-height:44px;line-height:1.4;cursor:pointer}
+  .hok-fg-links a.gold,.hok-fg-links button.gold{background:#d4af37;color:#141414;border:1px solid #d4af37}
+  .hok-fg-links a.gold:hover,.hok-fg-links button.gold:hover{background:#f5d76e}
+  .hok-fg-links a.ghost{border:1px solid #d4af37;color:#f5d76e}
+  .hok-fg-links a.ghost:hover{background:#241f18}
+  .hok-fg-links button:disabled{opacity:.65;cursor:default}
+  /* ---- Phases: Phase 1 always open; 2, 3 and Forge Master unlock on streak ---- */
+  .hok-fg-phase{max-width:720px;margin:0 auto 1.2em;background:#1c1a17;border:1px solid #3a3a3a;
+    border-radius:10px;padding:1.2em 1.4em}
+  .hok-fg-phase[hidden]{display:none}
+  .hok-fg-phase-tag{display:inline-block;font-family:Arial,Helvetica,sans-serif;font-size:.75em;
+    font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#141414;
+    background:#d4af37;border-radius:999px;padding:.35em 1em;margin-bottom:.7em}
+  .hok-fg-phase-tag.ember{background:#ff7a1a;color:#141414}
+  .hok-fg-phase h3{margin:0 0 .5em;color:#f5d76e;font-size:1.2em;letter-spacing:.05em;text-transform:uppercase}
+  .hok-fg-phase p{margin:.5em 0;font-family:Arial,Helvetica,sans-serif;font-size:.95em;line-height:1.65;color:#d8d8d8}
+  .hok-fg-phase p b{color:#f5d76e}
+  .hok-fg-phase ul{margin:.5em 0;padding-left:1.3em;font-family:Arial,Helvetica,sans-serif;
+    font-size:.95em;line-height:1.7;color:#d8d8d8}
+  .hok-fg-phase ul b{color:#f5d76e}
+  .hok-fg-locked{max-width:720px;margin:0 auto 1.2em;padding:1.8em 1.4em;text-align:center;
+    border:1px solid #3a3a3a;border-radius:10px;
+    background:radial-gradient(ellipse 75% 60% at 50% 26%,rgba(212,175,55,.12),transparent 70%)}
+  .hok-fg-locked[hidden]{display:none}
+  .hok-fg-lock-crown{font-size:2em;line-height:1;color:#d4af37}
+  .hok-fg-lock-eyebrow{font-size:.78em;letter-spacing:.3em;color:#d4af37;text-transform:uppercase;
+    font-family:Arial,Helvetica,sans-serif;margin:1em 0 0}
+  .hok-fg-locked h3{margin:.3em 0 .5em;font-size:1.3em;letter-spacing:.06em;color:#f5d76e;text-transform:uppercase}
+  .hok-fg-lock-lede{max-width:560px;margin:0 auto 1.2em;font-size:1em;line-height:1.6;color:#e0e0e0}
+  .hok-fg-lock-lede b{color:#f5d76e}
+  .hok-fg-lockbar{max-width:420px;height:10px;margin:0 auto;background:#2c2c2c;border-radius:99px;
+    overflow:hidden;border:1px solid #3a3a3a}
+  .hok-fg-lockbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8a6d1f,#d4af37,#f5d76e)}
+  .hok-fg-lock-progress{font-family:Arial,Helvetica,sans-serif;font-size:1em;color:#f5d76e;margin:.8em 0 0}
+  .hok-fg-lock-note{max-width:560px;margin:1.2em auto 0;font-family:Arial,Helvetica,sans-serif;
+    font-size:.9em;line-height:1.6;color:#bdbdbd}
+  .hok-fg-lock-note b{color:#f5d76e}
+  /* ---- Weekly rotation ---- */
+  .hok-fg-week-banner{max-width:720px;margin:0 auto 1.4em;text-align:center;font-size:1.05em;
+    line-height:1.6;color:#f2f2f2}
+  .hok-fg-week-banner b{color:#f5d76e}
+  .hok-fg-week-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.9em;
+    max-width:720px;margin:0 auto}
+  .hok-fg-week-card{background:#1c1a17;border:1px solid #3a3a3a;border-radius:10px;padding:1.1em 1.2em;text-align:center}
+  .hok-fg-week-card h3{margin:0 0 .4em;color:#f5d76e;font-size:1.05em;letter-spacing:.06em;text-transform:uppercase}
+  .hok-fg-week-card p{margin:.4em 0 0;font-family:Arial,Helvetica,sans-serif;font-size:.9em;line-height:1.6;color:#d8d8d8}
+  .hok-fg-week-return{display:inline-block;margin-top:.7em;font-family:Arial,Helvetica,sans-serif;
+    font-size:.8em;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#bdbdbd}
+  .hok-fg-week-card.hok-fg-week-now{border:2px solid #ff7a1a;
+    box-shadow:0 0 24px rgba(255,122,26,.3)}
+  .hok-fg-week-card.hok-fg-week-now .hok-fg-week-return{color:#ff7a1a}
+  /* ---- Latest in the Forge ---- */
+  .hok-fg-latest-item{display:flex;flex-wrap:wrap;gap:.4em .8em;align-items:baseline;
+    max-width:720px;margin:0 auto;padding:.8em 0;border-top:1px solid #2c2c2c;
+    font-family:Arial,Helvetica,sans-serif}
+  .hok-fg-latest-item a{flex:1;color:#e8e8e8;text-decoration:none;font-size:1em;line-height:1.5}
+  .hok-fg-latest-item a:hover{color:#d4af37;text-decoration:underline}
+  .hok-fg-latest-date{color:#bdbdbd;font-size:.85em;white-space:nowrap}
+  .hok-fg-latest-empty{max-width:720px;margin:0 auto;padding:.8em 0;text-align:center;
+    font-family:Arial,Helvetica,sans-serif;font-size:.95em;color:#bdbdbd}
+  .hok-fg-latest-empty a{color:#f5d76e}
+  /* ---- What's next ---- */
+  .hok-fg-next{max-width:720px;margin:0 auto;background:radial-gradient(ellipse 80% 70% at 50% 20%,rgba(212,175,55,.2),transparent 70%),#1c1a17;
+    border:1px solid #d4af37;border-radius:12px;padding:1.8em 1.4em;text-align:center}
+  .hok-fg-next h2{margin:0 0 .4em;font-size:1.4em;letter-spacing:.06em;color:#f5d76e;text-transform:uppercase}
+  .hok-fg-next h3{margin:0 0 .4em;font-size:1.4em;letter-spacing:.06em;color:#f5d76e;text-transform:uppercase}
+  .hok-fg-next p{margin:.5em auto;max-width:560px;font-size:1.02em;line-height:1.65;color:#e0e0e0}
+  .hok-fg-next p b{color:#f5d76e}
+  .hok-fg-ties{max-width:720px;margin:1.6em auto 0;text-align:center;font-family:Arial,Helvetica,sans-serif;font-size:.92em;line-height:2;color:#bdbdbd}
+  .hok-fg-ties a{color:#f5d76e}
+  .hok-fg-foot{text-align:center;padding:1.6em;color:#8a8a8a;font-size:.85em;
+    font-family:Arial,Helvetica,sans-serif;border-top:1px solid #2e2e2e}
+  @media (max-width:640px){
+    .hok-fg-hero h1{font-size:1.8em}
+    .hok-fg-section{padding:1.8em 1em}
+    .hok-fg-week-grid{grid-template-columns:1fr}
+    .hok-fg-links a,.hok-fg-links button{width:100%;text-align:center}
+  }
+</style>
+<div id="hok-fg-preworkout">
+  <div class="hok-fg-hero">
+    <div class="hok-fg-crown">♛</div>
+    <div class="hok-fg-eyebrow">Project D Lab · The Forge · Nutrition</div>
+    <h1>Kong Nutrition — Pre-Workout</h1>
+    <div class="hok-fg-tag">A little more focus for a hard session — and nothing it cannot do. The honest guide: what works, what is marketing, and five tubs worth your money.</div>
+    <div><span class="hok-fg-stamp">Last reviewed: December 2026 · Next review: June 2027</span></div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>What pre-workout does — and doesn&rsquo;t do</h2>
+    <p class="hok-fg-sub">Before the tubs: the truth about the scoop.</p>
+    <p class="hok-fg-intro">A pre-workout is a tool for a hard session, not a shortcut to a body. <b>Caffeine does the heavy lifting</b> — it sharpens focus and makes hard work feel a little less hard. Citrulline and beta-alanine help around the edges: blood flow and endurance, built up over weeks. Everything else on the label is garnish. Keep that in mind and no tub can fool you.</p>
+    <div class="hok-fg-panel">
+      <h3>What it does</h3>
+      <ul>
+        <li><b>A little more focus and output</b> for a hard session — the caffeine wakes you up, the ritual gets you moving.</li>
+        <li><b>Better blood flow</b> from citrulline, which is where the pump comes from and why your working sets feel a touch smoother.</li>
+        <li><b>A little more endurance</b> from beta-alanine, once it has built up in your muscles over weeks of daily use — one scoop on the day does not do it.</li>
+      </ul>
+    </div>
+    <div class="hok-fg-panel">
+      <h3>What it doesn&rsquo;t do</h3>
+      <ul>
+        <li><b>It does not build muscle by itself.</b> Training builds muscle. Food builds muscle. Sleep builds muscle. The scoop just helps you train harder.</li>
+        <li><b>It does not replace sleep or food.</b> A tub cannot fix a 5-hour night or a skipped lunch — it can only hide the tiredness for an hour, and the tiredness collects the debt later.</li>
+        <li><b>It does not make a bad session good.</b> If the programme is wrong, the scoop will not save it. Fix the training first.</li>
+        <li><b>It does not keep working at full strength forever.</b> Drink it every day and your body gets used to the caffeine. That is why the cycling rules in Phase 2 matter.</li>
+      </ul>
+    </div>
+    <div class="hok-fg-safety">
+      <h3>Who should be careful</h3>
+      <p>If you have a <b>heart condition</b>, <b>high blood pressure</b>, you are <b>pregnant</b>, or you are <b>under 18</b>, do not take a pre-workout without talking to a doctor first. The same goes for anyone on prescription medication — caffeine and stimulants do not always mix well with it.</p>
+      <p>If you feel <b>palpitations, dizziness or chest pain</b>, stop taking it and get checked. That is not a side effect to push through — it is your body telling you to stop.</p>
+      <p>General information, not medical advice.</p>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>The picks</h2>
+    <p class="hok-fg-sub">Five tubs, actually sold in Australia, with the doses and the prices checked — December 2026.</p>
+    <p class="hok-fg-intro">Every pick below was judged on the same six things: <b>caffeine dose, citrulline dose, beta-alanine dose, no proprietary blends, third-party testing where it exists, and price per serve</b>. Every label is fully disclosed — if a tub hides its doses behind a blend, it is not on this page. Prices move, so check the stockist before you buy; the price per serve shown is the tub price divided by the serves on the label.</p>
+
+    <div class="hok-fg-pick">
+      <h3>1 · Bulk Nutrients Pre Workout 101</h3>
+      <p class="hok-fg-pick-tag">The budget all-rounder · $1.30 a serve</p>
+      <ul>
+        <li><b>Caffeine:</b> 272 mg per serve</li>
+        <li><b>Citrulline:</b> 2.9 g citrulline malate per serve</li>
+        <li><b>Beta-alanine:</b> 1.2 g per serve</li>
+        <li><b>Also inside:</b> 3 g creatine monohydrate</li>
+        <li><b>Proprietary blends:</b> None — every dose on the label</li>
+        <li><b>Third-party tested:</b> Yes — HASTA certified (Berry Lemonade flavour), tested for banned substances</li>
+        <li><b>Price:</b> $39 for 30 serves — $39 ÷ 30 = $1.30 a serve</li>
+        <li><b>Where:</b> Bulk Nutrients, bulknutrients.com.au — Australian brand, ships Australia-wide</li>
+      </ul>
+      <p class="hok-fg-pick-verdict"><b>Who it suits:</b> regular lifters who want one tub that does everything, at the lowest price on this page for a caffeinated pre-workout. The honest downside: beta-alanine at 1.2 g is about a third of the usual 3.2 g daily target, so the endurance benefit is smaller than the tubs that dose it properly. And 272 mg of caffeine is strong — start at half a serve, especially the first time.</p>
+    </div>
+
+    <div class="hok-fg-pick">
+      <h3>2 · Optimum Nutrition Gold Standard Pre-Workout</h3>
+      <p class="hok-fg-pick-tag">The gentle first tub · $1.80 a serve</p>
+      <ul>
+        <li><b>Caffeine:</b> 175 mg per serve</li>
+        <li><b>Citrulline:</b> 0.75 g L-citrulline per serve</li>
+        <li><b>Beta-alanine:</b> 1.5 g per serve</li>
+        <li><b>Also inside:</b> 3 g creatine monohydrate (Creapure)</li>
+        <li><b>Proprietary blends:</b> None — every dose on the label</li>
+        <li><b>Third-party tested:</b> Yes — Informed Choice certified, tested for banned substances</li>
+        <li><b>Price:</b> $53.95 for 30 serves — $53.95 ÷ 30 = $1.80 a serve</li>
+        <li><b>Where:</b> Supplement Mart, supplementmart.com.au (also $53.95 at ASN) — 58 stores plus online</li>
+      </ul>
+      <p class="hok-fg-pick-verdict"><b>Who it suits:</b> first-timers and anyone caffeine-cautious — 175 mg is about a strong coffee, and it is the lowest-stimulant pick on this page. The honest downside: citrulline at 0.75 g is a quarter of the useful range and beta-alanine at 1.5 g is half of it, so you are paying for the brand and the testing, not the doses. If you are drug-tested, the Informed Choice certification is the real reason to buy this one.</p>
+    </div>
+
+    <div class="hok-fg-pick">
+      <h3>3 · Cellucor C4 Original</h3>
+      <p class="hok-fg-pick-tag">The middle of the road · $1.67 a serve</p>
+      <ul>
+        <li><b>Caffeine:</b> 200 mg per serve</li>
+        <li><b>Citrulline:</b> 1.2 g L-citrulline + 1.2 g L-arginine per serve</li>
+        <li><b>Beta-alanine:</b> 2 g per serve</li>
+        <li><b>Also inside:</b> 1 g creatine nitrate, 500 mg L-tyrosine</li>
+        <li><b>Proprietary blends:</b> None on the current Australian label — every dose is listed</li>
+        <li><b>Third-party tested:</b> None found for this product (C4 Sport is a different, tested product)</li>
+        <li><b>Price:</b> $49.95 for 30 serves — $49.95 ÷ 30 = $1.67 a serve</li>
+        <li><b>Where:</b> Nutrition Warehouse, nutritionwarehouse.com.au — stores Australia-wide plus online</li>
+      </ul>
+      <p class="hok-fg-pick-verdict"><b>Who it suits:</b> anyone who wants a middle-strength tub that is easy to find in any supplement shop in the country. The honest downside: citrulline at 1.2 g is light, and there is no third-party testing on this one — if you compete in a tested federation, pick one of the two tested tubs above instead.</p>
+    </div>
+
+    <div class="hok-fg-pick">
+      <h3>4 · GHOST Legend V4</h3>
+      <p class="hok-fg-pick-tag">The full doses · $2.25 a serve</p>
+      <ul>
+        <li><b>Caffeine:</b> 300 mg per serve</li>
+        <li><b>Citrulline:</b> 6 g L-citrulline per serve</li>
+        <li><b>Beta-alanine:</b> 3.2 g per serve</li>
+        <li><b>Also inside:</b> 2.5 g betaine, 2 g L-tyrosine</li>
+        <li><b>Proprietary blends:</b> None — every dose on the label</li>
+        <li><b>Third-party tested:</b> None found — no Informed Sport, Informed Choice or NSF listing for this product</li>
+        <li><b>Price:</b> $67.46 for 30 serves — $67.46 ÷ 30 = $2.25 a serve</li>
+        <li><b>Where:</b> Australian Sports Nutrition (ASN), australiansportsnutrition.com.au — listed on sale, full price $74.95 ($2.50 a serve)</li>
+      </ul>
+      <p class="hok-fg-pick-verdict"><b>Who it suits:</b> experienced lifters who want full doses of everything — this is the only tub on the page that hits the citrulline and beta-alanine targets in a single scoop. The honest downside: it is the dearest per serve, 300 mg of caffeine is not a starting point (build up to it, or start at half a scoop), and there is no third-party testing — tested athletes should look elsewhere.</p>
+    </div>
+
+    <div class="hok-fg-pick">
+      <h3>5 · Bulk Nutrients Pre Workout Non-Stim</h3>
+      <p class="hok-fg-pick-tag">The evening session · $1.00 a serve</p>
+      <ul>
+        <li><b>Caffeine:</b> 0 mg — no stimulants at all</li>
+        <li><b>Citrulline:</b> 2.3 g citrulline malate per serve</li>
+        <li><b>Beta-alanine:</b> 2.3 g per serve</li>
+        <li><b>Also inside:</b> creatine monohydrate, AAKG</li>
+        <li><b>Proprietary blends:</b> None — every dose on the label</li>
+        <li><b>Third-party tested:</b> None found for this product</li>
+        <li><b>Price:</b> $25 for 25 serves — $25 ÷ 25 = $1.00 a serve</li>
+        <li><b>Where:</b> Bulk Nutrients, bulknutrients.com.au — Australian brand, ships Australia-wide</li>
+      </ul>
+      <p class="hok-fg-pick-verdict"><b>Who it suits:</b> evening trainers and anyone who cannot take caffeine — the pump and endurance ingredients without anything that will keep you up at night. The honest downside: with no caffeine there is no energy lift at all, so if you are tired it will not wake you up; and citrulline malate at 2.3 g is modest. It is a support act, not a main event — and that is exactly what it is for.</p>
+    </div>
+
+    <div class="hok-fg-stamp-row"><span class="hok-fg-stamp">Last reviewed: December 2026 · Next review: June 2027</span></div>
+    <p class="hok-fg-note">Doses and prices were checked against the Australian stockists named above in December 2026. Prices move and flavours sell out — check the label and the price on the day you buy. If a tub on this page ever changes its formula, the stamp above is the promise that the page gets checked again.</p>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>Go deeper, in phases</h2>
+    <p class="hok-fg-sub">Phase 1 is yours today. The rest open as you keep showing up to read.</p>
+    <p class="hok-fg-intro">Your reading streak opens the next door, and the streak lives in this browser only: read one House of Kong post a day and the door opens. No account, no app, no cross-device magic.</p>
+
+    <div class="hok-fg-phase">
+      <span class="hok-fg-phase-tag">Phase 1 · Open now</span>
+      <h3>The Basics and the Picks</h3>
+      <p>What a pre-workout does and does not do, who should be careful, and the five picks above — <b>all yours today</b>. If you only read one part of this page, read the picks: the doses and the price per serve are the whole game.</p>
+    </div>
+
+    <div class="hok-fg-phase" id="hok-fg-p2" hidden>
+      <span class="hok-fg-phase-tag">Phase 2 · Squire</span>
+      <h3>How to Use It</h3>
+      <p><b>Timing:</b> take it <b>20–30 minutes before training</b>, mixed in water. Any earlier and it peaks before you start; any later and you are warming up while it is still waking up.</p>
+      <p><b>Start with half a serve</b> to test your tolerance — especially on the 272 mg and 300 mg tubs. Half a serve on day one tells you everything: if your hands shake or your heart races, that tub is too strong for you. A full serve is not a badge of honour.</p>
+      <p><b>Cycle off.</b> Take a week off every 6–8 weeks, or simply skip it on easy days and use it only for the hard sessions. Your body gets used to caffeine, and a break brings the effect back — a tub that still works is worth more than a tub you need more and more of.</p>
+      <p><b>Do not stack it</b> with coffee or energy drinks. Count every source of caffeine in your day: the scoop, the morning coffee, the afternoon can. Food Standards Australia New Zealand treats 200 mg as the single-dose reference and 400 mg a day as the level generally not linked to harm for healthy adults — a 300 mg scoop plus two coffees sails straight past both.</p>
+      <p><b>Do not take it late in the day</b> or sleep pays for it. Caffeine hangs around for hours — a 6 pm scoop can still be working at midnight. If you train in the evening, take the stim-free pick instead, or train without it. Sleep builds more muscle than any tub.</p>
+    </div>
+    <div class="hok-fg-locked" id="hok-fg-p2-lock">
+      <div class="hok-fg-lock-crown">♛</div>
+      <div class="hok-fg-lock-eyebrow">Locked · Phase 2</div>
+      <h3>How to Use It</h3>
+      <p class="hok-fg-lock-lede">Behind this door: <b>timing, half-serve testing, cycling off, and why you never stack it with coffee</b> — the rules that keep a pre-workout working. It opens at <b>Squire</b>, a 7-day reading streak.</p>
+      <div class="hok-fg-lockbar"><i id="hok-fg-p2-fill"></i></div>
+      <p class="hok-fg-lock-progress" id="hok-fg-p2-progress"></p>
+      <p class="hok-fg-lock-note">Read one post a day to build your streak. Your streak lives in <b>this browser only</b> — it does not follow you to another device, and clearing your browser data starts it over.</p>
+    </div>
+
+    <div class="hok-fg-phase" id="hok-fg-p3" hidden>
+      <span class="hok-fg-phase-tag">Phase 3 · Knight</span>
+      <h3>Reading Labels and What to Skip</h3>
+      <p><b>Three numbers decide a tub.</b> Check them before anything else: caffeine 150–300 mg, citrulline 3 g or more of pure L-citrulline (or 6 g or more of citrulline malate), and beta-alanine 3.2 g a day — noting that beta-alanine only works when it builds up over weeks, so a tub you take three days a week will not get you there. If a tub misses all three, you are buying flavour and a caffeine hit.</p>
+      <p><b>What to skip:</b></p>
+      <ul>
+        <li><b>Proprietary blends.</b> If the label hides the doses, the product hides the truth. A blend called &ldquo;Pump Matrix 4,000 mg&rdquo; tells you nothing — 4,000 mg of what, in what amounts? If you cannot see the dose, do not buy it.</li>
+        <li><b>Mega-dose caffeine.</b> 400 mg or more per serve is a warning sign, not a feature. That is the whole day&rsquo;s reference amount in one scoop, before your morning coffee. Experienced or not, that dose brings jitters, a racing heart and a crash — and the crash costs you tomorrow&rsquo;s session too.</li>
+        <li><b>Fat-loss or testosterone promises.</b> A pre-workout does not burn fat and it does not raise testosterone. Any tub that promises either is selling you a story, not a supplement.</li>
+        <li><b>Extra stimulants hiding in the fine print.</b> Theacrine, bitter orange, alpha-yohimbine (sometimes listed as rauwolfia) — these are stimulants on top of the caffeine, and they hit harder than the label suggests. If you are stimulant-sensitive, read the whole panel, not just the caffeine line.</li>
+      </ul>
+      <p><b>Who should avoid it:</b> heart conditions, high blood pressure, pregnancy, and under-18s — see a doctor first. And the red-flag rule, repeated because it matters: <b>palpitations, dizziness or chest pain means stop and get checked</b>. No session is worth that.</p>
+    </div>
+    <div class="hok-fg-locked" id="hok-fg-p3-lock">
+      <div class="hok-fg-lock-crown">♛</div>
+      <div class="hok-fg-lock-eyebrow">Locked · Phase 3</div>
+      <h3>Reading Labels and What to Skip</h3>
+      <p class="hok-fg-lock-lede">Behind this door: <b>the three numbers that decide a tub, proprietary blends, mega-dose caffeine, and the promises to walk away from</b>. It opens at <b>Knight</b>, a 30-day reading streak.</p>
+      <div class="hok-fg-lockbar"><i id="hok-fg-p3-fill"></i></div>
+      <p class="hok-fg-lock-progress" id="hok-fg-p3-progress"></p>
+      <p class="hok-fg-lock-note">Read one post a day to build your streak. Your streak lives in <b>this browser only</b> — it does not follow you to another device, and clearing your browser data starts it over.</p>
+    </div>
+
+    <div class="hok-fg-phase" id="hok-fg-fm" hidden>
+      <span class="hok-fg-phase-tag ember">Forge Master · Silverback</span>
+      <h3>The Full Table and Your Own Stack</h3>
+      <p>You have read a hundred days straight, so here is everything in one place — and the step past buying tubs altogether.</p>
+      <div class="hok-fg-scroll">
+        <table class="hok-fg-table">
+          <tr><th>Product</th><th>Caffeine</th><th>Citrulline</th><th>Beta-alanine</th><th>Third-party tested?</th><th>Price / serve</th><th>Where (AU)</th></tr>
+          <tr><td>Bulk Nutrients Pre Workout 101</td><td>272 mg</td><td>2.9 g malate</td><td>1.2 g</td><td>Yes — HASTA (Berry Lemonade)</td><td>$1.30</td><td>Bulk Nutrients</td></tr>
+          <tr><td>ON Gold Standard Pre-Workout</td><td>175 mg</td><td>0.75 g</td><td>1.5 g</td><td>Yes — Informed Choice</td><td>$1.80</td><td>Supplement Mart / ASN</td></tr>
+          <tr><td>Cellucor C4 Original</td><td>200 mg</td><td>1.2 g + 1.2 g arginine</td><td>2 g</td><td>None found</td><td>$1.67</td><td>Nutrition Warehouse</td></tr>
+          <tr><td>GHOST Legend V4</td><td>300 mg</td><td>6 g</td><td>3.2 g</td><td>None found</td><td>$2.25</td><td>ASN</td></tr>
+          <tr><td>Bulk Nutrients Non-Stim</td><td>0 mg</td><td>2.3 g malate</td><td>2.3 g</td><td>None found</td><td>$1.00</td><td>Bulk Nutrients</td></tr>
+        </table>
+      </div>
+      <p class="hok-fg-note">Prices checked December 2026 at the stockists named. Tub price divided by serves on the label.</p>
+      <p><b>Build your own stack.</b> Once you know the three numbers, you can stop buying tubs and buy the ingredients: caffeine from coffee or a measured caffeine tablet (about 200 mg), citrulline malate powder (6 g), beta-alanine powder (3.2 g a day, every day — it only works once it builds up), and creatine monohydrate (3–5 g a day, every day). Buy them as single ingredients, dose them yourself, and you get full doses for usually less per serve than any tub — with no blends, no flavour system, and nothing hiding on the label.</p>
+      <p>The same rules still apply: half a serve of caffeine the first time, cycle off, never stack with coffee, never late in the day, and the same who-should-avoid list. A home-made stack is not a safer stack — it is a cheaper one, and only if you respect the doses.</p>
+    </div>
+    <div class="hok-fg-locked" id="hok-fg-fm-lock">
+      <div class="hok-fg-lock-crown">♛</div>
+      <div class="hok-fg-lock-eyebrow">Locked · Forge Master</div>
+      <h3>The Full Table and Your Own Stack</h3>
+      <p class="hok-fg-lock-lede">Behind this door: <b>the full comparison table for all five picks, and how to build your own stack from single ingredients</b> — caffeine, citrulline malate, beta-alanine and creatine, dosed yourself. It opens at <b>Silverback</b>, a 100-day reading streak.</p>
+      <div class="hok-fg-lockbar"><i id="hok-fg-fm-fill"></i></div>
+      <p class="hok-fg-lock-progress" id="hok-fg-fm-progress"></p>
+      <p class="hok-fg-lock-note">Read one post a day to build your streak. Your streak lives in <b>this browser only</b> — it does not follow you to another device, and clearing your browser data starts it over.</p>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>This week&rsquo;s pick</h2>
+    <p class="hok-fg-sub">One pick a week, four in rotation — the fifth is for any night you train late.</p>
+    <p class="hok-fg-week-banner" id="hok-fg-week-banner">The weekly pick follows the calendar — one tub live each week, the others on their way back.</p>
+    <div class="hok-fg-week-grid">
+      <div class="hok-fg-week-card" data-variant="0">
+        <h3>Week A</h3>
+        <p><b>Bulk Nutrients Pre Workout 101.</b> The budget all-rounder — $1.30 a serve, 272 mg of caffeine, HASTA-tested.</p>
+        <span class="hok-fg-week-return" data-variant="0"></span>
+      </div>
+      <div class="hok-fg-week-card" data-variant="1">
+        <h3>Week B</h3>
+        <p><b>ON Gold Standard Pre-Workout.</b> The gentle first tub — 175 mg of caffeine, Informed Choice certified.</p>
+        <span class="hok-fg-week-return" data-variant="1"></span>
+      </div>
+      <div class="hok-fg-week-card" data-variant="2">
+        <h3>Week C</h3>
+        <p><b>Cellucor C4 Original.</b> The middle of the road — 200 mg of caffeine, $1.67 a serve, in every supplement shop.</p>
+        <span class="hok-fg-week-return" data-variant="2"></span>
+      </div>
+      <div class="hok-fg-week-card" data-variant="3">
+        <h3>Week D</h3>
+        <p><b>GHOST Legend V4.</b> The full doses — 6 g of citrulline, 3.2 g of beta-alanine, 300 mg of caffeine.</p>
+        <span class="hok-fg-week-return" data-variant="3"></span>
+      </div>
+    </div>
+    <p class="hok-fg-note">Training late this week? The fifth pick, Bulk Nutrients Non-Stim, has no caffeine and no week of its own — it is for any night, any week.</p>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>Latest in the Forge</h2>
+    <p class="hok-fg-sub">New Forge posts, fresh from the feed.</p>
+    <div id="hok-fg-latest-list">
+      <p class="hok-fg-latest-empty">Finding the latest Forge posts…</p>
+    </div>
+    <div class="hok-fg-links">
+      <a class="ghost" href="https://projectdlab.blogspot.com/search/label/THE%20FORGE">See all Forge posts →</a>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <div class="hok-fg-next">
+      <div class="hok-fg-crown">♛</div>
+      <h2>What&rsquo;s Next</h2>
+      <p>You know what is in the scoop now. The next step is the rest of the shelf: <b>Kong Nutrition — Supplements</b> covers what is actually worth buying beyond pre-workout, and <b>Food Rules</b> is the eating that makes any of it matter.</p>
+      <div class="hok-fg-links">
+        <a class="gold" href="https://projectdlab.blogspot.com/p/kong-nutrition-supplements.html">Next: Kong Nutrition — Supplements →</a>
+        <a class="ghost" href="https://projectdlab.blogspot.com/p/kong-nutrition-food-rules.html">Kong Nutrition — Food Rules</a>
+        <a class="ghost" href="https://projectdlab.blogspot.com/p/the-kings-ledger.html">Log it in the King&rsquo;s Ledger</a>
+        <button type="button" class="gold" id="hok-fg-save">♛ Save this page in My Court</button>
+      </div>
+    </div>
+    <p class="hok-fg-ties">The Forge ties together:
+      <a href="https://projectdlab.blogspot.com/p/kong-training.html">Kong Training</a> ·
+      <a href="https://projectdlab.blogspot.com/p/kong-nutrition.html">Kong Nutrition</a> ·
+      <a href="https://projectdlab.blogspot.com/p/kong-strength-standard.html">Kong Strength Standard</a> ·
+      <a href="https://projectdlab.blogspot.com/p/the-kings-ledger.html">The King&rsquo;s Ledger</a> ·
+      <a href="https://projectdlab.blogspot.com/p/the-great-lock-in-30-day-challenge.html">The Great Lock-In</a> ·
+      <a href="https://projectdlab.blogspot.com/p/my-court.html">My Court</a>
+    </p>
+  </div>
+
+  <div class="hok-fg-foot">House of Kong · Project D Lab · Culture · Movement · Dominance · Est. July 2019</div>
+</div>
+<script>
+//<![CDATA[
+(function () {
+  /* ---- Streak reader: copied verbatim from kong-training-build.html.
+     Same localStorage key (hok-streak), same gap rule: a gap of
+     more than one missed day resets the count, unless a Streak Freeze
+     covers the missed day (the widget spends freezes; this page only
+     reads). ---- */
+  function streakCount() {
+    var s = { count: 0, lastDate: "" };
+    try {
+      var p = JSON.parse(localStorage.getItem("hok-streak") || "null");
+      if (p && typeof p.count === "number") s.count = Math.max(0, p.count);
+      if (p && typeof p.lastDate === "string") s.lastDate = p.lastDate;
+    } catch (e) { return 0; }
+    if (!s.lastDate) return 0;
+    var parts = s.lastDate.split("-");
+    if (parts.length !== 3) return 0;
+    var last = new Date(+parts[0], +parts[1] - 1, +parts[2]);
+    if (isNaN(last.getTime())) return 0;
+    var today = new Date();
+    var gap = Math.round((Date.UTC(today.getFullYear(), today.getMonth(), today.getDate())
+      - Date.UTC(last.getFullYear(), last.getMonth(), last.getDate())) / 86400000);
+    if (gap <= 1) return s.count;
+    if (gap === 2) {
+      var missed = new Date(last.getFullYear(), last.getMonth(), last.getDate() + 1);
+      var mk = "hok-streak-freeze-" + missed.getFullYear() + "-"
+        + (missed.getMonth() + 1 < 10 ? "0" : "") + (missed.getMonth() + 1);
+      try { return localStorage.getItem(mk) === "available" ? s.count : 0; }
+      catch (e) { return 0; }
+    }
+    return 0;
+  }
+  var STREAK = streakCount();
+  function gatePhase(contentId, lockId, fillId, progId, need, rank) {
+    var content = document.getElementById(contentId);
+    var lock = document.getElementById(lockId);
+    if (!content || !lock) return;
+    if (STREAK >= need) { content.hidden = false; lock.hidden = true; return; }
+    content.hidden = true; lock.hidden = false;
+    var fill = document.getElementById(fillId);
+    if (fill) fill.style.width = Math.min(100, Math.round(STREAK / need * 100)) + "%";
+    var prog = document.getElementById(progId);
+    if (prog) {
+      prog.textContent = STREAK <= 0
+        ? "You haven\u2019t started your streak yet. Read one post today, and day one begins."
+        : "You\u2019re on day " + STREAK + " \u2014 " + (need - STREAK) + " more day"
+          + ((need - STREAK) === 1 ? "" : "s") + " to " + rank + ".";
+    }
+  }
+  gatePhase("hok-fg-p2", "hok-fg-p2-lock", "hok-fg-p2-fill", "hok-fg-p2-progress", 7, "Squire");
+  gatePhase("hok-fg-p3", "hok-fg-p3-lock", "hok-fg-p3-fill", "hok-fg-p3-progress", 30, "Knight");
+  gatePhase("hok-fg-fm", "hok-fg-fm-lock", "hok-fg-fm-fill", "hok-fg-fm-progress", 100, "Silverback");
+
+  /* ---- Weekly rotation: ISO week number, variant = week % 4 ---- */
+  function isoWeek(d) {
+    var t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+    var day = t.getUTCDay() || 7;
+    t.setUTCDate(t.getUTCDate() + 4 - day);
+    var y0 = new Date(Date.UTC(t.getUTCFullYear(), 0, 1));
+    return Math.ceil((((t - y0) / 86400000) + 1) / 7);
+  }
+  var WEEK_N = isoWeek(new Date());
+  var VARIANT = WEEK_N % 4;
+  var VARIANT_NAMES = ["A", "B", "C", "D"];
+  var PICK_NAMES = [
+    "Bulk Nutrients Pre Workout 101",
+    "ON Gold Standard Pre-Workout",
+    "Cellucor C4 Original",
+    "GHOST Legend V4"
+  ];
+  var banner = document.getElementById("hok-fg-week-banner");
+  if (banner) {
+    banner.innerHTML = "This is ISO week <b>" + WEEK_N + "</b> \u2014 <b>Week "
+      + VARIANT_NAMES[VARIANT] + "</b> is live: this week\u2019s pick is <b>"
+      + PICK_NAMES[VARIANT] + "</b>. The other three return on their own weeks, below.";
+  }
+  var cards = document.querySelectorAll(".hok-fg-week-card");
+  cards.forEach(function (card) {
+    var idx = parseInt(card.getAttribute("data-variant"), 10);
+    var ret = card.querySelector(".hok-fg-week-return");
+    if (isNaN(idx)) return;
+    if (idx === VARIANT) {
+      card.classList.add("hok-fg-week-now");
+      if (ret) ret.textContent = "\u2605 This week";
+    } else if (ret) {
+      var n = (idx - VARIANT + 4) % 4;
+      ret.textContent = "Returns in " + n + " week" + (n === 1 ? "" : "s");
+    }
+  });
+
+  /* ---- Latest in the Forge: JSONP label feed ---- */
+  function escapeHtml(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+  var FEED_DONE = false;
+  function feedFallback(slot) {
+    slot.innerHTML = '<p class="hok-fg-latest-empty">The Forge feed didn\u2019t load just now. '
+      + '<a href="https://projectdlab.blogspot.com/search/label/THE%20FORGE">Browse every Forge post \u2192</a></p>';
+  }
+  window.hokFgPreworkoutLatest = function (data) {
+    FEED_DONE = true;
+    var slot = document.getElementById("hok-fg-latest-list");
+    if (!slot) return;
+    var entries = (data && data.feed && data.feed.entry) || [];
+    if (!entries.length) { feedFallback(slot); return; }
+    var html = "";
+    entries.slice(0, 3).forEach(function (e) {
+      var url = "";
+      (e.link || []).forEach(function (l) { if (l.rel === "alternate") url = l.href; });
+      var title = (e.title && e.title.$t) || "Untitled";
+      var date = "";
+      if (e.published && e.published.$t) {
+        var d = new Date(e.published.$t);
+        if (!isNaN(d.getTime())) date = d.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+      }
+      if (url) {
+        html += '<div class="hok-fg-latest-item"><a href="' + url + '">' + escapeHtml(title) + "</a>"
+          + (date ? '<span class="hok-fg-latest-date">' + escapeHtml(date) + "</span>" : "") + "</div>";
+      }
+    });
+    if (html) slot.innerHTML = html; else feedFallback(slot);
+  };
+  setTimeout(function () {
+    if (!FEED_DONE) {
+      var slot = document.getElementById("hok-fg-latest-list");
+      if (slot) feedFallback(slot);
+    }
+  }, 8000);
+
+  /* ---- Save this page in My Court (same hok-court shape as the
+     My Court page: newest first, max 50, deduped by URL). ---- */
+  function initSave() {
+    var btn = document.getElementById("hok-fg-save");
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      var list = [];
+      try { list = JSON.parse(localStorage.getItem("hok-court") || "[]") || []; } catch (e) { list = []; }
+      var url = location.href;
+      var exists = false;
+      for (var i = 0; i < list.length; i++) { if (list[i] && list[i].url === url) exists = true; }
+      if (!exists) {
+        list.unshift({ title: "Kong Nutrition \u2014 Pre-Workout", url: url, blog: "Project D Lab", date: new Date().toISOString() });
+        if (list.length > 50) list.length = 50;
+        try { localStorage.setItem("hok-court", JSON.stringify(list)); } catch (e) {}
+        try { window.dispatchEvent(new CustomEvent("hok-court-changed")); } catch (e) {}
+      }
+      btn.textContent = "Saved in My Court \u265b";
+      btn.disabled = true;
+    });
+  }
+  initSave();
+})();
+//]]>
+</script>
+<script src="https://projectdlab.blogspot.com/feeds/posts/default/-/THE%20FORGE?alt=json-in-script&amp;max-results=3&amp;callback=hokFgPreworkoutLatest"></script>

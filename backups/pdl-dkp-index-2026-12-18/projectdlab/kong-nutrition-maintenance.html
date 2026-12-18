@@ -1,0 +1,541 @@
+<!-- ============================================================================
+HOUSE OF KONG — Kong Nutrition: Maintenance (Project D Lab, The Forge)
+============================================================================
+HOW TO INSTALL:
+  1. Blogger → Pages → New page. Title it exactly "Kong Nutrition — Maintenance".
+  2. In the page editor, switch to HTML view and paste this WHOLE file.
+  3. Publish. The page will live at:
+       https://projectdlab.blogspot.com/p/kong-nutrition-maintenance.html
+
+HOW IT WORKS
+  A full day of eating at maintenance: your TDEE, no deficit, no surplus
+  — how to hold the result you worked for. Phase 1 is open to everyone.
+  Phase 2 unlocks at Squire (a 7 day reading streak), Phase 3 at Knight
+  (30 days), and the Forge Master variation unlocks at Silverback
+  (100 days). The streak is read from the same localStorage key
+  (hok-streak) the King's Streak widget uses, with the same gap rule as
+  the Kong Strength Calculators page. Locked phases show a locked panel
+  with the rank needed, your current day count and a gold progress bar.
+  Your streak lives in this browser only.
+  The weekly rotation shows one of four day menus (Week A/B/C/D) by ISO
+  week number, and names when the other three return. "Latest in the
+  Forge" pulls the newest THE FORGE posts from the Project D Lab label
+  feed, and falls back to the label search if the feed fails.
+  Nothing here touches your posts. Your posts go out exactly as written.
+============================================================================= -->
+<style>
+  .hok-fg{font-family:Georgia,'Times New Roman',serif;color:#f2f2f2;background:#121212;
+    border:1px solid #3a3a3a;border-radius:14px;overflow:hidden;margin:0 auto;max-width:860px}
+  .hok-fg *{box-sizing:border-box}
+  .hok-fg-hero{position:relative;text-align:center;padding:2.8em 1.5em 2.2em;overflow:hidden;
+    background:radial-gradient(ellipse 75% 60% at 50% 26%,rgba(212,175,55,.17),transparent 70%)}
+  .hok-fg-crown{font-size:2.6em;line-height:1;color:#d4af37;text-shadow:0 0 24px rgba(212,175,55,.8)}
+  .hok-fg-eyebrow{font-size:.82em;letter-spacing:.35em;color:#d4af37;text-transform:uppercase;
+    font-family:Arial,Helvetica,sans-serif;margin:1.4em 0 0}
+  .hok-fg-hero h1{margin:.2em 0 .15em;font-size:2.3em;letter-spacing:.08em;color:#f5d76e;
+    text-transform:uppercase;
+    background:linear-gradient(100deg,#8a6d1f,#f5d76e 40%,#fff2b0 50%,#f5d76e 60%,#8a6d1f);
+    background-size:200% 100%;-webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;animation:hok-fg-shimmer 6s ease-in-out infinite}
+  @keyframes hok-fg-shimmer{0%,100%{background-position:120% 0}50%{background-position:-20% 0}}
+  .hok-fg-tag{font-size:1.05em;color:#e6e6e6;font-style:italic}
+  .hok-fg-section{padding:2.2em 1.6em;border-top:1px solid #2e2e2e}
+  .hok-fg-section h2{text-align:center;margin:0 0 .3em;font-size:1.5em;letter-spacing:.08em;
+    color:#d4af37;text-transform:uppercase}
+  .hok-fg-sub{text-align:center;color:#bdbdbd;font-style:italic;margin:0 0 1.6em;font-size:.98em}
+  .hok-fg-intro{max-width:720px;margin:0 auto 1.6em;text-align:center;font-size:1.05em;
+    line-height:1.65;color:#e0e0e0}
+  .hok-fg-intro b{color:#f5d76e}
+  .hok-fg-panel{max-width:720px;margin:0 auto 1.4em;background:#1c1a17;border:1px solid #3a3a3a;
+    border-radius:10px;padding:1.2em 1.3em;font-size:1em;line-height:1.65;color:#e0e0e0}
+  .hok-fg-panel b{color:#f5d76e}
+  .hok-fg-panel ul{margin:.4em 0 .2em;padding-left:1.3em}
+  .hok-fg-panel li{margin:.35em 0}
+  .hok-fg-table{width:100%;max-width:720px;margin:1.2em auto 0;border-collapse:collapse;
+    font-family:Arial,Helvetica,sans-serif;font-size:.92em}
+  .hok-fg-table th,.hok-fg-table td{border:1px solid #3a3a3a;padding:.55em .6em;
+    text-align:left;vertical-align:top}
+  .hok-fg-table th{background:#1c1a17;color:#f5d76e;text-align:center}
+  .hok-fg-table td.hok-fg-num{text-align:center;white-space:nowrap}
+  .hok-fg-table tr.hok-fg-total td{font-weight:700;color:#f5d76e;background:#1c1a17}
+  .hok-fg-note{max-width:720px;margin:1.4em auto 0;font-family:Arial,Helvetica,sans-serif;
+    font-size:.88em;line-height:1.65;color:#bdbdbd;font-style:italic;text-align:center}
+  .hok-fg-links{margin-top:1.4em;display:flex;flex-wrap:wrap;justify-content:center;gap:.7em}
+  .hok-fg-links a{display:inline-block;padding:.7em 1.3em;border-radius:999px;text-decoration:none;
+    font-family:Arial,Helvetica,sans-serif;font-size:.92em;font-weight:700}
+  .hok-fg-links a.gold{background:#d4af37;color:#141414}
+  .hok-fg-links a.gold:hover{background:#f5d76e}
+  .hok-fg-links a.ghost{border:1px solid #d4af37;color:#f5d76e}
+  .hok-fg-links a.ghost:hover{background:#241f18}
+  .hok-fg-phase{max-width:720px;margin:0 auto 1.6em;border:1px solid #3a3a3a;border-radius:12px;
+    overflow:hidden}
+  .hok-fg-phase-head{padding:1em 1.3em;background:#1c1a17;border-bottom:1px solid #3a3a3a;
+    display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.4em}
+  .hok-fg-phase-head h3{margin:0;color:#f5d76e;font-size:1.15em;letter-spacing:.06em;
+    text-transform:uppercase}
+  .hok-fg-rank{font-family:Arial,Helvetica,sans-serif;font-size:.78em;font-weight:700;
+    letter-spacing:.18em;text-transform:uppercase;color:#d4af37;border:1px solid #d4af37;
+    border-radius:999px;padding:.3em .9em}
+  .hok-fg-rank.open{color:#141414;background:#d4af37;border-color:#d4af37}
+  .hok-fg-phase-body{padding:1.2em 1.3em}
+  .hok-fg-phase-body p{margin:.4em 0 1em;line-height:1.65;color:#e0e0e0}
+  .hok-fg-phase-body p b{color:#f5d76e}
+  .hok-fg-lock{padding:1.6em 1.3em;text-align:center;
+    background:radial-gradient(ellipse 80% 70% at 50% 20%,rgba(212,175,55,.12),transparent 70%)}
+  .hok-fg-lock[hidden]{display:none}
+  .hok-fg-lock p{margin:.4em auto;max-width:560px;font-size:1em;line-height:1.6;color:#e0e0e0}
+  .hok-fg-lock p b{color:#f5d76e}
+  .hok-fg-lockbar{max-width:420px;height:10px;margin:1em auto .4em;background:#2c2c2c;
+    border-radius:99px;overflow:hidden;border:1px solid #3a3a3a}
+  .hok-fg-lockbar i{display:block;height:100%;width:0;
+    background:linear-gradient(90deg,#8a6d1f,#d4af37,#f5d76e)}
+  .hok-fg-lock-progress{font-family:Arial,Helvetica,sans-serif;font-size:.95em;color:#f5d76e}
+  .hok-fg-lock-note{font-family:Arial,Helvetica,sans-serif;font-size:.88em;line-height:1.65;
+    color:#bdbdbd}
+  .hok-fg-week{max-width:720px;margin:0 auto;border:1px solid #d4af37;border-radius:12px;
+    padding:1.4em 1.3em;
+    background:radial-gradient(ellipse 80% 70% at 50% 20%,rgba(212,175,55,.14),transparent 70%)}
+  .hok-fg-week-label{font-family:Arial,Helvetica,sans-serif;font-size:.78em;font-weight:700;
+    letter-spacing:.28em;text-transform:uppercase;color:#d4af37;text-align:center}
+  .hok-fg-week-title{text-align:center;font-size:1.3em;color:#f5d76e;margin:.3em 0 .2em;
+    letter-spacing:.05em;text-transform:uppercase}
+  .hok-fg-week-variant{display:none}
+  .hok-fg-week-variant.show{display:block}
+  .hok-fg-week-others{max-width:720px;margin:1em auto 0;font-family:Arial,Helvetica,sans-serif;
+    font-size:.9em;line-height:1.7;color:#bdbdbd;text-align:center}
+  .hok-fg-week-others b{color:#f5d76e}
+  .hok-fg-clips{display:grid;grid-template-columns:1fr 1fr;gap:1em;max-width:720px;margin:0 auto}
+  .hok-fg-clip{background:#1c1a17;border:1px solid #3a3a3a;border-radius:10px;padding:1em}
+  .hok-fg-clip h3{margin:0 0 .6em;font-size:1.05em;color:#f5d76e;line-height:1.4}
+  .hok-fg-embed{position:relative;width:100%;padding-bottom:56.25%;height:0;overflow:hidden;
+    border-radius:8px}
+  .hok-fg-embed iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
+  .hok-fg-thumb{display:block;margin-top:.7em;text-decoration:none}
+  .hok-fg-thumb img{width:100%;display:block;border-radius:8px;border:1px solid #3a3a3a}
+  .hok-fg-thumb span{display:block;margin-top:.4em;font-family:Arial,Helvetica,sans-serif;
+    font-size:.85em;color:#bdbdbd;text-align:center}
+  .hok-fg-latest{max-width:720px;margin:0 auto}
+  .hok-fg-latest ul{list-style:none;margin:0;padding:0}
+  .hok-fg-latest li{padding:.7em 0;border-top:1px solid #2c2c2c;font-family:Arial,Helvetica,sans-serif}
+  .hok-fg-latest a{color:#e8e8e8;text-decoration:none;font-size:1em}
+  .hok-fg-latest a:hover{color:#d4af37;text-decoration:underline}
+  .hok-fg-next{max-width:720px;margin:0 auto;border:1px solid #d4af37;border-radius:12px;
+    padding:1.6em 1.4em;text-align:center;
+    background:radial-gradient(ellipse 80% 70% at 50% 20%,rgba(212,175,55,.16),transparent 70%)}
+  .hok-fg-next h3{margin:0 0 .4em;font-size:1.3em;letter-spacing:.06em;color:#f5d76e;
+    text-transform:uppercase}
+  .hok-fg-next p{margin:.4em auto 1.2em;max-width:560px;line-height:1.6;color:#e0e0e0}
+  .hok-fg-next p b{color:#f5d76e}
+  .hok-fg-foot{text-align:center;padding:1.6em;color:#8a8a8a;font-size:.85em;
+    font-family:Arial,Helvetica,sans-serif;border-top:1px solid #2e2e2e}
+  @media (max-width:640px){
+    .hok-fg-hero h1{font-size:1.8em}
+    .hok-fg-section{padding:1.8em 1em}
+    .hok-fg-table{font-size:.85em}
+    .hok-fg-clips{grid-template-columns:1fr}
+  }
+</style>
+<div class="hok-fg" id="hok-fg-kong-nutrition-maintenance">
+  <div class="hok-fg-hero">
+    <div class="hok-fg-crown">♛</div>
+    <div class="hok-fg-eyebrow">Project D Lab · The Forge · Kong Nutrition</div>
+    <h1>Kong Nutrition — Maintenance</h1>
+    <div class="hok-fg-tag">You won the weight. Now win the keeping of it.</div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>Holding the result</h2>
+    <p class="hok-fg-sub">Maintenance is not the absence of a diet. It is the diet that never ends — because it was never a diet at all.</p>
+    <p class="hok-fg-intro">Maintenance means eating <b>at your TDEE</b> — the calories that hold you where you are. No deficit, no surplus, no white-knuckling. The work shifts from the scale to the habits: the same protein, the same training, the same sleep, but with room for a life in it. Most people who regain the weight do not fail at losing it. They fail at the part nobody celebrates — <b>the keeping of it</b>.</p>
+    <div class="hok-fg-panel"><b>Your numbers:</b> an 80 kg man with a TDEE near 2,400 kcal maintains on about <b>2,400 kcal a day</b> (most men land between 2,400 and 2,800). A 65 kg woman with a TDEE near 1,900 kcal maintains on about <b>1,900 kcal a day</b> (most women land between 1,900 and 2,300). Protein stays at <b>1.6 to 2 g per kg</b> — about 130 to 160 g for him, about 105 to 130 g for her. Do not know your TDEE? Run the numbers first:
+      <div class="hok-fg-links"><a class="gold" href="https://projectdlab.blogspot.com/p/kong-strength-standard.html">TDEE Calculator — find your number</a></div>
+    </div>
+    <p class="hok-fg-note">Iron: the standard recommended intake is 18 mg a day for women and 8 mg for men. This plan already covers it — red meat, fish, beans and greens — with vitamin C at the meal to help absorption. Tired for no clear reason? See a doctor before blaming the food — never self-diagnose anaemia.</p>
+    <p class="hok-fg-note">These plans are general information, not medical advice. If you have a medical condition, are pregnant, or are under 18, talk to a clinician or dietitian before changing how you eat.</p>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>Phase 1 — The 2,400 kcal day</h2>
+    <p class="hok-fg-sub">Open to everyone. Five meals, nothing forbidden, everything accounted for.</p>
+    <div class="hok-fg-phase" data-min="0" data-rank="Open">
+      <div class="hok-fg-phase-head"><h3>Phase 1 — The Foundation Day</h3><span class="hok-fg-rank open">Open to everyone</span></div>
+      <div class="hok-fg-phase-body" data-body>
+        <p>One idea per meal: <b>protein first, then food you enjoy, then stop when the day is done</b>. This is the day that holds your weight exactly where it is.</p>
+        <table class="hok-fg-table">
+          <tr><th>Time</th><th>Meal</th><th style="text-align:center">Kcal</th><th style="text-align:center">Protein</th></tr>
+          <tr><td class="hok-fg-num">7:30</td><td><b>Breakfast:</b> oats 60 g with milk, berries, 2 eggs</td><td class="hok-fg-num">550</td><td class="hok-fg-num">28 g</td></tr>
+          <tr><td class="hok-fg-num">13:00</td><td><b>Lunch:</b> chicken wrap with salad, a piece of fruit</td><td class="hok-fg-num">650</td><td class="hok-fg-num">45 g</td></tr>
+          <tr><td class="hok-fg-num">16:00</td><td><b>Snack:</b> Greek yoghurt 200 g with a handful of nuts</td><td class="hok-fg-num">300</td><td class="hok-fg-num">18 g</td></tr>
+          <tr><td class="hok-fg-num">19:30</td><td><b>Dinner:</b> salmon 180 g, rice 250 g cooked, vegetables</td><td class="hok-fg-num">700</td><td class="hok-fg-num">45 g</td></tr>
+          <tr><td class="hok-fg-num">21:00</td><td><b>Evening:</b> two squares of dark chocolate, herbal tea</td><td class="hok-fg-num">200</td><td class="hok-fg-num">4 g</td></tr>
+          <tr class="hok-fg-total"><td></td><td><b>Day total — about</b></td><td class="hok-fg-num"><b>2,400</b></td><td class="hok-fg-num"><b>140 g</b></td></tr>
+        </table>
+        <p class="hok-fg-note">Scale it to you: a 65 kg woman trims each meal by about a fifth and lands near 1,900 kcal with about 115 g of protein — same meals, smaller plates. A bigger man adds a glass of milk with lunch.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>Phase 2 — Recomposition</h2>
+    <p class="hok-fg-sub">Unlocks at Squire. Same calories, better body.</p>
+    <div class="hok-fg-phase" data-min="7" data-rank="Squire">
+      <div class="hok-fg-phase-head"><h3>Phase 2 — Recomposition</h3><span class="hok-fg-rank" data-rank-badge>Opens at Squire</span></div>
+      <div class="hok-fg-phase-body" data-body>
+        <p>Recomposition is the quiet magic of maintenance: eat at TDEE, train hard, and let the body slowly swap fat for muscle. No deficit, no surplus — just time and consistency. The food stays at Phase 1, but the protein pushes to the top of the range, <b>2 g per kg</b>, and the carbs move to <b>around training</b>: a bigger meal before, a bigger meal after, a lighter one when you are sitting still.</p>
+        <p>Expect the scale to barely move. That is the point. The mirror moves instead — slowly, over months, which is exactly how long it took to build the body you are maintaining. Take a photo once a month, same light, same pose. The scale will lie to you about recomposition. The photo will not.</p>
+      </div>
+      <div class="hok-fg-lock" data-lock hidden>
+        <p><b>Phase 2 opens at Squire</b> — 7 days of showing up. Read one House of Kong post a day, seven days in a row, and the recomposition plan unlocks.</p>
+        <div class="hok-fg-lockbar"><i data-bar></i></div>
+        <p class="hok-fg-lock-progress" data-prog></p>
+        <p class="hok-fg-lock-note">Read one post a day to build your streak. Your streak lives in this browser only — it does not follow you to another device, and clearing your browser data starts it over.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>Phase 3 — The year-long hold</h2>
+    <p class="hok-fg-sub">Unlocks at Knight. Maintenance is a season, not a sentence.</p>
+    <div class="hok-fg-phase" data-min="30" data-rank="Knight">
+      <div class="hok-fg-phase-head"><h3>Phase 3 — The Long Hold</h3><span class="hok-fg-rank" data-rank-badge>Opens at Knight</span></div>
+      <div class="hok-fg-phase-body" data-body>
+        <p>A year of maintenance is not twelve identical months. It has seasons, and each one has a job:</p>
+        <div class="hok-fg-panel">
+          <ul>
+            <li><b>Winter — the build.</b> Short days, heavy training, a small surplus if you want it. This is when the <a href="https://projectdlab.blogspot.com/p/kong-nutrition-bulking.html" style="color:#f5d76e">Bulking plan</a> earns its keep.</li>
+            <li><b>Spring — the tidy.</b> A short, gentle cut of 4 to 6 weeks if the winter added more than muscle. See the <a href="https://projectdlab.blogspot.com/p/kong-nutrition-cutting.html" style="color:#f5d76e">Cutting plan</a>.</li>
+            <li><b>Summer — the show.</b> Hold at maintenance, train hard, enjoy the result. This is the payoff season.</li>
+            <li><b>Autumn — the reset.</b> Back to basics: sleep, steps, protein, the food rules. The season that makes the other three possible.</li>
+          </ul>
+        </div>
+        <p>One bad week does not end a year. One bad month does not either. The hold is not about perfection — it is about returning, every time, without drama.</p>
+      </div>
+      <div class="hok-fg-lock" data-lock hidden>
+        <p><b>Phase 3 opens at Knight</b> — 30 days of showing up. Read one House of Kong post a day, thirty days in a row, and the year-long hold unlocks.</p>
+        <div class="hok-fg-lockbar"><i data-bar></i></div>
+        <p class="hok-fg-lock-progress" data-prog></p>
+        <p class="hok-fg-lock-note">Read one post a day to build your streak. Your streak lives in this browser only — it does not follow you to another device, and clearing your browser data starts it over.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>Forge Master — Your maintenance blueprint</h2>
+    <p class="hok-fg-sub">Unlocks at Silverback. The plan you write for yourself.</p>
+    <div class="hok-fg-phase" data-min="100" data-rank="Silverback">
+      <div class="hok-fg-phase-head"><h3>Forge Master Variation</h3><span class="hok-fg-rank" data-rank-badge>Opens at Silverback</span></div>
+      <div class="hok-fg-phase-body" data-body>
+        <p>One hundred days in, maintenance stops being a plan you follow and becomes a system you run. The Forge Master blueprint:</p>
+        <div class="hok-fg-panel"><b>Your own maintenance, in five lines:</b>
+          <ul>
+            <li><b>Your number:</b> your TDEE, recalculated every time your weight changes by 5 kg or your training changes for a month. Re-run the <a href="https://projectdlab.blogspot.com/p/kong-strength-standard.html" style="color:#f5d76e">TDEE calculator</a> — bodies change, numbers follow.</li>
+            <li><b>Your floor:</b> protein at 1.6 g per kg, every day, no exceptions. Everything else is negotiable; this is not.</li>
+            <li><b>Your guardrails:</b> weigh in twice a week. If the average climbs 2 kg and stays there for a month, pull 200 kcal a day until it settles. If it drops 2 kg, add 200.</li>
+            <li><b>Your seasons:</b> one build, one tidy, one show, one reset — every year, in that order.</li>
+            <li><b>Your rule:</b> never let a bad week become a bad month. Return on Monday. Return on Tuesday. Just return.</li>
+          </ul>
+        </div>
+        <p>Write it down, keep it somewhere you will see it, and let the system carry you on the days your willpower will not.</p>
+      </div>
+      <div class="hok-fg-lock" data-lock hidden>
+        <p><b>The Forge Master variation opens at Silverback</b> — 100 days of showing up. A hundred days of reading, and you earn the blueprint instead of the menu.</p>
+        <div class="hok-fg-lockbar"><i data-bar></i></div>
+        <p class="hok-fg-lock-progress" data-prog></p>
+        <p class="hok-fg-lock-note">Read one post a day to build your streak. Your streak lives in this browser only — it does not follow you to another device, and clearing your browser data starts it over.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>This week in the Forge</h2>
+    <p class="hok-fg-sub">Four maintenance weeks, on rotation. This week&rsquo;s menu is below — the others come back around.</p>
+    <div class="hok-fg-week">
+      <div class="hok-fg-week-label">Week <span data-week-num></span> · The rotation</div>
+      <div class="hok-fg-week-variant" data-variant="0" data-variant-name="The Steady Week">
+        <div class="hok-fg-week-title">Week A — The Steady Week</div>
+        <table class="hok-fg-table">
+          <tr><th>Meal</th><th>What&rsquo;s on the plate</th><th style="text-align:center">Kcal</th></tr>
+          <tr><td><b>Breakfast</b></td><td>Oats with milk and berries, 2 eggs</td><td class="hok-fg-num">550</td></tr>
+          <tr><td><b>Lunch</b></td><td>Chicken wrap with salad, a piece of fruit</td><td class="hok-fg-num">650</td></tr>
+          <tr><td><b>Snack</b></td><td>Greek yoghurt with nuts</td><td class="hok-fg-num">300</td></tr>
+          <tr><td><b>Dinner</b></td><td>Salmon, rice, vegetables</td><td class="hok-fg-num">700</td></tr>
+          <tr><td><b>Evening</b></td><td>Dark chocolate, herbal tea</td><td class="hok-fg-num">200</td></tr>
+          <tr class="hok-fg-total"><td></td><td><b>Day total — about</b></td><td class="hok-fg-num"><b>2,400</b></td></tr>
+        </table>
+      </div>
+      <div class="hok-fg-week-variant" data-variant="1" data-variant-name="The Social Week">
+        <div class="hok-fg-week-title">Week B — The Social Week</div>
+        <table class="hok-fg-table">
+          <tr><th>Meal</th><th>What&rsquo;s on the plate</th><th style="text-align:center">Kcal</th></tr>
+          <tr><td><b>Breakfast</b></td><td>Eggs on toast with tomato and spinach</td><td class="hok-fg-num">500</td></tr>
+          <tr><td><b>Lunch</b></td><td>Light: soup and a bread roll, saving room for tonight</td><td class="hok-fg-num">450</td></tr>
+          <tr><td><b>Snack</b></td><td>An apple and a coffee — the calm before dinner out</td><td class="hok-fg-num">150</td></tr>
+          <tr><td><b>Dinner out</b></td><td>Restaurant meal: protein, vegetables, one glass of wine, dessert shared</td><td class="hok-fg-num">1,100</td></tr>
+          <tr><td><b>Evening</b></td><td>Herbal tea — the day is done, and it was a good one</td><td class="hok-fg-num">0</td></tr>
+          <tr class="hok-fg-total"><td></td><td><b>Day total — about</b></td><td class="hok-fg-num"><b>2,200</b></td></tr>
+        </table>
+      </div>
+      <div class="hok-fg-week-variant" data-variant="2" data-variant-name="The Busy Week">
+        <div class="hok-fg-week-title">Week C — The Busy Week</div>
+        <table class="hok-fg-table">
+          <tr><th>Meal</th><th>What&rsquo;s on the plate</th><th style="text-align:center">Kcal</th></tr>
+          <tr><td><b>Breakfast</b></td><td>Overnight oats, made Sunday, eaten all week</td><td class="hok-fg-num">500</td></tr>
+          <tr><td><b>Lunch</b></td><td>Batch-cooked chicken and rice, reheated</td><td class="hok-fg-num">650</td></tr>
+          <tr><td><b>Snack</b></td><td>Protein shake and a banana</td><td class="hok-fg-num">300</td></tr>
+          <tr><td><b>Dinner</b></td><td>Slow-cooker beef stew with potatoes</td><td class="hok-fg-num">750</td></tr>
+          <tr><td><b>Evening</b></td><td>Greek yoghurt with honey</td><td class="hok-fg-num">200</td></tr>
+          <tr class="hok-fg-total"><td></td><td><b>Day total — about</b></td><td class="hok-fg-num"><b>2,400</b></td></tr>
+        </table>
+      </div>
+      <div class="hok-fg-week-variant" data-variant="3" data-variant-name="The Holiday Week">
+        <div class="hok-fg-week-title">Week D — The Holiday Week</div>
+        <table class="hok-fg-table">
+          <tr><th>Meal</th><th>What&rsquo;s on the plate</th><th style="text-align:center">Kcal</th></tr>
+          <tr><td><b>Breakfast</b></td><td>Hotel breakfast: eggs, fruit, toast — skip the pastries, mostly</td><td class="hok-fg-num">600</td></tr>
+          <tr><td><b>Lunch</b></td><td>Whatever the day brings — walk to find it, that counts too</td><td class="hok-fg-num">700</td></tr>
+          <tr><td><b>Snack</b></td><td>Local fruit and a coffee</td><td class="hok-fg-num">200</td></tr>
+          <tr><td><b>Dinner</b></td><td>One good meal, protein first, dessert if it is worth it</td><td class="hok-fg-num">800</td></tr>
+          <tr><td><b>Evening</b></td><td>A walk, not a snack — the best digestif there is</td><td class="hok-fg-num">0</td></tr>
+          <tr class="hok-fg-total"><td></td><td><b>Day total — about</b></td><td class="hok-fg-num"><b>2,300</b></td></tr>
+        </table>
+      </div>
+    </div>
+    <p class="hok-fg-week-others" data-week-others></p>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>The 80/20 rule</h2>
+    <p class="hok-fg-sub">Eighty percent on plan, twenty percent on life. That is not a compromise — that is the plan.</p>
+    <p class="hok-fg-intro">Four out of five meals look like Phase 1: protein, vegetables, food you cooked or chose with intent. One out of five is life — the birthday cake, the Friday pizza, the meal your grandmother made. The 80 keeps the result. The 20 keeps you sane. A maintenance plan with no room for a birthday is a plan you will quit by the second birthday.</p>
+    <p class="hok-fg-note">The 20 is not a cheat day. It is one meal in five, chosen on purpose, enjoyed fully, and then the next meal is back on plan. The difference between a treat and a binge is whether you decided it in advance.</p>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>Eating out</h2>
+    <p class="hok-fg-sub">Restaurants are not the enemy. The bread basket is a trap, not a test.</p>
+    <div class="hok-fg-panel">
+      <ul>
+        <li><b>Pick the protein first.</b> Grilled fish, chicken, steak — then build the plate around it.</li>
+        <li><b>Vegetables instead of chips.</b> Not because chips are evil, but because the vegetables leave room for dessert, and dessert is the better trade.</li>
+        <li><b>One drink, not three.</b> Alcohol pauses fat burning while your body deals with it, and it lowers every good decision you made before it arrived.</li>
+        <li><b>Half the dessert, all of the pleasure.</b> Share it. The first three bites are the best ones anyway.</li>
+        <li><b>One meal out does not need a lighter day after.</b> Eat normally tomorrow. Punishing yesterday with hunger today is how a meal becomes a spiral.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>Holidays</h2>
+    <p class="hok-fg-sub">A holiday is a week, not a verdict.</p>
+    <div class="hok-fg-panel">
+      <ul>
+        <li><b>Keep the anchors:</b> protein at breakfast, a walk every day, water before everything. Three anchors survive any holiday.</li>
+        <li><b>Train twice if you can, zero times if you cannot.</b> Two sessions hold the muscle; zero sessions for a week costs almost nothing. The gym will be there when you get back.</li>
+        <li><b>Expect 1 to 2 kg on the scale when you return.</b> That is food, water and salt, not fat. It leaves within a week of normal eating.</li>
+        <li><b>The rule of the return:</b> first normal meal back home, first normal training session, first normal sleep. No detox, no punishment, no &ldquo;starting Monday&rdquo; — start at the next meal.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>The long game</h2>
+    <p class="hok-fg-sub">Nobody remembers the week you ate perfectly. Everybody remembers the year you never quit.</p>
+    <p class="hok-fg-intro">Maintenance is measured in years, not weeks. The people who keep the result are not the ones with the strongest willpower — they are the ones with the simplest system: <b>protein at every meal, training three times a week, a walk every day, a weigh-in twice a week, and a return to plan after every wobble</b>. Boring? Yes. That is why it works. Excitement is for the cut and the bulk. Maintenance is for the keeping — and the keeping is the whole point.</p>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>Watch: holding the result</h2>
+    <p class="hok-fg-sub">Two guides worth your time before you step off the diet.</p>
+    <div class="hok-fg-clips">
+      <div class="hok-fg-clip">
+        <h3>The Maintenance Phase | Fat Loss Dieting Made Simple #8 — Renaissance Periodization</h3>
+        <div class="hok-fg-embed"><iframe src="https://www.youtube.com/embed/VLlX6_2Ris8" title="The Maintenance Phase | Fat Loss Dieting Made Simple #8" allowfullscreen></iframe></div>
+        <a class="hok-fg-thumb" href="https://www.youtube.com/watch?v=VLlX6_2Ris8"><img src="https://i.ytimg.com/vi/VLlX6_2Ris8/hqdefault.jpg" alt="Thumbnail: The Maintenance Phase | Fat Loss Dieting Made Simple #8"><span>Watch on YouTube →</span></a>
+      </div>
+      <div class="hok-fg-clip">
+        <h3>Weight Maintenance Diet | How To Increase Calories After A Diet To Maintain Weight Loss — Paul Salter</h3>
+        <div class="hok-fg-embed"><iframe src="https://www.youtube.com/embed/PaPwWwBbiRk" title="Weight Maintenance Diet | How To Increase Calories After A Diet To Maintain Weight Loss" allowfullscreen></iframe></div>
+        <a class="hok-fg-thumb" href="https://www.youtube.com/watch?v=PaPwWwBbiRk"><img src="https://i.ytimg.com/vi/PaPwWwBbiRk/hqdefault.jpg" alt="Thumbnail: Weight Maintenance Diet | How To Increase Calories After A Diet To Maintain Weight Loss"><span>Watch on YouTube →</span></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>Latest in the Forge</h2>
+    <p class="hok-fg-sub">New Forge drops, fresh from the label feed.</p>
+    <div class="hok-fg-latest">
+      <ul id="hok-fg-latest-list"><li>Finding the latest Forge posts…</li></ul>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <div class="hok-fg-next">
+      <h3>What&rsquo;s next</h3>
+      <p>Maintenance is the base camp — from here you choose the next climb. <b>Shredded</b> sharpens what you built, <b>Build</b> adds more of it. Log the holding pattern in <b>the King&rsquo;s Ledger</b>, so a slow drift gets caught before it becomes a slide.</p>
+      <div class="hok-fg-links">
+        <a class="gold" href="https://projectdlab.blogspot.com/p/kong-training-shredded.html">The Shredded Program →</a>
+        <a class="gold" href="https://projectdlab.blogspot.com/p/kong-training-build.html">The Build Program →</a>
+        <a class="ghost" href="https://projectdlab.blogspot.com/p/the-kings-ledger.html">Log it in the King&rsquo;s Ledger</a>
+        <a class="ghost" href="https://projectdlab.blogspot.com/p/my-court.html">Save this plan in My Court</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <div class="hok-fg-links" style="margin-top:0">
+      <a class="ghost" href="https://projectdlab.blogspot.com/p/kong-training.html">Kong Training — the programs these meals fuel</a>
+      <a class="ghost" href="https://projectdlab.blogspot.com/p/kong-combat_01261028937.html">Kong Combat</a>
+      <a class="ghost" href="https://projectdlab.blogspot.com/p/the-great-lock-in-30-day-challenge.html">The Great Lock-In — 30 days</a>
+    </div>
+  </div>
+
+  <div class="hok-fg-foot">House of Kong · Project D Lab · Culture · Movement · Dominance · Est. July 2019</div>
+</div>
+<script>
+//<![CDATA[
+(function () {
+  /* ---- Streak reader: copied verbatim from the Kong Strength Calculators
+     page (kong-strength-calculators-page.html). Same localStorage key
+     (hok-streak), same gap rule: a gap of more than one missed day resets
+     the count, unless a Streak Freeze covers the missed day. ---- */
+  function streakCount() {
+    var s = { count: 0, lastDate: "" };
+    try {
+      var p = JSON.parse(localStorage.getItem("hok-streak") || "null");
+      if (p && typeof p.count === "number") s.count = Math.max(0, p.count);
+      if (p && typeof p.lastDate === "string") s.lastDate = p.lastDate;
+    } catch (e) { return 0; }
+    if (!s.lastDate) return 0;
+    var parts = s.lastDate.split("-");
+    if (parts.length !== 3) return 0;
+    var last = new Date(+parts[0], +parts[1] - 1, +parts[2]);
+    if (isNaN(last.getTime())) return 0;
+    var today = new Date();
+    var gap = Math.round((Date.UTC(today.getFullYear(), today.getMonth(), today.getDate())
+      - Date.UTC(last.getFullYear(), last.getMonth(), last.getDate())) / 86400000);
+    if (gap <= 1) return s.count;
+    if (gap === 2) {
+      var missed = new Date(last.getFullYear(), last.getMonth(), last.getDate() + 1);
+      var mk = "hok-streak-freeze-" + missed.getFullYear() + "-"
+        + (missed.getMonth() + 1 < 10 ? "0" : "") + (missed.getMonth() + 1);
+      try { return localStorage.getItem(mk) === "available" ? s.count : 0; }
+      catch (e) { return 0; }
+    }
+    return 0;
+  }
+  var STREAK_N = streakCount();
+
+  /* ---- Phased plans: Phase 1 (min 0) is always open; Phase 2 opens at
+     Squire (7), Phase 3 at Knight (30), Forge Master at Silverback (100).
+     Locked phases show the locked panel with rank, day count and bar. ---- */
+  function escapeHtml(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+  function gatePhases() {
+    var phases = document.querySelectorAll(".hok-fg-phase");
+    for (var i = 0; i < phases.length; i++) {
+      var ph = phases[i];
+      var min = parseInt(ph.getAttribute("data-min") || "0", 10);
+      var rank = ph.getAttribute("data-rank") || "";
+      var body = ph.querySelector("[data-body]");
+      var lock = ph.querySelector("[data-lock]");
+      var badge = ph.querySelector("[data-rank-badge]");
+      if (min <= 0 || STREAK_N >= min) {
+        if (body) body.style.display = "";
+        if (lock) lock.hidden = true;
+        if (badge) { badge.textContent = "Unlocked \u265b"; badge.classList.add("open"); }
+      } else {
+        if (body) body.style.display = "none";
+        if (lock) {
+          lock.hidden = false;
+          var bar = lock.querySelector("[data-bar]");
+          if (bar) bar.style.width = Math.min(100, Math.round(STREAK_N / min * 100)) + "%";
+          var prog = lock.querySelector("[data-prog]");
+          if (prog) {
+            prog.textContent = STREAK_N <= 0
+              ? "You haven\u2019t started your streak yet. Read one post today, and day one begins."
+              : "You\u2019re on day " + STREAK_N + " \u2014 " + (min - STREAK_N) + " more day"
+                + ((min - STREAK_N) === 1 ? "" : "s") + " to " + rank + ".";
+          }
+        }
+      }
+    }
+  }
+
+  /* ---- Weekly rotation: ISO week number, variant = week % 4 (A/B/C/D).
+     This week shows; the other three are named with when they return. ---- */
+  function isoWeek(d) {
+    var t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+    var day = t.getUTCDay() || 7;
+    t.setUTCDate(t.getUTCDate() + 4 - day);
+    var ys = new Date(Date.UTC(t.getUTCFullYear(), 0, 1));
+    return Math.ceil((((t - ys) / 86400000) + 1) / 7);
+  }
+  function rotateWeeks() {
+    var week = isoWeek(new Date());
+    var vi = week % 4;
+    var letters = ["A", "B", "C", "D"];
+    var numSlot = document.querySelector("[data-week-num]");
+    if (numSlot) numSlot.textContent = week + " \u00b7 Week " + letters[vi];
+    var variants = document.querySelectorAll(".hok-fg-week-variant");
+    var others = [];
+    for (var i = 0; i < variants.length; i++) {
+      var v = variants[i];
+      var idx = parseInt(v.getAttribute("data-variant") || "0", 10);
+      var name = v.getAttribute("data-variant-name") || ("Week " + letters[idx]);
+      if (idx === vi) { v.classList.add("show"); }
+      else {
+        var away = (idx - vi + 4) % 4;
+        var when = away === 1 ? "next week" : "in " + away + " weeks";
+        others.push("<b>Week " + letters[idx] + " \u2014 " + escapeHtml(name) + "</b> returns " + when);
+      }
+    }
+    var slot = document.querySelector("[data-week-others]");
+    if (slot && others.length) slot.innerHTML = "Also on rotation: " + others.join(" \u00b7 ") + ".";
+  }
+
+  /* ---- Latest in the Forge: JSONP label feed, 3 newest THE FORGE posts.
+     Falls back to the label search if the feed fails or is empty. ---- */
+  function fetchLatest() {
+    var slot = document.getElementById("hok-fg-latest-list");
+    if (!slot) return;
+    var done = false;
+    var fn = "hokFgMaintFeed" + Date.now() + "_" + Math.floor(Math.random() * 1e6);
+    var timer = setTimeout(function () { finish(null); }, 8000);
+    window[fn] = function (data) { finish(data); };
+    function finish(data) {
+      if (done) return; done = true; clearTimeout(timer);
+      var s = document.getElementById(fn); if (s) s.remove();
+      try { delete window[fn]; } catch (e) { window[fn] = undefined; }
+      var items = [];
+      if (data && data.feed && data.feed.entry) {
+        data.feed.entry.forEach(function (e) {
+          var url = "";
+          (e.link || []).forEach(function (l) { if (l.rel === "alternate") url = l.href; });
+          if (url) items.push({ title: (e.title && e.title.$t) || "", url: url });
+        });
+      }
+      if (items.length) {
+        var html = "";
+        items.forEach(function (p) {
+          html += '<li><a href="' + p.url + '">' + escapeHtml(p.title) + "</a></li>";
+        });
+        slot.innerHTML = html;
+      } else {
+        slot.innerHTML = '<li><a href="https://projectdlab.blogspot.com/search/label/THE%20FORGE">Browse everything labelled THE FORGE \u2192</a></li>';
+      }
+    }
+    var sc = document.createElement("script");
+    sc.id = fn; sc.async = true;
+    sc.src = "https://projectdlab.blogspot.com/feeds/posts/default/-/THE%20FORGE?alt=json-in-script&max-results=3&callback=" + fn;
+    sc.onerror = function () { finish(null); };
+    document.head.appendChild(sc);
+  }
+
+  function init() { gatePhases(); rotateWeeks(); fetchLatest(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+//]]>
+</script>

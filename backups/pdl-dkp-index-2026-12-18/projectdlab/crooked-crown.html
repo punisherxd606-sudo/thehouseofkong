@@ -1,0 +1,990 @@
+<title>Crooked Crown</title>
+<meta content="cover" name="claude:viewport-fit-sides"></meta>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&amp;family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&amp;family=DM+Mono:wght@300;400;500&amp;display=swap" rel="stylesheet"></link>
+
+<style>
+/* ── CROOKED CROWN INDEX — HARDENED AGAINST BLOGGER THEME OVERRIDES ──
+   Always dark. All color rules use !important + #cc-root scoping
+   so .lg-glass / .lg-tile / .lg-clear cannot override text or backgrounds.
+   ──────────────────────────────────────────────────────────────────── */
+
+/* Force the wrapper to establish its own stacking context */
+#cc-root {
+  --bg:        #0c0a08;
+  --bg2:       #121009;
+  --bg3:       #18150c;
+  --surface:   #161210;
+  --border:    rgba(196,154,72,0.22);
+  --accent:    #c49a48;
+  --accent-lo: rgba(196,154,72,0.12);
+  --accent-hi: #e2bc72;
+  --fg:        #f0e6d0;
+  --fg-mid:    rgba(240,230,208,0.6);
+  --fg-lo:     rgba(240,230,208,0.38);
+  --fg-xlo:    rgba(240,230,208,0.16);
+  color-scheme: dark;
+  all: initial;
+  display: block !important;
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-size: 18px !important;
+  line-height: 1.75 !important;
+  -webkit-font-smoothing: antialiased;
+  color: #f0e6d0 !important;
+  background: #0c0a08 !important;
+}
+
+/* Reset everything inside cc-root */
+#cc-root *, #cc-root *::before, #cc-root *::after {
+  box-sizing: border-box !important;
+  margin: 0;
+  padding: 0;
+  /* Cancel any .lg-* text-shadow injections */
+  text-shadow: none !important;
+}
+
+/* ── GUTTER ──────────────────────────────────────────────────────── */
+#cc-root .gutter {
+  padding-left:  max(16px, env(safe-area-inset-left,  0px)) !important;
+  padding-right: max(16px, env(safe-area-inset-right, 0px)) !important;
+}
+
+/* ── TOPBAR ────────────────────────────────────────────────────────── */
+#cc-root .topbar {
+  background: #0c0a08 !important;
+  border-bottom: 1px solid rgba(196,154,72,0.22) !important;
+  padding-block: 10px !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 12px !important;
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 10 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+#cc-root .topbar-brand {
+  font-family: 'Playfair Display', serif !important;
+  font-size: 1rem !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.03em !important;
+  color: #f0e6d0 !important;
+  text-decoration: none !important;
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+#cc-root .topbar-brand em { color: #c49a48 !important; font-style: italic !important; }
+#cc-root .topbar-site {
+  font-family: 'DM Mono', monospace !important;
+  font-size: 8px !important;
+  letter-spacing: 0.25em !important;
+  text-transform: uppercase !important;
+  color: rgba(240,230,208,0.38) !important;
+  background: none !important;
+}
+
+/* ── MASTHEAD ──────────────────────────────────────────────────────── */
+#cc-root .mast {
+  background: #121009 !important;
+  text-align: center !important;
+  position: relative !important;
+  overflow: hidden !important;
+  padding-block: 56px 44px !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: none !important;
+}
+#cc-root .mast::before {
+  content: '' !important;
+  position: absolute !important;
+  inset: 0 !important;
+  background: radial-gradient(ellipse at 50% -5%, rgba(196,154,72,0.13) 0%, transparent 65%) !important;
+  pointer-events: none !important;
+}
+#cc-root .mast::after {
+  content: '' !important;
+  position: absolute !important;
+  inset: 0 !important;
+  background: repeating-linear-gradient(90deg,transparent,transparent 88px,rgba(196,154,72,0.025) 88px,rgba(196,154,72,0.025) 89px) !important;
+  pointer-events: none !important;
+}
+#cc-root .mast-inner { position: relative !important; z-index: 1 !important; }
+
+#cc-root .mascot-frame {
+  width: 310px !important;
+  height: 310px !important;
+  margin: 0 auto 28px !important;
+  position: relative !important;
+  display: block !important;
+}
+#cc-root .mascot-frame::before {
+  content: '' !important;
+  position: absolute !important;
+  inset: -4px !important;
+  border-radius: 20px !important;
+  background: linear-gradient(135deg, #c49a48 0%, transparent 55%) !important;
+  opacity: 0.35 !important;
+}
+#cc-root .mascot-img {
+  width: 310px !important;
+  height: 310px !important;
+  object-fit: cover !important;
+  border-radius: 16px !important;
+  border: 2px solid #c49a48 !important;
+  box-shadow: 0 0 0 6px rgba(196,154,72,0.12), 0 0 60px rgba(196,154,72,0.18), 0 20px 60px rgba(0,0,0,0.65) !important;
+  display: block !important;
+  position: relative !important;
+  animation: cc-float 5s ease-in-out infinite !important;
+}
+@keyframes cc-float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-9px); }
+}
+@media (prefers-reduced-motion: reduce) { #cc-root .mascot-img { animation: none !important; } }
+
+#cc-root .eyebrow {
+  font-family: 'DM Mono', monospace !important;
+  font-size: 9px !important;
+  letter-spacing: 0.38em !important;
+  text-transform: uppercase !important;
+  color: #c49a48 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 14px !important;
+  margin-bottom: 16px !important;
+  background: none !important;
+}
+#cc-root .eyebrow::before, #cc-root .eyebrow::after {
+  content: '' !important;
+  width: 32px !important; height: 1px !important;
+  background: #c49a48 !important;
+  opacity: 0.45 !important;
+}
+#cc-root .mast-title {
+  font-family: 'Playfair Display', serif !important;
+  font-size: clamp(44px, 10vw, 90px) !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.02em !important;
+  line-height: 0.9 !important;
+  color: #f0e6d0 !important;
+  margin-bottom: 14px !important;
+  background: none !important;
+}
+#cc-root .mast-title em { color: #c49a48 !important; font-style: italic !important; }
+#cc-root .mast-tagline {
+  font-family: 'Cormorant Garamond', serif !important;
+  font-style: italic !important;
+  font-size: clamp(15px, 2.2vw, 19px) !important;
+  color: rgba(240,230,208,0.6) !important;
+  margin-bottom: 8px !important;
+  background: none !important;
+}
+#cc-root .mast-byline {
+  font-family: 'DM Mono', monospace !important;
+  font-size: 9px !important;
+  letter-spacing: 0.28em !important;
+  text-transform: uppercase !important;
+  color: rgba(240,230,208,0.38) !important;
+  background: none !important;
+}
+#cc-root .mast-byline strong { color: #e2bc72 !important; font-weight: 400 !important; }
+
+/* ── TICKER ──────────────────────────────────────────────────────── */
+#cc-root .ticker {
+  background: #c49a48 !important;
+  color: #0c0a08 !important;
+  padding-block: 9px !important;
+  overflow: hidden !important;
+  white-space: nowrap !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  border: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+#cc-root .ticker-track {
+  display: inline-block !important;
+  font-family: 'DM Mono', monospace !important;
+  font-size: 9px !important;
+  letter-spacing: 0.22em !important;
+  text-transform: uppercase !important;
+  font-weight: 500 !important;
+  color: #0c0a08 !important;
+  animation: cc-ticker 70s linear infinite !important;
+  background: none !important;
+}
+@keyframes cc-ticker {
+  from { transform: translateX(100vw); }
+  to   { transform: translateX(-100%); }
+}
+
+/* ── STATUS BAR ────────────────────────────────────────────────────── */
+#cc-root .statusbar {
+  background: #0c0a08 !important;
+  border-bottom: 1px solid rgba(196,154,72,0.22) !important;
+  padding-block: 11px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+#cc-root .status-badge {
+  font-family: 'DM Mono', monospace !important;
+  font-size: 8px !important;
+  letter-spacing: 0.22em !important;
+  text-transform: uppercase !important;
+  color: #c49a48 !important;
+  border: 1px solid rgba(196,154,72,0.22) !important;
+  padding: 4px 11px !important;
+  background: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+#cc-root .status-live {
+  font-family: 'DM Mono', monospace !important;
+  font-size: 8px !important;
+  letter-spacing: 0.18em !important;
+  text-transform: uppercase !important;
+  color: rgba(240,230,208,0.38) !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  background: none !important;
+}
+#cc-root .dot {
+  width: 6px !important; height: 6px !important;
+  border-radius: 50% !important;
+  background: #e2bc72 !important;
+  animation: cc-blink 2.2s ease-in-out infinite !important;
+  flex-shrink: 0 !important;
+}
+@keyframes cc-blink { 0%,100%{opacity:1} 50%{opacity:0.25} }
+
+/* ── SECTION LABEL ───────────────────────────────────────────────── */
+#cc-root .section-label {
+  font-family: 'DM Mono', monospace !important;
+  font-size: 9px !important;
+  letter-spacing: 0.38em !important;
+  text-transform: uppercase !important;
+  color: rgba(240,230,208,0.38) !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+  margin-bottom: 22px !important;
+  background: none !important;
+}
+#cc-root .section-label::after {
+  content: '' !important;
+  flex: 1 !important;
+  height: 1px !important;
+  background: rgba(196,154,72,0.22) !important;
+}
+
+/* ── ZONE ────────────────────────────────────────────────────────── */
+#cc-root .zone {
+  background: #0c0a08 !important;
+  padding-block: 52px 80px !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: none !important;
+}
+
+/* ── FEATURED ────────────────────────────────────────────────────── */
+#cc-root .featured {
+  display: block !important;
+  text-decoration: none !important;
+  color: #f0e6d0 !important;
+  background: #121009 !important;
+  border: 1px solid rgba(196,154,72,0.22) !important;
+  border-left: 3px solid #c49a48 !important;
+  padding: 36px 36px 36px 32px !important;
+  margin-bottom: 3px !important;
+  position: relative !important;
+  overflow: hidden !important;
+  transition: background 0.18s !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+#cc-root .featured:hover { background: #18150c !important; }
+#cc-root .featured::before {
+  content: '' !important;
+  position: absolute !important;
+  top: 0 !important; right: 0 !important;
+  width: 240px !important; height: 240px !important;
+  background: radial-gradient(circle, rgba(196,154,72,0.07) 0%, transparent 70%) !important;
+  pointer-events: none !important;
+}
+#cc-root .featured-row {
+  display: flex !important;
+  gap: 24px !important;
+  align-items: flex-start !important;
+  position: relative !important;
+  z-index: 1 !important;
+}
+#cc-root .featured-mascot {
+  width: 68px !important; height: 68px !important;
+  border-radius: 10px !important;
+  border: 1px solid #c49a48 !important;
+  overflow: hidden !important;
+  flex-shrink: 0 !important;
+  box-shadow: 0 0 18px rgba(196,154,72,0.18) !important;
+}
+#cc-root .featured-mascot img { width: 100% !important; height: 100% !important; object-fit: cover !important; display: block !important; }
+#cc-root .featured-body { flex: 1 !important; min-width: 0 !important; }
+#cc-root .featured-badges {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  margin-bottom: 14px !important;
+  flex-wrap: wrap !important;
+}
+#cc-root .badge-new {
+  font-family: 'DM Mono', monospace !important;
+  font-size: 8px !important;
+  letter-spacing: 0.28em !important;
+  text-transform: uppercase !important;
+  background: #c49a48 !important;
+  color: #0c0a08 !important;
+  padding: 4px 10px !important;
+  font-weight: 500 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+#cc-root .badge-ep {
+  font-family: 'DM Mono', monospace !important;
+  font-size: 9px !important;
+  letter-spacing: 0.22em !important;
+  text-transform: uppercase !important;
+  color: #c49a48 !important;
+  background: none !important;
+}
+#cc-root .featured-title {
+  font-family: 'Playfair Display', serif !important;
+  font-size: clamp(22px, 4vw, 36px) !important;
+  font-weight: 900 !important;
+  line-height: 1.08 !important;
+  letter-spacing: -0.015em !important;
+  color: #f0e6d0 !important;
+  margin-bottom: 12px !important;
+  background: none !important;
+}
+#cc-root .featured:hover .featured-title { color: #e2bc72 !important; }
+#cc-root .featured-excerpt {
+  font-family: 'Cormorant Garamond', serif !important;
+  font-style: italic !important;
+  font-size: clamp(14px, 1.8vw, 17px) !important;
+  color: rgba(240,230,208,0.6) !important;
+  line-height: 1.55 !important;
+  margin-bottom: 20px !important;
+  max-width: 540px !important;
+  background: none !important;
+}
+#cc-root .featured-meta {
+  display: flex !important;
+  align-items: center !important;
+  gap: 18px !important;
+  flex-wrap: wrap !important;
+}
+#cc-root .meta-cat {
+  font-family: 'DM Mono', monospace !important;
+  font-size: 9px !important;
+  letter-spacing: 0.2em !important;
+  text-transform: uppercase !important;
+  color: #c49a48 !important;
+  border-left: 2px solid #c49a48 !important;
+  padding-left: 8px !important;
+  background: none !important;
+}
+#cc-root .meta-date {
+  font-family: 'DM Mono', monospace !important;
+  font-size: 9px !important;
+  color: rgba(240,230,208,0.38) !important;
+  background: none !important;
+}
+#cc-root .featured-arrow {
+  position: absolute !important;
+  bottom: 32px !important; right: 36px !important;
+  font-size: 26px !important;
+  color: #c49a48 !important;
+  opacity: 0.45 !important;
+  transition: opacity 0.18s, transform 0.18s !important;
+  z-index: 1 !important;
+  background: none !important;
+}
+#cc-root .featured:hover .featured-arrow { opacity: 1 !important; transform: translateX(5px) !important; }
+
+/* ── RULE ROW ────────────────────────────────────────────────────── */
+#cc-root .rule-row {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  padding-block: 20px 14px !important;
+}
+#cc-root .rule-label {
+  font-family: 'DM Mono', monospace !important;
+  font-size: 8px !important;
+  letter-spacing: 0.28em !important;
+  text-transform: uppercase !important;
+  color: rgba(240,230,208,0.16) !important;
+  white-space: nowrap !important;
+  background: none !important;
+}
+#cc-root .rule-line { flex: 1 !important; height: 1px !important; background: rgba(196,154,72,0.22) !important; }
+
+/* ── GRID ────────────────────────────────────────────────────────── */
+#cc-root .grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(268px, 1fr)) !important;
+  gap: 2px !important;
+}
+
+/* ── CARD ────────────────────────────────────────────────────────── */
+#cc-root .card {
+  display: block !important;
+  text-decoration: none !important;
+  color: #f0e6d0 !important;
+  background: #161210 !important;
+  padding: 22px 20px !important;
+  border-left: 3px solid transparent !important;
+  transition: background 0.15s, border-color 0.15s !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-top: none !important;
+  border-right: none !important;
+  border-bottom: none !important;
+}
+#cc-root .card:hover { background: #18150c !important; border-left-color: #c49a48 !important; }
+#cc-root .card-header {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  margin-bottom: 13px !important;
+}
+#cc-root .card-mascot {
+  width: 36px !important; height: 36px !important;
+  border-radius: 7px !important;
+  border: 1px solid rgba(196,154,72,0.35) !important;
+  overflow: hidden !important;
+  flex-shrink: 0 !important;
+  box-shadow: none !important;
+}
+#cc-root .card-mascot img { width: 100% !important; height: 100% !important; object-fit: cover !important; display: block !important; }
+#cc-root .card-top { display: flex !important; flex-direction: column !important; gap: 2px !important; background: none !important; }
+#cc-root .card-ep {
+  font-family: 'DM Mono', monospace !important;
+  font-size: 9px !important;
+  letter-spacing: 0.25em !important;
+  text-transform: uppercase !important;
+  color: #c49a48 !important;
+  background: none !important;
+}
+#cc-root .card-author {
+  font-family: 'DM Mono', monospace !important;
+  font-size: 8px !important;
+  letter-spacing: 0.15em !important;
+  text-transform: uppercase !important;
+  color: rgba(240,230,208,0.38) !important;
+  background: none !important;
+}
+#cc-root .card-title {
+  font-family: 'Playfair Display', serif !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+  color: #f0e6d0 !important;
+  margin-bottom: 8px !important;
+  transition: color 0.15s !important;
+  background: none !important;
+}
+#cc-root .card:hover .card-title { color: #e2bc72 !important; }
+#cc-root .card-excerpt {
+  font-family: 'Cormorant Garamond', serif !important;
+  font-style: italic !important;
+  font-size: 13px !important;
+  color: rgba(240,230,208,0.6) !important;
+  line-height: 1.45 !important;
+  margin-bottom: 14px !important;
+  transition: color 0.15s !important;
+  background: none !important;
+}
+#cc-root .card:hover .card-excerpt { color: #f0e6d0 !important; }
+#cc-root .card-footer {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap !important;
+  gap: 4px !important;
+  background: none !important;
+}
+#cc-root .card-cat, #cc-root .card-date {
+  font-family: 'DM Mono', monospace !important;
+  font-size: 8px !important;
+  letter-spacing: 0.15em !important;
+  text-transform: uppercase !important;
+  color: rgba(240,230,208,0.38) !important;
+  transition: color 0.15s !important;
+  background: none !important;
+}
+#cc-root .card:hover .card-cat, #cc-root .card:hover .card-date { color: #c49a48 !important; }
+
+/* ── COMING SOON ─────────────────────────────────────────────────── */
+#cc-root .card-soon {
+  background: #121009 !important;
+  border-left: 3px dashed rgba(196,154,72,0.15) !important;
+  opacity: 0.5 !important;
+  cursor: default !important;
+  pointer-events: none !important;
+}
+#cc-root .soon-tag {
+  font-family: 'DM Mono', monospace !important;
+  font-size: 8px !important;
+  letter-spacing: 0.22em !important;
+  text-transform: uppercase !important;
+  color: rgba(196,154,72,0.5) !important;
+  border: 1px solid rgba(196,154,72,0.2) !important;
+  padding: 3px 9px !important;
+  display: inline-block !important;
+  margin-bottom: 11px !important;
+  background: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+/* ── PAGINATION ──────────────────────────────────────────────────── */
+#cc-root .pagination {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  padding-top: 40px !important;
+  flex-wrap: wrap !important;
+  background: none !important;
+}
+#cc-root .pager {
+  font-family: 'DM Mono', monospace !important;
+  font-size: 9px !important;
+  letter-spacing: 0.18em !important;
+  text-transform: uppercase !important;
+  background: none !important;
+  border: 1px solid rgba(196,154,72,0.22) !important;
+  color: rgba(240,230,208,0.38) !important;
+  padding: 8px 15px !important;
+  cursor: pointer !important;
+  transition: background 0.14s, color 0.14s, border-color 0.14s !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+#cc-root .pager:hover { background: rgba(196,154,72,0.12) !important; color: #c49a48 !important; border-color: #c49a48 !important; }
+#cc-root .pager.active { background: #c49a48 !important; color: #0c0a08 !important; border-color: #c49a48 !important; }
+#cc-root .pager:disabled { opacity: 0.2 !important; cursor: default !important; pointer-events: none !important; }
+#cc-root .page-info {
+  font-family: 'DM Mono', monospace !important;
+  font-size: 8px !important;
+  letter-spacing: 0.15em !important;
+  text-transform: uppercase !important;
+  color: rgba(240,230,208,0.16) !important;
+  background: none !important;
+}
+
+/* ── SERIES NOTE ─────────────────────────────────────────────────── */
+#cc-root .series-note {
+  background: #121009 !important;
+  border-top: 1px solid rgba(196,154,72,0.22) !important;
+  text-align: center !important;
+  padding-block: 52px !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+#cc-root .sn-label {
+  font-family: 'DM Mono', monospace !important;
+  font-size: 9px !important;
+  letter-spacing: 0.38em !important;
+  text-transform: uppercase !important;
+  color: #c49a48 !important;
+  display: block !important;
+  margin-bottom: 16px !important;
+  background: none !important;
+}
+#cc-root .sn-text {
+  font-family: 'Cormorant Garamond', serif !important;
+  font-style: italic !important;
+  font-size: clamp(15px, 2vw, 19px) !important;
+  color: rgba(240,230,208,0.6) !important;
+  line-height: 1.65 !important;
+  max-width: 520px !important;
+  margin: 0 auto 20px !important;
+  background: none !important;
+}
+#cc-root .sn-author {
+  font-family: 'DM Mono', monospace !important;
+  font-size: 9px !important;
+  letter-spacing: 0.28em !important;
+  text-transform: uppercase !important;
+  color: #c49a48 !important;
+  background: none !important;
+}
+
+/* ── FOOTER ──────────────────────────────────────────────────────── */
+#cc-root .footer {
+  background: #0c0a08 !important;
+  border-top: 1px solid rgba(196,154,72,0.22) !important;
+  text-align: center !important;
+  padding-block: 36px 32px !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+#cc-root .footer-title {
+  font-family: 'Playfair Display', serif !important;
+  font-size: 22px !important;
+  font-weight: 900 !important;
+  color: #c49a48 !important;
+  margin-bottom: 4px !important;
+  background: none !important;
+}
+#cc-root .footer-title em { font-style: italic !important; color: #c49a48 !important; }
+#cc-root .footer-sub {
+  font-family: 'Cormorant Garamond', serif !important;
+  font-style: italic !important;
+  font-size: 14px !important;
+  color: rgba(240,230,208,0.38) !important;
+  margin-bottom: 14px !important;
+  background: none !important;
+}
+#cc-root .footer-rule { width: 36px !important; height: 1px !important; background: #c49a48 !important; margin: 14px auto !important; opacity: 0.3 !important; }
+#cc-root .footer-author {
+  font-family: 'DM Mono', monospace !important;
+  font-size: 9px !important;
+  letter-spacing: 0.28em !important;
+  text-transform: uppercase !important;
+  color: #c49a48 !important;
+  background: none !important;
+}
+#cc-root .footer-copy {
+  font-family: 'DM Mono', monospace !important;
+  font-size: 8px !important;
+  letter-spacing: 0.14em !important;
+  color: rgba(240,230,208,0.16) !important;
+  margin-top: 20px !important;
+  display: block !important;
+  background: none !important;
+}
+
+/* ── LOADING / ERROR ─────────────────────────────────────────────── */
+#cc-root .loading {
+  padding: 3rem 0 !important;
+  text-align: center !important;
+  font-family: 'DM Mono', monospace !important;
+  font-size: 9px !important;
+  letter-spacing: 0.22em !important;
+  color: #c49a48 !important;
+  text-transform: uppercase !important;
+  animation: cc-pulse 1.5s ease-in-out infinite !important;
+  background: none !important;
+}
+@keyframes cc-pulse { 0%,100%{opacity:1} 50%{opacity:0.35} }
+#cc-root .error-msg {
+  padding: 2rem 0 !important;
+  text-align: center !important;
+  font-family: 'Cormorant Garamond', serif !important;
+  font-size: 1rem !important;
+  color: rgba(240,230,208,0.6) !important;
+  font-style: italic !important;
+  background: none !important;
+}
+
+/* ── RESPONSIVE ──────────────────────────────────────────────────── */
+@media (max-width: 680px) {
+  #cc-root .mascot-img, #cc-root .mascot-frame { width: 220px !important; height: 220px !important; }
+  #cc-root .featured { padding: 20px 18px !important; }
+  #cc-root .featured-row { flex-direction: column !important; gap: 14px !important; }
+  #cc-root .featured-mascot { width: 50px !important; height: 50px !important; }
+  #cc-root .featured-arrow { bottom: 16px !important; right: 18px !important; }
+  #cc-root .grid { grid-template-columns: 1fr !important; }
+  #cc-root .zone { padding-block: 32px 52px !important; }
+  #cc-root .mast { padding-block: 36px 28px !important; }
+  #cc-root .pager { padding: 7px 10px !important; }
+}
+</style>
+
+<div id="cc-root">
+<!-- TOPBAR -->
+<nav class="topbar gutter">
+  <span class="topbar-brand">CROOKED <em>Crown</em></span>
+  <span class="topbar-site">ProjectDLab · Neal Lloyd</span>
+</nav>
+
+<!-- MASTHEAD -->
+<header class="mast gutter">
+  <div class="mast-inner">
+    <div class="mascot-frame">
+      <img alt="Crooked Crown mascot" class="mascot-img" id="cc-mascot" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhDJbZZHwsqwPsQzMNC-krV3BcK7TYTkwpsfJvVd3eOU4-f6Z52j_jlYgsDj9f3FKc7j-MQJeaw6I0yT9rhfYdkje4ANiu37aKNxafrwrPaUeOF3Wf-QPXmTXFyM1NrdkwgAt19S_ID6EpFYX5x9uLywq5l8xP-XarQVn709xb9M-GltsRKPoxPgpNf8ig/s1600/image.jpeg" />
+    </div>
+    <div class="eyebrow">ProjectDLab · Mindset · Relationships · Self-Improvement</div>
+    <h1 class="mast-title">CROOKED <em>Crown</em></h1>
+    <p class="mast-tagline">Wearing the crown imperfectly — and wearing it anyway</p>
+    <p class="mast-byline">By <strong>Neal Lloyd</strong></p>
+  </div>
+</header>
+
+<!-- TICKER -->
+<div class="ticker">
+  <span class="ticker-track">
+    ★ MINDSET · RELATIONSHIPS · SELF-IMPROVEMENT · IDENTITY · GROWTH · COMBAT SPORTS · FITNESS · DISCIPLINE · PURPOSE · RESILIENCE · CHARACTER · LEADERSHIP · INNER WORK · REAL TALK ★ MINDSET · RELATIONSHIPS · SELF-IMPROVEMENT · IDENTITY · GROWTH · COMBAT SPORTS · FITNESS · DISCIPLINE · PURPOSE · RESILIENCE · CHARACTER · LEADERSHIP · INNER WORK · REAL TALK ★
+  </span>
+</div>
+
+<!-- STATUS BAR -->
+<div class="statusbar gutter">
+  <span class="status-badge">Series: Crooked Crown</span>
+  <span class="status-live"><span class="dot"></span>Live · Auto-updating</span>
+</div>
+
+<!-- POSTS ZONE -->
+<main class="zone gutter" id="zone-anchor">
+  <div class="section-label" id="section-label">All Entries</div>
+  <div id="featured-slot"><div class="loading">Loading…</div></div>
+  <div id="grid-slot"></div>
+</main>
+
+<!-- SERIES NOTE -->
+<section class="series-note gutter">
+  <span class="sn-label">About This Series</span>
+  <p class="sn-text">Crooked Crown is a raw, honest series about the imperfect process of becoming — navigating identity, relationships, mindset and purpose without pretending to have it all figured out. The crown tilts. You keep going.</p>
+  <div class="sn-author">— Neal Lloyd · ProjectDLab</div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer gutter">
+  <div class="footer-title">CROOKED <em>Crown</em></div>
+  <div class="footer-sub">ProjectDLab · Mindset · Relationships · Self-Improvement</div>
+  <div class="footer-rule"></div>
+  <div class="footer-author">By Neal Lloyd</div>
+  <span class="footer-copy">© ProjectDLab · House of Kong · All Rights Reserved</span>
+</footer>
+
+<script>
+(function () {
+  var BLOG     = 'projectdlab';
+  var LABEL    = 'CROOKED CROWN';
+  var PER_PAGE = 9;
+  var FEED     = 'https://' + BLOG + '.blogspot.com/feeds/posts/default/-/'
+               + encodeURIComponent(LABEL)
+               + '?alt=json&callback=ccCallback&max-results=200';
+
+  var allEntries  = [];
+  var currentPage = 1;
+  var MASCOT      = document.getElementById('cc-mascot').src;
+
+  function fmtDate(str) {
+    try {
+      return new Date(str).toLocaleDateString('en-AU', {
+        day: 'numeric', month: 'short', year: 'numeric'
+      });
+    } catch (e) { return ''; }
+  }
+  function getUrl(entry) {
+    var links = entry.link || [];
+    for (var i = 0; i < links.length; i++) {
+      if (links[i].rel === 'alternate') return links[i].href;
+    }
+    return '#';
+  }
+  function getCat(entry) {
+    var cats = entry.category || [];
+    return (cats[0] && cats[0].term) ? cats[0].term : 'Crooked Crown';
+  }
+  function getEp(title, idx) {
+    var m = (title || '').match(/\b(?:ep\.?\s*|episode\s*|ch\.?\s*|chapter\s*)(\d+)/i);
+    if (m) return 'Ep. ' + m[1];
+    return 'No. ' + (idx + 1);
+  }
+  function cleanTitle(title) {
+    return (title || '').replace(/^(crooked\s*crown\s*[:\-–]?\s*|ep\.?\s*\d+\s*[:\-–]?\s*|no\.?\s*\d+\s*[:\-–]?\s*)/i, '');
+  }
+  function excerpt(entry, len) {
+    if (!entry.summary) return '';
+    var t = (entry.summary.$t || '').replace(/<[^>]*>/g, '').trim();
+    return t.length > len ? t.slice(0, len) + '…' : t;
+  }
+  function mascotThumb(cls) {
+    return '<div class="' + cls + '"><img src="' + MASCOT + '" alt="" /></div>';
+  }
+
+  function buildFeatured(e, idx) {
+    var title = e.title.$t;
+    var url   = getUrl(e);
+    var ep    = getEp(title, idx);
+    var cat   = getCat(e);
+    var dt    = fmtDate(e.published.$t);
+    var ex    = excerpt(e, 190);
+    return '<a class="featured" href="' + url + '">'
+      + '<div class="featured-row">'
+        + mascotThumb('featured-mascot')
+        + '<div class="featured-body">'
+          + '<div class="featured-badges">'
+            + '<span class="badge-new">Latest Entry</span>'
+            + '<span class="badge-ep">' + ep + '</span>'
+          + '</div>'
+          + '<div class="featured-title">' + cleanTitle(title) + '</div>'
+          + (ex ? '<div class="featured-excerpt">' + ex + '</div>' : '')
+          + '<div class="featured-meta">'
+            + '<span class="meta-cat">' + cat + '</span>'
+            + '<span class="meta-date">' + dt + '</span>'
+          + '</div>'
+        + '</div>'
+      + '</div>'
+      + '<div class="featured-arrow">&#8594;</div>'
+    + '</a>';
+  }
+
+  function buildCard(e, globalIdx) {
+    var title = e.title.$t;
+    var url   = getUrl(e);
+    var ep    = getEp(title, globalIdx);
+    var cat   = getCat(e);
+    var dt    = fmtDate(e.published.$t);
+    var ex    = excerpt(e, 100);
+    return '<a class="card" href="' + url + '">'
+      + '<div class="card-header">'
+        + mascotThumb('card-mascot')
+        + '<div class="card-top">'
+          + '<span class="card-ep">' + ep + '</span>'
+          + '<span class="card-author">Neal Lloyd</span>'
+        + '</div>'
+      + '</div>'
+      + '<div class="card-title">' + cleanTitle(title) + '</div>'
+      + (ex ? '<div class="card-excerpt">' + ex + '</div>' : '')
+      + '<div class="card-footer">'
+        + '<span class="card-cat">' + cat + '</span>'
+        + '<span class="card-date">' + dt + '</span>'
+      + '</div>'
+    + '</a>';
+  }
+
+  function comingSoon() {
+    var items = [
+      { ep: 'No. ?', cat: 'Mindset',
+        title: 'The Weight You Carry That Isn\'t Yours',
+        ex: 'On inherited beliefs, borrowed shame, and the work of figuring out what actually belongs to you.' },
+      { ep: 'No. ?', cat: 'Relationships',
+        title: 'What Loyalty Actually Looks Like',
+        ex: 'Not the word. The behaviour. The quiet, unglamorous, repeated choice.' },
+      { ep: 'No. ?', cat: 'Identity',
+        title: 'Rebuilding After You\'ve Been the Problem',
+        ex: 'The part of growth nobody wants to talk about — when the obstacle was you.' }
+    ];
+    return items.map(function (item) {
+      return '<div class="card card-soon">'
+        + '<div class="soon-tag">Coming Soon</div>'
+        + '<div class="card-top" style="margin-bottom:12px">'
+          + '<span class="card-ep">' + item.ep + '</span>'
+          + '<span class="card-author">Neal Lloyd</span>'
+        + '</div>'
+        + '<div class="card-title">' + item.title + '</div>'
+        + '<div class="card-excerpt">' + item.ex + '</div>'
+        + '<div class="card-footer">'
+          + '<span class="card-cat">' + item.cat + '</span>'
+          + '<span class="card-date">Coming Soon</span>'
+        + '</div>'
+      + '</div>';
+    }).join('');
+  }
+
+  function buildPager(total, page) {
+    var pages = Math.ceil(total / PER_PAGE);
+    if (pages <= 1) return '';
+    var h = '<div class="pagination">';
+    h += '<button class="pager"' + (page === 1 ? ' disabled' : '') + ' onclick="ccGo(' + (page - 1) + ')">&#8592; Prev</button>';
+    var s = Math.max(1, page - 2), e = Math.min(pages, page + 2);
+    if (s > 1) h += '<button class="pager" onclick="ccGo(1)">1</button>' + (s > 2 ? '<span class="page-info">&hellip;</span>' : '');
+    for (var p = s; p <= e; p++) {
+      h += '<button class="pager' + (p === page ? ' active' : '') + '" onclick="ccGo(' + p + ')">' + p + '</button>';
+    }
+    if (e < pages) h += (e < pages - 1 ? '<span class="page-info">&hellip;</span>' : '') + '<button class="pager" onclick="ccGo(' + pages + ')">' + pages + '</button>';
+    h += '<button class="pager"' + (page === pages ? ' disabled' : '') + ' onclick="ccGo(' + (page + 1) + ')">Next &#8594;</button>';
+    h += '<span class="page-info">Page ' + page + ' of ' + pages + '</span>';
+    h += '</div>';
+    return h;
+  }
+
+  function renderPage(page) {
+    currentPage = page;
+    var total  = allEntries.length;
+    var start  = (page - 1) * PER_PAGE;
+    var end    = Math.min(start + PER_PAGE, total);
+    var slice  = allEntries.slice(start, end);
+
+    var featEl = document.getElementById('featured-slot');
+    if (page === 1) {
+      featEl.style.display = '';
+      featEl.innerHTML = buildFeatured(allEntries[total - 1], total - 1);
+    } else {
+      featEl.style.display = 'none';
+    }
+
+    var lbl = document.getElementById('section-label');
+    var pages = Math.ceil(total / PER_PAGE);
+    if (lbl) lbl.textContent = page === 1 ? 'All Entries' : 'Page ' + page + ' of ' + pages;
+
+    var cards = slice.map(function (e, i) { return buildCard(e, start + i); }).join('');
+    if (end >= total) cards += comingSoon();
+
+    document.getElementById('grid-slot').innerHTML =
+      '<div class="rule-row"><span class="rule-label">Archive</span><span class="rule-line"></span></div>'
+      + '<div class="grid">' + cards + '</div>'
+      + buildPager(total, page);
+
+    if (page !== 1) {
+      var zone = document.getElementById('zone-anchor');
+      if (zone) zone.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  window.ccGo = function (p) { renderPage(p); };
+
+  window.ccCallback = function (data) {
+    var entries = (data.feed && data.feed.entry) ? data.feed.entry : [];
+    if (!entries.length) {
+      document.getElementById('featured-slot').innerHTML = '';
+      document.getElementById('grid-slot').innerHTML = '<p class="error-msg">No posts yet — check back soon.</p>';
+      return;
+    }
+    entries.sort(function (a, b) {
+      return new Date(a.published.$t) - new Date(b.published.$t);
+    });
+    allEntries = entries;
+    renderPage(1);
+  };
+
+  var s = document.createElement('script');
+  s.src = FEED;
+  s.onerror = function () {
+    document.getElementById('featured-slot').innerHTML = '';
+    document.getElementById('grid-slot').innerHTML = '<p class="error-msg">Could not load posts. Please refresh.</p>';
+  };
+  document.body.appendChild(s);
+})();
+</script>
+</div>

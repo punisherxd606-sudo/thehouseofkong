@@ -1,0 +1,780 @@
+{
+ "date": "2026-12-18",
+ "note": "Pre-install backup, exact page HTML via Blogger API, before sources panel install on PDL/DKP",
+ "blogs": {
+  "projectdlab": [
+   {
+    "slug": "the-body",
+    "id": "8464832354040663983",
+    "title": "The Body",
+    "url": "https://projectdlab.blogspot.com/p/the-body.html",
+    "status": null,
+    "bytes": 3642,
+    "sha256": "80e22ec58ad90aa60df0ac533ca04c27efc645886cbded0d3e7cdee516fb62a1",
+    "has_widget": false
+   },
+   {
+    "slug": "the-intimacy-corner",
+    "id": "3346728802214825429",
+    "title": "The Intimacy Corner",
+    "url": "https://projectdlab.blogspot.com/p/the-intimacy-corner.html",
+    "status": null,
+    "bytes": 24053,
+    "sha256": "109200e46bbc2bad9e1d2db387e10bffc5f2c2b105d4225e7d25c232052bda00",
+    "has_widget": false
+   },
+   {
+    "slug": "kong-combat-forge-hybrid",
+    "id": "4725038788544720297",
+    "title": "Kong Combat \u2014 Forge Hybrid",
+    "url": "https://projectdlab.blogspot.com/p/kong-combat-forge-hybrid.html",
+    "status": null,
+    "bytes": 35873,
+    "sha256": "6019a37ed13536710274161e7226e7859125e91a01d633279e60f412d55a8f14",
+    "has_widget": false
+   },
+   {
+    "slug": "kong-training-common-aches",
+    "id": "7729100071006882495",
+    "title": "Kong Training \u2014 Common Aches",
+    "url": "https://projectdlab.blogspot.com/p/kong-training-common-aches.html",
+    "status": null,
+    "bytes": 23546,
+    "sha256": "f7c613bc0902cd0fa457c92e71b2db24b8ccb8f055e4e1bdca6e613b2fea56b2",
+    "has_widget": false
+   },
+   {
+    "slug": "kong-nutrition-pre-workout",
+    "id": "4866346604960470092",
+    "title": "Kong Nutrition \u2014 Pre-Workout",
+    "url": "https://projectdlab.blogspot.com/p/kong-nutrition-pre-workout.html",
+    "status": null,
+    "bytes": 42730,
+    "sha256": "011f63257fa39db2c0eb52f1cc5551d2179e6b92424637b80df6fb31a32ae4e4",
+    "has_widget": false
+   },
+   {
+    "slug": "forge-log",
+    "id": "6970982215698690525",
+    "title": "Forge Log",
+    "url": "https://projectdlab.blogspot.com/p/forge-log.html",
+    "status": null,
+    "bytes": 29388,
+    "sha256": "abcf32548d70742b5cec6d9854b4d24dfcd50b7337b80b7edef96e95f5d46598",
+    "has_widget": false
+   },
+   {
+    "slug": "kong-combat-after-incident",
+    "id": "7357507779217418398",
+    "title": "Kong Combat \u2014 After an Incident",
+    "url": "https://projectdlab.blogspot.com/p/kong-combat-after-incident.html",
+    "status": null,
+    "bytes": 32345,
+    "sha256": "1bfe61fe48ec674f6bc067a29e9a720577fe517a82d392802c3abce5719745b0",
+    "has_widget": false
+   },
+   {
+    "slug": "kong-combat-sparring",
+    "id": "7311947561855820685",
+    "title": "Kong Combat \u2014 Sparring",
+    "url": "https://projectdlab.blogspot.com/p/kong-combat-sparring.html",
+    "status": null,
+    "bytes": 39421,
+    "sha256": "338f16dc8d8cc17ef0831c9d2956d4fa8e4aa951bd6dc7ebb3581517c84725d6",
+    "has_widget": false
+   },
+   {
+    "slug": "kong-nutrition-supplements",
+    "id": "1452160273132576662",
+    "title": "Kong Nutrition \u2014 Supplements",
+    "url": "https://projectdlab.blogspot.com/p/kong-nutrition-supplements.html",
+    "status": null,
+    "bytes": 36508,
+    "sha256": "c3c7b0915365b699ddd1e3e7e2e0322d32a84d1a37fbb152f83e7700c89c78e0",
+    "has_widget": false
+   },
+   {
+    "slug": "kong-training-recovery",
+    "id": "3053954354040552279",
+    "title": "Kong Training \u2014 Recovery",
+    "url": "https://projectdlab.blogspot.com/p/kong-training-recovery.html",
+    "status": null,
+    "bytes": 36937,
+    "sha256": "d87df811c228737a4dc76c972dd5694a4be92bd5e96ae200ae00f8eeeac2267c",
+    "has_widget": false
+   },
+   {
+    "slug": "forge-resources",
+    "id": "6288186536185649043",
+    "title": "Forge Resources",
+    "url": "https://projectdlab.blogspot.com/p/forge-resources.html",
+    "status": null,
+    "bytes": 299857,
+    "sha256": "7939c9bed83dc95f5e492e66cfc03112f9e751d2e645c75c4236ea0aeca525dc",
+    "has_widget": false
+   },
+   {
+    "slug": "kong-combat_01261028937",
+    "id": "4682725008445400994",
+    "title": "Kong Combat",
+    "url": "https://projectdlab.blogspot.com/p/kong-combat_01261028937.html",
+    "status": null,
+    "bytes": 20256,
+    "sha256": "26c5bdf416f2f3e35f22a2426423428120db6def3df331ac88eb7273e32105e4",
+    "has_widget": false
+   },
+   {
+    "slug": "kong-combat-situations",
+    "id": "5278560237183472723",
+    "title": "Kong Combat \u2014 Situations",
+    "url": "https://projectdlab.blogspot.com/p/kong-combat-situations.html",
+    "status": null,
+    "bytes": 40010,
+    "sha256": "47963bd742f73f93b7bd77f8e2663ed8e0ad1c70e9139c6993eba18aca891954",
+    "has_widget": false
+   },
+   {
+    "slug": "kong-combat-basics",
+    "id": "7034129736222390221",
+    "title": "Kong Combat \u2014 Basics",
+    "url": "https://projectdlab.blogspot.com/p/kong-combat-basics.html",
+    "status": null,
+    "bytes": 35904,
+    "sha256": "ae4914c6f437ecbe1f01699c48b303c45511f2d60e020d9ea745d1ae9b4f6400",
+    "has_widget": false
+   },
+   {
+    "slug": "kong-nutrition-food-rules",
+    "id": "4019283646315457227",
+    "title": "Kong Nutrition \u2014 Food Rules",
+    "url": "https://projectdlab.blogspot.com/p/kong-nutrition-food-rules.html",
+    "status": null,
+    "bytes": 35260,
+    "sha256": "e6ca1364a5de31323c64d1505f28930c1e3d329ea3fdddb54860c31ed4a68969",
+    "has_widget": false
+   },
+   {
+    "slug": "kong-nutrition-maintenance",
+    "id": "3464739230766277966",
+    "title": "Kong Nutrition \u2014 Maintenance",
+    "url": "https://projectdlab.blogspot.com/p/kong-nutrition-maintenance.html",
+    "status": null,
+    "bytes": 37532,
+    "sha256": "baf5802c855e88c4096d9f65b56726315db733cbc6f2e39159c168e3ddbc45f3",
+    "has_widget": false
+   },
+   {
+    "slug": "kong-nutrition-cutting",
+    "id": "4544776360655238319",
+    "title": "Kong Nutrition \u2014 Cutting",
+    "url": "https://projectdlab.blogspot.com/p/kong-nutrition-cutting.html",
+    "status": null,
+    "bytes": 37590,
+    "sha256": "f65815caf6b35e267ef0ee7cbdcb7c21acd44c91931c9be4d46b8315e6eaa423",
+    "has_widget": false
+   },
+   {
+    "slug": "kong-nutrition-bulking",
+    "id": "5089670290069569809",
+    "title": "Kong Nutrition \u2014 Bulking",
+    "url": "https://projectdlab.blogspot.com/p/kong-nutrition-bulking.html",
+    "status": null,
+    "bytes": 35977,
+    "sha256": "1325b647b3f328055c7b3297c9237c00a46c2b0ffca5117ffeb21374c7db4af7",
+    "has_widget": false
+   },
+   {
+    "slug": "kong-training-shredded",
+    "id": "7047662391932197995",
+    "title": "Kong Training \u2014 Shredded",
+    "url": "https://projectdlab.blogspot.com/p/kong-training-shredded.html",
+    "status": null,
+    "bytes": 35202,
+    "sha256": "823ea732426f2ca16330393a288726a867c70a84113381c1d4d4d641cb5e730a",
+    "has_widget": false
+   },
+   {
+    "slug": "kong-training-cut",
+    "id": "829940609218104509",
+    "title": "Kong Training \u2014 Cut",
+    "url": "https://projectdlab.blogspot.com/p/kong-training-cut.html",
+    "status": null,
+    "bytes": 70938,
+    "sha256": "4b84d1039d54215dcc3b1f834b675a8d211c65260486381908991f31ec54a7c5",
+    "has_widget": false
+   },
+   {
+    "slug": "kong-training-build",
+    "id": "6274986774796939522",
+    "title": "Kong Training \u2014 Build",
+    "url": "https://projectdlab.blogspot.com/p/kong-training-build.html",
+    "status": null,
+    "bytes": 37685,
+    "sha256": "ec7bf1c351f85cd33c76787a188862c97c3d91f4a197fca30a941415ce4ff29b",
+    "has_widget": false
+   },
+   {
+    "slug": "kong-training-start",
+    "id": "6794592546625717441",
+    "title": "Kong Training \u2014 Start Here",
+    "url": "https://projectdlab.blogspot.com/p/kong-training-start.html",
+    "status": null,
+    "bytes": 37301,
+    "sha256": "54661cba69ec78cba189312c4efcb1e2ce63e42c33602f7d90db5924abfee24c",
+    "has_widget": false
+   },
+   {
+    "slug": "kong-nutrition",
+    "id": "1338415187800381417",
+    "title": "Kong Nutrition",
+    "url": "https://projectdlab.blogspot.com/p/kong-nutrition.html",
+    "status": null,
+    "bytes": 20233,
+    "sha256": "226b3efbef357f989ece45103f1c5672073d80cb3435cd4d4bde1aaa728de795",
+    "has_widget": false
+   },
+   {
+    "slug": "kong-training",
+    "id": "2285285663896403328",
+    "title": "Kong Training",
+    "url": "https://projectdlab.blogspot.com/p/kong-training.html",
+    "status": null,
+    "bytes": 23859,
+    "sha256": "3b21a42203c47a9ac2ed83124c91455fc5c98a137622754723a4afc1e4d8e43d",
+    "has_widget": false
+   },
+   {
+    "slug": "three-rooms-map",
+    "id": "4803691538301364981",
+    "title": "THREE ROOMS MAP",
+    "url": "https://projectdlab.blogspot.com/p/three-rooms-map.html",
+    "status": null,
+    "bytes": 17568,
+    "sha256": "1dbe66c1fd5fb2065a66bbe869477f47bb4e48fdcadd6ff730b3961cfbb6920b",
+    "has_widget": false
+   },
+   {
+    "slug": "my-court",
+    "id": "4804575653519457542",
+    "title": "MY COURT",
+    "url": "https://projectdlab.blogspot.com/p/my-court.html",
+    "status": null,
+    "bytes": 10150,
+    "sha256": "3f807a67bb1738738414d62d72d1646a1718bb54c409a192dde41e63913848a1",
+    "has_widget": false
+   },
+   {
+    "slug": "find-your-room",
+    "id": "683802613657179447",
+    "title": "FIND YOUR ROOM",
+    "url": "https://projectdlab.blogspot.com/p/find-your-room.html",
+    "status": null,
+    "bytes": 18835,
+    "sha256": "33e306ae0c4a519a1ccc74a4da97053f5adabab7516aa3da6d001fe1e315b1da",
+    "has_widget": false
+   },
+   {
+    "slug": "the-great-lock-in-30-day-challenge",
+    "id": "2150897212281391242",
+    "title": "THE GREAT LOCK IN - 30 DAY CHALLENGE",
+    "url": "https://projectdlab.blogspot.com/p/the-great-lock-in-30-day-challenge.html",
+    "status": null,
+    "bytes": 27283,
+    "sha256": "ab6903b57cc3dfe0dbe5476b3936c43112f5bd4d68e2e0870cd156863e611926",
+    "has_widget": false
+   },
+   {
+    "slug": "the-kings-ledger",
+    "id": "2853843143953478331",
+    "title": "THE KINGS LEDGER",
+    "url": "https://projectdlab.blogspot.com/p/the-kings-ledger.html",
+    "status": null,
+    "bytes": 22632,
+    "sha256": "9ca254e52bc1a801d6f6c126bd5fb27b447ab407d779e9932282b75323deedb3",
+    "has_widget": false
+   },
+   {
+    "slug": "kong-strength-standard",
+    "id": "3128128934513646781",
+    "title": "KONG STRENGTH STANDARD",
+    "url": "https://projectdlab.blogspot.com/p/kong-strength-standard.html",
+    "status": null,
+    "bytes": 29035,
+    "sha256": "4305e7ceb3dd85e554ee883d0faf6f8324a924899c34c799ddea7a571f92b0b8",
+    "has_widget": false
+   },
+   {
+    "slug": "begin-your-journey-here",
+    "id": "7442175443355329982",
+    "title": "BEGIN YOUR JOURNEY HERE",
+    "url": "https://projectdlab.blogspot.com/p/begin-your-journey-here.html",
+    "status": null,
+    "bytes": 39001,
+    "sha256": "25d622ecca88238a9583124984982dd31b54b86d12b2067d9798326f81932ae3",
+    "has_widget": false
+   },
+   {
+    "slug": "trophy-room",
+    "id": "4325063393867906837",
+    "title": "TROPHY ROOM",
+    "url": "https://projectdlab.blogspot.com/p/trophy-room.html",
+    "status": null,
+    "bytes": 32,
+    "sha256": "a048ada71b97f987a1debaf2452b2d19e0d8d9ff0d793c8869f199bbdfcbeb98",
+    "has_widget": false
+   },
+   {
+    "slug": "crooked-crown",
+    "id": "4711090001507560343",
+    "title": "CROOKED CROWN",
+    "url": "https://projectdlab.blogspot.com/p/crooked-crown.html",
+    "status": null,
+    "bytes": 37870,
+    "sha256": "dc5ae997a2f2a6b368c96be2e97afc9bd1b84df67f8f87a3776fb5c1525f7d4f",
+    "has_widget": false
+   },
+   {
+    "slug": "hi-i-am-glitch-lets-chat",
+    "id": "7242843758063575958",
+    "title": "HI I AM GLITCH! LETS CHAT",
+    "url": "https://projectdlab.blogspot.com/p/hi-i-am-glitch-lets-chat.html",
+    "status": null,
+    "bytes": 315,
+    "sha256": "83e199f480e3097c6600a4fb44443844b9c5060a187a5ef2cefc0b0636ab49ae",
+    "has_widget": false
+   },
+   {
+    "slug": "nutrition-corner",
+    "id": "1241621156954559021",
+    "title": "NUTRITION CORNER",
+    "url": "https://projectdlab.blogspot.com/p/nutrition-corner.html",
+    "status": null,
+    "bytes": 28943,
+    "sha256": "e6a9e352b28874acc0af2f9dd318d969261de7871eb2fa4f1abf6e9ac2a3df05",
+    "has_widget": false
+   },
+   {
+    "slug": "unnecessary",
+    "id": "6329046297468626354",
+    "title": "UNNECESSARY",
+    "url": "https://projectdlab.blogspot.com/p/unnecessary.html",
+    "status": null,
+    "bytes": 28200,
+    "sha256": "195fd956c148e52c20de129f203c8bb8a4a619aa52672155f9d68ff3e2613926",
+    "has_widget": false
+   },
+   {
+    "slug": "her-world",
+    "id": "8808095277112702220",
+    "title": "HER WORLD",
+    "url": "https://projectdlab.blogspot.com/p/her-world.html",
+    "status": null,
+    "bytes": 374500,
+    "sha256": "a5b8a731b35d767640ebb26fed03ed4db83806a25b83f89e626d8b206b2c3242",
+    "has_widget": false
+   },
+   {
+    "slug": "his-world",
+    "id": "4757621967228544831",
+    "title": "HIS WORLD",
+    "url": "https://projectdlab.blogspot.com/p/his-world.html",
+    "status": null,
+    "bytes": 343657,
+    "sha256": "0e7ca4c7eea17659dc5e94ce749f566d6cede79919bbc85a32cb1592c4c8a2e9",
+    "has_widget": false
+   },
+   {
+    "slug": "wealth-creation",
+    "id": "553897862550285480",
+    "title": "WEALTH CREATION",
+    "url": "https://projectdlab.blogspot.com/p/wealth-creation.html",
+    "status": null,
+    "bytes": 92320,
+    "sha256": "2571e33e9432ab319df1ddd8544b3140b83fb4f6ed354268650a4eac961de8c3",
+    "has_widget": false
+   },
+   {
+    "slug": "her-fitness",
+    "id": "6307786618484770114",
+    "title": "HER FITNESS",
+    "url": "https://projectdlab.blogspot.com/p/her-fitness.html",
+    "status": null,
+    "bytes": 66496,
+    "sha256": "789241c1b6873386d2a99b908de07487cf8b5dbdc12eecc770ba6c1f39a0d95d",
+    "has_widget": false
+   },
+   {
+    "slug": "his-fitness",
+    "id": "2515035828268844992",
+    "title": "HIS FITNESS",
+    "url": "https://projectdlab.blogspot.com/p/his-fitness.html",
+    "status": null,
+    "bytes": 28916,
+    "sha256": "bd9a1ce730d3153b7729bcd702c55fdcaa61b0c9fd878cfd57581db708cbdc77",
+    "has_widget": false
+   },
+   {
+    "slug": "self-improvement",
+    "id": "3773837355091105151",
+    "title": "SELF IMPROVEMENT CORNER",
+    "url": "https://projectdlab.blogspot.com/p/self-improvement.html",
+    "status": null,
+    "bytes": 28426,
+    "sha256": "33f8cf0c4b09f63a95c357b4dc4101e3ee972483398acd26a393d4a85ac2df59",
+    "has_widget": false
+   },
+   {
+    "slug": "house-of-kong-ted-talks",
+    "id": "7500600810563528976",
+    "title": "HOUSE OF KONG TED TALKS",
+    "url": "https://projectdlab.blogspot.com/p/house-of-kong-ted-talks.html",
+    "status": null,
+    "bytes": 149554,
+    "sha256": "469c67f449cd2f546c8c1ab0f5363e3100d73431b8455b33b60ce6b3eb181ed2",
+    "has_widget": false
+   },
+   {
+    "slug": "house-of-kong-thoughts",
+    "id": "6197868267057068925",
+    "title": "HOUSE OF KONG THOUGHTS",
+    "url": "https://projectdlab.blogspot.com/p/house-of-kong-thoughts.html",
+    "status": null,
+    "bytes": 30747,
+    "sha256": "e9fe6b014d06f404b22445c43174afd8b524b4cb366e06c9207e141ee47fd227",
+    "has_widget": false
+   },
+   {
+    "slug": "house-of-kong-citadel",
+    "id": "5660346668832224398",
+    "title": "HOUSE OF KONG - THE CITADEL",
+    "url": "https://projectdlab.blogspot.com/p/house-of-kong-citadel.html",
+    "status": null,
+    "bytes": 38940,
+    "sha256": "27c46615a2560c7ee24761b8167c652ab24023a55665a427159112f991a7a978",
+    "has_widget": false
+   },
+   {
+    "slug": "relationships",
+    "id": "3111965938906870460",
+    "title": "RELATIONSHIPS",
+    "url": "https://projectdlab.blogspot.com/p/relationships.html",
+    "status": null,
+    "bytes": 22549,
+    "sha256": "e304ac938579201bb86b2c7c1f0dfed789e02b4ad9658cab5e83a8e9a54e49a0",
+    "has_widget": false
+   },
+   {
+    "slug": "self-developement",
+    "id": "4603597376516758775",
+    "title": "SELF DEVELOPEMENT",
+    "url": "https://projectdlab.blogspot.com/p/self-developement.html",
+    "status": null,
+    "bytes": 40722,
+    "sha256": "81eead9292ce1d1124034d934a87291d472d9040266fbde3a0d4f40c569d5174",
+    "has_widget": false
+   },
+   {
+    "slug": "communication",
+    "id": "3968622500092440439",
+    "title": "COMMUNICATION",
+    "url": "https://projectdlab.blogspot.com/p/communication.html",
+    "status": null,
+    "bytes": 122579,
+    "sha256": "98ce21244d9cc3260e705fd5e30d2e6e39cea973c8a99af0e11cb1e7c42612f9",
+    "has_widget": false
+   },
+   {
+    "slug": "kong-university",
+    "id": "170682601342906901",
+    "title": "KONG UNIVERSITY",
+    "url": "https://projectdlab.blogspot.com/p/kong-university.html",
+    "status": null,
+    "bytes": 22212,
+    "sha256": "f4df54420d0b911e4672b87f170daf7ae990ea6be9abcaf08fa0c294a8f448ec",
+    "has_widget": false
+   },
+   {
+    "slug": "body-building",
+    "id": "4734883091675270532",
+    "title": "BODY BUILDING",
+    "url": "https://projectdlab.blogspot.com/p/body-building.html",
+    "status": null,
+    "bytes": 140985,
+    "sha256": "e5c340f628d28734f8221c145b8eadbd308054bab82b025b6e26cbc4936bea33",
+    "has_widget": false
+   },
+   {
+    "slug": "mental-health",
+    "id": "3097658806096731280",
+    "title": "MENTAL HEALTH",
+    "url": "https://projectdlab.blogspot.com/p/mental-health.html",
+    "status": null,
+    "bytes": 203331,
+    "sha256": "9ef04a5ab25ebd93efbe62080fd905e216706880c5f64d9d1faec45f273ca443",
+    "has_widget": false
+   },
+   {
+    "slug": "projectdlab-vault",
+    "id": "6532038143966577707",
+    "title": "PROJECTDLAB VAULT",
+    "url": "https://projectdlab.blogspot.com/p/projectdlab-vault.html",
+    "status": null,
+    "bytes": 37184,
+    "sha256": "4f37c8fe28eda31a216197b97d8f02917196ab9988ee38e8f494fe172508b99e",
+    "has_widget": false
+   },
+   {
+    "slug": "what-is-this",
+    "id": "7976787730679614714",
+    "title": "WHAT IS THIS?",
+    "url": "https://projectdlab.blogspot.com/p/what-is-this.html",
+    "status": null,
+    "bytes": 11905,
+    "sha256": "7c9077897ad29e3e5dc108d8d13f16d35584d79f4fb6befd0c96744f0db129af",
+    "has_widget": false
+   },
+   {
+    "slug": "inside-bowl",
+    "id": "8093736635583205431",
+    "title": "WHO AM I?",
+    "url": "https://projectdlab.blogspot.com/p/inside-bowl.html",
+    "status": null,
+    "bytes": 19340,
+    "sha256": "678b6a3a88fb3b3caa979d1cd6bc9d00c28ded95201807c023b87763fa8899db",
+    "has_widget": false
+   },
+   {
+    "slug": "about-me",
+    "id": "6876562224629801523",
+    "title": "ABOUT ME",
+    "url": "https://projectdlab.blogspot.com/p/about-me.html",
+    "status": null,
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "has_widget": false
+   }
+  ],
+  "danceknightprime": [
+   {
+    "slug": "the-mind",
+    "id": "2525452361784933335",
+    "title": "The Mind",
+    "url": "https://danceknightprime.blogspot.com/p/the-mind.html",
+    "status": null,
+    "bytes": 3665,
+    "sha256": "96fd12c18e08b0d414505f29920f85dc14d2264758c73efe1a5b0143a0c88dc8",
+    "has_widget": false
+   },
+   {
+    "slug": "three-rooms-map",
+    "id": "2153052812128641099",
+    "title": "THREE ROOMS MAP",
+    "url": "https://danceknightprime.blogspot.com/p/three-rooms-map.html",
+    "status": null,
+    "bytes": 17588,
+    "sha256": "0857a7bb6b8374bf88d1707ab3ba8f33b17225d582c7cc54ba5a0e69b8dcb236",
+    "has_widget": false
+   },
+   {
+    "slug": "my-court",
+    "id": "8364042489579180494",
+    "title": "MY COURT",
+    "url": "https://danceknightprime.blogspot.com/p/my-court.html",
+    "status": null,
+    "bytes": 10150,
+    "sha256": "3f807a67bb1738738414d62d72d1646a1718bb54c409a192dde41e63913848a1",
+    "has_widget": false
+   },
+   {
+    "slug": "find-your-room",
+    "id": "492303829192194839",
+    "title": "FIND YOUR ROOM",
+    "url": "https://danceknightprime.blogspot.com/p/find-your-room.html",
+    "status": null,
+    "bytes": 18835,
+    "sha256": "33e306ae0c4a519a1ccc74a4da97053f5adabab7516aa3da6d001fe1e315b1da",
+    "has_widget": false
+   },
+   {
+    "slug": "begin-your-journey-here",
+    "id": "8068606241038289245",
+    "title": "BEGIN YOUR JOURNEY HERE",
+    "url": "https://danceknightprime.blogspot.com/p/begin-your-journey-here.html",
+    "status": null,
+    "bytes": 38956,
+    "sha256": "4a7f03be270abf3573bb0444f4d0af75e598b8762fb7eaad433483d95b5ee480",
+    "has_widget": false
+   },
+   {
+    "slug": "trophy-room",
+    "id": "3352094244423671778",
+    "title": "TROPHY ROOM",
+    "url": "https://danceknightprime.blogspot.com/p/trophy-room.html",
+    "status": null,
+    "bytes": 32,
+    "sha256": "a048ada71b97f987a1debaf2452b2d19e0d8d9ff0d793c8869f199bbdfcbeb98",
+    "has_widget": false
+   },
+   {
+    "slug": "the-outside-mind",
+    "id": "9020845113085856076",
+    "title": "THE OUTSIDE MIND",
+    "url": "https://danceknightprime.blogspot.com/p/the-outside-mind.html",
+    "status": null,
+    "bytes": 30462,
+    "sha256": "c66cd4e9994a25fdf48188264d5e8cb348974ef3ed14d00d89150b5e54a298e2",
+    "has_widget": false
+   },
+   {
+    "slug": "hi-i-am-glitch-lets-chat",
+    "id": "1292376171902727280",
+    "title": "HI I AM GLITCH! LETS CHAT",
+    "url": "https://danceknightprime.blogspot.com/p/hi-i-am-glitch-lets-chat.html",
+    "status": null,
+    "bytes": 315,
+    "sha256": "83e199f480e3097c6600a4fb44443844b9c5060a187a5ef2cefc0b0636ab49ae",
+    "has_widget": false
+   },
+   {
+    "slug": "unnecessary",
+    "id": "747388700951100621",
+    "title": "UNNECESSARY",
+    "url": "https://danceknightprime.blogspot.com/p/unnecessary.html",
+    "status": null,
+    "bytes": 21468,
+    "sha256": "d473500d7958ec2d977a37639e47b60eeceb41971f57539df655f84af670c3e2",
+    "has_widget": false
+   },
+   {
+    "slug": "four-empires",
+    "id": "8325177889912916933",
+    "title": "FOUR EMPIRES",
+    "url": "https://danceknightprime.blogspot.com/p/four-empires.html",
+    "status": null,
+    "bytes": 22196,
+    "sha256": "34a3a968b0f7446174bd340555ddb58a78764f2ebe44624e7d30fbd3c3b8e678",
+    "has_widget": false
+   },
+   {
+    "slug": "the-goats",
+    "id": "4552728057187937131",
+    "title": "THE GOATS",
+    "url": "https://danceknightprime.blogspot.com/p/the-goats.html",
+    "status": null,
+    "bytes": 312,
+    "sha256": "9f875ef4a87ad2aa002b7937485158d6cd852eace5f7bdc448efd92176606225",
+    "has_widget": false
+   },
+   {
+    "slug": "kpop",
+    "id": "2759404099906727255",
+    "title": "KPOP",
+    "url": "https://danceknightprime.blogspot.com/p/kpop.html",
+    "status": null,
+    "bytes": 118263,
+    "sha256": "bb8a90db4f03871c168c61c55867166f69defde4dfee8befad9ed2d1112c1d78",
+    "has_widget": false
+   },
+   {
+    "slug": "body-mind-style",
+    "id": "6086751008053881802",
+    "title": "BODY, MONEY, STYLE",
+    "url": "https://danceknightprime.blogspot.com/p/body-mind-style.html",
+    "status": null,
+    "bytes": 31570,
+    "sha256": "fb37cbf84e87539e152bbe2bc798f031a989465a658d5d2739406dcef41a5d10",
+    "has_widget": false
+   },
+   {
+    "slug": "game-on-news",
+    "id": "3852949454967135329",
+    "title": "GAME ON NEWS",
+    "url": "https://danceknightprime.blogspot.com/p/game-on-news.html",
+    "status": null,
+    "bytes": 21313,
+    "sha256": "47dc1b422d3dcbded9665a5edd99f9e94519c797f1018eea5a4f6c4057626f6e",
+    "has_widget": false
+   },
+   {
+    "slug": "house-of-kong-ted-talks",
+    "id": "3944017027371103603",
+    "title": "HOUSE OF KONG TED TALKS",
+    "url": "https://danceknightprime.blogspot.com/p/house-of-kong-ted-talks.html",
+    "status": null,
+    "bytes": 134040,
+    "sha256": "5aecb404f4054d8d7dd9a01d05e8e1b0ec65c938132c368182003602dcd5e63a",
+    "has_widget": false
+   },
+   {
+    "slug": "house-of-kong-thoughts",
+    "id": "1587306922564919132",
+    "title": "HOUSE OF KONG THOUGHTS",
+    "url": "https://danceknightprime.blogspot.com/p/house-of-kong-thoughts.html",
+    "status": null,
+    "bytes": 21992,
+    "sha256": "dc7ed145af1c1a85554ac9eea41cbf825fe8653856927e49ab37764a05feb750",
+    "has_widget": false
+   },
+   {
+    "slug": "house-of-kong-citadel",
+    "id": "119828982344843235",
+    "title": "HOUSE OF KONG - THE CITADEL",
+    "url": "https://danceknightprime.blogspot.com/p/house-of-kong-citadel.html",
+    "status": null,
+    "bytes": 20535,
+    "sha256": "afb484779faa808ce6f8b01969743eb3d08b93e7bbf9ecd0d068309ecd72186c",
+    "has_widget": false
+   },
+   {
+    "slug": "gaming-corner",
+    "id": "3230815790154251810",
+    "title": "GAMING CORNER",
+    "url": "https://danceknightprime.blogspot.com/p/gaming-corner.html",
+    "status": null,
+    "bytes": 22695,
+    "sha256": "d9fcbe5679f4b5e6992b658e301e3c523ec77355061a727b59518d34e7b18464",
+    "has_widget": false
+   },
+   {
+    "slug": "the-house-of-kong-citadel-universe",
+    "id": "3517077441122031205",
+    "title": "DANCEKNIGHT PRIME VAULT",
+    "url": "https://danceknightprime.blogspot.com/p/the-house-of-kong-citadel-universe.html",
+    "status": null,
+    "bytes": 38637,
+    "sha256": "11dc724d031d60696384693f063ca9da6536b175ef4f76ac27e512624df2a550",
+    "has_widget": false
+   },
+   {
+    "slug": "what-is-this",
+    "id": "9126877431122457802",
+    "title": "WHAT IS THIS?",
+    "url": "https://danceknightprime.blogspot.com/p/what-is-this.html",
+    "status": null,
+    "bytes": 12175,
+    "sha256": "c4dd6d5e278c7f201926c24956f47132721e09ca7b083cdf523d1291d0105b5d",
+    "has_widget": false
+   },
+   {
+    "slug": "inside-fishbowl",
+    "id": "6288199163623570818",
+    "title": "INSIDE THE FISHBOWL",
+    "url": "https://danceknightprime.blogspot.com/p/inside-fishbowl.html",
+    "status": null,
+    "bytes": 19322,
+    "sha256": "53a7edd3339eaf085c320a5efdaed7073b1f998557c8d43efffe326609fc03df",
+    "has_widget": false
+   },
+   {
+    "slug": "about-me",
+    "id": "8863223518065214837",
+    "title": "ABOUT ME",
+    "url": "https://danceknightprime.blogspot.com/p/about-me.html",
+    "status": null,
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "has_widget": false
+   }
+  ]
+ }
+}

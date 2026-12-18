@@ -1,0 +1,532 @@
+<!-- ============================================================================
+HOUSE OF KONG — Kong Nutrition: Bulking (Project D Lab, The Forge)
+============================================================================
+HOW TO INSTALL:
+  1. Blogger → Pages → New page. Title it exactly "Kong Nutrition — Bulking".
+  2. In the page editor, switch to HTML view and paste this WHOLE file.
+  3. Publish. The page will live at:
+       https://projectdlab.blogspot.com/p/kong-nutrition-bulking.html
+
+HOW IT WORKS
+  A full day of eating for bulking: about 3,000 kcal, built on your TDEE
+  plus a 300 kcal surplus, with protein at 2 g per kg of bodyweight.
+  Phase 1 is open to everyone. Phase 2 unlocks at Squire (a 7 day reading
+  streak), Phase 3 at Knight (30 days), and the Forge Master variation
+  unlocks at Silverback (100 days). The streak is read from the same
+  localStorage key (hok-streak) the King's Streak widget uses, with the
+  same gap rule as the Kong Strength Calculators page. Locked phases show
+  a locked panel with the rank needed, your current day count and a gold
+  progress bar. Your streak lives in this browser only.
+  The weekly rotation shows one of four day menus (Week A/B/C/D) by ISO
+  week number, and names when the other three return. "Latest in the
+  Forge" pulls the newest THE FORGE posts from the Project D Lab label
+  feed, and falls back to the label search if the feed fails.
+  Nothing here touches your posts. Your posts go out exactly as written.
+============================================================================= -->
+<style>
+  .hok-fg{font-family:Georgia,'Times New Roman',serif;color:#f2f2f2;background:#121212;
+    border:1px solid #3a3a3a;border-radius:14px;overflow:hidden;margin:0 auto;max-width:860px}
+  .hok-fg *{box-sizing:border-box}
+  .hok-fg-hero{position:relative;text-align:center;padding:2.8em 1.5em 2.2em;overflow:hidden;
+    background:radial-gradient(ellipse 75% 60% at 50% 26%,rgba(212,175,55,.17),transparent 70%)}
+  .hok-fg-crown{font-size:2.6em;line-height:1;color:#d4af37;text-shadow:0 0 24px rgba(212,175,55,.8)}
+  .hok-fg-eyebrow{font-size:.82em;letter-spacing:.35em;color:#d4af37;text-transform:uppercase;
+    font-family:Arial,Helvetica,sans-serif;margin:1.4em 0 0}
+  .hok-fg-hero h1{margin:.2em 0 .15em;font-size:2.3em;letter-spacing:.08em;color:#f5d76e;
+    text-transform:uppercase;
+    background:linear-gradient(100deg,#8a6d1f,#f5d76e 40%,#fff2b0 50%,#f5d76e 60%,#8a6d1f);
+    background-size:200% 100%;-webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;animation:hok-fg-shimmer 6s ease-in-out infinite}
+  @keyframes hok-fg-shimmer{0%,100%{background-position:120% 0}50%{background-position:-20% 0}}
+  .hok-fg-tag{font-size:1.05em;color:#e6e6e6;font-style:italic}
+  .hok-fg-section{padding:2.2em 1.6em;border-top:1px solid #2e2e2e}
+  .hok-fg-section h2{text-align:center;margin:0 0 .3em;font-size:1.5em;letter-spacing:.08em;
+    color:#d4af37;text-transform:uppercase}
+  .hok-fg-sub{text-align:center;color:#bdbdbd;font-style:italic;margin:0 0 1.6em;font-size:.98em}
+  .hok-fg-intro{max-width:720px;margin:0 auto 1.6em;text-align:center;font-size:1.05em;
+    line-height:1.65;color:#e0e0e0}
+  .hok-fg-intro b{color:#f5d76e}
+  .hok-fg-panel{max-width:720px;margin:0 auto 1.4em;background:#1c1a17;border:1px solid #3a3a3a;
+    border-radius:10px;padding:1.2em 1.3em;font-size:1em;line-height:1.65;color:#e0e0e0}
+  .hok-fg-panel b{color:#f5d76e}
+  .hok-fg-panel ul{margin:.4em 0 .2em;padding-left:1.3em}
+  .hok-fg-panel li{margin:.35em 0}
+  .hok-fg-table{width:100%;max-width:720px;margin:1.2em auto 0;border-collapse:collapse;
+    font-family:Arial,Helvetica,sans-serif;font-size:.92em}
+  .hok-fg-table th,.hok-fg-table td{border:1px solid #3a3a3a;padding:.55em .6em;
+    text-align:left;vertical-align:top}
+  .hok-fg-table th{background:#1c1a17;color:#f5d76e;text-align:center}
+  .hok-fg-table td.hok-fg-num{text-align:center;white-space:nowrap}
+  .hok-fg-table tr.hok-fg-total td{font-weight:700;color:#f5d76e;background:#1c1a17}
+  .hok-fg-note{max-width:720px;margin:1.4em auto 0;font-family:Arial,Helvetica,sans-serif;
+    font-size:.88em;line-height:1.65;color:#bdbdbd;font-style:italic;text-align:center}
+  .hok-fg-links{margin-top:1.4em;display:flex;flex-wrap:wrap;justify-content:center;gap:.7em}
+  .hok-fg-links a{display:inline-block;padding:.7em 1.3em;border-radius:999px;text-decoration:none;
+    font-family:Arial,Helvetica,sans-serif;font-size:.92em;font-weight:700}
+  .hok-fg-links a.gold{background:#d4af37;color:#141414}
+  .hok-fg-links a.gold:hover{background:#f5d76e}
+  .hok-fg-links a.ghost{border:1px solid #d4af37;color:#f5d76e}
+  .hok-fg-links a.ghost:hover{background:#241f18}
+  .hok-fg-phase{max-width:720px;margin:0 auto 1.6em;border:1px solid #3a3a3a;border-radius:12px;
+    overflow:hidden}
+  .hok-fg-phase-head{padding:1em 1.3em;background:#1c1a17;border-bottom:1px solid #3a3a3a;
+    display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.4em}
+  .hok-fg-phase-head h3{margin:0;color:#f5d76e;font-size:1.15em;letter-spacing:.06em;
+    text-transform:uppercase}
+  .hok-fg-rank{font-family:Arial,Helvetica,sans-serif;font-size:.78em;font-weight:700;
+    letter-spacing:.18em;text-transform:uppercase;color:#d4af37;border:1px solid #d4af37;
+    border-radius:999px;padding:.3em .9em}
+  .hok-fg-rank.open{color:#141414;background:#d4af37;border-color:#d4af37}
+  .hok-fg-phase-body{padding:1.2em 1.3em}
+  .hok-fg-phase-body p{margin:.4em 0 1em;line-height:1.65;color:#e0e0e0}
+  .hok-fg-phase-body p b{color:#f5d76e}
+  .hok-fg-lock{padding:1.6em 1.3em;text-align:center;
+    background:radial-gradient(ellipse 80% 70% at 50% 20%,rgba(212,175,55,.12),transparent 70%)}
+  .hok-fg-lock[hidden]{display:none}
+  .hok-fg-lock p{margin:.4em auto;max-width:560px;font-size:1em;line-height:1.6;color:#e0e0e0}
+  .hok-fg-lock p b{color:#f5d76e}
+  .hok-fg-lockbar{max-width:420px;height:10px;margin:1em auto .4em;background:#2c2c2c;
+    border-radius:99px;overflow:hidden;border:1px solid #3a3a3a}
+  .hok-fg-lockbar i{display:block;height:100%;width:0;
+    background:linear-gradient(90deg,#8a6d1f,#d4af37,#f5d76e)}
+  .hok-fg-lock-progress{font-family:Arial,Helvetica,sans-serif;font-size:.95em;color:#f5d76e}
+  .hok-fg-lock-note{font-family:Arial,Helvetica,sans-serif;font-size:.88em;line-height:1.65;
+    color:#bdbdbd}
+  .hok-fg-week{max-width:720px;margin:0 auto;border:1px solid #d4af37;border-radius:12px;
+    padding:1.4em 1.3em;
+    background:radial-gradient(ellipse 80% 70% at 50% 20%,rgba(212,175,55,.14),transparent 70%)}
+  .hok-fg-week-label{font-family:Arial,Helvetica,sans-serif;font-size:.78em;font-weight:700;
+    letter-spacing:.28em;text-transform:uppercase;color:#d4af37;text-align:center}
+  .hok-fg-week-title{text-align:center;font-size:1.3em;color:#f5d76e;margin:.3em 0 .2em;
+    letter-spacing:.05em;text-transform:uppercase}
+  .hok-fg-week-variant{display:none}
+  .hok-fg-week-variant.show{display:block}
+  .hok-fg-week-others{max-width:720px;margin:1em auto 0;font-family:Arial,Helvetica,sans-serif;
+    font-size:.9em;line-height:1.7;color:#bdbdbd;text-align:center}
+  .hok-fg-week-others b{color:#f5d76e}
+  .hok-fg-clips{display:grid;grid-template-columns:1fr 1fr;gap:1em;max-width:720px;margin:0 auto}
+  .hok-fg-clip{background:#1c1a17;border:1px solid #3a3a3a;border-radius:10px;padding:1em}
+  .hok-fg-clip h3{margin:0 0 .6em;font-size:1.05em;color:#f5d76e;line-height:1.4}
+  .hok-fg-embed{position:relative;width:100%;padding-bottom:56.25%;height:0;overflow:hidden;
+    border-radius:8px}
+  .hok-fg-embed iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
+  .hok-fg-thumb{display:block;margin-top:.7em;text-decoration:none}
+  .hok-fg-thumb img{width:100%;display:block;border-radius:8px;border:1px solid #3a3a3a}
+  .hok-fg-thumb span{display:block;margin-top:.4em;font-family:Arial,Helvetica,sans-serif;
+    font-size:.85em;color:#bdbdbd;text-align:center}
+  .hok-fg-latest{max-width:720px;margin:0 auto}
+  .hok-fg-latest ul{list-style:none;margin:0;padding:0}
+  .hok-fg-latest li{padding:.7em 0;border-top:1px solid #2c2c2c;font-family:Arial,Helvetica,sans-serif}
+  .hok-fg-latest a{color:#e8e8e8;text-decoration:none;font-size:1em}
+  .hok-fg-latest a:hover{color:#d4af37;text-decoration:underline}
+  .hok-fg-next{max-width:720px;margin:0 auto;border:1px solid #d4af37;border-radius:12px;
+    padding:1.6em 1.4em;text-align:center;
+    background:radial-gradient(ellipse 80% 70% at 50% 20%,rgba(212,175,55,.16),transparent 70%)}
+  .hok-fg-next h3{margin:0 0 .4em;font-size:1.3em;letter-spacing:.06em;color:#f5d76e;
+    text-transform:uppercase}
+  .hok-fg-next p{margin:.4em auto 1.2em;max-width:560px;line-height:1.6;color:#e0e0e0}
+  .hok-fg-next p b{color:#f5d76e}
+  .hok-fg-foot{text-align:center;padding:1.6em;color:#8a8a8a;font-size:.85em;
+    font-family:Arial,Helvetica,sans-serif;border-top:1px solid #2e2e2e}
+  @media (max-width:640px){
+    .hok-fg-hero h1{font-size:1.8em}
+    .hok-fg-section{padding:1.8em 1em}
+    .hok-fg-table{font-size:.85em}
+    .hok-fg-clips{grid-template-columns:1fr}
+  }
+</style>
+<div class="hok-fg" id="hok-fg-kong-nutrition-bulking">
+  <div class="hok-fg-hero">
+    <div class="hok-fg-crown">♛</div>
+    <div class="hok-fg-eyebrow">Project D Lab · The Forge · Kong Nutrition</div>
+    <h1>Kong Nutrition — Bulking</h1>
+    <div class="hok-fg-tag">Eat like you mean it. A surplus with a plan beats a surplus with a shrug.</div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>The surplus, explained</h2>
+    <p class="hok-fg-sub">Muscle is built in the kitchen as much as the gym — the barbell gives the order, the food delivers the bricks.</p>
+    <p class="hok-fg-intro">Bulking is not eating everything in sight. It is eating <b>about 300 kcal more than you burn</b> — enough to build muscle, not so much that you build a second chin. Your burn rate is your TDEE: the calories that hold you where you are. Add 300, and the scale should climb slowly, about <b>0.25 to 0.5 kg a week</b>. Faster than that, and you are mostly gaining fat.</p>
+    <div class="hok-fg-panel"><b>Your numbers:</b> an 80 kg man with a TDEE near 2,700 kcal bulks on about <b>3,000 kcal a day</b> (most men land between 2,800 and 3,300). A 65 kg woman with a TDEE near 2,100 kcal bulks on about <b>2,400 kcal a day</b> (most women land between 2,400 and 2,800). Protein stays at <b>2 g per kg of bodyweight</b> — about 160 g for him, about 130 g for her. Do not know your TDEE? Run the numbers first:
+      <div class="hok-fg-links"><a class="gold" href="https://projectdlab.blogspot.com/p/kong-strength-standard.html">TDEE Calculator — find your number</a></div>
+    </div>
+    <p class="hok-fg-note">Iron: the standard recommended intake is 18 mg a day for women and 8 mg for men — red meat, beans and leafy greens cover it, and vitamin C with the meal helps the body take it in. Tired for no clear reason? See a doctor before blaming the diet — never self-diagnose anaemia.</p>
+    <p class="hok-fg-note">These plans are general information, not medical advice. If you have a medical condition, are pregnant, or are under 18, talk to a clinician or dietitian before changing how you eat.</p>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>Phase 1 — The 3,000 kcal day</h2>
+    <p class="hok-fg-sub">Open to everyone. Five meals, no cooking degree required.</p>
+    <div class="hok-fg-phase" data-min="0" data-rank="Open">
+      <div class="hok-fg-phase-head"><h3>Phase 1 — The Foundation Day</h3><span class="hok-fg-rank open">Open to everyone</span></div>
+      <div class="hok-fg-phase-body" data-body>
+        <p>One idea per meal: <b>protein first, carbs to fill the gap, food you actually enjoy</b>. Eat at roughly these times, and the day takes care of itself.</p>
+        <table class="hok-fg-table">
+          <tr><th>Time</th><th>Meal</th><th style="text-align:center">Kcal</th><th style="text-align:center">Protein</th></tr>
+          <tr><td class="hok-fg-num">7:00</td><td><b>Breakfast:</b> oats 80 g with milk, a banana, a spoon of peanut butter, plus 2 eggs</td><td class="hok-fg-num">720</td><td class="hok-fg-num">32 g</td></tr>
+          <tr><td class="hok-fg-num">10:30</td><td><b>Mid-morning:</b> Greek yoghurt 200 g with honey and a handful of mixed nuts</td><td class="hok-fg-num">380</td><td class="hok-fg-num">24 g</td></tr>
+          <tr><td class="hok-fg-num">13:00</td><td><b>Lunch:</b> chicken breast 200 g, rice 300 g cooked, vegetables, a drizzle of olive oil</td><td class="hok-fg-num">760</td><td class="hok-fg-num">55 g</td></tr>
+          <tr><td class="hok-fg-num">16:30</td><td><b>Afternoon:</b> tuna sandwich on wholemeal bread, an apple</td><td class="hok-fg-num">480</td><td class="hok-fg-num">34 g</td></tr>
+          <tr><td class="hok-fg-num">19:30</td><td><b>Dinner:</b> beef mince 200 g with pasta 250 g cooked, tomato sauce, side salad</td><td class="hok-fg-num">700</td><td class="hok-fg-num">42 g</td></tr>
+          <tr class="hok-fg-total"><td></td><td><b>Day total — about</b></td><td class="hok-fg-num"><b>3,040</b></td><td class="hok-fg-num"><b>187 g</b></td></tr>
+        </table>
+        <p class="hok-fg-note">Scale it to you: a 65 kg woman trims each meal by about a fifth and lands near 2,400 kcal with about 130 g of protein — same meals, smaller plates. A bigger man adds a glass of milk with lunch and dinner.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>Phase 2 — The 3,300 kcal push</h2>
+    <p class="hok-fg-sub">Unlocks at Squire. For when the scale has stopped moving.</p>
+    <div class="hok-fg-phase" data-min="7" data-rank="Squire">
+      <div class="hok-fg-phase-head"><h3>Phase 2 — The Push</h3><span class="hok-fg-rank" data-rank-badge>Opens at Squire</span></div>
+      <div class="hok-fg-phase-body" data-body>
+        <p>Only move up when the scale has not moved in <b>two full weeks</b> on Phase 1. The fix is one anchor, not a whole new diet: add a <b>mass smoothie after lunch</b> — oats 50 g, milk 300 ml, a banana, a spoon of peanut butter and a scoop of protein powder. That is about <b>350 kcal and 25 g of protein</b>, and it takes four minutes to make. Everything else stays exactly the same, and the day lands near <b>3,400 kcal</b>.</p>
+        <p>If the scale still will not move after another two weeks, add a second anchor: a cheese toastie before bed, about 300 kcal. Two anchors is the ceiling — if you need more than that, check your training first, because the food is no longer the bottleneck.</p>
+      </div>
+      <div class="hok-fg-lock" data-lock hidden>
+        <p><b>Phase 2 opens at Squire</b> — 7 days of showing up. Read one House of Kong post a day, seven days in a row, and the 3,300 kcal push unlocks.</p>
+        <div class="hok-fg-lockbar"><i data-bar></i></div>
+        <p class="hok-fg-lock-progress" data-prog></p>
+        <p class="hok-fg-lock-note">Read one post a day to build your streak. Your streak lives in this browser only — it does not follow you to another device, and clearing your browser data starts it over.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>Phase 3 — The lean bulk</h2>
+    <p class="hok-fg-sub">Unlocks at Knight. The slow, clean way to gain.</p>
+    <div class="hok-fg-phase" data-min="30" data-rank="Knight">
+      <div class="hok-fg-phase-head"><h3>Phase 3 — The Lean Bulk</h3><span class="hok-fg-rank" data-rank-badge>Opens at Knight</span></div>
+      <div class="hok-fg-phase-body" data-body>
+        <p>The lean bulk shrinks the surplus to <b>TDEE + 200 kcal</b> — about 2,900 kcal for our 80 kg man — and trades speed for quality. Same five meals as Phase 1, but the peanut butter at breakfast and the honey at mid-morning go, the pasta portion at dinner drops by a third, and the day lands near <b>2,900 kcal with about 180 g of protein</b>.</p>
+        <div class="hok-fg-panel"><b>The weigh-in protocol:</b>
+          <ul>
+            <li>Weigh yourself three mornings a week, after the bathroom, before breakfast. Take the weekly average — one reading means nothing.</li>
+            <li>Gaining 0.25 to 0.5 kg a week: perfect, change nothing.</li>
+            <li>Gaining faster: pull 200 kcal a day, from carbs, not protein.</li>
+            <li>Stalled two weeks running: add 200 kcal a day, from carbs, not junk.</li>
+          </ul>
+        </div>
+        <p>The lean bulk is the long game. Six months of it beats six weeks of eating everything followed by six weeks of dieting it off.</p>
+      </div>
+      <div class="hok-fg-lock" data-lock hidden>
+        <p><b>Phase 3 opens at Knight</b> — 30 days of showing up. Read one House of Kong post a day, thirty days in a row, and the lean bulk unlocks.</p>
+        <div class="hok-fg-lockbar"><i data-bar></i></div>
+        <p class="hok-fg-lock-progress" data-prog></p>
+        <p class="hok-fg-lock-note">Read one post a day to build your streak. Your streak lives in this browser only — it does not follow you to another device, and clearing your browser data starts it over.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>Forge Master — Build your own day</h2>
+    <p class="hok-fg-sub">Unlocks at Silverback. The template, not the menu.</p>
+    <div class="hok-fg-phase" data-min="100" data-rank="Silverback">
+      <div class="hok-fg-phase-head"><h3>Forge Master Variation</h3><span class="hok-fg-rank" data-rank-badge>Opens at Silverback</span></div>
+      <div class="hok-fg-phase-body" data-body>
+        <p>One hundred days in, you stop following menus and start building them. The Forge Master template:</p>
+        <div class="hok-fg-panel"><b>Build any bulking day from these numbers:</b>
+          <ul>
+            <li><b>Protein:</b> 2 g per kg of bodyweight, spread across 4 to 5 meals, 30 to 50 g each.</li>
+            <li><b>Fat:</b> about 25% of your calories — olive oil, nuts, eggs, the fat already on your meat.</li>
+            <li><b>Carbs:</b> everything left over — rice, pasta, potatoes, oats, bread. Carbs are the fuel, not the enemy.</li>
+            <li><b>One liquid meal allowed:</b> a smoothie counts, a milkshake does not. The difference is whether it has protein in it.</li>
+            <li><b>The rule that matters:</b> never bulk dirty. If the food has no protein and no micronutrients, it is not bulking — it is just eating.</li>
+          </ul>
+        </div>
+        <p>Pick your foods, hit the numbers, weigh in weekly. That is the whole secret, and it was always the whole secret.</p>
+      </div>
+      <div class="hok-fg-lock" data-lock hidden>
+        <p><b>The Forge Master variation opens at Silverback</b> — 100 days of showing up. A hundred days of reading, and you earn the template instead of the menu.</p>
+        <div class="hok-fg-lockbar"><i data-bar></i></div>
+        <p class="hok-fg-lock-progress" data-prog></p>
+        <p class="hok-fg-lock-note">Read one post a day to build your streak. Your streak lives in this browser only — it does not follow you to another device, and clearing your browser data starts it over.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>This week in the Forge</h2>
+    <p class="hok-fg-sub">Four bulking weeks, on rotation. This week&rsquo;s menu is below — the others come back around.</p>
+    <div class="hok-fg-week">
+      <div class="hok-fg-week-label">Week <span data-week-num></span> · The rotation</div>
+      <div class="hok-fg-week-variant" data-variant="0" data-variant-name="The Classic Week">
+        <div class="hok-fg-week-title">Week A — The Classic</div>
+        <table class="hok-fg-table">
+          <tr><th>Meal</th><th>What&rsquo;s on the plate</th><th style="text-align:center">Kcal</th></tr>
+          <tr><td><b>Breakfast</b></td><td>Oats, milk, banana, 2 eggs, peanut butter</td><td class="hok-fg-num">720</td></tr>
+          <tr><td><b>Lunch</b></td><td>Chicken breast, rice, vegetables, olive oil</td><td class="hok-fg-num">760</td></tr>
+          <tr><td><b>Snack</b></td><td>Greek yoghurt, honey, mixed nuts</td><td class="hok-fg-num">380</td></tr>
+          <tr><td><b>Dinner</b></td><td>Beef mince, pasta, tomato sauce, salad</td><td class="hok-fg-num">700</td></tr>
+          <tr><td><b>Evening</b></td><td>Toast with peanut butter and a glass of milk</td><td class="hok-fg-num">440</td></tr>
+          <tr class="hok-fg-total"><td></td><td><b>Day total — about</b></td><td class="hok-fg-num"><b>3,000</b></td></tr>
+        </table>
+      </div>
+      <div class="hok-fg-week-variant" data-variant="1" data-variant-name="The Budget Week">
+        <div class="hok-fg-week-title">Week B — The Budget</div>
+        <table class="hok-fg-table">
+          <tr><th>Meal</th><th>What&rsquo;s on the plate</th><th style="text-align:center">Kcal</th></tr>
+          <tr><td><b>Breakfast</b></td><td>3 eggs on toast with baked beans</td><td class="hok-fg-num">650</td></tr>
+          <tr><td><b>Lunch</b></td><td>Beef mince and rice with peas and soy sauce</td><td class="hok-fg-num">800</td></tr>
+          <tr><td><b>Snack</b></td><td>500 ml of milk and a banana</td><td class="hok-fg-num">400</td></tr>
+          <tr><td><b>Dinner</b></td><td>Chicken thighs, roast potatoes, vegetables</td><td class="hok-fg-num">750</td></tr>
+          <tr><td><b>Evening</b></td><td>Peanut butter sandwich and a glass of milk</td><td class="hok-fg-num">450</td></tr>
+          <tr class="hok-fg-total"><td></td><td><b>Day total — about</b></td><td class="hok-fg-num"><b>3,050</b></td></tr>
+        </table>
+      </div>
+      <div class="hok-fg-week-variant" data-variant="2" data-variant-name="The Quick Week">
+        <div class="hok-fg-week-title">Week C — The Quick</div>
+        <table class="hok-fg-table">
+          <tr><th>Meal</th><th>What&rsquo;s on the plate</th><th style="text-align:center">Kcal</th></tr>
+          <tr><td><b>Breakfast</b></td><td>Overnight oats with yoghurt and berries</td><td class="hok-fg-num">600</td></tr>
+          <tr><td><b>Lunch</b></td><td>Rotisserie chicken wrap, a piece of fruit</td><td class="hok-fg-num">750</td></tr>
+          <tr><td><b>Snack</b></td><td>Protein shake with banana and oats blended in</td><td class="hok-fg-num">450</td></tr>
+          <tr><td><b>Dinner</b></td><td>Microwave rice, tinned tuna, beans, sweet chilli sauce</td><td class="hok-fg-num">700</td></tr>
+          <tr><td><b>Evening</b></td><td>Cheese toastie and a glass of milk</td><td class="hok-fg-num">500</td></tr>
+          <tr class="hok-fg-total"><td></td><td><b>Day total — about</b></td><td class="hok-fg-num"><b>3,000</b></td></tr>
+        </table>
+      </div>
+      <div class="hok-fg-week-variant" data-variant="3" data-variant-name="The Big Appetite Week">
+        <div class="hok-fg-week-title">Week D — The Big Appetite</div>
+        <table class="hok-fg-table">
+          <tr><th>Meal</th><th>What&rsquo;s on the plate</th><th style="text-align:center">Kcal</th></tr>
+          <tr><td><b>Breakfast</b></td><td>Mass smoothie: oats, milk, banana, peanut butter, protein</td><td class="hok-fg-num">800</td></tr>
+          <tr><td><b>Lunch</b></td><td>Beef and pasta with parmesan</td><td class="hok-fg-num">750</td></tr>
+          <tr><td><b>Snack</b></td><td>Second smoothie and a handful of trail mix</td><td class="hok-fg-num">500</td></tr>
+          <tr><td><b>Dinner</b></td><td>Chicken, rice, avocado, vegetables</td><td class="hok-fg-num">750</td></tr>
+          <tr><td><b>Evening</b></td><td>Greek yoghurt with granola and honey</td><td class="hok-fg-num">350</td></tr>
+          <tr class="hok-fg-total"><td></td><td><b>Day total — about</b></td><td class="hok-fg-num"><b>3,150</b></td></tr>
+        </table>
+      </div>
+    </div>
+    <p class="hok-fg-week-others" data-week-others></p>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>Cheap protein</h2>
+    <p class="hok-fg-sub">Muscle does not care what the protein cost. Your wallet does.</p>
+    <p class="hok-fg-intro">The cheapest protein per gram is rarely the fanciest. Ranked from the best value up, these eight carry a bulk without carrying a second mortgage.</p>
+    <table class="hok-fg-table">
+      <tr><th>Source</th><th>Serving</th><th style="text-align:center">Protein</th><th>Why it earns its place</th></tr>
+      <tr><td><b>Eggs</b></td><td>2 large</td><td class="hok-fg-num">12 g</td><td>The cheapest complete protein going</td></tr>
+      <tr><td><b>Milk, full cream</b></td><td>500 ml</td><td class="hok-fg-num">17 g</td><td>Drink your calories when chewing gets old</td></tr>
+      <tr><td><b>Lentils, cooked</b></td><td>1 cup</td><td class="hok-fg-num">18 g</td><td>Pennies per serve, and the fibre is a bonus</td></tr>
+      <tr><td><b>Chicken thigh</b></td><td>150 g</td><td class="hok-fg-num">30 g</td><td>Cheaper than breast, and tastier too</td></tr>
+      <tr><td><b>Tinned tuna</b></td><td>1 tin, 95 g</td><td class="hok-fg-num">22 g</td><td>The desk-drawer standby</td></tr>
+      <tr><td><b>Beef mince</b></td><td>150 g</td><td class="hok-fg-num">30 g</td><td>Buy in bulk, freeze in portions</td></tr>
+      <tr><td><b>Greek yoghurt</b></td><td>200 g</td><td class="hok-fg-num">20 g</td><td>Dessert that lifts</td></tr>
+      <tr><td><b>Peanut butter</b></td><td>2 tbsp</td><td class="hok-fg-num">8 g</td><td>Calories that taste like a treat</td></tr>
+    </table>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>Easy swaps</h2>
+    <p class="hok-fg-sub">Boredom kills more bulks than hunger does. Swap, don&rsquo;t quit.</p>
+    <div class="hok-fg-panel">
+      <ul>
+        <li><b>Rice → pasta, potatoes, oats.</b> Same carbs, different boredom.</li>
+        <li><b>Chicken breast → thighs, mince, tinned fish.</b> Cheaper, juicier, same protein.</li>
+        <li><b>Fresh vegetables → frozen vegetables.</b> Same nutrition, no waste, no guilt.</li>
+        <li><b>Protein shake → milk, banana and peanut butter.</b> Cheaper, more filling, tastes like a milkshake.</li>
+        <li><b>Eating out → rotisserie chicken and microwave rice.</b> The five-minute bulk, no delivery fee.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>Watch: bulking, done properly</h2>
+    <p class="hok-fg-sub">Two guides worth your time before you add a single calorie.</p>
+    <div class="hok-fg-clips">
+      <div class="hok-fg-clip">
+        <h3>How To Bulk Like A Pro (Using Science) — Jeff Nippard</h3>
+        <div class="hok-fg-embed"><iframe src="https://www.youtube.com/embed/OqRvmJ2eyBA" title="How To Bulk Like A Pro (Using Science)" allowfullscreen></iframe></div>
+        <a class="hok-fg-thumb" href="https://www.youtube.com/watch?v=OqRvmJ2eyBA"><img src="https://i.ytimg.com/vi/OqRvmJ2eyBA/hqdefault.jpg" alt="Thumbnail: How To Bulk Like A Pro (Using Science)"><span>Watch on YouTube →</span></a>
+      </div>
+      <div class="hok-fg-clip">
+        <h3>How To Get Jacked For $10/Day (Healthy Meals On A Budget) — Jeff Nippard</h3>
+        <div class="hok-fg-embed"><iframe src="https://www.youtube.com/embed/NS_GeXoboo4" title="How To Get Jacked For $10/Day (Healthy Meals On A Budget)" allowfullscreen></iframe></div>
+        <a class="hok-fg-thumb" href="https://www.youtube.com/watch?v=NS_GeXoboo4"><img src="https://i.ytimg.com/vi/NS_GeXoboo4/hqdefault.jpg" alt="Thumbnail: How To Get Jacked For $10/Day (Healthy Meals On A Budget)"><span>Watch on YouTube →</span></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <h2>Latest in the Forge</h2>
+    <p class="hok-fg-sub">New Forge drops, fresh from the label feed.</p>
+    <div class="hok-fg-latest">
+      <ul id="hok-fg-latest-list"><li>Finding the latest Forge posts…</li></ul>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <div class="hok-fg-next">
+      <h3>What&rsquo;s next</h3>
+      <p>The food builds the muscle — <b>the Build program</b> tells it where to go. When the bulk is done, the <b>Cutting plan</b> is waiting. Log it all in <b>the King&rsquo;s Ledger</b>, so the scale and the barbell agree on the story.</p>
+      <div class="hok-fg-links">
+        <a class="gold" href="https://projectdlab.blogspot.com/p/kong-training-build.html">The Build Program →</a>
+        <a class="gold" href="https://projectdlab.blogspot.com/p/kong-nutrition-cutting.html">The Cutting Plan →</a>
+        <a class="ghost" href="https://projectdlab.blogspot.com/p/the-kings-ledger.html">Log it in the King&rsquo;s Ledger</a>
+        <a class="ghost" href="https://projectdlab.blogspot.com/p/my-court.html">Save this plan in My Court</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="hok-fg-section">
+    <div class="hok-fg-links" style="margin-top:0">
+      <a class="ghost" href="https://projectdlab.blogspot.com/p/kong-training.html">Kong Training — the programs these meals fuel</a>
+      <a class="ghost" href="https://projectdlab.blogspot.com/p/kong-combat_01261028937.html">Kong Combat</a>
+      <a class="ghost" href="https://projectdlab.blogspot.com/p/the-great-lock-in-30-day-challenge.html">The Great Lock-In — 30 days</a>
+    </div>
+  </div>
+
+  <div class="hok-fg-foot">House of Kong · Project D Lab · Culture · Movement · Dominance · Est. July 2019</div>
+</div>
+<script>
+//<![CDATA[
+(function () {
+  /* ---- Streak reader: copied verbatim from the Kong Strength Calculators
+     page (kong-strength-calculators-page.html). Same localStorage key
+     (hok-streak), same gap rule: a gap of more than one missed day resets
+     the count, unless a Streak Freeze covers the missed day. ---- */
+  function streakCount() {
+    var s = { count: 0, lastDate: "" };
+    try {
+      var p = JSON.parse(localStorage.getItem("hok-streak") || "null");
+      if (p && typeof p.count === "number") s.count = Math.max(0, p.count);
+      if (p && typeof p.lastDate === "string") s.lastDate = p.lastDate;
+    } catch (e) { return 0; }
+    if (!s.lastDate) return 0;
+    var parts = s.lastDate.split("-");
+    if (parts.length !== 3) return 0;
+    var last = new Date(+parts[0], +parts[1] - 1, +parts[2]);
+    if (isNaN(last.getTime())) return 0;
+    var today = new Date();
+    var gap = Math.round((Date.UTC(today.getFullYear(), today.getMonth(), today.getDate())
+      - Date.UTC(last.getFullYear(), last.getMonth(), last.getDate())) / 86400000);
+    if (gap <= 1) return s.count;
+    if (gap === 2) {
+      var missed = new Date(last.getFullYear(), last.getMonth(), last.getDate() + 1);
+      var mk = "hok-streak-freeze-" + missed.getFullYear() + "-"
+        + (missed.getMonth() + 1 < 10 ? "0" : "") + (missed.getMonth() + 1);
+      try { return localStorage.getItem(mk) === "available" ? s.count : 0; }
+      catch (e) { return 0; }
+    }
+    return 0;
+  }
+  var STREAK_N = streakCount();
+
+  /* ---- Phased plans: Phase 1 (min 0) is always open; Phase 2 opens at
+     Squire (7), Phase 3 at Knight (30), Forge Master at Silverback (100).
+     Locked phases show the locked panel with rank, day count and bar. ---- */
+  function escapeHtml(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+  function gatePhases() {
+    var phases = document.querySelectorAll(".hok-fg-phase");
+    for (var i = 0; i < phases.length; i++) {
+      var ph = phases[i];
+      var min = parseInt(ph.getAttribute("data-min") || "0", 10);
+      var rank = ph.getAttribute("data-rank") || "";
+      var body = ph.querySelector("[data-body]");
+      var lock = ph.querySelector("[data-lock]");
+      var badge = ph.querySelector("[data-rank-badge]");
+      if (min <= 0 || STREAK_N >= min) {
+        if (body) body.style.display = "";
+        if (lock) lock.hidden = true;
+        if (badge) { badge.textContent = "Unlocked \u265b"; badge.classList.add("open"); }
+      } else {
+        if (body) body.style.display = "none";
+        if (lock) {
+          lock.hidden = false;
+          var bar = lock.querySelector("[data-bar]");
+          if (bar) bar.style.width = Math.min(100, Math.round(STREAK_N / min * 100)) + "%";
+          var prog = lock.querySelector("[data-prog]");
+          if (prog) {
+            prog.textContent = STREAK_N <= 0
+              ? "You haven\u2019t started your streak yet. Read one post today, and day one begins."
+              : "You\u2019re on day " + STREAK_N + " \u2014 " + (min - STREAK_N) + " more day"
+                + ((min - STREAK_N) === 1 ? "" : "s") + " to " + rank + ".";
+          }
+        }
+      }
+    }
+  }
+
+  /* ---- Weekly rotation: ISO week number, variant = week % 4 (A/B/C/D).
+     This week shows; the other three are named with when they return. ---- */
+  function isoWeek(d) {
+    var t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+    var day = t.getUTCDay() || 7;
+    t.setUTCDate(t.getUTCDate() + 4 - day);
+    var ys = new Date(Date.UTC(t.getUTCFullYear(), 0, 1));
+    return Math.ceil((((t - ys) / 86400000) + 1) / 7);
+  }
+  function rotateWeeks() {
+    var week = isoWeek(new Date());
+    var vi = week % 4;
+    var letters = ["A", "B", "C", "D"];
+    var numSlot = document.querySelector("[data-week-num]");
+    if (numSlot) numSlot.textContent = week + " \u00b7 Week " + letters[vi];
+    var variants = document.querySelectorAll(".hok-fg-week-variant");
+    var others = [];
+    for (var i = 0; i < variants.length; i++) {
+      var v = variants[i];
+      var idx = parseInt(v.getAttribute("data-variant") || "0", 10);
+      var name = v.getAttribute("data-variant-name") || ("Week " + letters[idx]);
+      if (idx === vi) { v.classList.add("show"); }
+      else {
+        var away = (idx - vi + 4) % 4;
+        var when = away === 1 ? "next week" : "in " + away + " weeks";
+        others.push("<b>Week " + letters[idx] + " \u2014 " + escapeHtml(name) + "</b> returns " + when);
+      }
+    }
+    var slot = document.querySelector("[data-week-others]");
+    if (slot && others.length) slot.innerHTML = "Also on rotation: " + others.join(" \u00b7 ") + ".";
+  }
+
+  /* ---- Latest in the Forge: JSONP label feed, 3 newest THE FORGE posts.
+     Falls back to the label search if the feed fails or is empty. ---- */
+  function fetchLatest() {
+    var slot = document.getElementById("hok-fg-latest-list");
+    if (!slot) return;
+    var done = false;
+    var fn = "hokFgBulkFeed" + Date.now() + "_" + Math.floor(Math.random() * 1e6);
+    var timer = setTimeout(function () { finish(null); }, 8000);
+    window[fn] = function (data) { finish(data); };
+    function finish(data) {
+      if (done) return; done = true; clearTimeout(timer);
+      var s = document.getElementById(fn); if (s) s.remove();
+      try { delete window[fn]; } catch (e) { window[fn] = undefined; }
+      var items = [];
+      if (data && data.feed && data.feed.entry) {
+        data.feed.entry.forEach(function (e) {
+          var url = "";
+          (e.link || []).forEach(function (l) { if (l.rel === "alternate") url = l.href; });
+          if (url) items.push({ title: (e.title && e.title.$t) || "", url: url });
+        });
+      }
+      if (items.length) {
+        var html = "";
+        items.forEach(function (p) {
+          html += '<li><a href="' + p.url + '">' + escapeHtml(p.title) + "</a></li>";
+        });
+        slot.innerHTML = html;
+      } else {
+        slot.innerHTML = '<li><a href="https://projectdlab.blogspot.com/search/label/THE%20FORGE">Browse everything labelled THE FORGE \u2192</a></li>';
+      }
+    }
+    var sc = document.createElement("script");
+    sc.id = fn; sc.async = true;
+    sc.src = "https://projectdlab.blogspot.com/feeds/posts/default/-/THE%20FORGE?alt=json-in-script&max-results=3&callback=" + fn;
+    sc.onerror = function () { finish(null); };
+    document.head.appendChild(sc);
+  }
+
+  function init() { gatePhases(); rotateWeeks(); fetchLatest(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+//]]>
+</script>

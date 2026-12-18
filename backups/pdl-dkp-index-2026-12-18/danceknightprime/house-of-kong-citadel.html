@@ -1,0 +1,243 @@
+<!-- HOUSE OF KONG CITADEL | danceknightprime.blogspot.com | Neal Lloyd | Paste into Blogger HTML view -->
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel:wght@400;600&family=Cormorant+Garamond:wght@300;400;600&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+#hok{--bg:#0a0a0c;--bg2:#111116;--bg3:#18181f;--gold:#c9a84c;--gold-dim:#a88b3a;--glow:rgba(201,168,76,.25);--text:#e8e4d9;--dim:#9a9588;--line:rgba(201,168,76,.18);--card:#121218;font-family:'Cormorant Garamond',Georgia,serif;font-size:16px;line-height:1.55;color:var(--text);background:var(--bg);max-width:1100px;margin:0 auto;padding:0 16px 40px}
+#hok *{box-sizing:border-box}
+#hok a{text-decoration:none;color:inherit}
+#hok img{max-width:100%;display:block}
+#hok h1,h2,h3,h4,p{color:var(--text);background:none;border:0;padding:0;text-transform:none}
+#hok .wc-ticker{overflow:hidden;white-space:nowrap;border-bottom:1px solid var(--line);font:10px 'Space Mono',monospace;letter-spacing:.18em;color:var(--gold)}
+#hok .topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 4px;border-bottom:1px solid var(--line)}
+#hok .logo,#hok .flogo{font:400 24px 'Bebas Neue',sans-serif;letter-spacing:.06em}
+#hok em{font-style:normal;color:var(--gold)}
+#hok .byline,#hok .eyebrow{font:11px 'Space Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-dim)}
+#hok .hero{text-align:center;padding:56px 4px 40px;background:radial-gradient(ellipse 480px 320px at 50% 0,var(--glow),transparent 70%)}
+#hok .ring{width:190px;height:190px;margin:0 auto 30px;border-radius:50%;border:1px solid rgba(201,168,76,.2);padding:8px;position:relative;box-shadow:0 0 70px rgba(201,168,76,.28),0 0 140px rgba(201,168,76,.08)}
+#hok .ring::before,#hok .ring::after{content:'';position:absolute;top:50%;width:50px;height:1px;background:var(--gold);opacity:.4}
+#hok .ring::before{left:-62px}
+#hok .ring::after{right:-62px}
+#hok .ring-mid{width:100%;height:100%;border-radius:50%;border:1px solid rgba(201,168,76,.4);padding:5px}
+#hok .mascot-frame{width:100%;height:100%;border-radius:50%;border:2px solid var(--gold);overflow:hidden}
+#hok .mascot-frame img{width:100%;height:100%;object-fit:cover}
+#hok .title{font:400 clamp(46px,9vw,80px)/1 'Bebas Neue',sans-serif;letter-spacing:.04em;margin:10px 0 12px}
+#hok .tagline{font:15px 'Cinzel',serif;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+#hok .tagline::after{content:'';display:block;width:60px;height:1px;margin:22px auto;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+#hok .authored{font:11px 'Space Mono',monospace;letter-spacing:.1em;color:var(--dim)}
+#hok .tagrow{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding-bottom:36px;margin-bottom:40px;border-bottom:1px solid var(--line)}
+#hok .tagrow span{font:11px 'Space Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);border:1px solid var(--line);border-radius:2px;padding:8px 16px}
+#hok .section-label{font:400 14px 'Cinzel',serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+#hok .latest-card{margin-bottom:48px}
+#hok .featured{display:grid;grid-template-columns:220px 1fr;background:var(--card);border:1px solid var(--line);border-radius:4px;overflow:hidden;transition:.25s}
+#hok .featured:hover{border-color:var(--gold);box-shadow:0 0 30px var(--glow)}
+#hok .fimg{min-height:220px;position:relative;background:var(--bg3)}
+#hok .fimg img{position:absolute;width:100%;height:100%;object-fit:cover}
+#hok .fbody{padding:28px}
+#hok .latest-meta,#hok .daytag{font:10px 'Space Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+#hok .latest-author{display:flex;align-items:center;gap:10px;margin:12px 0;font:10px 'Space Mono',monospace;color:var(--dim)}
+#hok .latest-author img{width:32px;height:32px;border-radius:50%;object-fit:cover;border:1px solid var(--line)}
+#hok .latest-title-text{font:600 22px/1.3 'Cinzel',serif;margin-bottom:12px}
+#hok .latest-excerpt{font-size:15px;font-weight:300;color:var(--dim);margin-bottom:16px}
+#hok .latest-arrow{font-size:24px;color:var(--gold)}
+#hok .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+#hok .card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:4px;overflow:hidden;transition:.25s}
+#hok .card:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 8px 28px rgba(0,0,0,.4)}
+#hok .thumb{height:140px;position:relative;background:var(--bg3)}
+#hok .thumb img{width:100%;height:100%;object-fit:cover}
+#hok .thumb .daytag{position:absolute;top:10px;left:10px;background:rgba(10,10,12,.85);border:1px solid var(--line);padding:4px 8px}
+#hok .cbody{flex:1;display:flex;flex-direction:column;padding:16px}
+#hok .card-title-text{font:600 15px/1.35 'Cinzel',serif;margin-bottom:8px}
+#hok .card-excerpt{font-size:13px;font-weight:300;color:var(--dim);margin-bottom:12px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#hok .card-foot{display:flex;justify-content:space-between;gap:8px;margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font:9px 'Space Mono',monospace;color:var(--dim)}
+#hok .loading,#hok .empty{grid-column:1/-1;text-align:center;padding:24px;font:12px 'Space Mono',monospace;color:var(--dim)}
+#hok .pagination{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;margin-top:36px}
+#hok #pageNumbers{display:contents}
+#hok button{font:11px 'Space Mono',monospace;letter-spacing:.08em;text-transform:uppercase;background:transparent;border:1px solid var(--line);border-radius:2px;color:var(--dim);padding:8px 12px;min-width:36px;cursor:pointer}
+#hok button:hover:not(:disabled){border-color:var(--gold);color:var(--gold)}
+#hok button.active,#hok button.active:hover:not(:disabled){background:var(--gold);border-color:var(--gold);color:var(--bg)}
+#hok button:disabled{opacity:.35;cursor:default}
+#hok .page-status{font:11px 'Space Mono',monospace;color:var(--dim)}
+#hok .about{margin:48px 0 40px;padding:36px 24px;text-align:center;background:var(--bg2);border:1px solid var(--line);border-radius:4px}
+#hok .about h3{font:400 14px 'Cinzel',serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:0 0 14px}
+#hok .about p{max-width:560px;margin:0 auto 16px;color:var(--dim);font-size:17px}
+#hok .sched{font:10px 'Space Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+#hok footer{text-align:center;padding-top:40px;border-top:1px solid var(--line)}
+#hok .ftag,#hok .fauthor,#hok .fcopy{font:10px 'Space Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-top:8px}
+@media(max-width:680px){#hok .featured{grid-template-columns:1fr}}
+
+#hok h1,#hok h2,#hok h3,#hok p{color:var(--text);background:none;border:0;padding:0;text-transform:none}
+#hok .tick{overflow:hidden;white-space:nowrap;border-bottom:1px solid var(--line);padding:9px 0;margin-bottom:24px;font:10px 'Space Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+#hok .tick span{display:inline-block;animation:hk-tick 55s linear infinite}
+@keyframes hk-tick{from{transform:translateX(100vw)}to{transform:translateX(-100%)}}
+#hok p.tagline,#hok p.authored{color:var(--dim)}
+#hok p.intro{color:var(--dim);font-style:italic;font-size:20px;text-align:center;max-width:680px;margin:0 auto 24px}
+#hok .count{text-align:center;margin-bottom:32px;font:11px 'Space Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+#hok .section-label{margin-top:40px}
+#hok .soon{opacity:.6;border-style:dashed}
+#hok .soon:hover{transform:none;box-shadow:none}
+#hok .links .card{padding:16px}
+#hok .person{display:flex;align-items:center;gap:24px;margin-top:48px;padding:28px 24px;background:var(--bg2);border:1px solid var(--line);border-radius:4px}
+#hok .person img{width:96px;height:96px;flex-shrink:0;border-radius:50%;object-fit:cover;border:1px solid var(--gold)}
+#hok .person p{color:var(--dim)}
+#hok .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:24px;text-align:center}
+#hok .stats div{background:var(--bg2);border:1px solid var(--line);border-radius:4px;padding:14px;font:10px 'Space Mono',monospace;color:var(--dim)}
+#hok .stats b{display:block;font:400 28px 'Bebas Neue',sans-serif;color:var(--gold)}
+#hok .foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin:18px 0;font:11px 'Space Mono',monospace;color:var(--gold)}
+#hok .tools{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:20px}
+#hok .tools button,#hok .tools input{background:var(--bg2);color:var(--dim);border:1px solid var(--line);border-radius:3px;padding:8px 14px;font:11px 'Space Mono',monospace;text-transform:uppercase;cursor:pointer}
+#hok .tools input{text-transform:none;cursor:text;color:var(--text);max-width:100%}
+#hok .tools button.active{background:var(--gold);color:var(--bg);border-color:var(--gold)}
+#hok .grid.list{grid-template-columns:1fr}
+#hok .grid.list .thumb{display:none}
+#hok .grid .empty{grid-column:1/-1}
+@media(max-width:680px){#hok .person{flex-direction:column;text-align:center}}
+</style>
+<div id="hok">
+<div class="hero"><div class="ring"><div class="ring-mid"><div class="mascot-frame"><img alt="House of Kong Citadel" src="https://blogger.googleusercontent.com/img/a/AVvXsEilO3CCf-Lk04aZ3O57ok0CMpp2Ph530VmA8rdiTc60NU6xg3GP5iwwA8amp096Um12i-INg2Iwsq8rsm6kXv41DS5NUqy6C62ts_Ot-BbyJGgYLeURCvwkauzLr8LQ9ifoGkl4Iy34QdfUJUBVyl4DZAgnhd0iSzpYiibMrf9WLR2e58Mxg-8up3ZMpQTv"></div></div></div>
+<div class="eyebrow">danceknightprime.blogspot.com</div><p class="tagline">The Archive of</p><h1 class="title">HOUSE OF <em>KONG</em></h1><p class="tagline">CITADEL</p><p class="tagline">Every dispatch from the Citadel — chronicled, catalogued, uncompromised.</p><p class="authored">Authored by <b>Neal Lloyd</b></p></div>
+<div class="tick"><span>◆&nbsp;&nbsp;HOUSE OF KONG CITADEL &nbsp;·&nbsp; AUTHORED BY NEAL LLOYD &nbsp;·&nbsp; DANCEKNIGHTPRIME.BLOGSPOT.COM &nbsp;·&nbsp; THE CITADEL ARCHIVE &nbsp;·&nbsp; ALL DISPATCHES &nbsp;·&nbsp; PAST &nbsp;·&nbsp; PRESENT &nbsp;·&nbsp; FUTURE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div>
+<div class="section-label">The Citadel Archive</div><p class="intro">Every post bearing the mark of the House of Kong Citadel — assembled here, updated automatically, and preserved in perpetuity.</p><div class="count">Live Feed — <span data-hk="count">Loading…</span> dispatches</div>
+<div class="section-label">Latest Dispatch</div><div class="latest-card" data-hk="latest"><div class="loading">Loading latest…</div></div>
+<div class="section-label" data-hk="anchor">All Dispatches</div><div class="grid" data-hk="grid"><div class="loading">Loading articles…</div></div>
+<div class="pagination" data-hk="pages"></div>
+<div class="person"><img alt="Neal Lloyd" src="https://blogger.googleusercontent.com/img/a/AVvXsEhJAS9uiKeEt-DvrxCAndGRNyH_nnVD9tnikXPBdZVZNJa7KYUjQGouYh_e4LNuj4vLVsbdHSr3MxsYs97jFY0SqCGNQ2OtLzLGE7dKlDWBicLi21frR5JzhlJsltL-K2T0cIlpNm5pDY3pyOyqITyCDHXThSYuzTBTBVHWdJpxoqncUWGEbB0fqImJV6bH"><div><div class="daytag">Author ◆ House of Kong Citadel</div><h3>Neal Lloyd</h3><p>Writer, chronicler, and architect of the Citadel. Every dispatch is permanent, deliberate, and without apology.</p><div class="sched">danceknightprime.blogspot.com</div></div></div><div class="about"><h3>About the Archive ♔</h3><p>The Citadel is a seat of power, a place of record, and a point of departure. Every dispatch is a stone in its foundation — permanent, deliberate, and without apology.</p><div class="sched">Authored by Neal Lloyd ◆ danceknightprime.blogspot.com</div></div><footer><div class="flogo">House of Kong <em>CITADEL</em></div><div class="ftag">The complete archive — past, present, and future</div><div class="ftag">Authored by Neal Lloyd</div><div class="ftag">© House of Kong Citadel ◆ danceknightprime.blogspot.com ◆ All Dispatches Reserved</div></footer>
+</div>
+<script>
+//<![CDATA[
+(function(){
+  var C = {"root": "hok", "blog": "danceknightprime.blogspot.com", "label": "HOUSE OF KONG CITADEL", "cat": "House of Kong", "unit": "Dispatch ", "mascot": "https://blogger.googleusercontent.com/img/a/AVvXsEilO3CCf-Lk04aZ3O57ok0CMpp2Ph530VmA8rdiTc60NU6xg3GP5iwwA8amp096Um12i-INg2Iwsq8rsm6kXv41DS5NUqy6C62ts_Ot-BbyJGgYLeURCvwkauzLr8LQ9ifoGkl4Iy34QdfUJUBVyl4DZAgnhd0iSzpYiibMrf9WLR2e58Mxg-8up3ZMpQTv", "avatar": null, "soon": [], "numre": null, "strip": null};
+  C.avatar = C.avatar || C.mascot;
+  var posts = [], page = 1, calls = 0, filter = 'all', query = '', list = false;
+  var root = document.getElementById(C.root);
+  function $(k){ return root.querySelector('[data-hk="' + k + '"]'); }
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function clean(s){ return s.replace(/\s+/g,' ').trim(); }
+  function norm(s){ return s.toLowerCase().replace(/[^a-z0-9]/g,''); }
+
+  function add(e){
+    var url = '#';
+    (e.link || []).forEach(function(l){ if (l.rel === 'alternate') url = l.href; });
+    var doc = new DOMParser().parseFromString((e.content || e.summary || {$t:''}).$t, 'text/html');
+    Array.prototype.forEach.call(doc.querySelectorAll('style,script,noscript,template'), function(n){ n.parentNode.removeChild(n); });
+    var all = clean(doc.body.textContent || '');
+    // start at the first real paragraph, skipping any header the posts repeat
+    var para = Array.prototype.map.call(doc.querySelectorAll('p'), function(p){ return clean(p.textContent); })
+      .filter(function(t){ return t.length >= 100; })[0];
+    var text = para || all;
+    var img = doc.querySelector('img[src]');
+    var cats = (e.category || []).map(function(c){ return c.term; }).filter(function(t){ return t.toUpperCase() !== C.label; });
+    var title = e.title.$t, num = null;
+    if (C.numre) {
+      var m = title.match(new RegExp(C.numre, 'i'));
+      if (m) num = Number(m[1]);
+      title = title.replace(new RegExp('^(?:' + C.strip + ')\\s*\\d+\\s*[\u2014\u2013:\\-]*\\s*', 'i'), '') || title;
+    }
+    posts.push({
+      num: num, text: (e.title.$t + ' ' + all).toLowerCase(),
+      url: url, iso: e.published.$t, title: title,
+      excerpt: text.length > 160 ? text.slice(0,160) + '…' : text,
+      image: img ? img.getAttribute('src') : C.mascot,
+      cat: cats[0] || C.cat,
+      mins: Math.max(1, Math.round(all.split(' ').length / 200)) + ' min read'
+    });
+  }
+
+  // Blogger can return fewer posts than asked for, so keep requesting until all are in
+  function load(start){
+    var name = C.root.replace(/\W/g,'') + 'Feed' + (calls++), s = document.createElement('script');
+    window[name] = function(data){
+      var entries = data.feed.entry || [], total = data.feed.openSearch$totalResults;
+      entries.forEach(add);
+      s.parentNode.removeChild(s);
+      render();
+      var next = start + entries.length;
+      if (entries.length && !(total && next > Number(total.$t))) load(next); else if (!posts.length) empty('No posts yet. Check back soon.');
+    };
+    s.onerror = function(){ if (!posts.length) empty('Could not load posts. Please refresh.'); };
+    s.src = 'https://' + C.blog + '/feeds/posts/default/-/' + encodeURIComponent(C.label)
+      + '?alt=json-in-script&max-results=150&orderby=published&start-index=' + start + '&callback=' + name;
+    document.body.appendChild(s);
+  }
+
+  function empty(message){
+    $('latest').innerHTML = '';
+    $('grid').innerHTML = '<div class="empty">' + message + '</div>';
+    Array.prototype.forEach.call(root.querySelectorAll('[data-hk="count"]'), function(n){ n.textContent = '0'; });
+    soon();
+  }
+
+  function soon(){
+    var box = $('soon');
+    if (!box) return;
+    var live = posts.map(function(p){ return norm(p.title); });
+    var list = C.soon.filter(function(c){ return live.indexOf(norm(c[0])) < 0; });
+    box.innerHTML = !list.length ? '' : '<div class="section-label">Coming Soon</div><div class="grid">' + list.map(function(c){
+      return '<div class="card soon"><div class="cbody"><div class="daytag">Coming Soon</div><div class="card-title-text">' + esc(c[0])
+        + '</div><div class="card-excerpt">' + esc(c[1]) + '</div><div class="card-foot"><span>' + esc(c[2]) + '</span><span>' + esc(c[3]) + '</span></div></div></div>';
+    }).join('') + '</div>';
+  }
+
+  function date(iso){ return new Date(iso).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}); }
+  function number(p){ var n = p.num || posts.length - posts.indexOf(p); return C.unit + (n < 10 ? '0' + n : n); }
+
+  function render(){
+    if (!posts.length) return;
+    posts.sort(function(a,b){ return new Date(b.iso) - new Date(a.iso); });
+    var f = posts[0];
+    var shown = posts.filter(function(p, i){
+      if (filter === 'latest') { if (i >= 6) return false; }
+      else if (filter !== 'all' && p.text.indexOf(filter) < 0) return false;
+      return !query || p.text.indexOf(query) >= 0;
+    });
+    var total = Math.ceil(shown.length / 8);
+    if (page > total) page = Math.max(1, total);
+    var stamp = $('latestdate'); if (stamp) stamp.textContent = date(f.iso);
+    $('grid').className = list ? 'grid list' : 'grid';
+    Array.prototype.forEach.call(root.querySelectorAll('[data-hk="count"]'), function(n){ n.textContent = posts.length; });
+    $('latest').innerHTML = '<div class="featured"><a class="fimg" href="' + esc(f.url) + '"><img src="' + esc(f.image) + '" alt="' + esc(f.title) + '"></a>'
+      + '<div class="fbody"><div class="latest-meta">Latest · ' + number(f) + ' · ' + esc(f.cat) + '</div>'
+      + '<div class="latest-author"><img src="' + C.avatar + '" alt="Neal Lloyd"><span>Neal Lloyd · ' + date(f.iso) + ' · ' + f.mins + '</span></div>'
+      + '<a href="' + esc(f.url) + '"><div class="latest-title-text">' + esc(f.title) + '</div></a>'
+      + '<div class="latest-excerpt">' + esc(f.excerpt) + '</div><a class="latest-arrow" href="' + esc(f.url) + '">→</a></div></div>';
+    $('grid').innerHTML = !shown.length ? '<div class="empty">No issues found matching your filter.</div>' : shown.slice((page-1)*8, page*8).map(function(p){
+      return '<a class="card" href="' + esc(p.url) + '"><div class="thumb"><img loading="lazy" src="' + esc(p.image) + '" alt=""><span class="daytag">' + number(p) + '</span></div>'
+        + '<div class="cbody"><div class="card-title-text">' + esc(p.title) + '</div><div class="card-excerpt">' + esc(p.excerpt) + '</div>'
+        + '<div class="card-foot"><span>' + esc(p.cat) + '</span><span>' + date(p.iso) + '</span><span>' + p.mins + '</span></div></div></a>';
+    }).join('');
+    function btn(n, label, off){
+      return '<button type="button" data-page="' + n + '"' + (!label && n === page ? ' class="active"' : '') + (off ? ' disabled' : '') + '>' + (label || n) + '</button>';
+    }
+    var out = '', last = 0;
+    if (total > 1) {
+      out = btn(page-1, '← Prev', page === 1);
+      for (var n = 1; n <= total; n++) {
+        if (n !== 1 && n !== total && Math.abs(n-page) > 2) continue;
+        if (n - last > 1) out += '<span class="page-status">…</span>';
+        out += btn(n); last = n;
+      }
+      out += btn(page+1, 'Next →', page === total) + '<span class="page-status">Page ' + page + ' of ' + total + '</span>';
+    }
+    $('pages').innerHTML = out;
+    soon();
+  }
+
+  $('pages').addEventListener('click', function(ev){
+    var b = ev.target.closest('button');
+    if (!b || b.disabled) return;
+    page = Number(b.getAttribute('data-page'));
+    render();
+    $('anchor').scrollIntoView({behavior:'smooth'});
+  });
+  Array.prototype.forEach.call(root.querySelectorAll('img[data-mascot]'), function(i){ i.src = C.mascot; });
+  root.addEventListener('click', function(ev){
+    var b = ev.target.closest('[data-filter],[data-view]');
+    if (!b) return;
+    var key = b.hasAttribute('data-filter') ? 'data-filter' : 'data-view';
+    Array.prototype.forEach.call(root.querySelectorAll('[' + key + ']'), function(n){ n.classList.toggle('active', n === b); });
+    if (key === 'data-filter') { filter = b.getAttribute(key); query = ''; $('search').value = ''; } else list = b.getAttribute(key) === 'list';
+    page = 1; render();
+  });
+  if ($('search')) $('search').addEventListener('input', function(){ query = this.value.toLowerCase().trim(); page = 1; render(); });
+  load(1);
+})();
+//]]>
+</script>

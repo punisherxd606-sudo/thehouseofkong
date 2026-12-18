@@ -1,0 +1,244 @@
+<!-- HOUSE OF KONG THOUGHTS | danceknightprime.blogspot.com | Neal Lloyd | Paste into Blogger HTML view -->
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel:wght@400;600&family=Cormorant+Garamond:wght@300;400;600&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+#hok-thoughts-dkp{--bg:#0a0a0c;--bg2:#111116;--bg3:#18181f;--gold:#c9a84c;--gold-dim:#a88b3a;--glow:rgba(201,168,76,.25);--text:#e8e4d9;--dim:#9a9588;--line:rgba(201,168,76,.18);--card:#121218;font-family:'Cormorant Garamond',Georgia,serif;font-size:16px;line-height:1.55;color:var(--text);background:var(--bg);max-width:1100px;margin:0 auto;padding:0 16px 40px}
+#hok-thoughts-dkp *{box-sizing:border-box}
+#hok-thoughts-dkp a{text-decoration:none;color:inherit}
+#hok-thoughts-dkp img{max-width:100%;display:block}
+#hok-thoughts-dkp h1,h2,h3,h4,p{color:var(--text);background:none;border:0;padding:0;text-transform:none}
+#hok-thoughts-dkp .wc-ticker{overflow:hidden;white-space:nowrap;border-bottom:1px solid var(--line);font:10px 'Space Mono',monospace;letter-spacing:.18em;color:var(--gold)}
+#hok-thoughts-dkp .topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 4px;border-bottom:1px solid var(--line)}
+#hok-thoughts-dkp .logo,#hok-thoughts-dkp .flogo{font:400 24px 'Bebas Neue',sans-serif;letter-spacing:.06em}
+#hok-thoughts-dkp em{font-style:normal;color:var(--gold)}
+#hok-thoughts-dkp .byline,#hok-thoughts-dkp .eyebrow{font:11px 'Space Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-dim)}
+#hok-thoughts-dkp .hero{text-align:center;padding:56px 4px 40px;background:radial-gradient(ellipse 480px 320px at 50% 0,var(--glow),transparent 70%)}
+#hok-thoughts-dkp .ring{width:190px;height:190px;margin:0 auto 30px;border-radius:50%;border:1px solid rgba(201,168,76,.2);padding:8px;position:relative;box-shadow:0 0 70px rgba(201,168,76,.28),0 0 140px rgba(201,168,76,.08)}
+#hok-thoughts-dkp .ring::before,#hok-thoughts-dkp .ring::after{content:'';position:absolute;top:50%;width:50px;height:1px;background:var(--gold);opacity:.4}
+#hok-thoughts-dkp .ring::before{left:-62px}
+#hok-thoughts-dkp .ring::after{right:-62px}
+#hok-thoughts-dkp .ring-mid{width:100%;height:100%;border-radius:50%;border:1px solid rgba(201,168,76,.4);padding:5px}
+#hok-thoughts-dkp .mascot-frame{width:100%;height:100%;border-radius:50%;border:2px solid var(--gold);overflow:hidden}
+#hok-thoughts-dkp .mascot-frame img{width:100%;height:100%;object-fit:cover}
+#hok-thoughts-dkp .title{font:400 clamp(46px,9vw,80px)/1 'Bebas Neue',sans-serif;letter-spacing:.04em;margin:10px 0 12px}
+#hok-thoughts-dkp .tagline{font:15px 'Cinzel',serif;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+#hok-thoughts-dkp .tagline::after{content:'';display:block;width:60px;height:1px;margin:22px auto;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+#hok-thoughts-dkp .authored{font:11px 'Space Mono',monospace;letter-spacing:.1em;color:var(--dim)}
+#hok-thoughts-dkp .tagrow{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding-bottom:36px;margin-bottom:40px;border-bottom:1px solid var(--line)}
+#hok-thoughts-dkp .tagrow span{font:11px 'Space Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);border:1px solid var(--line);border-radius:2px;padding:8px 16px}
+#hok-thoughts-dkp .section-label{font:400 14px 'Cinzel',serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+#hok-thoughts-dkp .latest-card{margin-bottom:48px}
+#hok-thoughts-dkp .featured{display:grid;grid-template-columns:220px 1fr;background:var(--card);border:1px solid var(--line);border-radius:4px;overflow:hidden;transition:.25s}
+#hok-thoughts-dkp .featured:hover{border-color:var(--gold);box-shadow:0 0 30px var(--glow)}
+#hok-thoughts-dkp .fimg{min-height:220px;position:relative;background:var(--bg3)}
+#hok-thoughts-dkp .fimg img{position:absolute;width:100%;height:100%;object-fit:cover}
+#hok-thoughts-dkp .fbody{padding:28px}
+#hok-thoughts-dkp .latest-meta,#hok-thoughts-dkp .daytag{font:10px 'Space Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+#hok-thoughts-dkp .latest-author{display:flex;align-items:center;gap:10px;margin:12px 0;font:10px 'Space Mono',monospace;color:var(--dim)}
+#hok-thoughts-dkp .latest-author img{width:32px;height:32px;border-radius:50%;object-fit:cover;border:1px solid var(--line)}
+#hok-thoughts-dkp .latest-title-text{font:600 22px/1.3 'Cinzel',serif;margin-bottom:12px}
+#hok-thoughts-dkp .latest-excerpt{font-size:15px;font-weight:300;color:var(--dim);margin-bottom:16px}
+#hok-thoughts-dkp .latest-arrow{font-size:24px;color:var(--gold)}
+#hok-thoughts-dkp .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+#hok-thoughts-dkp .card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:4px;overflow:hidden;transition:.25s}
+#hok-thoughts-dkp .card:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 8px 28px rgba(0,0,0,.4)}
+#hok-thoughts-dkp .thumb{height:140px;position:relative;background:var(--bg3)}
+#hok-thoughts-dkp .thumb img{width:100%;height:100%;object-fit:cover}
+#hok-thoughts-dkp .thumb .daytag{position:absolute;top:10px;left:10px;background:rgba(10,10,12,.85);border:1px solid var(--line);padding:4px 8px}
+#hok-thoughts-dkp .cbody{flex:1;display:flex;flex-direction:column;padding:16px}
+#hok-thoughts-dkp .card-title-text{font:600 15px/1.35 'Cinzel',serif;margin-bottom:8px}
+#hok-thoughts-dkp .card-excerpt{font-size:13px;font-weight:300;color:var(--dim);margin-bottom:12px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#hok-thoughts-dkp .card-foot{display:flex;justify-content:space-between;gap:8px;margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font:9px 'Space Mono',monospace;color:var(--dim)}
+#hok-thoughts-dkp .loading,#hok-thoughts-dkp .empty{grid-column:1/-1;text-align:center;padding:24px;font:12px 'Space Mono',monospace;color:var(--dim)}
+#hok-thoughts-dkp .pagination{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;margin-top:36px}
+#hok-thoughts-dkp #pageNumbers{display:contents}
+#hok-thoughts-dkp button{font:11px 'Space Mono',monospace;letter-spacing:.08em;text-transform:uppercase;background:transparent;border:1px solid var(--line);border-radius:2px;color:var(--dim);padding:8px 12px;min-width:36px;cursor:pointer}
+#hok-thoughts-dkp button:hover:not(:disabled){border-color:var(--gold);color:var(--gold)}
+#hok-thoughts-dkp button.active,#hok-thoughts-dkp button.active:hover:not(:disabled){background:var(--gold);border-color:var(--gold);color:var(--bg)}
+#hok-thoughts-dkp button:disabled{opacity:.35;cursor:default}
+#hok-thoughts-dkp .page-status{font:11px 'Space Mono',monospace;color:var(--dim)}
+#hok-thoughts-dkp .about{margin:48px 0 40px;padding:36px 24px;text-align:center;background:var(--bg2);border:1px solid var(--line);border-radius:4px}
+#hok-thoughts-dkp .about h3{font:400 14px 'Cinzel',serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:0 0 14px}
+#hok-thoughts-dkp .about p{max-width:560px;margin:0 auto 16px;color:var(--dim);font-size:17px}
+#hok-thoughts-dkp .sched{font:10px 'Space Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+#hok-thoughts-dkp footer{text-align:center;padding-top:40px;border-top:1px solid var(--line)}
+#hok-thoughts-dkp .ftag,#hok-thoughts-dkp .fauthor,#hok-thoughts-dkp .fcopy{font:10px 'Space Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-top:8px}
+@media(max-width:680px){#hok-thoughts-dkp .featured{grid-template-columns:1fr}}
+
+#hok-thoughts-dkp h1,#hok-thoughts-dkp h2,#hok-thoughts-dkp h3,#hok-thoughts-dkp p{color:var(--text);background:none;border:0;padding:0;text-transform:none}
+#hok-thoughts-dkp .tick{overflow:hidden;white-space:nowrap;border-bottom:1px solid var(--line);padding:9px 0;margin-bottom:24px;font:10px 'Space Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+#hok-thoughts-dkp .tick span{display:inline-block;animation:hk-tick 55s linear infinite}
+@keyframes hk-tick{from{transform:translateX(100vw)}to{transform:translateX(-100%)}}
+#hok-thoughts-dkp p.tagline,#hok-thoughts-dkp p.authored{color:var(--dim)}
+#hok-thoughts-dkp p.intro{color:var(--dim);font-style:italic;font-size:20px;text-align:center;max-width:680px;margin:0 auto 24px}
+#hok-thoughts-dkp .count{text-align:center;margin-bottom:32px;font:11px 'Space Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+#hok-thoughts-dkp .section-label{margin-top:40px}
+#hok-thoughts-dkp .soon{opacity:.6;border-style:dashed}
+#hok-thoughts-dkp .soon:hover{transform:none;box-shadow:none}
+#hok-thoughts-dkp .links .card{padding:16px}
+#hok-thoughts-dkp .person{display:flex;align-items:center;gap:24px;margin-top:48px;padding:28px 24px;background:var(--bg2);border:1px solid var(--line);border-radius:4px}
+#hok-thoughts-dkp .person img{width:96px;height:96px;flex-shrink:0;border-radius:50%;object-fit:cover;border:1px solid var(--gold)}
+#hok-thoughts-dkp .person p{color:var(--dim)}
+#hok-thoughts-dkp .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:24px;text-align:center}
+#hok-thoughts-dkp .stats div{background:var(--bg2);border:1px solid var(--line);border-radius:4px;padding:14px;font:10px 'Space Mono',monospace;color:var(--dim)}
+#hok-thoughts-dkp .stats b{display:block;font:400 28px 'Bebas Neue',sans-serif;color:var(--gold)}
+#hok-thoughts-dkp .foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin:18px 0;font:11px 'Space Mono',monospace;color:var(--gold)}
+#hok-thoughts-dkp .tools{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:20px}
+#hok-thoughts-dkp .tools button,#hok-thoughts-dkp .tools input{background:var(--bg2);color:var(--dim);border:1px solid var(--line);border-radius:3px;padding:8px 14px;font:11px 'Space Mono',monospace;text-transform:uppercase;cursor:pointer}
+#hok-thoughts-dkp .tools input{text-transform:none;cursor:text;color:var(--text);max-width:100%}
+#hok-thoughts-dkp .tools button.active{background:var(--gold);color:var(--bg);border-color:var(--gold)}
+#hok-thoughts-dkp .grid.list{grid-template-columns:1fr}
+#hok-thoughts-dkp .grid.list .thumb{display:none}
+#hok-thoughts-dkp .grid .empty{grid-column:1/-1}
+@media(max-width:680px){#hok-thoughts-dkp .person{flex-direction:column;text-align:center}}
+</style>
+<div id="hok-thoughts-dkp">
+<div class="hero"><div class="ring"><div class="ring-mid"><div class="mascot-frame"><img alt="House of Kong Knight Mascot" src="https://blogger.googleusercontent.com/img/a/AVvXsEiGuLf5_LOnyMLjPvsHNJ2P76g6W4oN8yvW12Q7VAloEhVBYJwACLhhGx-ugI3-WnrPs6yGJVmgFp7aAD2GIdyEWlF-kmJqEy0qyuRwt-9e8V3QPyD5tDhqaSBJYSoFI5sKOJEgq3KoThsXQrlQsFw1ySE9DXeBgHl7n3lBGg0avenlXW1cbxPruRJBOd8M"></div></div></div>
+<div class="eyebrow">DANCEKNIGHTPRIME</div><p class="tagline">Presenting 👑</p><h1 class="title">HOUSE OF <em>KONG THOUGHTS</em></h1><p class="tagline">Where the culture sits down and gets real</p><p class="authored">Authored &amp; Curated by <b>Neal Lloyd</b></p></div>
+<div class="tick"><span>👑 HOUSE OF KONG THOUGHTS &nbsp;·&nbsp; HIP-HOP DANCE &nbsp;·&nbsp; SNEAKER CULTURE &nbsp;·&nbsp; STREET FASHION &nbsp;·&nbsp; GAMING &nbsp;·&nbsp; MUSIC &nbsp;·&nbsp; DANCEKNIGHTPRIME &nbsp;·&nbsp; NEAL LLOYD &nbsp;·&nbsp;
+👑 HOUSE OF KONG THOUGHTS &nbsp;·&nbsp; HIP-HOP DANCE &nbsp;·&nbsp; SNEAKER CULTURE &nbsp;·&nbsp; STREET FASHION &nbsp;·&nbsp; GAMING &nbsp;·&nbsp; MUSIC &nbsp;·&nbsp; DANCEKNIGHTPRIME &nbsp;·&nbsp; NEAL LLOYD &nbsp;·&nbsp;</span></div>
+<div class="section-label">The Archive</div><p class="intro">Every thought from inside the citadel — unfiltered, uncensored, unmuted. Hip-hop dance, sneakers, the streets, the game, and everything in between. Pull up.</p><div class="count">Live Feed — <span data-hk="count">Loading…</span> posts</div>
+<div class="section-label">Latest</div><div class="latest-card" data-hk="latest"><div class="loading">Loading latest…</div></div>
+<div class="section-label" data-hk="anchor">All Posts</div><div class="grid" data-hk="grid"><div class="loading">Loading articles…</div></div>
+<div class="pagination" data-hk="pages"></div>
+<div class="person"><img alt="Neal Lloyd" src="https://blogger.googleusercontent.com/img/a/AVvXsEiay_c1n-Cbq2qZetJjFtaUEf55D_gUNlCtjrvN1dYAHQN72TzyVa276t17Ob3nSChqoOKK_X51iuzlexZiLsacubp0TRk37oQnUrcupOMl9UFAXylk3a2kZIwWSIjl0N_dvHIpQZUZEJRL4YyUJKINl4UbXK4pRTCsB3C_87TGwrefnwrong0K5wY1rJuq"><div><div class="daytag">👑 Author &amp; Curator</div><h3>Neal Lloyd</h3><p>Raw perspective on the culture that moves the world — from the battle floor to the sneaker drop to the streaming charts. No watered-down takes. No corporate polish. Just the real.</p></div></div><div class="about"><h3>👑 About House of Kong Thoughts</h3><p>A corner of DANCEKNIGHTPRIME where the real ones congregate. No watered-down takes. No corporate polish. Just raw perspective on the culture that moves the world.</p><div class="sched">Neal Lloyd · DANCEKNIGHTPRIME · Est. in the Culture</div></div><footer><div class="flogo">👑 HOUSE OF KONG <em>THOUGHTS</em></div><div class="ftag">An original series authored &amp; curated by Neal Lloyd</div><div class="ftag">danceknightprime.blogspot.com</div><div class="ftag">© 2026 Neal Lloyd · DANCEKNIGHTPRIME · All Rights Reserved</div></footer>
+</div>
+<script>
+//<![CDATA[
+(function(){
+  var C = {"root": "hok-thoughts-dkp", "blog": "danceknightprime.blogspot.com", "label": "HOUSE OF KONG THOUGHTS", "cat": "Culture", "unit": "#", "mascot": "https://blogger.googleusercontent.com/img/a/AVvXsEiGuLf5_LOnyMLjPvsHNJ2P76g6W4oN8yvW12Q7VAloEhVBYJwACLhhGx-ugI3-WnrPs6yGJVmgFp7aAD2GIdyEWlF-kmJqEy0qyuRwt-9e8V3QPyD5tDhqaSBJYSoFI5sKOJEgq3KoThsXQrlQsFw1ySE9DXeBgHl7n3lBGg0avenlXW1cbxPruRJBOd8M", "avatar": null, "soon": [], "numre": null, "strip": null};
+  C.avatar = C.avatar || C.mascot;
+  var posts = [], page = 1, calls = 0, filter = 'all', query = '', list = false;
+  var root = document.getElementById(C.root);
+  function $(k){ return root.querySelector('[data-hk="' + k + '"]'); }
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function clean(s){ return s.replace(/\s+/g,' ').trim(); }
+  function norm(s){ return s.toLowerCase().replace(/[^a-z0-9]/g,''); }
+
+  function add(e){
+    var url = '#';
+    (e.link || []).forEach(function(l){ if (l.rel === 'alternate') url = l.href; });
+    var doc = new DOMParser().parseFromString((e.content || e.summary || {$t:''}).$t, 'text/html');
+    Array.prototype.forEach.call(doc.querySelectorAll('style,script,noscript,template'), function(n){ n.parentNode.removeChild(n); });
+    var all = clean(doc.body.textContent || '');
+    // start at the first real paragraph, skipping any header the posts repeat
+    var para = Array.prototype.map.call(doc.querySelectorAll('p'), function(p){ return clean(p.textContent); })
+      .filter(function(t){ return t.length >= 100; })[0];
+    var text = para || all;
+    var img = doc.querySelector('img[src]');
+    var cats = (e.category || []).map(function(c){ return c.term; }).filter(function(t){ return t.toUpperCase() !== C.label; });
+    var title = e.title.$t, num = null;
+    if (C.numre) {
+      var m = title.match(new RegExp(C.numre, 'i'));
+      if (m) num = Number(m[1]);
+      title = title.replace(new RegExp('^(?:' + C.strip + ')\\s*\\d+\\s*[\u2014\u2013:\\-]*\\s*', 'i'), '') || title;
+    }
+    posts.push({
+      num: num, text: (e.title.$t + ' ' + all).toLowerCase(),
+      url: url, iso: e.published.$t, title: title,
+      excerpt: text.length > 160 ? text.slice(0,160) + '…' : text,
+      image: img ? img.getAttribute('src') : C.mascot,
+      cat: cats[0] || C.cat,
+      mins: Math.max(1, Math.round(all.split(' ').length / 200)) + ' min read'
+    });
+  }
+
+  // Blogger can return fewer posts than asked for, so keep requesting until all are in
+  function load(start){
+    var name = C.root.replace(/\W/g,'') + 'Feed' + (calls++), s = document.createElement('script');
+    window[name] = function(data){
+      var entries = data.feed.entry || [], total = data.feed.openSearch$totalResults;
+      entries.forEach(add);
+      s.parentNode.removeChild(s);
+      render();
+      var next = start + entries.length;
+      if (entries.length && !(total && next > Number(total.$t))) load(next); else if (!posts.length) empty('No posts yet. Check back soon.');
+    };
+    s.onerror = function(){ if (!posts.length) empty('Could not load posts. Please refresh.'); };
+    s.src = 'https://' + C.blog + '/feeds/posts/default/-/' + encodeURIComponent(C.label)
+      + '?alt=json-in-script&max-results=150&orderby=published&start-index=' + start + '&callback=' + name;
+    document.body.appendChild(s);
+  }
+
+  function empty(message){
+    $('latest').innerHTML = '';
+    $('grid').innerHTML = '<div class="empty">' + message + '</div>';
+    Array.prototype.forEach.call(root.querySelectorAll('[data-hk="count"]'), function(n){ n.textContent = '0'; });
+    soon();
+  }
+
+  function soon(){
+    var box = $('soon');
+    if (!box) return;
+    var live = posts.map(function(p){ return norm(p.title); });
+    var list = C.soon.filter(function(c){ return live.indexOf(norm(c[0])) < 0; });
+    box.innerHTML = !list.length ? '' : '<div class="section-label">Coming Soon</div><div class="grid">' + list.map(function(c){
+      return '<div class="card soon"><div class="cbody"><div class="daytag">Coming Soon</div><div class="card-title-text">' + esc(c[0])
+        + '</div><div class="card-excerpt">' + esc(c[1]) + '</div><div class="card-foot"><span>' + esc(c[2]) + '</span><span>' + esc(c[3]) + '</span></div></div></div>';
+    }).join('') + '</div>';
+  }
+
+  function date(iso){ return new Date(iso).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}); }
+  function number(p){ var n = p.num || posts.length - posts.indexOf(p); return C.unit + (n < 10 ? '0' + n : n); }
+
+  function render(){
+    if (!posts.length) return;
+    posts.sort(function(a,b){ return new Date(b.iso) - new Date(a.iso); });
+    var f = posts[0];
+    var shown = posts.filter(function(p, i){
+      if (filter === 'latest') { if (i >= 6) return false; }
+      else if (filter !== 'all' && p.text.indexOf(filter) < 0) return false;
+      return !query || p.text.indexOf(query) >= 0;
+    });
+    var total = Math.ceil(shown.length / 8);
+    if (page > total) page = Math.max(1, total);
+    var stamp = $('latestdate'); if (stamp) stamp.textContent = date(f.iso);
+    $('grid').className = list ? 'grid list' : 'grid';
+    Array.prototype.forEach.call(root.querySelectorAll('[data-hk="count"]'), function(n){ n.textContent = posts.length; });
+    $('latest').innerHTML = '<div class="featured"><a class="fimg" href="' + esc(f.url) + '"><img src="' + esc(f.image) + '" alt="' + esc(f.title) + '"></a>'
+      + '<div class="fbody"><div class="latest-meta">Latest · ' + number(f) + ' · ' + esc(f.cat) + '</div>'
+      + '<div class="latest-author"><img src="' + C.avatar + '" alt="Neal Lloyd"><span>Neal Lloyd · ' + date(f.iso) + ' · ' + f.mins + '</span></div>'
+      + '<a href="' + esc(f.url) + '"><div class="latest-title-text">' + esc(f.title) + '</div></a>'
+      + '<div class="latest-excerpt">' + esc(f.excerpt) + '</div><a class="latest-arrow" href="' + esc(f.url) + '">→</a></div></div>';
+    $('grid').innerHTML = !shown.length ? '<div class="empty">No issues found matching your filter.</div>' : shown.slice((page-1)*8, page*8).map(function(p){
+      return '<a class="card" href="' + esc(p.url) + '"><div class="thumb"><img loading="lazy" src="' + esc(p.image) + '" alt=""><span class="daytag">' + number(p) + '</span></div>'
+        + '<div class="cbody"><div class="card-title-text">' + esc(p.title) + '</div><div class="card-excerpt">' + esc(p.excerpt) + '</div>'
+        + '<div class="card-foot"><span>' + esc(p.cat) + '</span><span>' + date(p.iso) + '</span><span>' + p.mins + '</span></div></div></a>';
+    }).join('');
+    function btn(n, label, off){
+      return '<button type="button" data-page="' + n + '"' + (!label && n === page ? ' class="active"' : '') + (off ? ' disabled' : '') + '>' + (label || n) + '</button>';
+    }
+    var out = '', last = 0;
+    if (total > 1) {
+      out = btn(page-1, '← Prev', page === 1);
+      for (var n = 1; n <= total; n++) {
+        if (n !== 1 && n !== total && Math.abs(n-page) > 2) continue;
+        if (n - last > 1) out += '<span class="page-status">…</span>';
+        out += btn(n); last = n;
+      }
+      out += btn(page+1, 'Next →', page === total) + '<span class="page-status">Page ' + page + ' of ' + total + '</span>';
+    }
+    $('pages').innerHTML = out;
+    soon();
+  }
+
+  $('pages').addEventListener('click', function(ev){
+    var b = ev.target.closest('button');
+    if (!b || b.disabled) return;
+    page = Number(b.getAttribute('data-page'));
+    render();
+    $('anchor').scrollIntoView({behavior:'smooth'});
+  });
+  Array.prototype.forEach.call(root.querySelectorAll('img[data-mascot]'), function(i){ i.src = C.mascot; });
+  root.addEventListener('click', function(ev){
+    var b = ev.target.closest('[data-filter],[data-view]');
+    if (!b) return;
+    var key = b.hasAttribute('data-filter') ? 'data-filter' : 'data-view';
+    Array.prototype.forEach.call(root.querySelectorAll('[' + key + ']'), function(n){ n.classList.toggle('active', n === b); });
+    if (key === 'data-filter') { filter = b.getAttribute(key); query = ''; $('search').value = ''; } else list = b.getAttribute(key) === 'list';
+    page = 1; render();
+  });
+  if ($('search')) $('search').addEventListener('input', function(){ query = this.value.toLowerCase().trim(); page = 1; render(); });
+  load(1);
+})();
+//]]>
+</script>
