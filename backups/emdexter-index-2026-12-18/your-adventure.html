@@ -1,0 +1,203 @@
+<!-- AI APPLICATION | emdexter.blogspot.com | Neal Lloyd | Paste into Blogger HTML view -->
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel:wght@400;600&family=Cormorant+Garamond:wght@300;400;600&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+#eda-root{--bg:#0a0a0c;--bg2:#111116;--bg3:#18181f;--gold:#c9a84c;--gold-dim:#a88b3a;--glow:rgba(201,168,76,.25);--text:#e8e4d9;--dim:#9a9588;--line:rgba(201,168,76,.18);--card:#121218;font-family:'Cormorant Garamond',Georgia,serif;font-size:16px;line-height:1.55;color:var(--text);background:var(--bg);max-width:1100px;margin:0 auto;padding:0 16px 40px}
+#eda-root *{box-sizing:border-box}
+#eda-root a{text-decoration:none;color:inherit}
+#eda-root img{max-width:100%;display:block}
+#eda-root h1,h2,h3,h4,p{color:var(--text);background:none;border:0;padding:0;text-transform:none}
+#eda-root .wc-ticker{overflow:hidden;white-space:nowrap;border-bottom:1px solid var(--line);font:10px 'Space Mono',monospace;letter-spacing:.18em;color:var(--gold)}
+#eda-root .topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 4px;border-bottom:1px solid var(--line)}
+#eda-root .logo,#eda-root .flogo{font:400 24px 'Bebas Neue',sans-serif;letter-spacing:.06em}
+#eda-root em{font-style:normal;color:var(--gold)}
+#eda-root .byline,#eda-root .eyebrow{font:11px 'Space Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-dim)}
+#eda-root .hero{text-align:center;padding:56px 4px 40px;background:radial-gradient(ellipse 480px 320px at 50% 0,var(--glow),transparent 70%)}
+#eda-root .ring{width:190px;height:190px;margin:0 auto 30px;border-radius:50%;border:1px solid rgba(201,168,76,.2);padding:8px;position:relative;box-shadow:0 0 70px rgba(201,168,76,.28),0 0 140px rgba(201,168,76,.08)}
+#eda-root .ring::before,#eda-root .ring::after{content:'';position:absolute;top:50%;width:50px;height:1px;background:var(--gold);opacity:.4}
+#eda-root .ring::before{left:-62px}
+#eda-root .ring::after{right:-62px}
+#eda-root .ring-mid{width:100%;height:100%;border-radius:50%;border:1px solid rgba(201,168,76,.4);padding:5px}
+#eda-root .mascot-frame{width:100%;height:100%;border-radius:50%;border:2px solid var(--gold);overflow:hidden}
+#eda-root .mascot-frame img{width:100%;height:100%;object-fit:cover}
+#eda-root .title{font:400 clamp(46px,9vw,80px)/1 'Bebas Neue',sans-serif;letter-spacing:.04em;margin:10px 0 12px}
+#eda-root .tagline{font:15px 'Cinzel',serif;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+#eda-root .tagline::after{content:'';display:block;width:60px;height:1px;margin:22px auto;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+#eda-root .authored{font:11px 'Space Mono',monospace;letter-spacing:.1em;color:var(--dim)}
+#eda-root .tagrow{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding-bottom:36px;margin-bottom:40px;border-bottom:1px solid var(--line)}
+#eda-root .tagrow span{font:11px 'Space Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);border:1px solid var(--line);border-radius:2px;padding:8px 16px}
+#eda-root .section-label{font:400 14px 'Cinzel',serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+#eda-root .latest-card{margin-bottom:48px}
+#eda-root .featured{display:grid;grid-template-columns:220px 1fr;background:var(--card);border:1px solid var(--line);border-radius:4px;overflow:hidden;transition:.25s}
+#eda-root .featured:hover{border-color:var(--gold);box-shadow:0 0 30px var(--glow)}
+#eda-root .fimg{min-height:220px;position:relative;background:var(--bg3)}
+#eda-root .fimg img{position:absolute;width:100%;height:100%;object-fit:cover}
+#eda-root .fbody{padding:28px}
+#eda-root .latest-meta,#eda-root .daytag{font:10px 'Space Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+#eda-root .latest-author{display:flex;align-items:center;gap:10px;margin:12px 0;font:10px 'Space Mono',monospace;color:var(--dim)}
+#eda-root .latest-author img{width:32px;height:32px;border-radius:50%;object-fit:cover;border:1px solid var(--line)}
+#eda-root .latest-title-text{font:600 22px/1.3 'Cinzel',serif;margin-bottom:12px}
+#eda-root .latest-excerpt{font-size:15px;font-weight:300;color:var(--dim);margin-bottom:16px}
+#eda-root .latest-arrow{font-size:24px;color:var(--gold)}
+#eda-root .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+#eda-root .card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:4px;overflow:hidden;transition:.25s}
+#eda-root .card:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 8px 28px rgba(0,0,0,.4)}
+#eda-root .thumb{height:140px;position:relative;background:var(--bg3)}
+#eda-root .thumb img{width:100%;height:100%;object-fit:cover}
+#eda-root .thumb .daytag{position:absolute;top:10px;left:10px;background:rgba(10,10,12,.85);border:1px solid var(--line);padding:4px 8px}
+#eda-root .cbody{flex:1;display:flex;flex-direction:column;padding:16px}
+#eda-root .card-title-text{font:600 15px/1.35 'Cinzel',serif;margin-bottom:8px}
+#eda-root .card-excerpt{font-size:13px;font-weight:300;color:var(--dim);margin-bottom:12px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#eda-root .card-foot{display:flex;justify-content:space-between;gap:8px;margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font:9px 'Space Mono',monospace;color:var(--dim)}
+#eda-root .loading,#eda-root .empty{grid-column:1/-1;text-align:center;padding:24px;font:12px 'Space Mono',monospace;color:var(--dim)}
+#eda-root .pagination{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;margin-top:36px}
+#eda-root #pageNumbers{display:contents}
+#eda-root button{font:11px 'Space Mono',monospace;letter-spacing:.08em;text-transform:uppercase;background:transparent;border:1px solid var(--line);border-radius:2px;color:var(--dim);padding:8px 12px;min-width:36px;cursor:pointer}
+#eda-root button:hover:not(:disabled){border-color:var(--gold);color:var(--gold)}
+#eda-root button.active,#eda-root button.active:hover:not(:disabled){background:var(--gold);border-color:var(--gold);color:var(--bg)}
+#eda-root button:disabled{opacity:.35;cursor:default}
+#eda-root .page-status{font:11px 'Space Mono',monospace;color:var(--dim)}
+#eda-root .about{margin:48px 0 40px;padding:36px 24px;text-align:center;background:var(--bg2);border:1px solid var(--line);border-radius:4px}
+#eda-root .about h3{font:400 14px 'Cinzel',serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:0 0 14px}
+#eda-root .about p{max-width:560px;margin:0 auto 16px;color:var(--dim);font-size:17px}
+#eda-root .sched{font:10px 'Space Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+#eda-root footer{text-align:center;padding-top:40px;border-top:1px solid var(--line)}
+#eda-root .ftag,#eda-root .fauthor,#eda-root .fcopy{font:10px 'Space Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-top:8px}
+@media(max-width:680px){#eda-root .featured{grid-template-columns:1fr}}
+
+#eda-root h2,#eda-root p{color:var(--text);background:none;border:0;padding:0}
+#eda-root .ya-ticker{overflow:hidden;white-space:nowrap;border-bottom:1px solid var(--line);padding:9px 0;font:10px 'Space Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+#eda-root .ya-ticker span{display:inline-block;animation:ya-tick 48s linear infinite}
+@keyframes ya-tick{from{transform:translateX(100vw)}to{transform:translateX(-100%)}}
+#eda-root p.tagline{color:var(--dim)} #eda-root p.authored{color:var(--dim)}
+#eda-root .section-label{margin-top:40px}
+#eda-root .soon{opacity:.6;border-style:dashed}
+#eda-root .soon:hover{transform:none;box-shadow:none}
+#eda-root .news .card{padding:16px}
+</style>
+
+<div id="eda-root">
+  <div class="topbar"><div class="logo">EM<em>DEXTER</em></div><div class="byline">Authored by Neal Lloyd</div></div>
+  <div class="hero">
+    <div class="ring"><div class="ring-mid"><div class="mascot-frame"><img alt="EMDexter Mascot" src="https://blogger.googleusercontent.com/img/a/AVvXsEiTGD0NIKxXT3eCNyUgfl3BMQ5paia0hEhzm6h4WY0h6AwcdUZPanlkqU7NiPoX8tAj0LE2NpbsNmCb5BYYitOm3qnd8XvNx_o7YIzQfaL19dtvwWgjEymgjd9LGaUWr-rS4ESszkHXIuO0TGQcybfcetDBD2xIAFME0sYp0ktA3VehU2NJjp7SKzTtspQ"></div></div></div>
+    <div class="eyebrow">AI Application</div>
+    <h1 class="title">EM<em>DEXTER</em></h1>
+    <p class="tagline">Technology, lifestyle &amp; culture — where artificial intelligence meets real life</p>
+    <p class="authored">Authored &amp; Curated by <b>Neal Lloyd</b></p>
+  </div>
+  <div class="ya-ticker"><span>EMDexter &nbsp;&nbsp;●&nbsp;&nbsp; AI Application &nbsp;&nbsp;●&nbsp;&nbsp; By Neal Lloyd &nbsp;&nbsp;●&nbsp;&nbsp; Technology · Lifestyle · Culture · Tools · Workflows &nbsp;&nbsp;●&nbsp;&nbsp; Real World AI, No Hype &nbsp;&nbsp;●&nbsp;&nbsp; EMDexter &nbsp;&nbsp;●&nbsp;&nbsp; By Neal Lloyd &nbsp;&nbsp;●&nbsp;&nbsp; Updated Continuously &nbsp;&nbsp;●&nbsp;&nbsp;</span></div>
+  <div class="section-label">Latest Post</div>
+  <div class="latest-card" id="eda-latest"><div class="loading">Loading latest…</div></div>
+  <div class="section-label" id="eda-anchor">All Articles</div>
+  <div class="grid" id="eda-grid"><div class="loading">Loading articles…</div></div>
+  <div class="pagination" id="eda-pages"></div>
+  <div class="section-label">Coming Soon</div>
+  <div class="grid"><div class="card soon"><div class="cbody"><div class="daytag">Next · Coming Soon</div><div class="card-title-text">Building Your First AI Powered Workflow</div><div class="card-excerpt">A practical starting point for putting AI tools to work without the overwhelm.</div><div class="card-foot"><span>AI Application</span><span>Coming Soon</span></div></div></div><div class="card soon"><div class="cbody"><div class="daytag">Next · Coming Soon</div><div class="card-title-text">The Tools Actually Worth Your Time</div><div class="card-excerpt">Cutting through the noise to the AI apps that save real hours every week.</div><div class="card-foot"><span>AI Application</span><span>Coming Soon</span></div></div></div></div>
+  <div class="section-label">Latest AI &amp; Tech News</div>
+  <div class="grid news"><a class="card" href="https://www.anthropic.com/news" target="_blank" rel="noopener"><div class="daytag">Anthropic</div><div class="card-title-text">Official news and product updates from the team behind Claude</div></a><a class="card" href="https://openai.com/news/" target="_blank" rel="noopener"><div class="daytag">OpenAI</div><div class="card-title-text">Product announcements and research updates from OpenAI</div></a><a class="card" href="https://www.technologyreview.com/topic/artificial-intelligence/" target="_blank" rel="noopener"><div class="daytag">MIT Technology Review</div><div class="card-title-text">Reporting on how AI is reshaping industries and everyday life</div></a><a class="card" href="https://techcrunch.com/category/artificial-intelligence/" target="_blank" rel="noopener"><div class="daytag">TechCrunch</div><div class="card-title-text">Breaking news and analysis on the AI industry and startups</div></a><a class="card" href="https://www.theverge.com/ai-artificial-intelligence" target="_blank" rel="noopener"><div class="daytag">The Verge</div><div class="card-title-text">Consumer tech coverage including how AI tools show up in daily life</div></a><a class="card" href="https://arstechnica.com/ai/" target="_blank" rel="noopener"><div class="daytag">Ars Technica</div><div class="card-title-text">In-depth technical coverage of AI tools, models, and industry shifts</div></a></div>
+  <div class="about"><h3>● About This Series</h3><p>A running log of how artificial intelligence actually shows up in everyday work, tools, and life — practical applications over hype, tested and explained as they happen.</p><div class="sched">Authored &amp; Curated by Neal Lloyd</div></div>
+  <footer>
+    <div class="flogo">EM<em>DEXTER</em></div>
+    <div class="ftag">Technology, lifestyle &amp; culture — applied</div>
+    <div class="fauthor">Authored &amp; Curated by Neal Lloyd</div>
+    <div class="fcopy">© 2026 EMDexter · All Articles · Published by House of Kong</div>
+  </footer>
+</div>
+
+<script>
+//<![CDATA[
+(function(){
+  var BLOG = 'https://emdexter.blogspot.com', LABEL = 'AI APPLICATION', PER_PAGE = 8;
+  var MASCOT = 'https://blogger.googleusercontent.com/img/a/AVvXsEiTGD0NIKxXT3eCNyUgfl3BMQ5paia0hEhzm6h4WY0h6AwcdUZPanlkqU7NiPoX8tAj0LE2NpbsNmCb5BYYitOm3qnd8XvNx_o7YIzQfaL19dtvwWgjEymgjd9LGaUWr-rS4ESszkHXIuO0TGQcybfcetDBD2xIAFME0sYp0ktA3VehU2NJjp7SKzTtspQ';
+  var posts = [], page = 1, calls = 0, failed = false;
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function clean(s){ return s.replace(/\s+/g,' ').trim(); }
+
+  function add(e){
+    var url = '#';
+    (e.link || []).forEach(function(l){ if (l.rel === 'alternate') url = l.href; });
+    var doc = new DOMParser().parseFromString((e.content || e.summary || {$t:''}).$t, 'text/html');
+    Array.prototype.forEach.call(doc.querySelectorAll('style,script,noscript,template'), function(n){ n.parentNode.removeChild(n); });
+    // start at the first real paragraph, skipping any header the posts repeat
+    var para = Array.prototype.map.call(doc.querySelectorAll('p'), function(p){ return clean(p.textContent); })
+      .filter(function(t){ return t.length >= 100; })[0];
+    var text = para || clean(doc.body.textContent || '');
+    var img = doc.querySelector('img[src]');
+    var cats = (e.category || []).map(function(c){ return c.term; })
+      .filter(function(t){ return t.toUpperCase() !== LABEL; });
+    var raw = e.title.$t, m = raw.match(/(?:Day|Issue|Part|Post)\s*0*(\d+)/i);
+    posts.push({
+      url: url, iso: e.published.$t, num: m ? Number(m[1]) : 0,
+      title: raw.replace(/^(?:Day|Issue|Part|Post)\s*\d+\s*[—\-:]\s*/i,''),
+      excerpt: text.length > 160 ? text.slice(0,160) + '…' : text,
+      image: img ? img.getAttribute('src') : MASCOT,
+      cat: cats[0] || 'AI Application'
+    });
+  }
+
+  // Blogger can return fewer posts than asked for, so keep requesting until all are in
+  function load(start){
+    var name = 'edaFeed' + (calls++), s = document.createElement('script');
+    window[name] = function(data){
+      var entries = data.feed.entry || [], total = data.feed.openSearch$totalResults;
+      entries.forEach(add);
+      s.parentNode.removeChild(s);
+      render();
+      var next = start + entries.length;
+      if (entries.length && !(total && next > Number(total.$t))) load(next); else if (!posts.length) empty();
+    };
+    s.onerror = function(){ failed = true; if (!posts.length) empty(); };
+    s.src = BLOG + '/feeds/posts/default/-/' + encodeURIComponent(LABEL)
+      + '?alt=json-in-script&max-results=150&orderby=published&start-index=' + start + '&callback=' + name;
+    document.body.appendChild(s);
+  }
+
+  function empty(){
+    $('eda-latest').innerHTML = '';
+    $('eda-grid').innerHTML = '<div class="empty">' + (failed ? 'Could not load posts. Please refresh.' : 'No posts yet. Check back soon.') + '</div>';
+  }
+
+  function date(iso){ return new Date(iso).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}); }
+  function entry(p){ var n = p.num || posts.length - posts.indexOf(p); return 'Entry ' + (n < 10 ? '0' + n : n); }
+
+  function render(){
+    if (!posts.length) return;
+    posts.sort(function(a,b){ return new Date(b.iso) - new Date(a.iso); });
+    var f = posts[0], total = Math.ceil(posts.length / PER_PAGE);
+    $('eda-latest').innerHTML = '<div class="featured"><a class="fimg" href="' + esc(f.url) + '"><img src="' + esc(f.image) + '" alt="' + esc(f.title) + '"></a>'
+      + '<div class="fbody"><div class="latest-meta">Latest Post · ' + entry(f) + ' · ' + esc(f.cat) + '</div>'
+      + '<div class="latest-author"><img src="' + MASCOT + '" alt="Neal Lloyd"><span>Neal Lloyd · ' + date(f.iso) + '</span></div>'
+      + '<a href="' + esc(f.url) + '"><div class="latest-title-text">' + esc(f.title) + '</div></a>'
+      + '<div class="latest-excerpt">' + esc(f.excerpt) + '</div><a class="latest-arrow" href="' + esc(f.url) + '">→</a></div></div>';
+    $('eda-grid').innerHTML = posts.slice((page-1)*PER_PAGE, page*PER_PAGE).map(function(p){
+      return '<a class="card" href="' + esc(p.url) + '"><div class="thumb"><img loading="lazy" src="' + esc(p.image) + '" alt=""><span class="daytag">' + entry(p) + '</span></div>'
+        + '<div class="cbody"><div class="card-title-text">' + esc(p.title) + '</div><div class="card-excerpt">' + esc(p.excerpt) + '</div>'
+        + '<div class="card-foot"><span>' + esc(p.cat) + '</span><span>' + date(p.iso) + '</span></div></div></a>';
+    }).join('');
+    function btn(n, label, off){
+      return '<button type="button" data-page="' + n + '"' + (!label && n === page ? ' class="active"' : '') + (off ? ' disabled' : '') + '>' + (label || n) + '</button>';
+    }
+    var html = '', last = 0;
+    if (total > 1) {
+      html = btn(page-1, '← Prev', page === 1);
+      for (var n = 1; n <= total; n++) {
+        if (n !== 1 && n !== total && Math.abs(n-page) > 2) continue;
+        if (n - last > 1) html += '<span class="page-status">…</span>';
+        html += btn(n); last = n;
+      }
+      html += btn(page+1, 'Next →', page === total) + '<span class="page-status">Page ' + page + ' of ' + total + '</span>';
+    }
+    $('eda-pages').innerHTML = html;
+  }
+
+  $('eda-pages').addEventListener('click', function(ev){
+    var b = ev.target.closest('button');
+    if (!b || b.disabled) return;
+    page = Number(b.getAttribute('data-page'));
+    render();
+    $('eda-anchor').scrollIntoView({behavior:'smooth'});
+  });
+  load(1);
+})();
+//]]>
+</script>
