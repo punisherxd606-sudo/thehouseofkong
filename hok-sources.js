@@ -1,4 +1,4 @@
-/*! House of Kong · Sources & Disclaimers widget · v1.2
+/*! House of Kong · Sources & Disclaimers widget · v1.3
  *
  * Usage on any Blogger page (put where the panel should appear):
  *   <div data-hok-sources="WHAT HAPPENS NEXT"></div>
@@ -28,7 +28,7 @@
     chunk: 25,                // posts per feed request
     pageSize: 8,              // rows shown before "show more"
     ttl: 6 * 3600 * 1000,     // cache lifetime in the reader's browser
-    cachePrefix: 'hoks2:'
+    cachePrefix: 'hoks3:'
   };
 
   var GRADES = {
@@ -133,6 +133,87 @@
     return CFG.skipHosts.some(function (x) { return h === x || h.slice(-x.length - 1) === '.' + x; });
   }
 
+  // Split on semicolons that sit outside parentheses (dates/figures inside (...) keep together).
+  function splitSemicolons(s) {
+    var parts = [], depth = 0, cur = '';
+    for (var i = 0; i < s.length; i++) {
+      var ch = s[i];
+      if (ch === '(') depth++;
+      if (ch === ')') depth = Math.max(0, depth - 1);
+      if (ch === ';' && depth === 0) { parts.push(cur); cur = ''; }
+      else cur += ch;
+    }
+    if (cur) parts.push(cur);
+    return parts;
+  }
+  // First sentence of a clause, protecting abbreviations and initials ("U.S.", "et al.", "W.").
+  function firstSentence(s) {
+    var re = /\.\s+(?=[A-Z"“‘(])/g, m;
+    while ((m = re.exec(s))) {
+      var before = s.slice(Math.max(0, m.index - 12), m.index);
+      if (/(^|\s)([A-Z]|al|U\.S|vs|Dr|Mr|Mrs|Ms|St|No|approx|e\.g|i\.e)$/.test(before)) continue;
+      return s.slice(0, m.index + 1);
+    }
+    return s;
+  }
+  function cleanRow(s) {
+    s = norm(s).replace(/^and\s+/i, '').replace(/[.\s]+$/, '');
+    return s ? s.charAt(0).toUpperCase() + s.slice(1) : '';
+  }
+
+  // "Sources: a; b; and c. <caveats/disclaimers>" notes (e.g. Her Fitness .source-note).
+  // Rows are named sources with no external link in the article.
+  function parseSourceNote(html) {
+    var doc;
+    try { doc = new DOMParser().parseFromString('<body>' + html + '</body>', 'text/html'); }
+    catch (e) { return null; }
+    var out = [];
+    [].forEach.call(doc.body.querySelectorAll('.source-note'), function (n) {
+      var t = norm(n.textContent).replace(/^sources?\s*:\s*/i, '');
+      splitSemicolons(t).forEach(function (part) {
+        var row = cleanRow(firstSentence(norm(part)));
+        if (!row || row.length < 8) return;
+        if (/^(general education|helpline|not medical|please|check)\b/i.test(row)) return;
+        out.push({ g: '', k: 'sec', t: row, l: [] });
+      });
+    });
+    return out.length ? out : null;
+  }
+
+  // "Sources and last reviewed" heading + prose paragraph (e.g. Her World).
+  // The source clause is the first sentence after the review date; caveats,
+  // disclaimers and "no studies retrieved" honesty notes are not sources.
+  function parseReviewedPara(html) {
+    var doc;
+    try { doc = new DOMParser().parseFromString('<body>' + html + '</body>', 'text/html'); }
+    catch (e) { return null; }
+    var head = null;
+    var all = doc.body.querySelectorAll('*');
+    for (var i = 0; i < all.length; i++) {
+      if (/^sources and last reviewed$/i.test(norm(all[i].textContent))) { head = all[i]; break; }
+    }
+    if (!head) return null;
+    var p = head.nextElementSibling;
+    if (!p || !/^(P|DIV)$/.test(p.tagName)) return null;
+    var t = norm(p.textContent).replace(/^last reviewed[^.]*\.\s*/i, '');
+    if (/no studies were retrieved|not able to retrieve the studies|did not retrieve the studies/i.test(t)) return null;
+    var clause = firstSentence(t)
+      .replace(/^(retrieved|sources?|research referenced)\s*:\s*/i, '')
+      .replace(/^evidence cited[^:]*:\s*/i, '')
+      .replace(/^(figures[^.]{0,70}?|research summarised|the \w+ chronology is drawn)\s+from\s+/i, '');
+    var out = [];
+    splitSemicolons(clause).forEach(function (part) {
+      var row = cleanRow(part);
+      if (row && row.length >= 8) out.push({ g: '', k: 'sec', t: row, l: [] });
+    });
+    var legal = t.match(/legal references\s*:\s*([^.]+\.)/i);
+    if (legal) {
+      var lrow = cleanRow(legal[1]);
+      if (lrow) out.push({ g: '', k: 'sec', t: lrow, l: [] });
+    }
+    return out.length ? out : null;
+  }
+
   // Fallback for posts with no sources section: the outbound links the author put in the article.
   function parseBodyLinks(html) {
     var doc;
@@ -155,7 +236,7 @@
 
   // Everything a post can offer, in order of trust: its sources section, else its linked references.
   function parseAny(html, extraHeadings) {
-    return parsePost(html, extraHeadings) || parseBodyLinks(html);
+    return parsePost(html, extraHeadings) || parseSourceNote(html) || parseReviewedPara(html) || parseBodyLinks(html);
   }
 
   function parseEntry(li, graded) {
@@ -375,7 +456,7 @@
       var hostList = Object.keys(hosts).sort(function (a, b) { return hosts[b] - hosts[a]; });
       var tiles = '<div class="hoks-stat"><b>' + n + '</b><span>Sources</span></div>' +
         (showCoverage ? '<div class="hoks-stat"><b>' + state.issues + '</b><span>Issues with sources' + (state.total ? ' · of ' + state.total : '') + '</span></div>' : '<div class="hoks-stat"><b>' + state.issues + '</b><span>Issues</span></div>') +
-        '<div class="hoks-stat"><b>' + hostList.length + '</b><span>Publishers</span></div>';
+        (hostList.length ? '<div class="hoks-stat"><b>' + hostList.length + '</b><span>Publishers</span></div>' : '<div class="hoks-stat"><b>' + n + '</b><span>Named sources</span></div>');
       var bar = !graded ? '' : '<div class="hoks-bar" role="img" aria-label="Grade split: ' + cnt.A + ' A, ' + cnt.B + ' B, ' + cnt.C + ' C">' +
         ['A', 'B', 'C', 'Z'].map(function (k) { return cnt[k] ? '<i class="' + k + '" style="width:' + (cnt[k] / n * 100) + '%"></i>' : ''; }).join('') + '</div>' +
         '<div class="hoks-leg"><span><b>' + cnt.A + '</b> A · primary</span><span><b>' + cnt.B + '</b> B · corroborated</span><span><b>' + cnt.C + '</b> C · own / single source</span>' + (cnt.Z ? '<span><b>' + cnt.Z + '</b> ungraded</span>' : '') + '</div>';
@@ -408,11 +489,11 @@
       f.slice(0, state.shown).forEach(function (r, i) {
         var g = r.g || '0';
         var long = r.t.length > 190;
-        out += '<li class="hoks-row"><span class="hoks-g hoks-g' + g + '" title="' + esc(r.g ? 'Grade ' + r.g + ': ' + GRADES[r.g].name : 'Linked reference') + '">' + (r.g || '↗') + '</span><div class="hoks-main">' +
+        out += '<li class="hoks-row"><span class="hoks-g hoks-g' + g + '" title="' + esc(r.g ? 'Grade ' + r.g + ': ' + GRADES[r.g].name : (r.l.length ? 'Linked reference' : 'Named source')) + '">' + (r.g || '↗') + '</span><div class="hoks-main">' +
           '<p class="hoks-txt">' + esc(r.t) + '</p>' + (long ? '<button class="hoks-note" data-i="' + i + '">Read full note</button>' : '') +
           (r.l.length
             ? '<div class="hoks-links">' + r.l.map(function (l) { return '<a href="' + esc(safeUrl(l.url)) + '" target="_blank" rel="noopener nofollow">↗ ' + esc(l.label.length > 38 ? l.host : l.label) + '</a>'; }).join('') + '</div>'
-            : (r.g ? '<div class="hoks-own">No external link — the author\'s own analysis.</div>' : '')) +
+            : '<div class="hoks-own">' + (r.g ? 'No external link — the author\'s own analysis.' : 'Named source — no external link in the article.') + '</div>') +
           '<div class="hoks-meta">Cited in ' + r.p.slice(0, 2).map(function (p) { return '<a href="' + esc(safeUrl(p.url)) + '">' + esc(p.title) + '</a>'; }).join(', ') + (r.p.length > 2 ? ' and ' + (r.p.length - 2) + ' more' : '') + '</div>' +
           '</div></li>';
       });
@@ -528,6 +609,6 @@
     injectCss();
     [].forEach.call(document.querySelectorAll('[data-hok-sources],#hok-sources[data-label]'), mount);
   }
-  window.HOKSources = { parsePost: parsePost, parseAny: parseAny, parseBodyLinks: parseBodyLinks, mount: mount, boot: boot };
+  window.HOKSources = { parsePost: parsePost, parseAny: parseAny, parseBodyLinks: parseBodyLinks, parseSourceNote: parseSourceNote, parseReviewedPara: parseReviewedPara, mount: mount, boot: boot };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
