@@ -1,0 +1,26 @@
+{
+ "backups/doors-2026-12-20/danceknightprime-homepage.html": {
+  "bytes": 1553789,
+  "sha256": "2c9ae165d4ea78d9e00384d26638158cce1f9dee4cfb43d70e86bd6e4b418cab"
+ },
+ "backups/doors-2026-12-20/projectdlab-homepage.html": {
+  "bytes": 1703004,
+  "sha256": "309e876b817abe295c8f6ab75aba310e4985bc7da2c48fd21bdb43195d7cd475"
+ },
+ "backups/doors-2026-12-20/emdexter-homepage.html": {
+  "bytes": 1759524,
+  "sha256": "c614b9de9e4e5208cf4f60dc6d4ec458af923b4c03c7ec5d0e56bf2f93569ae5"
+ },
+ "doors/academy-entrance.mp4": {
+  "bytes": 417558,
+  "sha256": "3ed04634a8e4ce8d36d1fc296705d14fbebd721842cda526a739c58f839ab93c"
+ },
+ "doors/pdl-entrance.mp4": {
+  "bytes": 488407,
+  "sha256": "493d7bf022e5feee0205f053cad650d9a5350059556dc994e18b7ec1addea2a7"
+ },
+ "doors/emdexter-entrance.mp4": {
+  "bytes": 403958,
+  "sha256": "8badf5f79afd2d03df3e72482dd49b61bb14d29784e5e6a4f2e8d4527375d9bc"
+ }
+}
