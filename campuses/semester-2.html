@@ -23,6 +23,9 @@ document.querySelectorAll('[data-save]').forEach(t=>{const k='hok-s2-'+t.dataset
 #hok-hub-menu a{display:flex;align-items:center;gap:10px;color:#f3ead8;text-decoration:none;font-weight:700;font-size:14px;padding:11px 12px;border-radius:12px}
 #hok-hub-menu a:hover,#hok-hub-menu a:focus{background:rgba(245,197,24,.16)}
 #hok-hub-menu .ic{font-size:19px;width:24px;text-align:center}
+#hok-hub-btn.pulse{animation:hokHubPulse 1.6s ease-in-out infinite}
+@keyframes hokHubPulse{0%,100%{box-shadow:0 8px 28px rgba(0,0,0,.55),0 0 0 0 rgba(245,197,24,.55)}50%{box-shadow:0 8px 28px rgba(0,0,0,.55),0 0 0 12px rgba(245,197,24,0)}}
+@media(prefers-reduced-motion:reduce){#hok-hub-btn.pulse{animation:none}}
 #hok-hub-head{color:#f5c518;font-size:11px;letter-spacing:.22em;font-weight:800;padding:4px 12px 8px}
 @media(max-width:640px){#hok-hub{right:10px;bottom:10px}#hok-hub-btn{padding:11px 15px;font-size:14px}#hok-hub-menu{width:min(230px,calc(100vw - 20px))}}
 </style>
@@ -40,8 +43,14 @@ document.querySelectorAll('[data-save]').forEach(t=>{const k='hok-s2-'+t.dataset
 </div>
 <script>
 (function(){var h=document.getElementById('hok-hub'),b=document.getElementById('hok-hub-btn');if(!h||!b)return;
-function set(o){h.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');b.innerHTML=o?'✕ Close':'👑 House Hub';}
-b.addEventListener('click',function(e){e.stopPropagation();set(!h.classList.contains('open'));});
+var seen=false;try{seen=localStorage.getItem('hok-hub-seen')==='1';}catch(e){}
+var timer=null;
+function label(o){b.innerHTML=o?'✕ Close':(seen?'👑 House Hub':'👑 House Hub — tap to explore');b.classList.toggle('pulse',!seen&&!o);}
+function arm(){clearTimeout(timer);if(h.classList.contains('open'))timer=setTimeout(function(){set(false);},8000);}
+function set(o){h.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');label(o);arm();}
+label(false);
+b.addEventListener('click',function(e){e.stopPropagation();if(!seen){seen=true;try{localStorage.setItem('hok-hub-seen','1');}catch(err){}}set(!h.classList.contains('open'));});
+['pointerdown','pointerover','touchstart','focusin','keydown'].forEach(function(ev){h.addEventListener(ev,function(){arm();},{passive:true});});
 document.addEventListener('click',function(e){if(!h.contains(e.target))set(false);});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});})();
 </script></body></html>
