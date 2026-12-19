@@ -11,7 +11,117 @@
 <section class="card"><h2>📍 Current hall</h2><p id="currentHall">No hall bookmarked yet.</p><p id="nextStep"></p></section>
 <section class="card"><h2>🔑 Dorm Key</h2><p><small>Your progression lives on this device. Export your Dorm Key, keep it safe, paste it on a new phone to restore your dorm exactly. No password, no account.</small></p><textarea id="keyOut" rows="5" readonly placeholder="Your Dorm Key appears here"></textarea><button id="exportKey">Export Dorm Key</button><button id="copyKey">Copy key</button><textarea id="keyIn" rows="4" placeholder="Paste a Dorm Key to restore"></textarea><button id="importKey">Restore from key</button><p id="keyMsg"></p></section>
 <section class="card"><h2>🛋️ From your dorm</h2><p>Visit the <a href="social-lounge.html" style="color:#f5c518">Social Lounge</a> for cohort prompts and showcase, or enter <a href="semester-2.html" style="color:#f5c518">Semester 2 studios</a>.</p><p id="mentor">Mentor invitations will be pinned here.</p></section>
-</div></main>
+</div><section class="card" id="hok-latest" style="margin:16px 0">
+<style>
+#hok-latest .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+#hok-latest .tabs button{width:auto;margin:0;padding:8px 16px;border-radius:999px;background:transparent;color:#f5c518;border:1px solid #6b5420;font-weight:700}
+#hok-latest .tabs button.on{background:#f5c518;color:#111}
+#hok-latest .posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+#hok-latest .post{display:block;text-decoration:none;color:#f3ead8;background:#0d0a14;border:1px solid #4a3a66;border-radius:14px;overflow:hidden}
+#hok-latest .post:hover{border-color:#f5c518}
+#hok-latest .post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#241436}
+#hok-latest .post .b{padding:10px 12px}
+#hok-latest .post .t{font-weight:700;font-size:15px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#hok-latest .post .m{margin-top:6px;font-size:12px;color:#cbb}
+#hok-latest .badge2{display:inline-block;background:#7b2ff7;color:#fff;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:700}
+@media(max-width:640px){#hok-latest .posts{grid-template-columns:repeat(2,minmax(0,1fr))}#hok-latest .post .t{font-size:13px}}
+</style>
+<h2>📰 Latest in the House</h2>
+<p><small>The five newest posts from each blog, live from the House. Tap a card to read.</small></p>
+<div class="tabs" role="tablist" aria-label="Latest posts filter">
+<button type="button" class="on" data-f="all">👑 All three</button>
+<button type="button" data-f="emdexter">🏛️ EMDEXTER</button>
+<button type="button" data-f="projectdlab">🔥 Project D Lab</button>
+<button type="button" data-f="danceknightprime">🪩 DanceKnightPrime</button>
+</div>
+<div class="posts" id="hok-latest-posts"><small>Loading the latest from the House…</small></div>
+<p id="hok-latest-note"><small></small></p>
+</section>
+<script>
+(function(){
+var BLOGS=[
+ {id:'emdexter',name:'EMDEXTER',icon:'🏛️',url:'https://emdexter.blogspot.com'},
+ {id:'projectdlab',name:'Project D Lab',icon:'🔥',url:'https://projectdlab.blogspot.com'},
+ {id:'danceknightprime',name:'DanceKnightPrime',icon:'🪩',url:'https://danceknightprime.blogspot.com'}
+];
+var FALLBACK_IMG='https://punisherxd606-sudo.github.io/thehouseofkong/doors/logo.jpg';
+var box=document.getElementById('hok-latest-posts'),note=document.getElementById('hok-latest-note');
+var all=[],filter='all',seq=0;
+function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function thumb(e){
+ var t=e['media$thumbnail']&&e['media$thumbnail'].url;
+ if(t)return t.replace(/\/s72(-c)?\//,'/w400-h225-c/').replace(/=s72(-c)?$/,'=w400-h225-c').replace(/\/default\.jpg$/,'/hqdefault.jpg').replace(/^http:/,'https:');
+ var c=(e.content&&e.content.$t)||'';
+ var m=c.match(/<img[^>]+src=["']([^"']+)["']/i);
+ if(m)return m[1];
+ var y=c.match(/(?:youtube\.com\/embed\/|youtu\.be\/)([\w-]{6,})/);
+ if(y)return 'https://img.youtube.com/vi/'+y[1]+'/hqdefault.jpg';
+ return FALLBACK_IMG;
+}
+function parse(blog,data){
+ var entries=(data&&data.feed&&data.feed.entry)||[];
+ return entries.slice(0,5).map(function(e){
+  var link='';(e.link||[]).forEach(function(l){if(l.rel==='alternate')link=l.href});
+  return{blog:blog,title:(e.title&&e.title.$t||'Untitled').trim(),link:link||blog.url,
+   date:new Date((e.published&&e.published.$t)||Date.now()),img:thumb(e)};
+ });
+}
+function loadJSONP(blog){
+ return new Promise(function(res,rej){
+  var cb='hokFeed'+(++seq)+'_'+blog.id,timer;
+  window[cb]=function(data){clearTimeout(timer);cleanup();res(parse(blog,data))};
+  var s=document.createElement('script');
+  function cleanup(){delete window[cb];if(s.parentNode)s.parentNode.removeChild(s)}
+  timer=setTimeout(function(){cleanup();rej(new Error('timeout'))},9000);
+  s.onerror=function(){clearTimeout(timer);cleanup();rej(new Error('script error'))};
+  s.src=blog.url+'/feeds/posts/default?alt=json-in-script&max-results=5&callback='+cb;
+  document.head.appendChild(s);
+ });
+}
+function loadFetch(blog){
+ return fetch(blog.url+'/feeds/posts/default?alt=json&max-results=5')
+  .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
+  .then(function(d){return parse(blog,d)});
+}
+function load(blog){return loadJSONP(blog).catch(function(){return loadFetch(blog)})}
+function fmt(d){try{return d.toLocaleDateString('en-AU',{day:'numeric',month:'short',year:'numeric'})}catch(e){return ''}}
+function render(){
+ var list=all.filter(function(p){return filter==='all'||p.blog.id===filter})
+             .sort(function(a,b){return b.date-a.date});
+ if(!list.length){box.innerHTML='<small>No posts loaded yet.</small>';return}
+ box.innerHTML=list.map(function(p){
+  return '<a class="post" href="'+esc(p.link)+'" target="_blank" rel="noopener">'
+   +'<img src="'+esc(p.img)+'" alt="" loading="lazy" onerror="this.onerror=null;this.src=\''+FALLBACK_IMG+'\'">'
+   +'<div class="b"><span class="badge2">'+p.blog.icon+' '+esc(p.blog.name)+'</span>'
+   +'<div class="t">'+esc(p.title)+'</div>'
+   +'<div class="m">'+esc(fmt(p.date))+'</div></div></a>';
+ }).join('');
+}
+document.querySelectorAll('#hok-latest .tabs button').forEach(function(b){
+ b.addEventListener('click',function(){
+  document.querySelectorAll('#hok-latest .tabs button').forEach(function(x){x.classList.remove('on')});
+  b.classList.add('on');filter=b.getAttribute('data-f');render();
+ });
+});
+Promise.allSettled(BLOGS.map(load)).then(function(rs){
+ var failed=[];
+ rs.forEach(function(r,i){
+  if(r.status==='fulfilled'&&r.value.length)all=all.concat(r.value);
+  else failed.push(BLOGS[i]);
+ });
+ if(all.length){
+  render();
+  note.innerHTML='<small>Live from the three House blogs'+(failed.length?' · '+failed.map(function(b){return b.name}).join(', ')+' could not load right now':'')+'.</small>';
+ }else{
+  box.innerHTML=BLOGS.map(function(b){
+   return '<a class="post" href="'+b.url+'" target="_blank" rel="noopener"><img src="'+FALLBACK_IMG+'" alt=""><div class="b"><span class="badge2">'+b.icon+' '+esc(b.name)+'</span><div class="t">Read the latest on '+esc(b.name)+'</div><div class="m">Tap to visit the blog</div></div></a>';
+  }).join('');
+  note.innerHTML='<small>The live feed could not load — tap a card to read the latest on each blog.</small>';
+ }
+});
+})();
+</script>
+</main>
 <script>
 const K="hok-dorm";let d={name:"",campus:"EMDEXTER University",hall:"",stamps:[],artefacts:[],cohort:"Founding Season",visits:0};
 try{Object.assign(d,JSON.parse(localStorage.getItem(K)||"{}"))}catch(e){}
