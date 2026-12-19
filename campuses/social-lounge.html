@@ -599,5 +599,34 @@ document.getElementById("gChips").addEventListener("click",function(e){var b=e.t
 function renderAll(){renderSeat();renderBoard();renderWeeks();renderPrompt();renderShow();renderMentor();renderArtefacts();renderGlossary()}
 renderAll();
 </script>
-<a href="dorm.html" style="position:fixed;right:14px;bottom:70px;z-index:9999;background:#7b2ff7;color:#fff;padding:10px 14px;border-radius:999px;text-decoration:none;font-weight:bold">🚪 My Dorm</a><div id="hok-byline" style="position:fixed;left:12px;bottom:12px;z-index:9998;background:rgba(10,8,4,.88);color:#f5c518;border:1px solid #6b5420;border-radius:999px;padding:7px 14px;font:600 12px/1.2 system-ui,sans-serif;letter-spacing:.08em">HOUSE OF KONG · By Neal Lloyd</div></body>
+<div id="hok-byline" style="position:fixed;left:12px;bottom:12px;z-index:9998;background:rgba(10,8,4,.88);color:#f5c518;border:1px solid #6b5420;border-radius:999px;padding:7px 14px;font:600 12px/1.2 system-ui,sans-serif;letter-spacing:.08em">HOUSE OF KONG · By Neal Lloyd</div><style>
+#hok-hub{position:fixed;right:14px;bottom:14px;z-index:10000;font-family:system-ui,-apple-system,sans-serif}
+#hok-hub-btn{display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,#f5c518,#d4a017);color:#111;border:2px solid rgba(255,255,255,.55);padding:12px 18px;border-radius:999px;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 8px 28px rgba(0,0,0,.55)}
+#hok-hub-menu{position:absolute;right:0;bottom:58px;width:230px;background:rgba(16,12,6,.97);border:1px solid #b8912f;border-radius:18px;padding:10px;box-shadow:0 18px 50px rgba(0,0,0,.65);opacity:0;transform:translateY(10px) scale(.97);transform-origin:bottom right;pointer-events:none;transition:.22s ease}
+#hok-hub.open #hok-hub-menu{opacity:1;transform:none;pointer-events:auto}
+#hok-hub-menu a{display:flex;align-items:center;gap:10px;color:#f3ead8;text-decoration:none;font-weight:700;font-size:14px;padding:11px 12px;border-radius:12px}
+#hok-hub-menu a:hover,#hok-hub-menu a:focus{background:rgba(245,197,24,.16)}
+#hok-hub-menu .ic{font-size:19px;width:24px;text-align:center}
+#hok-hub-head{color:#f5c518;font-size:11px;letter-spacing:.22em;font-weight:800;padding:4px 12px 8px}
+@media(max-width:640px){#hok-hub{right:10px;bottom:10px}#hok-hub-btn{padding:11px 15px;font-size:14px}#hok-hub-menu{width:min(230px,calc(100vw - 20px))}}
+</style>
+<div id="hok-hub">
+<div id="hok-hub-menu" role="menu" aria-label="House Hub menu">
+<div id="hok-hub-head">HOUSE HUB</div>
+<a href="emdexter.html"><span class="ic">🏛️</span>EMDEXTER University</a>
+<a href="projectdlab.html"><span class="ic">🔥</span>Project D Lab</a>
+<a href="academy.html"><span class="ic">🪩</span>Dance Academy</a>
+<a href="semester-2.html"><span class="ic">🎓</span>Semester 2 Studios</a>
+<a href="social-lounge.html"><span class="ic">👑</span>Social Lounge</a>
+<a href="dorm.html"><span class="ic">🚪</span>My Dorm</a>
+</div>
+<button id="hok-hub-btn" aria-haspopup="true" aria-expanded="false" aria-label="Open House Hub menu">👑 House Hub</button>
+</div>
+<script>
+(function(){var h=document.getElementById('hok-hub'),b=document.getElementById('hok-hub-btn');if(!h||!b)return;
+function set(o){h.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');b.innerHTML=o?'✕ Close':'👑 House Hub';}
+b.addEventListener('click',function(e){e.stopPropagation();set(!h.classList.contains('open'));});
+document.addEventListener('click',function(e){if(!h.contains(e.target))set(false);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});})();
+</script></body>
 </html>
