@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Your Dorm · House of Kong</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;background:#0d0a14;color:#f3ead8}header{padding:28px 18px;text-align:center;background:linear-gradient(160deg,#241436,#0d0a14)}h1{margin:.2em}nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:12px}nav a{color:#f5c518;border:1px solid #6b5420;border-radius:999px;padding:8px 14px;text-decoration:none}main{max-width:1000px;margin:auto;padding:16px}.door{border:3px solid #b8912f;border-radius:18px 18px 6px 6px;padding:34px;text-align:center;background:linear-gradient(#3a2410,#1c1208)}.door b{font-size:clamp(28px,6vw,52px);color:#f5c518}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:16px 0}.card{background:#1a1426;border:1px solid #4a3a66;border-radius:16px;padding:18px}.stamp{display:inline-block;border:2px dashed #f5c518;color:#f5c518;border-radius:50%;padding:14px 10px;margin:6px;transform:rotate(-6deg);font-size:13px}input,select,textarea,button{width:100%;padding:11px;margin:6px 0;border-radius:10px;border:1px solid #6b5420;background:#0d0a14;color:#fff}button{background:#f5c518;color:#111;font-weight:bold;cursor:pointer}.badge{display:inline-block;background:#7b2ff7;padding:6px 12px;border-radius:999px}small{color:#cbb}</style></head><body>
+<header><div>👑 HOUSE OF KONG</div><h1 id="welcome">Your Dorm</h1><p id="sub">Your name on the door. Your stamps on the wall. Your work on the desk.</p></header>
+<nav><a href="https://punisherxd606-sudo.github.io/thehouseofkong/campuses/emdexter.html">🏛️ EMDEXTER</a><a href="https://punisherxd606-sudo.github.io/thehouseofkong/campuses/projectdlab.html">🔥 Project D Lab</a><a href="https://punisherxd606-sudo.github.io/thehouseofkong/campuses/academy.html">🪩 Academy</a><a href="semester-2.html">🎓 Semester 2</a><a href="social-lounge.html">🛋️ Social Lounge</a><a href="dorm.html">🚪 My Dorm</a></nav>
+<main>
+<section class="door"><small>ROOM OF</small><br><b id="doorName">— enrol below —</b><br><span class="badge" id="cohortBadge">Cohort: Founding Season</span></section>
+<div class="grid">
+<section class="card"><h2>🚪 Enrol / returning reader</h2><label>Your name<input id="name" placeholder="Name for your door"></label><label>Home campus<select id="campus"><option>EMDEXTER University</option><option>Project D Lab University</option><option>Kong Dance Academy</option></select></label><label>Current hall<input id="hall" placeholder="e.g. Business Hall 7"></label><button id="save">Save my dorm</button><p id="saved"></p></section>
+<section class="card"><h2>🏅 Stamps wall</h2><div id="stamps"></div><input id="newStamp" placeholder="Add a stamp earned"><button id="addStamp">Pin stamp</button></section>
+<section class="card"><h2>🗂️ Portfolio desk</h2><div id="portfolio"></div><textarea id="artefact" rows="4" placeholder="Add portfolio artefact / reflection"></textarea><button id="addArt">Put on desk</button></section>
+<section class="card"><h2>📍 Current hall</h2><p id="currentHall">No hall bookmarked yet.</p><p id="nextStep"></p></section>
+<section class="card"><h2>🔑 Dorm Key</h2><p><small>Your progression lives on this device. Export your Dorm Key, keep it safe, paste it on a new phone to restore your dorm exactly. No password, no account.</small></p><textarea id="keyOut" rows="5" readonly placeholder="Your Dorm Key appears here"></textarea><button id="exportKey">Export Dorm Key</button><button id="copyKey">Copy key</button><textarea id="keyIn" rows="4" placeholder="Paste a Dorm Key to restore"></textarea><button id="importKey">Restore from key</button><p id="keyMsg"></p></section>
+<section class="card"><h2>🛋️ From your dorm</h2><p>Visit the <a href="social-lounge.html" style="color:#f5c518">Social Lounge</a> for cohort prompts and showcase, or enter <a href="semester-2.html" style="color:#f5c518">Semester 2 studios</a>.</p><p id="mentor">Mentor invitations will be pinned here.</p></section>
+</div></main>
+<script>
+const K="hok-dorm";let d={name:"",campus:"EMDEXTER University",hall:"",stamps:[],artefacts:[],cohort:"Founding Season",visits:0};
+try{Object.assign(d,JSON.parse(localStorage.getItem(K)||"{}"))}catch(e){}
+const returning=!!d.name; d.visits=(d.visits||0)+1; persist();
+function persist(){try{localStorage.setItem(K,JSON.stringify(d))}catch(e){}}
+function esc(s){return String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function render(){
+ document.getElementById("doorName").textContent=d.name||"— enrol below —";
+ document.getElementById("welcome").textContent=returning&&d.name?("Welcome back, "+d.name):"Your Dorm";
+ document.getElementById("sub").textContent=returning&&d.name?((d.hall?d.hall+" is waiting. ":"")+(d.stamps.length?d.stamps.length+" stamp(s) on your wall. ":"")+"Cohort prompt live in the Lounge."):"Your name on the door. Your stamps on the wall. Your work on the desk.";
+ document.getElementById("name").value=d.name;document.getElementById("campus").value=d.campus;document.getElementById("hall").value=d.hall;
+ document.getElementById("cohortBadge").textContent="Cohort: "+d.cohort+" · "+d.campus;
+ document.getElementById("stamps").innerHTML=d.stamps.length?d.stamps.map(s=>'<span class="stamp">'+esc(s)+'</span>').join(""):"<small>No stamps yet — finish a hall, pin it here.</small>";
+ let pf=[];try{pf=JSON.parse(localStorage.getItem("hok-lounge-artefacts")||"[]")}catch(e){}
+ const all=[...d.artefacts,...(Array.isArray(pf)?pf.map(x=>typeof x==="string"?x:(x.title||x.text||"Artefact")):[])];
+ document.getElementById("portfolio").innerHTML=all.length?all.map(a=>"<p>📄 "+esc(a)+"</p>").join(""):"<small>Desk is clear. Semester 2 artefacts land here.</small>";
+ document.getElementById("currentHall").textContent=d.hall?("📍 "+d.hall+" · "+d.campus):"No hall bookmarked yet.";
+ document.getElementById("nextStep").textContent=d.hall?"Next step: finish this hall, pin the stamp, bring the artefact to the Lounge.":"Next step: pick a campus above and enter Hall 1.";
+}
+document.getElementById("save").onclick=()=>{d.name=document.getElementById("name").value.trim();d.campus=document.getElementById("campus").value;d.hall=document.getElementById("hall").value.trim();persist();render();document.getElementById("saved").textContent="Dorm saved on this device. Export your Dorm Key below to keep it forever."};
+document.getElementById("addStamp").onclick=()=>{const v=document.getElementById("newStamp").value.trim();if(v){d.stamps.push(v);persist();render()}};
+document.getElementById("addArt").onclick=()=>{const v=document.getElementById("artefact").value.trim();if(v){d.artefacts.push(v);persist();render()}};
+function collect(){const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith("hok-"))o[k]=localStorage.getItem(k)}return o}
+document.getElementById("exportKey").onclick=()=>{persist();document.getElementById("keyOut").value="HOKDORM1."+btoa(unescape(encodeURIComponent(JSON.stringify(collect()))))};
+document.getElementById("copyKey").onclick=async()=>{const t=document.getElementById("keyOut");if(!t.value)document.getElementById("exportKey").click();try{await navigator.clipboard.writeText(t.value);document.getElementById("keyMsg").textContent="Dorm Key copied."}catch(e){t.select();document.getElementById("keyMsg").textContent="Select and copy your key."}};
+document.getElementById("importKey").onclick=()=>{try{const v=document.getElementById("keyIn").value.trim().replace(/^HOKDORM1\./,"");const o=JSON.parse(decodeURIComponent(escape(atob(v))));Object.entries(o).forEach(([k,val])=>{if(k.startsWith("hok-"))localStorage.setItem(k,val)});document.getElementById("keyMsg").textContent="Dorm restored. Reloading…";setTimeout(()=>location.reload(),600)}catch(e){document.getElementById("keyMsg").textContent="That key did not restore — check the full key was pasted."}};
+render();
+</script></body></html>
