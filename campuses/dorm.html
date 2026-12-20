@@ -11,7 +11,35 @@
 <section class="card"><h2>📍 Current hall</h2><p id="currentHall">No hall bookmarked yet.</p><p id="nextStep"></p></section>
 <section class="card"><h2>🔑 Dorm Key</h2><p><small>Your progression lives on this device. Export your Dorm Key, keep it safe, paste it on a new phone to restore your dorm exactly. No password, no account.</small></p><textarea id="keyOut" rows="5" readonly placeholder="Your Dorm Key appears here"></textarea><button id="exportKey">Export Dorm Key</button><button id="copyKey">Copy key</button><textarea id="keyIn" rows="4" placeholder="Paste a Dorm Key to restore"></textarea><button id="importKey">Restore from key</button><p id="keyMsg"></p></section>
 <section class="card"><h2>🛋️ From your dorm</h2><p>Visit the <a href="social-lounge.html" style="color:#f5c518">Social Lounge</a> for cohort prompts and showcase, or enter <a href="semester-2.html" style="color:#f5c518">Semester 2 studios</a>.</p><p id="mentor">Mentor invitations will be pinned here.</p></section>
-</div><section class="card" id="hok-latest" style="margin:16px 0">
+</div><section class="card" id="hok-badges-section" style="margin:16px 0">
+<style>
+#hok-badges-section .badge-progress{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+#hok-badges-section .badge-bar{flex:1 1 160px;height:12px;border:1px solid #6b5420;border-radius:999px;overflow:hidden;background:#0d0a14}
+#hok-badges-section .badge-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#b8912f,#f5c518);transition:width .3s ease}
+#hok-badges-section .badge-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin:12px 0}
+#hok-badges-section .hb{min-width:0;overflow-wrap:anywhere;border:1px solid #4a3a66;border-radius:16px;padding:14px;background:#120e1e;color:#a99f8d}
+#hok-badges-section .hb .ic{font-size:30px;line-height:1;filter:grayscale(1);opacity:.55}
+#hok-badges-section .hb h3{margin:.45em 0 .25em;font-size:17px;line-height:1.25;color:#cfc4ae}
+#hok-badges-section .hb p{margin:.35em 0;font-size:13px;line-height:1.45}
+#hok-badges-section .hb .floor{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8f8574}
+#hok-badges-section .hb .state{font-weight:700;font-size:12px}
+#hok-badges-section .hb a{color:#c9a94e;font-weight:700;font-size:13px}
+#hok-badges-section .hb button{width:100%;padding:9px;margin:10px 0 0;background:transparent;color:#c9a94e;border:1px solid #6b5420}
+#hok-badges-section .hb.earned{border:2px solid #f5c518;background:linear-gradient(160deg,#2b2110,#1a1426);color:#f3ead8;box-shadow:0 0 0 1px rgba(245,197,24,.25),0 8px 24px rgba(0,0,0,.35)}
+#hok-badges-section .hb.earned .ic{filter:none;opacity:1}
+#hok-badges-section .hb.earned h3{color:#f5c518}
+#hok-badges-section .hb.earned .floor{color:#e8cf7a}
+#hok-badges-section .hb.earned button{background:#f5c518;color:#111}
+@media(max-width:640px){#hok-badges-section .badge-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#hok-badges-section .hb{padding:11px}#hok-badges-section .hb h3{font-size:15px}}
+@media(max-width:360px){#hok-badges-section .badge-grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<h2>🏅 House Badges</h2>
+<p><small>One badge wall for the whole House — Study, Forge and Stage together. Badges light up gold automatically when a stamp or your saved House progress mentions them, or claim one yourself when you have earned it. Claimed badges travel inside your Dorm Key.</small></p>
+<div class="badge-progress"><strong id="badgeCount">0 of 14 earned</strong><div class="badge-bar" role="progressbar" aria-label="House Badges progress" aria-valuemin="0" aria-valuemax="14" aria-valuenow="0" id="badgeBar"><i id="badgeBarFill"></i></div></div>
+<div class="badge-grid" id="badgeGrid"><small>Loading your badges…</small></div>
+<p><small>Auto-detected badges stay gold while the stamp or progress that earned them is on this device — claim a badge to keep it pinned in your Dorm Key even if that stamp is removed.</small></p>
+</section>
+<section class="card" id="hok-latest" style="margin:16px 0">
 <style>
 #hok-latest .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 #hok-latest .tabs button{width:auto;margin:0;padding:8px 16px;border-radius:999px;background:transparent;color:#f5c518;border:1px solid #6b5420;font-weight:700}
@@ -140,6 +168,7 @@ function render(){
  document.getElementById("portfolio").innerHTML=all.length?all.map(a=>"<p>📄 "+esc(a)+"</p>").join(""):"<small>Desk is clear. Semester 2 artefacts land here.</small>";
  document.getElementById("currentHall").textContent=d.hall?("📍 "+d.hall+" · "+d.campus):"No hall bookmarked yet.";
  document.getElementById("nextStep").textContent=d.hall?"Next step: finish this hall, pin the stamp, bring the artefact to the Lounge.":"Next step: pick a campus above and enter Hall 1.";
+ renderBadges();
 }
 document.getElementById("save").onclick=()=>{d.name=document.getElementById("name").value.trim();d.campus=document.getElementById("campus").value;d.hall=document.getElementById("hall").value.trim();persist();render();document.getElementById("saved").textContent="Dorm saved on this device. Export your Dorm Key below to keep it forever."};
 document.getElementById("addStamp").onclick=()=>{const v=document.getElementById("newStamp").value.trim();if(v){d.stamps.push(v);persist();render()}};
@@ -148,6 +177,97 @@ function collect(){const o={};for(let i=0;i<localStorage.length;i++){const k=loc
 document.getElementById("exportKey").onclick=()=>{persist();document.getElementById("keyOut").value="HOKDORM1."+btoa(unescape(encodeURIComponent(JSON.stringify(collect()))))};
 document.getElementById("copyKey").onclick=async()=>{const t=document.getElementById("keyOut");if(!t.value)document.getElementById("exportKey").click();try{await navigator.clipboard.writeText(t.value);document.getElementById("keyMsg").textContent="Dorm Key copied."}catch(e){t.select();document.getElementById("keyMsg").textContent="Select and copy your key."}};
 document.getElementById("importKey").onclick=()=>{try{const v=document.getElementById("keyIn").value.trim().replace(/^HOKDORM1\./,"");const o=JSON.parse(decodeURIComponent(escape(atob(v))));Object.entries(o).forEach(([k,val])=>{if(k.startsWith("hok-"))localStorage.setItem(k,val)});document.getElementById("keyMsg").textContent="Dorm restored. Reloading…";setTimeout(()=>location.reload(),600)}catch(e){document.getElementById("keyMsg").textContent="That key did not restore — check the full key was pasted."}};
+/* HOK-BADGES-START */
+const HOK_BADGES=[
+ {id:"study-baseline",icon:"🏛️",name:"Study Baseline",floor:"EMDEXTER · Study",desc:"Set your starting point on the Study floor.",href:"emdexter.html#/baseline-review",keys:["study baseline","baseline study","emdexter baseline","baseline emdexter","business baseline","ai baseline","cryptocurrency baseline","crypto baseline","investing baseline"]},
+ {id:"forge-baseline",icon:"🔥",name:"Forge Baseline",floor:"Project D Lab · Forge",desc:"Set your starting point on the Forge floor.",href:"projectdlab.html#/baseline-review",keys:["forge baseline","baseline forge","project d lab baseline","pdl baseline","self development baseline","bodybuilding baseline","communication baseline","mental health baseline"]},
+ {id:"stage-baseline",icon:"🪩",name:"Stage Baseline",floor:"Dance Academy · Stage",desc:"Set your starting point on the Stage floor.",href:"academy.html#/baseline-review",keys:["stage baseline","baseline stage","academy baseline","dance baseline","breaking baseline","popping baseline","locking baseline","house dance baseline","krump baseline"]},
+ {id:"throne-study",icon:"👑",name:"Throne Room — Study",floor:"EMDEXTER · Study",desc:"Reach a Throne Room on the Study floor.",href:"emdexter.html",keys:["study throne","throne study","emdexter throne","throne emdexter","business throne","ai throne","cryptocurrency throne","crypto throne","investing throne"]},
+ {id:"throne-forge",icon:"👑",name:"Throne Room — Forge",floor:"Project D Lab · Forge",desc:"Reach a Throne Room on the Forge floor.",href:"projectdlab.html",keys:["forge throne","throne forge","project d lab throne","pdl throne","self development throne","bodybuilding throne","communication throne","mental health throne"]},
+ {id:"throne-stage",icon:"👑",name:"Throne Room — Stage",floor:"Dance Academy · Stage",desc:"Reach a Throne Room on the Stage floor.",href:"academy.html",keys:["stage throne","throne stage","academy throne","dance throne","breaking throne","popping throne","locking throne","house dance throne","krump throne"]},
+ {id:"bridge-walker",icon:"🌉",name:"Bridge Walker",floor:"The Six Bridges",desc:"Walk a Bridge between floors — drill done, check passed.",href:"emdexter.html#/bridges",keys:["bridge walker","six bridges","bridge drill","bridge complete","bridges complete","bridge"]},
+ {id:"rules-sheet",icon:"📜",name:"Rules Sheet",floor:"Whole House",desc:"Read the House Rules Sheet and know how the House runs.",href:"emdexter.html#/rules-sheet",keys:["rules sheet","house rules"]},
+ {id:"baseline-review",icon:"🧭",name:"Baseline Review",floor:"Whole House",desc:"Review your baseline and choose your next step honestly.",href:"emdexter.html#/baseline-review",keys:["baseline review"]},
+ {id:"cypher-ready",icon:"⭕",name:"Cypher Ready",floor:"Dance Academy · Stage",desc:"Know cypher etiquette and step in with respect.",href:"academy.html#/cypher-etiquette",keys:["cypher ready","cypher etiquette","cypher"]},
+ {id:"applied-capstone",icon:"🎓",name:"Applied Capstone",floor:"EMDEXTER · Study",desc:"Finish the EMDEXTER Applied Capstone and ship the work.",href:"emdexter.html#/applied-capstone",keys:["applied capstone","emdexter capstone","study capstone"]},
+ {id:"forge-integration",icon:"⚒️",name:"Forge Integration",floor:"Project D Lab · Forge",desc:"Finish Forge Integration — the Forge, working as one.",href:"projectdlab.html#/forge-integration",keys:["forge integration","project d lab capstone","pdl capstone","forge capstone"]},
+ {id:"multi-style-round",icon:"🌀",name:"Multi-Style Round",floor:"Dance Academy · Stage",desc:"Complete a multi-style round across Academy forms.",href:"academy.html#/multi-style-capstone",keys:["multi style round","multi style capstone","multi style","academy capstone","stage capstone"]},
+ {id:"house-project",icon:"🏠",name:"House Project",floor:"Whole House",desc:"One Throne Room on every floor — Study, Forge and Stage.",href:"semester-2.html",keys:["house project"]}
+];
+function badgeNorm(s){return String(s||"").toLowerCase().replace(/[^a-z0-9]+/g," ").replace(/\s+/g," ").trim()}
+function deriveBadges(stamps,entries){
+ const trivial={"":1,"0":1,"false":1,"null":1,"[]":1,"{}":1};
+ const hay=[];
+ (Array.isArray(stamps)?stamps:[]).forEach(function(s){hay.push(badgeNorm(s))});
+ (entries||[]).forEach(function(pair){
+  const k=String(pair&&pair[0]||""),v=String(pair&&pair[1]==null?"":pair[1]);
+  if(k.indexOf("hok-")!==0||k==="hok-badges"||k==="hok-hub-seen")return;
+  if(trivial[v.trim().toLowerCase()])return;
+  hay.push(badgeNorm(k+" "+v));
+ });
+ const text=" "+hay.join(" | ")+" ";
+ const auto={};
+ HOK_BADGES.forEach(function(b){
+  auto[b.id]=b.keys.some(function(k){return text.indexOf(badgeNorm(k))!==-1});
+ });
+ if(auto["throne-study"]&&auto["throne-forge"]&&auto["throne-stage"])auto["house-project"]=true;
+ return auto;
+}
+function earnedBadges(auto,claimed){
+ const earned={};
+ HOK_BADGES.forEach(function(b){earned[b.id]=!!(auto[b.id]||claimed[b.id])});
+ if(earned["throne-study"]&&earned["throne-forge"]&&earned["throne-stage"])earned["house-project"]=true;
+ return earned;
+}
+/* HOK-BADGES-END */
+function loadClaimedBadges(){
+ const claimed={};
+ try{
+  const raw=JSON.parse(localStorage.getItem("hok-badges")||"null");
+  const list=Array.isArray(raw)?raw:(raw&&Array.isArray(raw.claimed)?raw.claimed:Object.keys(raw||{}).filter(function(k){return raw[k]}));
+  list.forEach(function(id){if(HOK_BADGES.some(function(b){return b.id===id}))claimed[id]=true});
+ }catch(e){}
+ return claimed;
+}
+function saveClaimedBadges(claimed){
+ try{localStorage.setItem("hok-badges",JSON.stringify({claimed:Object.keys(claimed).filter(function(id){return claimed[id]})}))}catch(e){}
+}
+function renderBadges(){
+ const grid=document.getElementById("badgeGrid");
+ if(!grid)return;
+ const entries=[];
+ try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k)entries.push([k,localStorage.getItem(k)])}}catch(e){}
+ const auto=deriveBadges(d.stamps,entries);
+ const claimed=loadClaimedBadges();
+ const earned=earnedBadges(auto,claimed);
+ const count=HOK_BADGES.filter(function(b){return earned[b.id]}).length;
+ document.getElementById("badgeCount").textContent=count+" of "+HOK_BADGES.length+" earned";
+ const bar=document.getElementById("badgeBar");
+ bar.setAttribute("aria-valuemax",String(HOK_BADGES.length));
+ bar.setAttribute("aria-valuenow",String(count));
+ document.getElementById("badgeBarFill").style.width=(HOK_BADGES.length?Math.round(count/HOK_BADGES.length*100):0)+"%";
+ grid.innerHTML=HOK_BADGES.map(function(b){
+  const isEarned=!!earned[b.id],isAuto=!!auto[b.id]||(b.id==="house-project"&&isEarned&&!claimed[b.id]),isClaimed=!!claimed[b.id];
+  const state=isEarned?("Earned"+(isAuto&&isClaimed?" · auto-detected + claimed":isClaimed?" · claimed by you":" · auto-detected")):"Locked";
+  const btn=isClaimed?"Unclaim":(isEarned?"Claim to keep":"Claim badge");
+  return '<article class="hb'+(isEarned?" earned":"")+'">'
+   +'<div class="ic" aria-hidden="true">'+esc(b.icon)+'</div>'
+   +'<div class="floor">'+esc(b.floor)+'</div>'
+   +'<h3>'+esc(b.name)+'</h3><p>'+esc(b.desc)+'</p>'
+   +'<p class="state">'+(isEarned?"🏅 ":"🔒 ")+esc(state)+'</p>'
+   +'<a href="'+esc(b.href)+'">'+(isEarned?"Visit →":"Go to earn →")+'</a>'
+   +'<button type="button" data-badge="'+esc(b.id)+'" aria-pressed="'+(isClaimed?"true":"false")+'" aria-label="'+esc(btn+" "+b.name)+'">'+esc(btn)+'</button>'
+   +'</article>';
+ }).join("");
+ grid.querySelectorAll("button[data-badge]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+   const id=btn.getAttribute("data-badge"),next=loadClaimedBadges();
+   if(next[id])delete next[id];else next[id]=true;
+   saveClaimedBadges(next);renderBadges();
+  });
+ });
+}
+
 render();
 </script><div id="hok-byline" style="position:fixed;left:12px;bottom:12px;z-index:9998;background:rgba(10,8,4,.88);color:#f5c518;border:1px solid #6b5420;border-radius:999px;padding:7px 14px;font:600 12px/1.2 system-ui,sans-serif;letter-spacing:.08em">HOUSE OF KONG · By Neal Lloyd</div><style>
 #hok-hub{position:fixed;right:14px;bottom:14px;z-index:10000;font-family:system-ui,-apple-system,sans-serif}
