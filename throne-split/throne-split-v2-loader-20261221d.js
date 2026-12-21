@@ -17,3 +17,13 @@ var node=document.importNode(section,true);mark(node,rooms);insert(node,host);
 doc.querySelectorAll('script').forEach(function(sc){var code=sc.textContent||'';if(code.indexOf('feeds/posts')>-1){var s=document.createElement('script');s.textContent=code;document.body.appendChild(s);}});
 }).catch(function(){});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();})();
+/* Homepage: first under the Notice Board. Posts keep the placement above; Wealth untouched. */
+(function(){
+'use strict';
+if(window.__HOK_TS2_HOME__)return;window.__HOK_TS2_HOME__=1;
+if(location.pathname!=='/'&&location.pathname!=='/index.html')return;
+var SRC='https://cdn.jsdelivr.net/gh/punisherxd606-sudo/thehouseofkong@main/throne-split/throne-split-preview-v2.html';
+function pin(section){var tries=0;function step(){var nb=document.querySelector('#hoknb-wrap,.hoknb-wrap');if(nb&&nb.parentNode){if(nb.nextSibling!==section)nb.parentNode.insertBefore(section,nb.nextSibling);}else if(!section.parentNode){var a=document.querySelector('.post-outer,#Blog1,.blog-posts,#main');if(a&&a.parentNode)a.parentNode.insertBefore(section,a);else if(document.body)document.body.appendChild(section);}if(++tries<120)setTimeout(step,250);}step();}
+function run(){if(document.querySelector('.ts2'))return;fetch(SRC,{credentials:'omit'}).then(function(r){return r.text();}).then(function(html){var doc=new DOMParser().parseFromString(html,'text/html');var found=doc.querySelector('.ts2');if(!found||document.querySelector('.ts2'))return;if(!document.getElementById('throne-split-v2-style')){var style=document.createElement('style');style.id='throne-split-v2-style';style.textContent='.ts2{margin:18px auto!important;max-width:980px}@media(max-width:640px){.ts2{margin:14px auto!important}}';document.head.appendChild(style);}var section=document.importNode(found,true);pin(section);doc.querySelectorAll('script').forEach(function(old){var code=old.textContent||'';if(code.indexOf('/feeds/posts/')===-1)return;var s=document.createElement('script');s.textContent=code;document.body.appendChild(s);});}).catch(function(){});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+})();
