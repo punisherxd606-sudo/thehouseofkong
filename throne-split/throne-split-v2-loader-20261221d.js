@@ -27,3 +27,12 @@ function pin(section){var tries=0;function step(){var nb=document.querySelector(
 function run(){if(document.querySelector('.ts2'))return;fetch(SRC,{credentials:'omit'}).then(function(r){return r.text();}).then(function(html){var doc=new DOMParser().parseFromString(html,'text/html');var found=doc.querySelector('.ts2');if(!found||document.querySelector('.ts2'))return;if(!document.getElementById('throne-split-v2-style')){var style=document.createElement('style');style.id='throne-split-v2-style';style.textContent='.ts2{margin:18px auto!important;max-width:980px}@media(max-width:640px){.ts2{margin:14px auto!important}}';document.head.appendChild(style);}var section=document.importNode(found,true);pin(section);doc.querySelectorAll('script').forEach(function(old){var code=old.textContent||'';if(code.indexOf('/feeds/posts/')===-1)return;var s=document.createElement('script');s.textContent=code;document.body.appendChild(s);});}).catch(function(){});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 })();
+/* Homepage styles: same extracted .ts2 CSS the post loader uses. */
+(function(){
+'use strict';
+if(window.__HOK_TS2_HOME_STYLE__)return;window.__HOK_TS2_HOME_STYLE__=1;
+if(location.pathname!=='/'&&location.pathname!=='/index.html')return;
+var SRC='https://cdn.jsdelivr.net/gh/punisherxd606-sudo/thehouseofkong@main/throne-split/throne-split-preview-v2.html';
+function run(){fetch(SRC,{credentials:'omit'}).then(function(r){return r.text();}).then(function(html){var doc=new DOMParser().parseFromString(html,'text/html');var css='';doc.querySelectorAll('style').forEach(function(st){var t=st.textContent||'';var i=t.indexOf('.ts2{');if(i>-1)css+=t.slice(i);});css+='.ts2,.ts2 *{box-sizing:border-box}.ts2{margin:18px auto!important;max-width:980px}@media(max-width:640px){.ts2{margin:14px auto!important}}';var style=document.createElement('style');style.id='throne-split-v2-home-style';style.textContent=css;document.head.appendChild(style);doc.querySelectorAll('script').forEach(function(old){var code=old.textContent||'';if(code.indexOf('feeds/posts')===-1)return;var s=document.createElement('script');s.textContent=code;document.body.appendChild(s);});}).catch(function(){});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+})();
