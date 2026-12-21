@@ -9,3 +9,9 @@ function pin(section){var tries=0;function step(){var nb=document.querySelector(
 function run(){if(document.querySelector('[data-hok-ts2-home]'))return;fetch(SRC,{credentials:'omit'}).then(function(r){return r.text();}).then(function(html){var doc=new DOMParser().parseFromString(html,'text/html');var found=doc.querySelector('.ts2');if(!found||document.querySelector('[data-hok-ts2-home]'))return;var css='';doc.querySelectorAll('style').forEach(function(st){var t=st.textContent||'';var i=t.indexOf('.ts2{');if(i>-1)css+=t.slice(i);});css+='.ts2,.ts2 *{box-sizing:border-box}.ts2{margin:18px auto!important;max-width:980px}@media(max-width:640px){.ts2{margin:14px auto!important}}';var style=document.createElement('style');style.id='throne-split-v2-home-style';style.textContent=css;document.head.appendChild(style);var section=document.importNode(found,true);section.setAttribute('data-hok-ts2-home','1');pin(section);doc.querySelectorAll('script').forEach(function(old){var code=old.textContent||'';if(code.indexOf('feeds/posts')===-1)return;var s=document.createElement('script');s.textContent=code;document.body.appendChild(s);});}).catch(function(){});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 })();
+/* Keep one homepage Throne Split if another loader copy inserts one. */
+(function(){
+'use strict';
+if(location.pathname!=='/'&&location.pathname!=='/index.html')return;
+var tries=0;function step(){var marked=document.querySelector('[data-hok-ts2-home]');if(marked){document.querySelectorAll('.ts2').forEach(function(el){if(el!==marked&&!el.closest('.post-body,.post-outer'))el.remove();});}if(++tries<160)setTimeout(step,250);}step();
+})();
