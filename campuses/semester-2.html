@@ -9,7 +9,57 @@ let h='<section class="card"><h2>How Semester 2 works</h2><p>Phase 3: all 13 Sem
 // Universities
 for(const c of DATA.uni.campuses||[]){h+='<section class="card"><h2>'+esc(c.name||c.campus||'Campus')+'</h2>';const studios=c.studios||c.pilotStudios||[c];for(const st of studios){h+='<h3>'+esc(st.name||st.title||'Pilot Studio')+'</h3><p>'+esc(st.tagline||st.promise||st.description||'')+'</p>';for(const hall of st.halls||[]){h+='<details><summary>'+esc(hall.title||hall.name||('Hall '+(hall.number||'')))+'</summary>'+(hall.htmlFragment||renderObj(hall))+'<label>Portfolio artefact draft<textarea data-save="'+esc((st.name||'')+'-'+(hall.title||''))+'" placeholder="Draft your artefact here — saved on this device"></textarea></label></details>'}}h+='</section>'}
 // Academy Hall0 + pilot
-h+='<section class="card"><h2>Academy Hall 0 — Before the First Circle</h2>'+renderVal(DATA.academy.hall0)+'</section>';
+// Hall 0: formatted card (never dump raw JSON field names / scoring)
+const H0_LABELS={promise:'The promise',format:'Format',hook:'Start here',story:'The story',outcomes:'By the end you can',chooseForm:'Choose your form',instruction:'How it works',forms:'The five forms',origin:'Origin',music:'Music',feel:'The feel',bodyDemands:'Body demands',firstMove:'First move',twoMinuteTest:'Two-minute test',goodFitIf:'Good fit if',watchFor:'Watch for',practiceTempoBpm:'Practice tempo (BPM)',entryHall:'Entry hall',sources:'Sources',quiz:'Form-choice quiz',counts:'Counts in your body',teach:'Learn',paras:'',bullets:'Remember',interactiveDrills:'Interactive drills',bodyRoom:'Body & room readiness',warmup:'Warm-up',roomChecklist:'Room checklist',adaptations:'Adaptations',practiceMethod:'Practice method',steps:'Steps',sessionTemplate20:'20-minute session template',cypherCode:'The cypher code',rules:'Rules',entryExitProtocol:'Entering & exiting',scenarios:'Cypher scenarios',placement:'Placement',knowledgeQuiz:'Knowledge quiz',skillTasksByForm:'Filmed skill tasks by form',bands:'Placement bands',sevenDaySampler:'Seven-day sampler',tracks:'Tracks',explorer:'Explorer track',committed:'Committed track',description:'',days:'Days',dayTitles:'Day titles',portfolioPage0:'Portfolio Page 0',fields:'Fields',stampCriteria:'Stamp criteria',houseLinks:'House links',cliffhanger:'The door opens',name:'',title:'',type:'',step:'',minutes:'Minutes',session:'Session',filmPrompt:'Film prompt',form:'Form',day:'Day',band:'Band',evidence:'Evidence',next:'Next',drill:'Drill',check:'Check',why:'Why',options:'Options'};
+function h0Label(k){return H0_LABELS[k]!==undefined?H0_LABELS[k]:k.replace(/([A-Z])/g,' $1').replace(/^./,c=>c.toUpperCase())}
+function renderH0(v,key){
+ if(v==null||key==='id'||key==='scores')return'';
+ if(typeof v==='string'){
+   if(/^https?:\/\//.test(v))return '<p><a href="'+esc(v)+'" target="_blank" rel="noopener">'+esc(v)+'</a></p>';
+   return '<p>'+esc(v)+'</p>';
+ }
+ if(typeof v==='number'||typeof v==='boolean')return '<p>'+esc(v)+'</p>';
+ if(Array.isArray(v)){
+   if(!v.length)return'';
+   if(v.every(x=>typeof x!=='object'))return '<ul>'+v.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
+   return v.map(x=>renderH0(x,key)).join('');
+ }
+ // link objects
+ if(v.url&&(v.name||v.label))return '<p><a href="'+esc(v.url)+'" target="_blank" rel="noopener">'+esc(v.name||v.label)+'</a>'+(v.type?' <span class="small">· '+esc(v.type)+'</span>':'')+'</p>';
+ // quiz / scenario objects
+ if(v.q&&Array.isArray(v.options)){
+   let out='<div class="card"><p><strong>'+esc(v.q)+'</strong></p><ol>'+v.options.map(o=>'<li>'+esc(typeof o==='string'?o:(o.text||''))+'</li>').join('')+'</ol>';
+   if(typeof v.answer==='number'&&v.options[v.answer])out+='<details><summary>Reveal answer</summary><p>'+esc(typeof v.options[v.answer]==='string'?v.options[v.answer]:(v.options[v.answer].text||''))+'</p>'+(v.why?'<p class="small">'+esc(v.why)+'</p>':'')+'</details>';
+   else if(v.why)out+='<p class="small">'+esc(v.why)+'</p>';
+   return out+'</div>';
+ }
+ // teach blocks
+ if(v.h&&(v.paras||v.bullets))return '<h4>'+esc(v.h)+'</h4>'+renderH0(v.paras||[],'paras')+renderH0(v.bullets||[],'bullets');
+ const title=v.name||v.title||v.step||v.band||(v.day?('Day '+v.day+(v.form?' — '+v.form:'')):'');
+ let out='<div class="card">';
+ if(title)out+='<h4>'+esc(title)+'</h4>';
+ for(const [k,val] of Object.entries(v)){
+   if(['id','scores','name','title','step','band','html','htmlFragment'].includes(k))continue;
+   if(k==='answer'||k==='why')continue;
+   const lab=h0Label(k);
+   if(k==='practiceTempoBpm'&&Array.isArray(val)){out+='<p><strong>'+esc(lab)+':</strong> '+esc(val.join('–'))+'</p>';continue;}
+   if(typeof val==='string'||typeof val==='number'){out+='<p>'+(lab?'<strong>'+esc(lab)+':</strong> ':'')+esc(val)+'</p>';continue;}
+   out+=(lab?'<h5>'+esc(lab)+'</h5>':'')+renderH0(val,k);
+ }
+ return out+'</div>';
+}
+function renderHall0(h0){
+ if(!h0)return'';
+ let out='<p><strong>'+esc(h0.promise||'')+'</strong></p>';
+ if(h0.minutes)out+='<p class="small">'+esc(h0.minutes)+' minutes'+(h0.format?' · '+esc(h0.format):'')+'</p>';
+ if(h0.hook)out+='<p><em>'+esc(h0.hook)+'</em></p>';
+ const sections=[['story','The story'],['outcomes','By the end you can'],['chooseForm','Choose your form'],['counts','Counts in your body'],['bodyRoom','Body & room readiness'],['practiceMethod','Practice method'],['cypherCode','The cypher code'],['placement','Placement'],['sevenDaySampler','Seven-day sampler'],['portfolioPage0','Portfolio Page 0'],['stampCriteria','Stamp criteria'],['houseLinks','House links'],['sources','Sources']];
+ for(const [k,lab] of sections){if(h0[k]!=null)out+='<details><summary>'+esc(lab)+'</summary>'+renderH0(h0[k],k)+'</details>';}
+ if(h0.cliffhanger)out+='<p><strong>'+esc(h0.cliffhanger)+'</strong></p>';
+ out+='<label>Portfolio Page 0 draft<textarea data-save="academy-hall-0-portfolio" placeholder="Chosen form, placement band, baseline film notes, 12-week intention — saved on this device"></textarea></label>';
+ return out;
+}
+h+='<section class="card"><h2>Academy Hall 0 — Before the First Circle</h2>'+renderHall0(DATA.academy.hall0)+'</section>';
 for(const ps of DATA.academy.studios||[DATA.academy.pilotStudio]){h+='<section class="card"><h2>'+esc(ps.name||ps.title||'Academy Studio')+'</h2><p>'+esc(ps.tagline||ps.promise||'')+'</p>'+(ps.openedNote?'<p class="small">'+esc(ps.openedNote)+'</p>':'')+(ps.entryRequirement?'<p><strong>Entry:</strong> '+esc(ps.entryRequirement)+'</p>':'')+(ps.finalArtefact?'<p><strong>Graduation artefact:</strong> '+esc(ps.finalArtefact)+'</p>':'')+(ps.parityNote?'<p><strong>Parity:</strong> '+esc(ps.parityNote)+'</p>':'');for(const hall of ps.halls||[]){h+='<details><summary>'+esc(hall.title||hall.name||'Hall')+'</summary>'+renderObj(hall)+'<label>Portfolio artefact draft<textarea data-save="'+esc((ps.name||'')+'-'+(hall.title||''))+'" placeholder="Draft your artefact here — saved on this device"></textarea></label></details>'}h+='</section>'}
 // Sealed doors
 h+='<section class="card"><h2>All Studio Doors Open</h2><p>Phase 3 opened every remaining Semester 2 studio: 13 studios, 156 halls, plus Academy Hall 0. No sealed doors remain — every studio above is open to explore, with the stamp earned by portfolio artefact. New here? Start with Academy Hall 0 or your Semester 1 capstone as portfolio page one.</p>'+renderVal(DATA.uni.sealedDoors)+renderVal(DATA.academy.sealedDoors)+'</section>';
