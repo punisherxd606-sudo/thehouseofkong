@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Gates · Project D Lab University · House of Kong · By Neal Lloyd</title>
+<meta name="description" content="Project D Lab University — The Forge campus. Twelve halls. One throne. Full preview: hub, four corridors, all 144 halls.">
+<style>/* Project D Lab University — The Forge campus. Red/gold. Mobile first. */
+:root{
+  --ink:#160608;--ink2:#220a0d;--panel:#2a0f13;--panel2:#3a151b;
+  --blue:#c8313a;--sky:#ff9a8a;--gold:#f5c518;--gold2:#ffdf6b;
+  --text:#fff1e8;--muted:#d8b4a6;--line:#5c232b;--good:#2ecc71;--bad:#ff7a7a;
+  --radius:16px;--max:880px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#4a1116 0%,var(--ink) 55%) fixed,var(--ink);
+  color:var(--text);font:16px/1.65 "Segoe UI",system-ui,-apple-system,sans-serif;-webkit-text-size-adjust:100%}
+a{color:var(--sky)} a:hover{color:var(--gold2)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 16px 64px}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(22,6,8,.92);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line)}
+.topbar-in{max-width:var(--max);margin:0 auto;padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.brand{font-weight:800;letter-spacing:.06em;color:var(--gold);text-decoration:none;font-size:15px}
+.brand small{display:block;color:var(--muted);font-weight:600;letter-spacing:.14em;font-size:10px}
+.topnav{margin-left:auto;display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
+.topnav a{color:var(--muted);text-decoration:none}.topnav a:hover{color:var(--gold2)}
+
+/* Gates hero */
+.gates{text-align:center;padding:56px 16px 34px;position:relative;overflow:hidden}
+.gates:before,.gates:after{content:"";position:absolute;top:0;bottom:0;width:64px;
+  background:repeating-linear-gradient(180deg,var(--gold) 0 3px,transparent 3px 46px);opacity:.35}
+.gates:before{left:6px;border-left:3px solid var(--gold)} .gates:after{right:6px;border-right:3px solid var(--gold)}
+.eyebrow{letter-spacing:.32em;font-size:11px;color:var(--gold);font-weight:700;text-transform:uppercase}
+.gates h1{font-size:clamp(34px,8vw,62px);line-height:1.05;margin:14px 0 10px;
+  background:linear-gradient(180deg,#fff,var(--sky) 60%,var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+.gates .throne{font-size:clamp(17px,4.4vw,24px);color:var(--gold2);font-weight:700;margin:0 0 12px}
+.gates .philosophy{color:var(--muted);max-width:620px;margin:0 auto;font-size:17px}
+.grow{display:flex;gap:10px;justify-content:center;margin:22px 0 4px;flex-wrap:wrap}
+.grow span{border:1px solid var(--gold);color:var(--gold2);border-radius:999px;padding:5px 16px;
+  font-weight:800;letter-spacing:.18em;font-size:12px;background:rgba(245,197,24,.07)}
+
+/* Course doors */
+.doors{display:grid;grid-template-columns:1fr;gap:16px;margin:26px 0}
+@media(min-width:640px){.doors{grid-template-columns:1fr 1fr}}
+.door{display:block;text-decoration:none;color:var(--text);border:1px solid var(--line);border-radius:20px;
+  padding:24px 22px;background:linear-gradient(165deg,var(--panel2),var(--panel) 55%,var(--ink2));
+  position:relative;transition:transform .18s,border-color .18s,box-shadow .18s}
+.door:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 14px 34px rgba(0,0,0,.45),0 0 0 1px var(--gold)}
+.door .icon{font-size:34px;line-height:1}
+.door h2{margin:10px 0 6px;font-size:26px;color:#fff}
+.door p{margin:0 0 14px;color:var(--muted)}
+.door .meta{display:flex;gap:8px;flex-wrap:wrap;font-size:12px;font-weight:700}
+.pill{border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--sky);background:rgba(47,107,255,.12)}
+.pill.gold{color:var(--gold2);border-color:var(--gold);background:rgba(245,197,24,.08)}
+.door .bar{height:8px;background:#0a1736;border-radius:99px;margin-top:16px;overflow:hidden;border:1px solid var(--line)}
+.door .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--gold));transition:width .5s}
+.door .prog{font-size:13px;color:var(--muted);margin-top:7px}
+.door .enter{margin-top:14px;font-weight:800;color:var(--gold)}
+
+/* Enrolment stamp card */
+.card{border:1px solid var(--gold);border-radius:20px;padding:24px 22px;margin:26px 0;
+  background:linear-gradient(160deg,#14265a,#0c183c);position:relative;overflow:hidden}
+.card h2{margin:0 0 6px;color:var(--gold2)}
+.card p{color:var(--muted);margin:0 0 16px}
+.enrol-row{display:flex;gap:10px;flex-wrap:wrap}
+.enrol-row input{flex:1 1 200px;padding:13px 14px;border-radius:12px;border:1px solid var(--line);
+  background:#0a1736;color:var(--text);font-size:16px}
+.btn{display:inline-block;border:0;cursor:pointer;border-radius:12px;padding:13px 20px;font-weight:800;
+  font-size:16px;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#241a00;text-decoration:none;
+  box-shadow:0 6px 18px rgba(245,197,24,.28)}
+.btn:hover{filter:brightness(1.06)} .btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.btn.ghost{background:transparent;color:var(--gold2);border:1px solid var(--gold);box-shadow:none}
+.stamp{display:none;position:absolute;right:14px;top:16px;transform:rotate(10deg);
+  border:4px double var(--gold);color:var(--gold);border-radius:12px;padding:6px 14px;
+  font-weight:900;letter-spacing:.16em;font-size:15px;background:rgba(245,197,24,.08)}
+.card.stamped .stamp{display:block;animation:thump .45s ease}
+@keyframes thump{0%{transform:rotate(10deg) scale(2.4);opacity:0}60%{transform:rotate(10deg) scale(.92);opacity:1}100%{transform:rotate(10deg) scale(1)}}
+@media(prefers-reduced-motion:reduce){.stamp{animation:none}.door{transition:none}html{scroll-behavior:auto}}
+
+/* Corridor */
+.levels{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 6px}
+.levels button{flex:1 1 30%;padding:12px 8px;border-radius:12px;border:1px solid var(--line);
+  background:var(--panel);color:var(--muted);font-weight:800;cursor:pointer;font-size:15px}
+.levels button[aria-selected="true"]{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#241a00;border-color:var(--gold)}
+.levels button small{display:block;font-weight:600;font-size:11px;opacity:.85}
+.corridor{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+@media(min-width:640px){.corridor{grid-template-columns:repeat(4,1fr)}}
+.hall-door{display:block;text-decoration:none;color:var(--text);border:1px solid var(--line);border-radius:14px;
+  padding:14px 12px;background:linear-gradient(170deg,var(--panel),var(--ink2));min-height:118px;position:relative}
+.hall-door .num{font-size:11px;letter-spacing:.2em;color:var(--sky);font-weight:800}
+.hall-door .name{font-weight:800;margin:4px 0 2px;line-height:1.3}
+.hall-door .ttl{font-size:12.5px;color:var(--muted);line-height:1.4}
+.hall-door.done{border-color:var(--good);box-shadow:inset 0 0 0 1px var(--good)}
+.hall-door.done:after{content:"✓ STAMPED";position:absolute;top:8px;right:8px;font-size:9px;font-weight:900;color:var(--good);letter-spacing:.08em}
+.hall-door.current{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 0 18px rgba(245,197,24,.25)}
+.hall-door.throne{border-color:var(--gold);background:linear-gradient(170deg,#3a2f05,#1a1c3a)}
+.hall-door.throne .num{color:var(--gold)}
+
+/* Hall lesson */
+.hall-head{padding:38px 0 6px}
+.hall-head .act{color:var(--gold);font-weight:800;letter-spacing:.22em;font-size:12px;text-transform:uppercase}
+.hall-head h1{font-size:clamp(28px,6.5vw,44px);line-height:1.12;margin:10px 0 6px;color:#fff}
+.hall-head .promise{font-size:18px;color:var(--sky);margin:0 0 14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.guardrail{border:1px solid var(--gold);background:rgba(245,197,24,.08);border-radius:12px;
+  padding:12px 16px;margin:18px 0;color:var(--gold2);font-size:14.5px}
+.hook{font-size:21px;line-height:1.5;color:#fff;border-left:4px solid var(--gold);
+  padding:6px 0 6px 18px;margin:26px 0;font-weight:600}
+section.beat{margin:30px 0}
+section.beat>h2{color:var(--gold2);font-size:22px;margin:0 0 10px}
+section.beat p{margin:0 0 14px;color:#dbe6ff}
+section.beat ul{margin:0 0 14px;padding-left:22px;color:#dbe6ff}
+section.beat li{margin:6px 0}
+.framework{border:1px solid var(--blue);border-radius:16px;padding:20px;background:rgba(47,107,255,.09);margin:26px 0}
+.framework h2{margin:0 0 12px;color:var(--sky);font-size:20px}
+.framework ol{margin:0;padding-left:24px}.framework li{margin:9px 0}
+.buddy{border:1px dashed var(--gold);border-radius:14px;padding:14px 18px;margin:26px 0;color:var(--gold2);background:rgba(245,197,24,.05)}
+.buddy b{letter-spacing:.08em}
+
+/* Drill + quiz */
+.drill,.quiz{border:1px solid var(--line);border-radius:18px;padding:22px;background:linear-gradient(170deg,var(--panel),var(--ink2));margin:28px 0}
+.drill h2,.quiz h2{margin:0 0 6px;color:#fff;font-size:22px}
+.drill .ins,.quiz .ins{color:var(--muted);margin:0 0 16px}
+.check-item{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1px solid var(--line);
+  border-radius:12px;margin:9px 0;cursor:pointer;background:rgba(10,23,54,.6)}
+.check-item input{width:22px;height:22px;flex:0 0 auto;accent-color:var(--gold);margin-top:2px}
+.field{margin:13px 0}.field label{display:block;font-weight:700;margin-bottom:6px;color:var(--sky)}
+.field input,.field textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);
+  background:#0a1736;color:var(--text);font-size:16px;font-family:inherit}
+.artefact{display:none;white-space:pre-wrap;border:1px solid var(--gold);border-radius:12px;
+  padding:16px;margin-top:16px;background:rgba(245,197,24,.06);color:#fff}
+.calc-result{font-size:26px;font-weight:900;color:var(--gold2);margin:14px 0 4px}
+.scen-opt{display:block;width:100%;text-align:left;padding:14px;border-radius:12px;margin:9px 0;cursor:pointer;
+  border:1px solid var(--line);background:rgba(10,23,54,.6);color:var(--text);font-size:16px;font-family:inherit}
+.scen-opt.best{border-color:var(--good)} .scen-opt.picked{border-color:var(--gold)}
+.feedback{display:none;margin:8px 0 14px;padding:12px 14px;border-radius:10px;font-size:15px}
+.feedback.show{display:block}
+.feedback.good{background:rgba(46,204,113,.13);border:1px solid var(--good)}
+.feedback.bad{background:rgba(255,122,122,.1);border:1px solid var(--bad)}
+.q{margin:22px 0}.q p{font-weight:700;color:#fff;margin:0 0 10px}
+.q .opt{display:block;width:100%;text-align:left;padding:12px 14px;border-radius:12px;margin:8px 0;cursor:pointer;
+  border:1px solid var(--line);background:rgba(10,23,54,.6);color:var(--text);font-size:16px;font-family:inherit}
+.q .opt.correct{border-color:var(--good);background:rgba(46,204,113,.14)}
+.q .opt.wrong{border-color:var(--bad);background:rgba(255,122,122,.1)}
+.stamp-zone{text-align:center;margin:34px 0;padding:26px 18px;border:1px solid var(--gold);
+  border-radius:18px;background:linear-gradient(170deg,#1c2c63,#0c183c)}
+.stamp-zone .btn{font-size:18px;padding:16px 30px}
+.stamp-zone p{color:var(--muted);margin:12px 0 0}
+.stamped-msg{color:var(--good);font-weight:900;font-size:20px}
+
+/* Links out / sources / cliffhanger */
+.shelf{display:grid;grid-template-columns:1fr;gap:10px;margin:14px 0}
+@media(min-width:640px){.shelf{grid-template-columns:1fr 1fr}}
+.shelf a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:12px;padding:14px;
+  background:rgba(16,31,71,.65);color:var(--text)}
+.shelf a:hover{border-color:var(--gold)}
+.shelf .type{font-size:10.5px;letter-spacing:.18em;font-weight:900;color:var(--gold);text-transform:uppercase}
+.shelf .lbl{font-weight:700;margin-top:3px}
+.sources{font-size:14px;color:var(--muted)} .sources li{margin:5px 0}
+.cliff{border:1px solid var(--gold);border-radius:18px;padding:24px;margin:32px 0;
+  background:linear-gradient(160deg,#2a2305,#101f47)}
+.cliff .next{letter-spacing:.2em;font-size:11px;font-weight:900;color:var(--gold);text-transform:uppercase}
+.cliff p{font-size:19px;color:#fff;margin:10px 0 16px;font-weight:600}
+.social{border-left:4px solid var(--blue);padding:4px 0 4px 18px;margin:26px 0;color:#dbe6ff}
+.social b{color:var(--sky);letter-spacing:.06em}
+.strip{display:flex;gap:5px;margin:22px 0 6px}
+.strip a{flex:1;height:34px;border-radius:8px;border:1px solid var(--line);display:flex;align-items:center;
+  justify-content:center;text-decoration:none;color:var(--muted);font-weight:800;font-size:13px;background:var(--panel)}
+.strip a.done{background:rgba(46,204,113,.18);color:var(--good);border-color:var(--good)}
+.strip a.here{background:var(--gold);color:#241a00;border-color:var(--gold)}
+footer{border-top:1px solid var(--line);margin-top:44px;padding:24px 0 8px;color:var(--muted);font-size:14px}
+.courtyards{display:grid;grid-template-columns:1fr;gap:12px;margin:18px 0}
+@media(min-width:640px){.courtyards{grid-template-columns:1fr 1fr}}
+.court{display:block;text-decoration:none;border-radius:16px;padding:20px;color:#fff;border:1px solid var(--line)}
+.court.forge{background:linear-gradient(160deg,#5c1610,#2a0d0d)} .court.stage{background:linear-gradient(160deg,#3d1a63,#1c0f33)}
+.court h3{margin:0 0 4px}.court p{margin:0;color:#e6dcff;opacity:.85}
+.grad-card{display:none;border:3px double var(--gold);border-radius:20px;padding:30px 22px;text-align:center;
+  margin:28px 0;background:radial-gradient(500px 260px at 50% 0%,#2a3f8f,#0c183c)}
+.grad-card.show{display:block}
+.grad-card .crown{font-size:46px}.grad-card h2{color:var(--gold2);margin:8px 0}
+.grad-card .who{font-size:26px;font-weight:900;color:#fff}
+.grad-card p{color:var(--muted)}
+@media print{.topbar,.stamp-zone,.cliff .btn{display:none}body{background:#fff;color:#111}}
+
+
+/* Cathedral curation — Dee's UNIVERSITYIMAGES spares, PDL distinct. Presentation only. */
+
+body{background:linear-gradient(rgba(18,4,6,.93),rgba(18,4,6,.96)),var(--img-mental-health) center/cover fixed,var(--ink)}
+.gates{border:1px solid rgba(245,197,24,.55);border-radius:28px;margin-top:18px;padding:48px 20px 360px;
+ background:linear-gradient(180deg,rgba(24,5,8,.94) 0%,rgba(24,5,8,.82) 42%,rgba(24,5,8,.08) 68%,rgba(24,5,8,.28) 100%),var(--img-gates) center 68%/cover no-repeat;
+ box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.06)}
+.gates:before,.gates:after{display:none}
+.gates .philosophy{color:#ffeedd;text-shadow:0 2px 14px #000}
+.gates .grow span{background:rgba(24,5,8,.78);backdrop-filter:blur(6px)}
+.door{min-height:340px;padding-top:190px;overflow:hidden;background-size:cover;background-position:center;box-shadow:0 22px 55px rgba(0,0,0,.5);position:relative}
+.door:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,4,6,.05) 28%,rgba(18,4,6,.88) 68%,rgba(18,4,6,.97))}
+.door>*{position:relative;z-index:1}.door p{color:#f3d9c8}
+.door[href*="self-development"]{background-image:var(--img-self-development)}
+.door[href*="bodybuilding"]{background-image:var(--img-bodybuilding)}
+.door[href*="communication"]{background-image:var(--img-communication)}
+.door[href*="mental-health"]{background-image:var(--img-mental-health)}
+.cathedral-banner{height:300px;border-radius:24px;border:1px solid rgba(245,197,24,.5);margin:18px 0 8px;position:relative;overflow:hidden;background-size:cover;background-position:center;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.cathedral-banner:after{content:attr(data-label);position:absolute;left:18px;bottom:14px;color:#ffdf6b;font-weight:900;letter-spacing:.24em;font-size:11px;text-transform:uppercase;text-shadow:0 2px 12px #000}
+.cathedral-banner:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(18,4,6,.82))}
+.hall-head{border-radius:24px;padding:230px 20px 22px;margin-top:18px;border:1px solid rgba(245,197,24,.45);background-size:cover;background-position:center;position:relative;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.hall-head:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,4,6,.04) 30%,rgba(18,4,6,.9) 72%,rgba(18,4,6,.97))}
+.hall-head>*{position:relative;z-index:1}.hall-head .promise{color:#f3d9c8}
+body[data-cathedral="hall"] .hall-head{background-image:var(--img-hall)}
+body[data-cathedral="wall"] .hall-head{background-image:var(--img-wall)}
+body[data-cathedral="throne"] .hall-head{background-image:var(--img-throne);border-color:var(--gold)}
+.hall-door.throne{background:linear-gradient(rgba(20,14,2,.72),rgba(18,4,6,.94)),var(--img-throne) center/cover}
+.card{background:linear-gradient(100deg,rgba(34,8,12,.96) 42%,rgba(34,8,12,.55)),var(--img-lecture) center/cover}
+.preview-pill{border:1px solid var(--gold);color:var(--gold2);border-radius:999px;padding:3px 10px;font-size:10px;font-weight:800;letter-spacing:.14em}
+@media(max-width:560px){.gates{padding-bottom:300px}.door{min-height:320px;padding-top:170px}.cathedral-banner{height:250px}.hall-head{padding-top:190px}}
+</style><style id="hok-roadmap-css">/* Roadmap Phase 1 + near-term (additive) */
+.hok-nextdoor{border:2px solid var(--gold);border-radius:20px;padding:22px;margin:26px 0;background:linear-gradient(160deg,var(--panel2),var(--ink2));box-shadow:0 14px 34px rgba(0,0,0,.4)}
+.hok-nextdoor .eyebrow2{letter-spacing:.28em;font-size:11px;color:var(--gold);font-weight:800;text-transform:uppercase}
+.hok-nextdoor h2{margin:8px 0;color:#fff}.hok-nextdoor p{color:var(--muted)}
+.hok-map{display:grid;grid-template-columns:1fr;gap:14px;margin:18px 0}
+@media(min-width:700px){.hok-map{grid-template-columns:1fr 1fr 1fr}}
+.hok-map a{display:block;text-decoration:none;color:var(--text);border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--panel)}
+.hok-map a:hover{border-color:var(--gold)}.hok-map h3{margin:6px 0;color:var(--gold2)}.hok-map p{color:var(--muted);margin:0 0 10px}
+.hok-add{border:1px solid var(--gold);border-radius:18px;padding:20px 22px;margin:24px 0;background:linear-gradient(160deg,var(--panel2),var(--panel))}
+.hok-add h2{color:var(--gold2);margin-top:0}.hok-add p,.hok-add li{color:var(--muted)}.hok-add strong{color:var(--text)}
+.hok-template{width:100%;border-collapse:collapse;margin:16px 0}.hok-template th,.hok-template td{border:1px solid var(--line);padding:12px;text-align:left;vertical-align:top}
+.hok-template th{color:var(--gold2);background:var(--panel2);width:34%}.hok-template td{color:var(--muted)}
+.hok-field{width:100%;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--ink2);color:var(--text);padding:10px;font:inherit}
+@media print{.topbar,#hok-hub,.hok-noprint{display:none!important}body{background:#fff;color:#111}.hok-add,.hok-nextdoor{background:#fff}}
+</style><style id="hok-android-compat">.hok-loading{text-align:center;padding:64px 16px;font-size:18px;font-weight:700;opacity:.85}@media(max-width:640px){.topbar{backdrop-filter:none;-webkit-backdrop-filter:none}body{background-attachment:scroll}}</style></head>
+<body>
+<header class="topbar"><div class="topbar-in">
+<a class="brand" href="#/">👑 PROJECT D LAB UNIVERSITY<small>THE FORGE · HOUSE OF KONG</small></a>
+<span class="preview-pill">MILESTONE 2 PREVIEW</span>
+<nav class="topnav"><a href="#/">Gates</a><a href="#/self-development">Self Development</a><a href="#/bodybuilding">Bodybuilding</a><a href="#/communication">Communication</a><a href="#/mental-health">Mental Health</a>
+<a href="https://projectdlab.blogspot.com/p/kong-training.html">The Forge</a>
+<a href="https://emdexter.blogspot.com/">The Study</a>
+<a href="https://danceknightprime.blogspot.com/">The Stage</a></nav>
+</div></header>
+<main class="wrap"><div id="app"><p class="hok-loading">👑 Opening the Gates…<br><small>Loading the House — first visit can take a few seconds on mobile data.</small></p></div>
+<footer>Project D Lab University · The Forge campus · House of Kong — a world, not a platform.
+Progress is saved on this device. <a href="#/">Back to the gates</a>.</footer>
+</main>
+
+<script type="application/json" id="titles">{"/": "The Gates · Project D Lab University · House of Kong", "/self-development": "Self Development · Project D Lab University · House of Kong", "/self-development/beginner/1": "Self Development Beginner Hall 1: Who Are You Becoming? · Project D Lab University · House of Kong", "/self-development/beginner/2": "Self Development Beginner Hall 2: The Audit: Time, Energy, Attention · Project D Lab University · House of Kong", "/self-development/beginner/3": "Self Development Beginner Hall 3: One Tiny Habit, Done Daily · Project D Lab University · House of Kong", "/self-development/beginner/4": "Self Development Beginner Hall 4: Sleep: The First Performance Drug · Project D Lab University · House of Kong", "/self-development/beginner/5": "Self Development Beginner Hall 5: The Morning Anchor · Project D Lab University · House of Kong", "/self-development/beginner/6": "Self Development Beginner Hall 6: Phone, Feed and Focus · Project D Lab University · House of Kong", "/self-development/beginner/7": "Self Development Beginner Hall 7: Saying No Without the Guilt Spiral · Project D Lab University · House of Kong", "/self-development/beginner/8": "Self Development Beginner Hall 8: The Weekly Review · Project D Lab University · House of Kong", "/self-development/beginner/9": "Self Development Beginner Hall 9: Environment Beats Willpower · Project D Lab University · House of Kong", "/self-development/beginner/10": "Self Development Beginner Hall 10: Failure, Reframed With Receipts · Project D Lab University · House of Kong", "/self-development/beginner/11": "Self Development Beginner Hall 11: The 30-Day Experiment · Project D Lab University · House of Kong", "/self-development/beginner/12": "Self Development Beginner Hall 12: Capstone: The New Baseline · Project D Lab University · House of Kong", "/self-development/intermediate/1": "Self Development Intermediate Hall 1: Values Under Pressure · Project D Lab University · House of Kong", "/self-development/intermediate/2": "Self Development Intermediate Hall 2: Deep Work in a Distracted House · Project D Lab University · House of Kong", "/self-development/intermediate/3": "Self Development Intermediate Hall 3: Habits Stacked Into Systems · Project D Lab University · House of Kong", "/self-development/intermediate/4": "Self Development Intermediate Hall 4: Energy Management · Project D Lab University · House of Kong", "/self-development/intermediate/5": "Self Development Intermediate Hall 5: Hard Conversations With Yourself · Project D Lab University · House of Kong", "/self-development/intermediate/6": "Self Development Intermediate Hall 6: Money Habits and Self-Respect · Project D Lab University · House of Kong", "/self-development/intermediate/7": "Self Development Intermediate Hall 7: The Social Audit · Project D Lab University · House of Kong", "/self-development/intermediate/8": "Self Development Intermediate Hall 8: Learning How to Learn · Project D Lab University · House of Kong", "/self-development/intermediate/9": "Self Development Intermediate Hall 9: Discipline Without Self-Hate · Project D Lab University · House of Kong", "/self-development/intermediate/10": "Self Development Intermediate Hall 10: Designing Your Week · Project D Lab University · House of Kong", "/self-development/intermediate/11": "Self Development Intermediate Hall 11: The Plateau Protocol · Project D Lab University · House of Kong", "/self-development/intermediate/12": "Self Development Intermediate Hall 12: Capstone: The 90-Day Forge Plan · Project D Lab University · House of Kong", "/self-development/expert/1": "Self Development Expert Hall 1: Philosophy You Can Live · Project D Lab University · House of Kong", "/self-development/expert/2": "Self Development Expert Hall 2: Identity-Level Change · Project D Lab University · House of Kong", "/self-development/expert/3": "Self Development Expert Hall 3: Leadership of Self, Then Others · Project D Lab University · House of Kong", "/self-development/expert/4": "Self Development Expert Hall 4: The Long Game: Decades, Not Days · Project D Lab University · House of Kong", "/self-development/expert/5": "Self Development Expert Hall 5: Mentors, Models and Anti-Models · Project D Lab University · House of Kong", "/self-development/expert/6": "Self Development Expert Hall 6: Decision-Making Under Uncertainty · Project D Lab University · House of Kong", "/self-development/expert/7": "Self Development Expert Hall 7: Legacy and Contribution · Project D Lab University · House of Kong", "/self-development/expert/8": "Self Development Expert Hall 8: Integrating the Shadow · Project D Lab University · House of Kong", "/self-development/expert/9": "Self Development Expert Hall 9: Teaching as Mastery · Project D Lab University · House of Kong", "/self-development/expert/10": "Self Development Expert Hall 10: Wealth, Health, Relationships — Sequenced · Project D Lab University · House of Kong", "/self-development/expert/11": "Self Development Expert Hall 11: The Annual Review, Done Properly · Project D Lab University · House of Kong", "/self-development/expert/12": "Self Development Expert Hall 12: Capstone: The Personal Manifesto · Project D Lab University · House of Kong", "/bodybuilding": "Bodybuilding · Project D Lab University · House of Kong", "/bodybuilding/beginner/1": "Bodybuilding Beginner Hall 1: The Forge Rules · Project D Lab University · House of Kong", "/bodybuilding/beginner/2": "Bodybuilding Beginner Hall 2: Movement Before Muscle · Project D Lab University · House of Kong", "/bodybuilding/beginner/3": "Bodybuilding Beginner Hall 3: Your First Full-Body Week · Project D Lab University · House of Kong", "/bodybuilding/beginner/4": "Bodybuilding Beginner Hall 4: Progressive Overload, Gently · Project D Lab University · House of Kong", "/bodybuilding/beginner/5": "Bodybuilding Beginner Hall 5: Protein Without the Bro-Science · Project D Lab University · House of Kong", "/bodybuilding/beginner/6": "Bodybuilding Beginner Hall 6: Sleep and Recovery Basics · Project D Lab University · House of Kong", "/bodybuilding/beginner/7": "Bodybuilding Beginner Hall 7: Form Checks: Push and Pull · Project D Lab University · House of Kong", "/bodybuilding/beginner/8": "Bodybuilding Beginner Hall 8: Legs Without Fear · Project D Lab University · House of Kong", "/bodybuilding/beginner/9": "Bodybuilding Beginner Hall 9: Cardio That Helps, Not Hurts · Project D Lab University · House of Kong", "/bodybuilding/beginner/10": "Bodybuilding Beginner Hall 10: Tracking Without Obsession · Project D Lab University · House of Kong", "/bodybuilding/beginner/11": "Bodybuilding Beginner Hall 11: Sore, Tired or Injured? · Project D Lab University · House of Kong", "/bodybuilding/beginner/12": "Bodybuilding Beginner Hall 12: Capstone: The First Transformation Block · Project D Lab University · House of Kong", "/bodybuilding/intermediate/1": "Bodybuilding Intermediate Hall 1: Split Design · Project D Lab University · House of Kong", "/bodybuilding/intermediate/2": "Bodybuilding Intermediate Hall 2: Volume, Intensity, Frequency · Project D Lab University · House of Kong", "/bodybuilding/intermediate/3": "Bodybuilding Intermediate Hall 3: Hypertrophy Mechanics · Project D Lab University · House of Kong", "/bodybuilding/intermediate/4": "Bodybuilding Intermediate Hall 4: Nutrition Periodisation · Project D Lab University · House of Kong", "/bodybuilding/intermediate/5": "Bodybuilding Intermediate Hall 5: Weak Points, Honestly Assessed · Project D Lab University · House of Kong", "/bodybuilding/intermediate/6": "Bodybuilding Intermediate Hall 6: Exercise Selection and Swaps · Project D Lab University · House of Kong", "/bodybuilding/intermediate/7": "Bodybuilding Intermediate Hall 7: Deloads and Fatigue Management · Project D Lab University · House of Kong", "/bodybuilding/intermediate/8": "Bodybuilding Intermediate Hall 8: Conditioning for Lifters · Project D Lab University · House of Kong", "/bodybuilding/intermediate/9": "Bodybuilding Intermediate Hall 9: Mobility and Joint Care · Project D Lab University · House of Kong", "/bodybuilding/intermediate/10": "Bodybuilding Intermediate Hall 10: Supplements: Evidence Tier List · Project D Lab University · House of Kong", "/bodybuilding/intermediate/11": "Bodybuilding Intermediate Hall 11: Plateau Diagnostics · Project D Lab University · House of Kong", "/bodybuilding/intermediate/12": "Bodybuilding Intermediate Hall 12: Capstone: The Mesocycle Review · Project D Lab University · House of Kong", "/bodybuilding/expert/1": "Bodybuilding Expert Hall 1: Advanced Programming Models · Project D Lab University · House of Kong", "/bodybuilding/expert/2": "Bodybuilding Expert Hall 2: Biomechanics Deep Dive · Project D Lab University · House of Kong", "/bodybuilding/expert/3": "Bodybuilding Expert Hall 3: Competition Prep Realities · Project D Lab University · House of Kong", "/bodybuilding/expert/4": "Bodybuilding Expert Hall 4: Peak Week, Safely Framed · Project D Lab University · House of Kong", "/bodybuilding/expert/5": "Bodybuilding Expert Hall 5: Longevity Lifting · Project D Lab University · House of Kong", "/bodybuilding/expert/6": "Bodybuilding Expert Hall 6: Coaching Eye · Project D Lab University · House of Kong", "/bodybuilding/expert/7": "Bodybuilding Expert Hall 7: Nutrition at the Margins · Project D Lab University · House of Kong", "/bodybuilding/expert/8": "Bodybuilding Expert Hall 8: Injury Return-to-Training · Project D Lab University · House of Kong", "/bodybuilding/expert/9": "Bodybuilding Expert Hall 9: The Drug-Free Standard · Project D Lab University · House of Kong", "/bodybuilding/expert/10": "Bodybuilding Expert Hall 10: Forge Hybrid (F22) · Project D Lab University · House of Kong", "/bodybuilding/expert/11": "Bodybuilding Expert Hall 11: Building a Training Culture · Project D Lab University · House of Kong", "/bodybuilding/expert/12": "Bodybuilding Expert Hall 12: Capstone: Coach the Room · Project D Lab University · House of Kong", "/communication": "Communication · Project D Lab University · House of Kong", "/communication/beginner/1": "Communication Beginner Hall 1: Listening Is a Skill, Not a Pause · Project D Lab University · House of Kong", "/communication/beginner/2": "Communication Beginner Hall 2: Say What You Mean, Kindly · Project D Lab University · House of Kong", "/communication/beginner/3": "Communication Beginner Hall 3: Body Language Basics · Project D Lab University · House of Kong", "/communication/beginner/4": "Communication Beginner Hall 4: Small Talk That Opens Doors · Project D Lab University · House of Kong", "/communication/beginner/5": "Communication Beginner Hall 5: The Apology That Lands · Project D Lab University · House of Kong", "/communication/beginner/6": "Communication Beginner Hall 6: Boundaries in Plain Words · Project D Lab University · House of Kong", "/communication/beginner/7": "Communication Beginner Hall 7: Texting Without the Spiral · Project D Lab University · House of Kong", "/communication/beginner/8": "Communication Beginner Hall 8: Feedback Without Fallout · Project D Lab University · House of Kong", "/communication/beginner/9": "Communication Beginner Hall 9: Talking With Your Partner · Project D Lab University · House of Kong", "/communication/beginner/10": "Communication Beginner Hall 10: Public Speaking, First Steps · Project D Lab University · House of Kong", "/communication/beginner/11": "Communication Beginner Hall 11: Difficult People, Calm Scripts · Project D Lab University · House of Kong", "/communication/beginner/12": "Communication Beginner Hall 12: Capstone: The Conversation You Avoided · Project D Lab University · House of Kong", "/communication/intermediate/1": "Communication Intermediate Hall 1: Conflict as Information · Project D Lab University · House of Kong", "/communication/intermediate/2": "Communication Intermediate Hall 2: Negotiation Basics · Project D Lab University · House of Kong", "/communication/intermediate/3": "Communication Intermediate Hall 3: Storytelling That Holds a Room · Project D Lab University · House of Kong", "/communication/intermediate/4": "Communication Intermediate Hall 4: Intimacy Corner: Talking Desire · Project D Lab University · House of Kong", "/communication/intermediate/5": "Communication Intermediate Hall 5: Repair After Rupture · Project D Lab University · House of Kong", "/communication/intermediate/6": "Communication Intermediate Hall 6: Workplace Communication · Project D Lab University · House of Kong", "/communication/intermediate/7": "Communication Intermediate Hall 7: Persuasion Without Manipulation · Project D Lab University · House of Kong", "/communication/intermediate/8": "Communication Intermediate Hall 8: Reading the Room · Project D Lab University · House of Kong", "/communication/intermediate/9": "Communication Intermediate Hall 9: Cross-Cultural Communication · Project D Lab University · House of Kong", "/communication/intermediate/10": "Communication Intermediate Hall 10: Presenting With Slides That Help · Project D Lab University · House of Kong", "/communication/intermediate/11": "Communication Intermediate Hall 11: Difficult Feedback, Delivered Well · Project D Lab University · House of Kong", "/communication/intermediate/12": "Communication Intermediate Hall 12: Capstone: Present and Persuade · Project D Lab University · House of Kong", "/communication/expert/1": "Communication Expert Hall 1: Rhetoric: Ethos, Pathos, Logos · Project D Lab University · House of Kong", "/communication/expert/2": "Communication Expert Hall 2: Mediation and Facilitation · Project D Lab University · House of Kong", "/communication/expert/3": "Communication Expert Hall 3: Crisis Communication · Project D Lab University · House of Kong", "/communication/expert/4": "Communication Expert Hall 4: Intimacy, Long-Term · Project D Lab University · House of Kong", "/communication/expert/5": "Communication Expert Hall 5: Leadership Communication · Project D Lab University · House of Kong", "/communication/expert/6": "Communication Expert Hall 6: Media and On-Camera Presence · Project D Lab University · House of Kong", "/communication/expert/7": "Communication Expert Hall 7: Writing That Moves People · Project D Lab University · House of Kong", "/communication/expert/8": "Communication Expert Hall 8: Negotiation at High Stakes · Project D Lab University · House of Kong", "/communication/expert/9": "Communication Expert Hall 9: Humour as a Communication Weapon · Project D Lab University · House of Kong", "/communication/expert/10": "Communication Expert Hall 10: Teaching Communication · Project D Lab University · House of Kong", "/communication/expert/11": "Communication Expert Hall 11: The Ethics of Influence · Project D Lab University · House of Kong", "/communication/expert/12": "Communication Expert Hall 12: Capstone: Keynote and Defence · Project D Lab University · House of Kong", "/mental-health": "Mental Health · Project D Lab University · House of Kong", "/mental-health/beginner/1": "Mental Health Beginner Hall 1: Mental Health Is Health · Project D Lab University · House of Kong", "/mental-health/beginner/2": "Mental Health Beginner Hall 2: Stress: Signal, Not Failure · Project D Lab University · House of Kong", "/mental-health/beginner/3": "Mental Health Beginner Hall 3: Sleep, Light and Mood · Project D Lab University · House of Kong", "/mental-health/beginner/4": "Mental Health Beginner Hall 4: Movement as Medicine (Supportive) · Project D Lab University · House of Kong", "/mental-health/beginner/5": "Mental Health Beginner Hall 5: Naming Feelings Precisely · Project D Lab University · House of Kong", "/mental-health/beginner/6": "Mental Health Beginner Hall 6: The Worry Window · Project D Lab University · House of Kong", "/mental-health/beginner/7": "Mental Health Beginner Hall 7: Breathing and Grounding Tools · Project D Lab University · House of Kong", "/mental-health/beginner/8": "Mental Health Beginner Hall 8: Connection: People Are Protective · Project D Lab University · House of Kong", "/mental-health/beginner/9": "Mental Health Beginner Hall 9: Screens, News and Doom · Project D Lab University · House of Kong", "/mental-health/beginner/10": "Mental Health Beginner Hall 10: Asking for Help in Australia · Project D Lab University · House of Kong", "/mental-health/beginner/11": "Mental Health Beginner Hall 11: Your Support Map · Project D Lab University · House of Kong", "/mental-health/beginner/12": "Mental Health Beginner Hall 12: Capstone: My Wellbeing Baseline · Project D Lab University · House of Kong", "/mental-health/intermediate/1": "Mental Health Intermediate Hall 1: Thought Patterns, Gently Examined · Project D Lab University · House of Kong", "/mental-health/intermediate/2": "Mental Health Intermediate Hall 2: Anxiety: Working With the Alarm · Project D Lab University · House of Kong", "/mental-health/intermediate/3": "Mental Health Intermediate Hall 3: Low Mood and Behavioural Activation · Project D Lab University · House of Kong", "/mental-health/intermediate/4": "Mental Health Intermediate Hall 4: Burnout: Recovery Is a Project · Project D Lab University · House of Kong", "/mental-health/intermediate/5": "Mental Health Intermediate Hall 5: Grief and Loss · Project D Lab University · House of Kong", "/mental-health/intermediate/6": "Mental Health Intermediate Hall 6: Relationships and Mental Health · Project D Lab University · House of Kong", "/mental-health/intermediate/7": "Mental Health Intermediate Hall 7: Alcohol, Caffeine and Mood · Project D Lab University · House of Kong", "/mental-health/intermediate/8": "Mental Health Intermediate Hall 8: Self-Compassion as a Skill · Project D Lab University · House of Kong", "/mental-health/intermediate/9": "Mental Health Intermediate Hall 9: Meaning, Values and Mood · Project D Lab University · House of Kong", "/mental-health/intermediate/10": "Mental Health Intermediate Hall 10: Supporting Someone Else · Project D Lab University · House of Kong", "/mental-health/intermediate/11": "Mental Health Intermediate Hall 11: Relapse Prevention, Personal Version · Project D Lab University · House of Kong", "/mental-health/intermediate/12": "Mental Health Intermediate Hall 12: Capstone: The Resilience Review · Project D Lab University · House of Kong", "/mental-health/expert/1": "Mental Health Expert Hall 1: The Science, Read Critically · Project D Lab University · House of Kong", "/mental-health/expert/2": "Mental Health Expert Hall 2: Trauma-Informed Basics · Project D Lab University · House of Kong", "/mental-health/expert/3": "Mental Health Expert Hall 3: Designing a Mentally Healthy Workplace · Project D Lab University · House of Kong", "/mental-health/expert/4": "Mental Health Expert Hall 4: Culture, Stigma and Men’s Help-Seeking · Project D Lab University · House of Kong", "/mental-health/expert/5": "Mental Health Expert Hall 5: Digital Mental Health Tools · Project D Lab University · House of Kong", "/mental-health/expert/6": "Mental Health Expert Hall 6: Physical Health Intersections · Project D Lab University · House of Kong", "/mental-health/expert/7": "Mental Health Expert Hall 7: Community and Peer Support · Project D Lab University · House of Kong", "/mental-health/expert/8": "Mental Health Expert Hall 8: Ethics of Sharing Your Story · Project D Lab University · House of Kong", "/mental-health/expert/9": "Mental Health Expert Hall 9: Policy and Access in Australia · Project D Lab University · House of Kong", "/mental-health/expert/10": "Mental Health Expert Hall 10: Mentoring Without Overstepping · Project D Lab University · House of Kong", "/mental-health/expert/11": "Mental Health Expert Hall 11: A Lifetime Maintenance Model · Project D Lab University · House of Kong", "/mental-health/expert/12": "Mental Health Expert Hall 12: Capstone: Community Wellbeing Project · Project D Lab University · House of Kong", "/baseline-review": "The Baseline Review · Project D Lab University · House of Kong", "/bridges": "The Six Bridges · Project D Lab University · House of Kong", "/bridge-training-consistency": "Training Consistency and Business Follow-Through · House Bridges · Project D Lab University · House of Kong", "/bridge-practice-logging": "Practice Logging for Dancers · House Bridges · Project D Lab University · House of Kong", "/bridge-movement-quality": "Movement Quality Across Floors · House Bridges · Project D Lab University · House of Kong", "/bridge-weekly-review": "The Weekly Review That Holds Two Domains · House Bridges · Project D Lab University · House of Kong", "/bridge-identity-first-ten": "Identity, Practice Volume, and the First Ten · House Bridges · Project D Lab University · House of Kong", "/bridge-recovery-output": "Recovery and Creative or Business Output · House Bridges · Project D Lab University · House of Kong", "/forge-integration": "Forge Integration Capstone · Project D Lab University · House of Kong", "/forge-integration/1": "Forge Integration 1: The Sustainable Week · Project D Lab University · House of Kong", "/forge-integration/2": "Forge Integration 2: Training and Identity, One Story · Project D Lab University · House of Kong", "/forge-integration/3": "Forge Integration 3: Recovery Is Part of the Program · Project D Lab University · House of Kong", "/forge-integration/4": "Forge Integration 4: The One-Page Capstone, Run for Two Weeks · Project D Lab University · House of Kong", "/house-project": "The House Project · Project D Lab University · House of Kong", "/house-project/1": "House Project Step 1: Choose Floors + Baseline Artefacts · Project D Lab University · House of Kong", "/house-project/2": "House Project Step 2: Design the One Artefact · Project D Lab University · House of Kong", "/house-project/3": "House Project Step 3: Run Two Weeks + Evidence Log · Project D Lab University · House of Kong", "/house-project/4": "House Project Step 4: Defence, Showcase, Mentor, Dorm Badge · Project D Lab University · House of Kong"}</script>
+<script>/* EMDEXTER University engine — progress, drills, quiz, stamp, graduation.
+   localStorage key hok-uni-pdl-v1. Migrates legacy course keys as credit notes. */
+(function(){
+"use strict";
+function initView(){
+var KEY="hok-uni-pdl-v1";
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}}
+function save(s){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+var state=load(); state.done=state.done||{}; state.name=state.name||""; state.drills=state.drills||{};
+function hallId(t,l,w){return t+"-"+l+"-"+w}
+function isDone(t,l,w){return !!state.done[hallId(t,l,w)]}
+window.HOK=Object.assign(window.HOK||{},{state:state,isDone:isDone,
+  count:function(t,l){var n=0;for(var w=1;w<=12;w++)if(isDone(t,l,w))n++;return n},
+  total:function(t){var s=this,n=0;["beginner","intermediate","expert"].forEach(function(l){n+=s.count(t,l)});return n}});
+
+/* Legacy progress migration note (audit: bmc6_done, aiCourseProgress, cm_done, mmCourseState) */
+["bmc6_done","aiCourseProgress","cm_done","mmCourseState"].forEach(function(k){
+  try{if(localStorage.getItem(k)&&!state.legacy){state.legacy=true;save(state)}}catch(e){}
+});
+
+/* Enrolment stamp card (hub) */
+var enrolBtn=document.getElementById("enrolBtn");
+if(enrolBtn){
+  var nameIn=document.getElementById("enrolName"),card=document.getElementById("enrolCard"),
+      msg=document.getElementById("enrolMsg");
+  if(state.name){nameIn.value=state.name;card.classList.add("stamped");
+    msg.textContent="Welcome back, "+state.name+". Your halls remember you. Pick a door.";}
+  enrolBtn.addEventListener("click",function(){
+    state.name=(nameIn.value.trim()||"Knight");save(state);
+    card.classList.remove("stamped");void card.offsetWidth;card.classList.add("stamped");
+    msg.textContent="You're in, "+state.name+". Hall 1 of any course is open. It takes about nine minutes. Go.";
+  });
+}
+
+/* Hub door progress */
+document.querySelectorAll("[data-door]").forEach(function(el){
+  var t=el.getAttribute("data-door"),n=HOK.total(t);
+  var bar=el.querySelector(".bar i"),prog=el.querySelector(".prog");
+  if(bar)bar.style.width=Math.round(n/36*100)+"%";
+  if(prog)prog.textContent=n===0?"36 halls · 3 levels · not yet entered":
+    n+" of 36 halls stamped"+(n===36?" · COURSE CONQUERED 👑":"");
+});
+
+/* Course corridor level tabs */
+var tabs=document.querySelectorAll(".levels button");
+if(tabs.length){
+  var show=function(lvl){
+    tabs.forEach(function(b){b.setAttribute("aria-selected",b.dataset.level===lvl?"true":"false")});
+    document.querySelectorAll("[data-corridor]").forEach(function(c){
+      c.style.display=c.dataset.corridor===lvl?"grid":"none"});
+    try{localStorage.setItem(KEY+"-level-"+document.body.dataset.topic,lvl)}catch(e){}
+  };
+  tabs.forEach(function(b){b.addEventListener("click",function(){show(b.dataset.level)})});
+  var saved=null;try{saved=localStorage.getItem(KEY+"-level-"+document.body.dataset.topic)}catch(e){}
+  show(saved||"beginner");
+  document.querySelectorAll(".hall-door").forEach(function(d){
+    var p=d.dataset.hall.split("-"),w=+p[p.length-1],l=p[p.length-2],t=p.slice(0,-2).join("-");
+    if(isDone(t,l,w))d.classList.add("done");
+  });
+  /* mark first unstamped per corridor as current */
+  document.querySelectorAll("[data-corridor]").forEach(function(c){
+    var doors=c.querySelectorAll(".hall-door");
+    for(var i=0;i<doors.length;i++){if(!doors[i].classList.contains("done")){doors[i].classList.add("current");break}}
+  });
+}
+
+/* Hall page */
+var hallEl=document.getElementById("hallData");
+if(hallEl){
+  var H=JSON.parse(hallEl.textContent),id=hallId(H.topic,H.level,H.week);
+  var drillDone=!!state.drills[id],quizScore=0,quizAnswered={};
+  var stampBtn=document.getElementById("stampBtn"),stampNote=document.getElementById("stampNote");
+  document.querySelectorAll(".strip a").forEach(function(a){
+    if(isDone(H.topic,H.level,+a.dataset.week))a.classList.add("done")});
+
+  function refresh(){
+    var ready=drillDone&&quizScore>=3;
+    if(isDone(H.topic,H.level,H.week)){
+      stampBtn.disabled=true;stampBtn.textContent="✓ HALL STAMPED";
+      stampNote.innerHTML='<span class="stamped-msg">Stamped. The corridor glows behind you.</span>';
+      var g=document.getElementById("gradCard");if(g&&H.week===12)g.classList.add("show");
+    }else{
+      stampBtn.disabled=!ready;
+      stampNote.textContent=ready?"Drill done. Check passed. Stamp it, "+(state.name||"Knight")+".":
+        "To stamp this hall: finish the drill ("+(drillDone?"done ✓":"not yet")+
+        ") and score 3 of 4 on the check (currently "+quizScore+"/4). Retry is free, always.";
+    }
+  }
+  stampBtn.addEventListener("click",function(){
+    state.done[id]=Date.now();save(state);refresh();
+    document.querySelector('.strip a[data-week="'+H.week+'"]').classList.add("done");
+    stampBtn.scrollIntoView({behavior:"smooth",block:"center"});
+  });
+
+  /* Drill types */
+  var drill=document.getElementById("drill");
+  function setDrillDone(v){drillDone=v;if(v){state.drills[id]=1;save(state)}refresh()}
+  if(drill){
+    var type=drill.dataset.type;
+    if(type==="checklist"){
+      var boxes=drill.querySelectorAll("input[type=checkbox]");
+      boxes.forEach(function(b){b.addEventListener("change",function(){
+        setDrillDone([].every.call(boxes,function(x){return x.checked}))})});
+    }
+    if(type==="builder"||type==="reflection"){
+      var inputs=drill.querySelectorAll("input,textarea"),out=document.getElementById("artefact");
+      var check=function(){
+        var ok=true,lines=[];
+        inputs.forEach(function(i){
+          var min=+(i.dataset.min||3);
+          if(i.value.trim().length<min)ok=false;
+          lines.push((i.dataset.label||"")+": "+i.value.trim());
+        });
+        if(out&&ok){out.style.display="block";out.textContent=lines.join("\n\n")}
+        setDrillDone(ok);
+      };
+      inputs.forEach(function(i){i.addEventListener("input",check)});
+    }
+    if(type==="calculator"){
+      var fields=drill.querySelectorAll("input[data-field]"),res=document.getElementById("calcResult");
+      var calc=function(){
+        var vars={},ok=true;
+        fields.forEach(function(f){var v=parseFloat(f.value);if(isNaN(v))ok=false;vars[f.dataset.field]=v});
+        if(!ok){res.textContent="—";return}
+        try{
+          var fn=new Function("vars","Math","with(vars){return ("+drill.dataset.formula+")}");
+          var v=fn(vars,Math),fmt=drill.dataset.format;
+          if(!isFinite(v)){res.textContent="Try different numbers — that combination doesn't compute.";return}
+          res.textContent=fmt==="money"?"$"+v.toLocaleString("en-AU",{maximumFractionDigits:2}):
+            fmt==="percent"?v.toFixed(1)+"%":v.toLocaleString("en-AU",{maximumFractionDigits:2});
+          setDrillDone(true);
+        }catch(e){res.textContent="Check your numbers"}
+      };
+      fields.forEach(function(f){f.addEventListener("input",calc)});calc();
+    }
+    if(type==="scenario"){
+      drill.querySelectorAll(".scen-opt").forEach(function(btn){
+        btn.addEventListener("click",function(){
+          drill.querySelectorAll(".scen-opt").forEach(function(b){b.classList.remove("picked")});
+          btn.classList.add("picked");
+          var fb=document.getElementById("scenFeedback");
+          fb.className="feedback show "+(btn.dataset.best==="1"?"good":"bad");
+          fb.textContent=btn.dataset.feedback;
+          if(btn.dataset.best==="1")setDrillDone(true);
+        });
+      });
+    }
+  }
+
+  /* Quiz */
+  document.querySelectorAll(".q").forEach(function(qEl){
+    var qi=+qEl.dataset.q,answer=+qEl.dataset.answer;
+    qEl.querySelectorAll(".opt").forEach(function(opt,oi){
+      opt.addEventListener("click",function(){
+        qEl.querySelectorAll(".opt").forEach(function(o){o.classList.remove("correct","wrong")});
+        var fb=qEl.querySelector(".feedback");
+        if(oi===answer){opt.classList.add("correct");fb.className="feedback show good";
+          fb.textContent="✓ "+qEl.dataset.why;quizAnswered[qi]=1;}
+        else{opt.classList.add("wrong");fb.className="feedback show bad";
+          fb.textContent="Not quite — "+qEl.dataset.why+" Try again.";quizAnswered[qi]=0;}
+        quizScore=Object.keys(quizAnswered).reduce(function(s,k){return s+quizAnswered[k]},0);
+        refresh();
+      });
+    });
+  });
+  refresh();
+}
+}
+window.HOK={initView:initView};
+})();</script>
+<script>/* hok-split-v1 lazy router */
+(function(){"use strict";
+var TITLES=JSON.parse(document.getElementById("titles").textContent);
+var app=document.getElementById("app");var cache={};var pending={};var seq=0;
+var TOPICS=["bodybuilding", "communication", "mental-health", "self-development"];var SLUG="projectdlab";
+function chunkFor(r){var seg=r.split("/").filter(Boolean);return (seg.length&&TOPICS.indexOf(seg[0])>=0)?seg[0]:"core";}
+function load(name){if(cache[name])return Promise.resolve(cache[name]);
+ if(pending[name])return pending[name];
+ pending[name]=fetch("campus-data/"+SLUG+"-"+name+".json",{cache:"default"}).then(function(res){if(!res.ok)throw new Error(res.status);return res.json();}).then(function(j){cache[name]=j;delete pending[name];return j;});
+ return pending[name];}
+function render(r,views){if(!views[r]){if(r!=="/"){location.hash="#/";return;} }
+ app.innerHTML=views[r]||"";document.title=TITLES[r]||document.title;
+ var seg=r.split("/").filter(Boolean);document.body.dataset.topic=seg[0]||"";window.scrollTo(0,0);
+ if(window.HOK&&window.HOK.initView)window.HOK.initView();
+ try{window.dispatchEvent(new Event("hok-rendered"));}catch(e){}}
+function route(){var my=++seq;var r=(location.hash||"#/").replace(/^#/,"")||"/";
+ var name=chunkFor(r);
+ if(cache[name]&&cache[name][r]){render(r,cache[name]);return;}
+ app.innerHTML='<p class="hok-loading">\u{1F451} Opening\u2026<br><small>Loading this part of the House.</small></p>';
+ load(name).then(function(views){if(my!==seq)return;
+   if(!views[r]&&name!=="core"){load("core").then(function(c){if(my===seq)render(c[r]?r:"/",c);});return;}
+   render(r,views);
+ }).catch(function(){if(my!==seq)return;
+   app.innerHTML='<p class="hok-loading">Could not load this hall. Check connection, then <a href="#/">return to the Gates</a> or reload.</p>';});}
+window.addEventListener("hashchange",route);route();
+})();</script>
+<script>/* Cathedral framing: route-aware banners, no content changes. */
+(function(){var topics={"self-development": "self-development", "bodybuilding": "bodybuilding", "communication": "communication", "mental-health": "mental-health"};
+var labels={"self-development": "Self Development Corridor", "bodybuilding": "Bodybuilding Corridor", "communication": "Communication Corridor", "mental-health": "Mental Health Corridor"};
+function frame(){var h=(location.hash||'#/').replace(/^#\//,'');var p=h.split('/');
+ document.body.dataset.cathedral='';var old=document.querySelector('.cathedral-banner');if(old)old.remove();
+ if(p.length===1&&topics[p[0]]){var main=document.querySelector('main .wrap')||document.querySelector('main');if(!main)return;
+  var b=document.createElement('div');b.className='cathedral-banner';b.dataset.label=labels[p[0]];
+  b.style.backgroundImage='var(--img-'+topics[p[0]]+')';main.insertBefore(b,main.firstChild);}
+ if(p.length===3){var w=parseInt(p[2],10);document.body.dataset.cathedral=(w===8?'wall':w===12?'throne':'hall');}}
+window.addEventListener('hashchange',function(){setTimeout(frame,30)});window.addEventListener('hok-rendered',function(){setTimeout(frame,30)});setTimeout(frame,30);})();
+</script>
+
+<style>.hok-anim{margin:18px 0;border-radius:24px;overflow:hidden;border:1px solid rgba(245,197,24,.55);box-shadow:0 24px 60px rgba(0,0,0,.55);background:#180508}
+.hok-anim video,.hok-anim img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+.hok-anim figcaption{padding:10px 14px;text-align:center;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:12px;color:#f5c518;background:rgba(24,5,8,.92)}</style>
+<script>/* Dee entrance animation + extras, presentation only */
+(function(){var V={"ENTRANCE": "https://cdn.jsdelivr.net/gh/punisherxd606-sudo/thehouseofkong@main/doors/pdl-entrance-ios.mp4", "IMG6461": "campus-data/projectdlab-inline-1.webp", "IMG6462": "campus-data/projectdlab-inline-2.webp", "IMG6463": "campus-data/projectdlab-inline-3.webp", "IMG6464": "campus-data/projectdlab-inline-4.webp"};
+function fig(src,label,video){var f=document.createElement('figure');f.className='hok-anim';
+ f.innerHTML=(video?'<video muted loop playsinline preload="metadata" poster="'+src.replace('-ios.mp4','-poster.jpg')+'" src="'+src+'"></video>'
+ :'<img loading="lazy" alt="'+label+'" src="'+src+'">')+'<figcaption>'+label+'</figcaption>';return f}
+var corridor={'self-development':[V.IMG6463,'Self Development — The Crew Arrives'],
+ 'bodybuilding':[V.IMG6464,'Bodybuilding — The Crew Arrives'],
+ 'communication':[V.IMG6461,'Communication — The Crew Arrives'],
+ 'mental-health':[V.IMG6462,'Mental Health — The Crew Arrives']};
+function frame(){document.querySelectorAll('.hok-anim').forEach(function(e){e.remove()});
+ var h=(location.hash||'#/').replace(/^#\//,'');var p=h.split('/').filter(Boolean);
+ var main=document.querySelector('main');if(!main)return;
+ if(p.length===0){main.insertBefore(fig(V.ENTRANCE,'Kong University — Project D Lab Campus Entrance',true),main.firstChild);
+  var card=main.querySelector('.card');var a=fig(V.IMG6462,'The Forge Crew Arrives');
+  if(card&&card.parentNode)card.parentNode.insertBefore(a,card);else main.appendChild(a);}
+ if(p.length===1&&corridor[p[0]]){var b=document.querySelector('.cathedral-banner');
+  var s=fig(corridor[p[0]][0],corridor[p[0]][1]);
+  if(b&&b.parentNode)b.parentNode.insertBefore(s,b.nextSibling);else main.insertBefore(s,main.firstChild);}}
+window.addEventListener('hashchange',function(){setTimeout(frame,60)});window.addEventListener('hok-rendered',function(){setTimeout(frame,30)});setTimeout(frame,60);})();
+</script>
+
+<script>/* iOS autoplay: play door loops only while visible, pause off-screen */(function(){var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){})}else{v.pause()}})},{threshold:0.15}):null;function scan(){document.querySelectorAll('.hok-anim video').forEach(function(v){v.muted=true;v.setAttribute('muted','');v.setAttribute('playsinline','');if(!v.dataset.hokPlay){v.dataset.hokPlay='1';v.addEventListener('error',function(){if(!v.dataset.hokFallback){v.dataset.hokFallback='1';var m=v.src.match(/(emdexter|pdl|academy)-/);if(m){v.src=v.src.replace(/[^/]+$/,m[1]+'-entrance-ios.mp4');v.poster=v.src.replace('-ios.mp4','-poster.jpg');v.load()}}},true);if(io){io.observe(v)}else{var p=v.play();if(p&&p.catch)p.catch(function(){})}}})}if(document.body){new MutationObserver(scan).observe(document.body,{childList:true,subtree:true})}['touchstart','click','pageshow','scroll'].forEach(function(ev){window.addEventListener(ev,scan,{passive:true})});scan();setInterval(scan,4000)})();</script>
+<div id="hok-byline" style="position:fixed;left:12px;bottom:12px;z-index:9998;background:rgba(10,8,4,.88);color:#f5c518;border:1px solid #6b5420;border-radius:999px;padding:7px 14px;font:600 12px/1.2 system-ui,sans-serif;letter-spacing:.08em">HOUSE OF KONG · By Neal Lloyd</div><style>
+#hok-hub{position:fixed;right:14px;bottom:14px;z-index:10000;font-family:system-ui,-apple-system,sans-serif}
+#hok-hub-btn{display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,#f5c518,#d4a017);color:#111;border:2px solid rgba(255,255,255,.55);padding:12px 18px;border-radius:999px;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 8px 28px rgba(0,0,0,.55)}
+#hok-hub-menu{position:absolute;right:0;bottom:58px;width:230px;background:rgba(16,12,6,.97);border:1px solid #b8912f;border-radius:18px;padding:10px;box-shadow:0 18px 50px rgba(0,0,0,.65);opacity:0;transform:translateY(10px) scale(.97);transform-origin:bottom right;pointer-events:none;transition:.22s ease}
+#hok-hub.open #hok-hub-menu{opacity:1;transform:none;pointer-events:auto}
+#hok-hub-menu a{display:flex;align-items:center;gap:10px;color:#f3ead8;text-decoration:none;font-weight:700;font-size:14px;padding:11px 12px;border-radius:12px}
+#hok-hub-menu a:hover,#hok-hub-menu a:focus{background:rgba(245,197,24,.16)}
+#hok-hub-menu .ic{font-size:19px;width:24px;text-align:center}
+#hok-hub-btn.pulse{animation:hokHubPulse 1.6s ease-in-out infinite}
+@keyframes hokHubPulse{0%,100%{box-shadow:0 8px 28px rgba(0,0,0,.55),0 0 0 0 rgba(245,197,24,.55)}50%{box-shadow:0 8px 28px rgba(0,0,0,.55),0 0 0 12px rgba(245,197,24,0)}}
+@media(prefers-reduced-motion:reduce){#hok-hub-btn.pulse{animation:none}}
+#hok-hub-head{color:#f5c518;font-size:11px;letter-spacing:.22em;font-weight:800;padding:4px 12px 8px}
+@media(max-width:640px){#hok-hub{right:10px;bottom:10px}#hok-hub-btn{padding:11px 15px;font-size:14px}#hok-hub-menu{width:min(230px,calc(100vw - 20px))}}
+</style>
+<div id="hok-hub">
+<div id="hok-hub-menu" role="menu" aria-label="House Hub menu">
+<div id="hok-hub-head">HOUSE HUB</div>
+<a href="emdexter.html"><span class="ic">🏛️</span>EMDEXTER University</a>
+<a href="projectdlab.html"><span class="ic">🔥</span>Project D Lab</a>
+<a href="academy.html"><span class="ic">🪩</span>Dance Academy</a>
+<a href="semester-2.html"><span class="ic">🎓</span>Semester 2 Studios</a>
+<a href="social-lounge.html"><span class="ic">👑</span>Social Lounge</a>
+<a href="dorm.html"><span class="ic">🚪</span>My Dorm</a>
+</div>
+<button id="hok-hub-btn" aria-haspopup="true" aria-expanded="false" aria-label="Open House Hub menu">👑 House Hub</button>
+</div>
+<script>
+(function(){var h=document.getElementById('hok-hub'),b=document.getElementById('hok-hub-btn');if(!h||!b)return;
+var seen=false;try{seen=localStorage.getItem('hok-hub-seen')==='1';}catch(e){}
+var timer=null;
+function label(o){b.innerHTML=o?'✕ Close':(seen?'👑 House Hub':'👑 House Hub — tap to explore');b.classList.toggle('pulse',!seen&&!o);}
+function arm(){clearTimeout(timer);if(h.classList.contains('open'))timer=setTimeout(function(){set(false);},8000);}
+function set(o){h.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');label(o);arm();}
+label(false);
+b.addEventListener('click',function(e){e.stopPropagation();if(!seen){seen=true;try{localStorage.setItem('hok-hub-seen','1');}catch(err){}}set(!h.classList.contains('open'));});
+['pointerdown','pointerover','touchstart','focusin','keydown'].forEach(function(ev){h.addEventListener(ev,function(){arm();},{passive:true});});
+document.addEventListener('click',function(e){if(!h.contains(e.target))set(false);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});})();
+</script><style id="hok-img-vars">:root{--img-gates:url("campus-data/projectdlab-gates.webp");--img-self-development:url("campus-data/projectdlab-self-development.webp");--img-bodybuilding:url("campus-data/projectdlab-bodybuilding.webp");--img-communication:url("campus-data/projectdlab-communication.webp");--img-mental-health:url("campus-data/projectdlab-mental-health.webp");--img-wall:url("campus-data/projectdlab-wall.webp");--img-throne:url("campus-data/projectdlab-throne.webp");--img-hall:url("campus-data/projectdlab-hall.webp");--img-lecture:url("campus-data/projectdlab-lecture.webp");}</style></body></html>
