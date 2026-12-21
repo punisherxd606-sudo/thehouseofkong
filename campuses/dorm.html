@@ -10,7 +10,7 @@
 <section class="card"><h2>🗂️ Portfolio desk</h2><div id="portfolio"></div><textarea id="artefact" rows="4" placeholder="Add portfolio artefact / reflection"></textarea><button id="addArt">Put on desk</button></section>
 <section class="card"><h2>📍 Current hall</h2><p id="currentHall">No hall bookmarked yet.</p><p id="nextStep"></p></section>
 <section class="card"><h2>🔑 Dorm Key</h2><p><small>Your progression lives on this device. Export your Dorm Key, keep it safe, paste it on a new phone to restore your dorm exactly. No password, no account.</small></p><textarea id="keyOut" rows="5" readonly placeholder="Your Dorm Key appears here"></textarea><button id="exportKey">Export Dorm Key</button><button id="copyKey">Copy key</button><textarea id="keyIn" rows="4" placeholder="Paste a Dorm Key to restore"></textarea><button id="importKey">Restore from key</button><p id="keyMsg"></p></section>
-<section class="card"><h2>🛋️ From your dorm</h2><p>Visit the <a href="social-lounge.html" style="color:#f5c518">Social Lounge</a> for cohort prompts and showcase, or enter <a href="semester-2.html" style="color:#f5c518">Semester 2 studios</a>.</p><p id="mentor">Mentor invitations will be pinned here.</p></section>
+<section class="card"><h2>🛋️ From your dorm</h2><p>Visit the <a href="social-lounge.html" style="color:#f5c518">Social Lounge</a> for cohort prompts and showcase, or enter <a href="semester-2.html" style="color:#f5c518">Semester 2 studios</a>.</p><p id="mentor">Graduating? Your <a href="#hok-alumni-mentor" style="color:#f5c518">Alumni &amp; Mentor status</a> is read from your badges and stamps below — Dee approves and names every mentor.</p></section>
 </div><section class="card" id="hok-badges-section" style="margin:16px 0">
 <style>
 #hok-badges-section .badge-progress{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
@@ -38,6 +38,32 @@
 <div class="badge-progress"><strong id="badgeCount">0 of 14 earned</strong><div class="badge-bar" role="progressbar" aria-label="House Badges progress" aria-valuemin="0" aria-valuemax="14" aria-valuenow="0" id="badgeBar"><i id="badgeBarFill"></i></div></div>
 <div class="badge-grid" id="badgeGrid"><small>Loading your badges…</small></div>
 <p><small>Auto-detected badges stay gold while the stamp or progress that earned them is on this device — claim a badge to keep it pinned in your Dorm Key even if that stamp is removed.</small></p>
+</section>
+
+<section class="card" id="hok-alumni-mentor" data-hok-phase3="alumni-mentor" style="margin:16px 0">
+<style>
+#hok-alumni-mentor .am-status{display:inline-block;border:2px solid #6b5420;border-radius:999px;padding:8px 16px;font-weight:700;color:#f3ead8;margin:8px 0}
+#hok-alumni-mentor .am-status.gold{border-color:#f5c518;color:#f5c518;background:linear-gradient(160deg,#2b2110,#1a1426)}
+#hok-alumni-mentor .am-links{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+#hok-alumni-mentor .am-links a{display:inline-flex;align-items:center;min-height:44px;color:#f5c518;border:1px solid #6b5420;border-radius:999px;padding:8px 14px;text-decoration:none;font-weight:700}
+#hok-alumni-mentor ul{margin:8px 0;padding-left:20px}
+#hok-alumni-mentor li{margin:6px 0}
+@media(max-width:640px){#hok-alumni-mentor .am-links a{flex:1 1 100%;justify-content:center}}
+</style>
+<h2>🎓 Alumni &amp; Mentor</h2>
+<p><small>Graduation makes you alumni. Proven alumni may be invited back by Dee to help, review and lead — Dee approves and names every mentor, seats stay unnamed until she does, and recording interest is never an appointment.</small></p>
+<p><span class="am-status" id="alumniStatus">Reading your badges and stamps…</span></p>
+<div id="alumniDetail"></div>
+<div id="alumniRecordSummary"></div>
+<div class="am-links">
+<a href="social-lounge.html#alumni-mentors">🛋️ Lounge — Alumni &amp; Mentors</a>
+<a href="emdexter.html#/house-project">🏠 House Project — EMDEXTER</a>
+<a href="projectdlab.html#/house-project">🏠 House Project — Project D Lab</a>
+<a href="academy.html#/house-project">🏠 House Project — Academy</a>
+<a href="semester-2.html">🎓 Semester 2 studios</a>
+<a href="emdexter.html#/bridges">🌉 The Six Bridges</a>
+</div>
+<p><small>How this is read: a Throne Room, capstone or House Project badge earned or claimed above — or a stamp naming one — makes you <strong>Alumni</strong>. <strong>Mentor-ready</strong> means the House Project badge plus a teach-back or mentor interest recorded in the Lounge. Your alumni record travels inside your Dorm Key: the key exports every <code>hok-*</code> record on this device, including <code>hok-alumni-mentor</code>, so restoring your key restores this section too.</small></p>
 </section>
 <section class="card" id="hok-latest" style="margin:16px 0">
 <style>
@@ -201,7 +227,7 @@ function deriveBadges(stamps,entries){
  (Array.isArray(stamps)?stamps:[]).forEach(function(s){hay.push(badgeNorm(s))});
  (entries||[]).forEach(function(pair){
   const k=String(pair&&pair[0]||""),v=String(pair&&pair[1]==null?"":pair[1]);
-  if(k.indexOf("hok-")!==0||k==="hok-badges"||k==="hok-hub-seen")return;
+  if(k.indexOf("hok-")!==0||k==="hok-badges"||k==="hok-hub-seen"||k==="hok-alumni-mentor")return;
   if(trivial[v.trim().toLowerCase()])return;
   hay.push(badgeNorm(k+" "+v));
  });
@@ -269,7 +295,98 @@ function renderBadges(){
 }
 
 render();
-</script><div id="hok-byline" style="position:fixed;left:12px;bottom:12px;z-index:9998;background:rgba(10,8,4,.88);color:#f5c518;border:1px solid #6b5420;border-radius:999px;padding:7px 14px;font:600 12px/1.2 system-ui,sans-serif;letter-spacing:.08em">HOUSE OF KONG · By Neal Lloyd</div><style>
+</script>
+<script data-hok-phase3="alumni-mentor-script">
+(function(){
+"use strict";
+if(window.__hokPhase3AlumniDorm)return;window.__hokPhase3AlumniDorm=true;
+var KEY="hok-alumni-mentor";
+var statusEl=document.getElementById("alumniStatus");
+if(!statusEl)return;
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function record(){try{var v=localStorage.getItem(KEY);var r=v?JSON.parse(v):null;return (r&&typeof r==="object")?r:null}catch(e){return null}}
+function dormData(){try{return JSON.parse(localStorage.getItem("hok-dorm")||"{}")}catch(e){return{}}}
+function earnedMap(){
+ /* Reuse the House Badges logic from the main Dorm script when available. */
+ try{
+  var entries=[];
+  for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k)entries.push([k,localStorage.getItem(k)])}
+  var stamps=(typeof d!=="undefined"&&d&&Array.isArray(d.stamps))?d.stamps:(dormData().stamps||[]);
+  return earnedBadges(deriveBadges(stamps,entries),loadClaimedBadges());
+ }catch(e){
+  var claimed={};
+  try{var raw=JSON.parse(localStorage.getItem("hok-badges")||"null");
+   var list=Array.isArray(raw)?raw:(raw&&Array.isArray(raw.claimed)?raw.claimed:[]);
+   list.forEach(function(id){claimed[id]=true});}catch(err){}
+  return claimed;
+ }
+}
+function render(){
+ var earned=earnedMap(),r=record(),dd=dormData();
+ var stamps=Array.isArray(dd.stamps)?dd.stamps:[];
+ var stampText=stamps.join(" ").toLowerCase();
+ var throne=!!(earned["throne-study"]||earned["throne-forge"]||earned["throne-stage"]);
+ var capstone=!!(earned["applied-capstone"]||earned["forge-integration"]||earned["multi-style-round"]);
+ var houseProject=!!earned["house-project"];
+ var stampProof=/throne|capstone|house project/.test(stampText);
+ var alumni=throne||capstone||houseProject||stampProof;
+ var help=(r&&Array.isArray(r.helpWith))?r.helpWith:[];
+ var interest=!!(r&&(help.length||r.availability||r.capstone));
+ var teachBack=!!(r&&(r.teachBack||help.indexOf("Teach-back session")>-1));
+ var mentorReady=houseProject&&(teachBack||interest);
+ var label,detail=[];
+ if(mentorReady){
+  label="♛ Mentor-ready — awaiting Dee's invitation";
+  detail.push("House Project badge earned, and your "+(teachBack?"teach-back":"mentor interest")+" is on record. That is the whole recipe. The last step is Dee's: she approves and names mentors personally, so keep helping the cohort while you wait to be named.");
+ }else if(alumni){
+  label="🎓 Alumni of the House";
+  detail.push("Your "+(houseProject?"House Project badge":capstone?"capstone badge":throne?"Throne Room badge":"stamp")+" puts you on the alumni wall. Alumni keep walking — House Project, Semester 2 studios, the Bridges, teach-back.");
+  if(!houseProject)detail.push("Next step to mentor-ready: earn the House Project badge — one project across Study, Forge and Stage.");
+  else if(!teachBack&&!interest)detail.push("Next step to mentor-ready: record a teach-back or your mentor interest in the Lounge form below.");
+ }else{
+  label="🚪 On the path — not alumni yet";
+  detail.push("Alumni status arrives with proof: a Throne Room, a capstone, or the House Project badge above, or a stamp naming one. Finish a hall, pin the stamp, claim the badge — this card will change itself.");
+  if(interest||teachBack)detail.push("Your mentor interest is already recorded — good. It counts the moment the House Project badge lands.");
+ }
+ statusEl.textContent=label;
+ statusEl.className="am-status"+((alumni||mentorReady)?" gold":"");
+ var proof=[];
+ if(throne)proof.push("Throne Room badge");
+ if(capstone)proof.push("Capstone badge");
+ if(houseProject)proof.push("House Project badge");
+ if(stampProof)proof.push("Alumni stamp on your wall");
+ if(teachBack)proof.push("Teach-back recorded");
+ else if(interest)proof.push("Mentor interest recorded");
+ document.getElementById("alumniDetail").innerHTML=
+  detail.map(function(p){return "<p>"+esc(p)+"</p>"}).join("")
+  +(proof.length?'<p><small>On record: '+esc(proof.join(" · "))+"</small></p>":"");
+ var box=document.getElementById("alumniRecordSummary");
+ if(r){
+  box.innerHTML="<h3>Your alumni record</h3><ul>"
+   +"<li><strong>"+esc(r.name||"House member")+"</strong>"+(r.floor?" — "+esc(r.floor):"")+"</li>"
+   +(r.capstone?"<li>Capstone: "+esc(r.capstone)+"</li>":"")
+   +(help.length?"<li>Can help with: "+esc(help.join(", "))+"</li>":"")
+   +(r.availability?"<li>Availability: "+esc(r.availability)+"</li>":"")
+   +(r.teachBack?"<li>Teach-back: done or ready</li>":"")
+   +'</ul><p><small>Update it any time in the <a href="social-lounge.html#alumni-mentor-form" style="color:#f5c518">Lounge alumni form</a> — this card reads the same record.</small></p>';
+ }else{
+  box.innerHTML='<p>No alumni record saved yet. When you graduate, record it in the <a href="social-lounge.html#alumni-mentor-form" style="color:#f5c518">Lounge alumni form</a> — name, floor, capstone, what you can help with, availability — and it will appear here and travel inside your Dorm Key.</p>';
+ }
+}
+window.hokRenderAlumniDorm=render;
+var grid=document.getElementById("badgeGrid");
+if(grid)grid.addEventListener("click",function(){setTimeout(render,0)});
+["addStamp","save","addArt"].forEach(function(id){
+ var b=document.getElementById(id);
+ if(b)b.addEventListener("click",function(){setTimeout(render,0)});
+});
+window.addEventListener("storage",function(e){
+ if(e.key===KEY||e.key==="hok-badges"||e.key==="hok-dorm")render();
+});
+render();
+})();
+</script>
+<div id="hok-byline" style="position:fixed;left:12px;bottom:12px;z-index:9998;background:rgba(10,8,4,.88);color:#f5c518;border:1px solid #6b5420;border-radius:999px;padding:7px 14px;font:600 12px/1.2 system-ui,sans-serif;letter-spacing:.08em">HOUSE OF KONG · By Neal Lloyd</div><style>
 #hok-hub{position:fixed;right:14px;bottom:14px;z-index:10000;font-family:system-ui,-apple-system,sans-serif}
 #hok-hub-btn{display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,#f5c518,#d4a017);color:#111;border:2px solid rgba(255,255,255,.55);padding:12px 18px;border-radius:999px;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 8px 28px rgba(0,0,0,.55)}
 #hok-hub-menu{position:absolute;right:0;bottom:58px;width:230px;background:rgba(16,12,6,.97);border:1px solid #b8912f;border-radius:18px;padding:10px;box-shadow:0 18px 50px rgba(0,0,0,.65);opacity:0;transform:translateY(10px) scale(.97);transform-origin:bottom right;pointer-events:none;transition:.22s ease}
