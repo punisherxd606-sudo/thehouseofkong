@@ -12,16 +12,18 @@ var css='#hok-tier-doors{max-width:980px;margin:18px auto;padding:0 12px;font-fa
 +'@media(max-width:640px){.hok-td-grid{grid-template-columns:1fr}}'
 +'.hok-td-card{border-radius:18px;overflow:hidden;text-decoration:none;display:block;box-shadow:0 10px 30px rgba(0,0,0,.45)}'
 +'.hok-td-card video{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:#111}'
-+'.hok-td-inner{background:linear-gradient(180deg,#f6ecd2,#ecd9ae)!important;color:#241703!important;border:2px solid #d4af37}'
++'.hok-td-inner{background:linear-gradient(180deg,#f6ecd2,#ecd9ae)!important;color:#111!important;border:2px solid #d4af37}'
++'#hok-tier-doors a.hok-td-inner,#hok-tier-doors .hok-td-inner *{color:#111!important;-webkit-text-fill-color:#111!important;text-shadow:none!important;opacity:1!important}'
++'#hok-tier-doors .hok-td-inner .hok-td-btn{color:#111!important;-webkit-text-fill-color:#111!important;background:#d4af37!important}'
 +'.hok-td-moon{background:linear-gradient(180deg,#0b1026,#1a2340)!important;color:#f3e9c8!important;border:2px solid #8fa3ff}'
-+'.hok-td-body{padding:16px}.hok-td-body h3{margin:0 0 6px;font-size:22px}.hok-td-inner h3,.hok-td-inner p{color:#241703!important;text-shadow:none!important}'
++'.hok-td-body{padding:16px}.hok-td-body h3{margin:0 0 6px;font-size:22px}#hok-tier-doors .hok-td-inner h3,#hok-tier-doors .hok-td-inner p{color:#111!important;-webkit-text-fill-color:#111!important;text-shadow:none!important}'
 +'.hok-td-moon h3,.hok-td-moon p{color:#f3e9c8!important;text-shadow:none!important}'
 +'.hok-td-body p{margin:0 0 12px;font-size:15px;line-height:1.45}'
 +'.hok-td-price{font-weight:bold;font-size:18px}'
 +'.hok-td-btn{display:inline-block;background:#d4af37;color:#1a1200!important;font-weight:bold;padding:12px 20px;border-radius:999px;font-size:16px}';
 var html='<div class="hok-td-head"><img src="https://punisherxd606-sudo.github.io/thehouseofkong/doors/logo.jpg" alt="House of Kong crest"><h2>HOUSE OF KONG</h2><p>By Neal Lloyd · The Free House stays open forever</p></div>'
 +'<div class="hok-td-grid">'
-+'<a class="hok-td-card hok-td-inner" href="'+KOFI+'" target="_blank" rel="noopener"><video muted loop playsinline preload="metadata" poster="'+BASE+'animations/inner-corridor-poster.jpg" src="'+BASE+'animations/inner-corridor-ios.mp4"></video><div class="hok-td-body"><h3>👑 THE INNER CIRCLE</h3><p>48 applied labs · For Him 50 · For Her 50 · Competitive Edge 25 PDFs · King + Queen Libraries</p><p class="hok-td-price">$19 / month</p><span class="hok-td-btn">ENTER THE INNER CIRCLE →</span></div></a>'
++'<a class="hok-td-card hok-td-inner" href="'+KOFI+'" target="_blank" rel="noopener"><video muted loop playsinline preload="metadata" poster="'+BASE+'animations/inner-corridor-poster.jpg" src="'+BASE+'animations/inner-corridor-ios.mp4"></video><div class="hok-td-body" style="color:#111!important"><h3 style="color:#111!important;-webkit-text-fill-color:#111!important">👑 THE INNER CIRCLE</h3><p style="color:#111!important;-webkit-text-fill-color:#111!important">48 applied labs · For Him 50 · For Her 50 · Competitive Edge 25 PDFs · King + Queen Libraries</p><p class="hok-td-price" style="color:#111!important;-webkit-text-fill-color:#111!important">$19 / month</p><span class="hok-td-btn">ENTER THE INNER CIRCLE →</span></div></a>'
 +'<a class="hok-td-card hok-td-moon" href="'+KOFI+'" target="_blank" rel="noopener"><video muted loop playsinline preload="metadata" poster="'+BASE+'animations/moon-pool-poster.jpg" src="'+BASE+'animations/moon-pool-ios.mp4"></video><div class="hok-td-body"><h3>🌙 ELITE TRILLIONAIRE MOON BASE</h3><p>12 Moon Missions · Moon Wealth · Crew defence · Numbered NFT Gate + Room Keys · Capped at 25</p><p class="hok-td-price">$79 / month</p><span class="hok-td-btn">ENTER THE MOON BASE →</span></div></a>'
 +'</div>';
 function insert(){
