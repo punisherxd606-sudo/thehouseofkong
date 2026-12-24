@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Social Lounge — House of Kong Semester 2 · By Neal Lloyd</title>
+<meta name="description" content="The House of Kong Social Lounge: cohort board, weekly prompts, consent-first showcase, mentor wall, portfolio export and glossary for Kong University and Kong Dance Academy.">
+<style>
+:root{--bg:#0d0817;--bg2:#170e2b;--card:#1d1236;--card2:#251847;--line:#4a3578;--gold:#e8b94a;--gold2:#ffd97a;--violet:#8b6fe8;--violet2:#c4aef7;--ink:#f5efe0;--muted:#cfc3e8;--ok:#7fe0a8;--bad:#ff9a9a;--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(900px 500px at 80% -5%,#3a2166 0,transparent 60%),radial-gradient(700px 400px at 0 10%,#2a1a4d 0,transparent 55%),var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--gold2)}img{max-width:100%;display:block}
+.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:var(--gold);color:#1a1200;padding:10px 14px;border-radius:10px;z-index:99}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px 64px}
+header.hero{padding:44px 0 10px;text-align:center}
+.crown{font-size:2rem;color:var(--gold);letter-spacing:.35em}
+.eyebrow{letter-spacing:.28em;text-transform:uppercase;color:var(--violet2);font-size:.78rem;font-weight:700}
+h1{font-size:clamp(2.2rem,8vw,4rem);line-height:1.05;margin:.15em 0;color:var(--gold2)}
+h2{font-size:clamp(1.5rem,5vw,2.1rem);color:var(--gold2);margin:.2em 0 .3em}
+h3{color:var(--violet2);margin:.4em 0 .3em}
+.lede{max-width:680px;margin:0 auto;color:var(--muted);font-size:1.08rem}
+nav.tabs{position:sticky;top:0;z-index:50;background:rgba(13,8,23,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin:22px -16px 0;padding:10px 16px;display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+nav.tabs a{flex:0 0 auto;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--card);padding:9px 14px;border-radius:999px;font-weight:600;font-size:.92rem;min-height:44px;display:flex;align-items:center}
+nav.tabs a:hover,nav.tabs a:focus{border-color:var(--gold);color:var(--gold2)}
+section{padding:34px 0 6px;scroll-margin-top:76px}
+.sub{color:var(--muted);max-width:760px}
+.grid{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:640px){.grid.c2{grid-template-columns:1fr 1fr}.grid.c3{grid-template-columns:repeat(3,1fr)}}
+.card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.card.gold{border-color:var(--gold)}
+.poster{border-radius:12px;aspect-ratio:16/10;object-fit:cover;width:100%;border:1px solid var(--line)}
+.tag{display:inline-block;font-size:.75rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#1a1200;background:var(--gold);border-radius:999px;padding:3px 10px}
+.tag.v{background:var(--violet);color:#fff}.tag.o{background:transparent;color:var(--gold2);border:1px solid var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:11px 18px;border-radius:12px;border:1px solid var(--gold);background:var(--gold);color:#1a1200;font-weight:800;text-decoration:none;cursor:pointer;font-size:1rem}
+.btn.ghost{background:transparent;color:var(--gold2)}
+.btn.violet{background:var(--violet);border-color:var(--violet);color:#fff}
+.btn.small{min-height:44px;padding:8px 13px;font-size:.92rem}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+label{display:block;font-weight:700;margin:14px 0 5px}
+input,select,textarea{width:100%;background:#120a24;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;min-height:48px}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus,a:focus,button:focus{outline:3px solid var(--violet);outline-offset:2px}
+.check{display:flex;gap:10px;align-items:flex-start;margin:12px 0;font-weight:400}
+.check input{width:24px;height:24px;min-height:24px;flex:0 0 auto;margin-top:2px;accent-color:var(--gold)}
+.small{font-size:.9rem;color:var(--muted)}.tiny{font-size:.82rem;color:var(--muted)}
+.status{min-height:1.5em;font-weight:700;color:var(--ok);margin-top:10px}
+.status.err{color:var(--bad)}
+.boarditem,.wallitem{border-top:1px solid var(--line);padding:14px 0}
+.boarditem:first-child,.wallitem:first-child{border-top:0}
+.meta{font-size:.85rem;color:var(--violet2);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--gold);color:#1a1200;border-color:var(--gold)}
+.promptbox{font-size:1.18rem;line-height:1.5;background:#120a24;border:1px solid var(--gold);border-radius:14px;padding:18px}
+.weekdots{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+.weekdots button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;cursor:pointer}
+.weekdots button[aria-pressed="true"]{background:var(--gold);color:#1a1200}
+.weekdots button.done{border-color:var(--ok);color:var(--ok)}
+.weekdots button.done[aria-pressed="true"]{background:var(--ok);color:#06280f}
+dl.gloss{display:grid;gap:12px;margin:0}
+@media(min-width:640px){dl.gloss{grid-template-columns:1fr 1fr}}
+.gloss div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.gloss dt{font-weight:800;color:var(--gold2)}.gloss dd{margin:4px 0 0;color:var(--muted)}
+code{background:#120a24;border:1px solid var(--line);border-radius:6px;padding:1px 6px;word-break:break-all}
+.notice{border-left:5px solid var(--gold);background:#241743;border-radius:0 14px 14px 0;padding:14px 16px;margin:16px 0}
+.notice.v{border-color:var(--violet)}
+footer{border-top:1px solid var(--line);margin-top:44px;padding:24px 0;color:var(--muted);text-align:center}
+#printArea{display:none}
+@media print{body{background:#fff;color:#111}nav.tabs,.no-print,header.hero,section,footer{display:none!important}#printArea{display:block;color:#111}#printArea h1,#printArea h2{color:#111}#printArea .pitem{border:1px solid #999;border-radius:10px;padding:12px;margin:10px 0}}
+</style>
+<style id="hok-android-compat">.hok-loading{text-align:center;padding:64px 16px;font-size:18px;font-weight:700;opacity:.85}@media(max-width:640px){.topbar{backdrop-filter:none;-webkit-backdrop-filter:none}body{background-attachment:scroll}}</style></head>
+<body>
+<a class="skip" href="#cohort">Skip to the cohort board</a>
+<div class="wrap">
+<header class="hero">
+  <div class="crown" aria-hidden="true">♛</div>
+  <p class="eyebrow">House of Kong · Semester 2</p>
+  <h1>The Social Lounge</h1>
+  <p class="lede">Nobody becomes the best version of themselves alone. This is the room between the halls — your cohort, your weekly prompt, your showcase, your mentors, and a portfolio you actually own.</p>
+  <div class="btnrow" style="justify-content:center">
+    <a class="btn" href="#cohort">Join your cohort ↓</a>
+    <a class="btn ghost" href="#prompts">This week's prompt</a>
+    <a class="btn ghost" href="#portfolio">My portfolio</a>
+  </div>
+  <p class="tiny" style="margin-top:14px">Everything you write here stays on <strong>this device</strong> until you choose to export or share it. Nothing is posted for you.</p>
+</header>
+
+<nav class="tabs" aria-label="Lounge sections">
+  <a href="#campuses">Campuses</a><a href="#cohort">Cohort Board</a><a href="#prompts">Weekly Prompts</a>
+  <a href="#showcase">Showcase Wall</a><a href="#mentors">Mentor Wall</a><a href="#alumni-mentors">Alumni &amp; Mentors</a><a href="#social">Threads &amp; Facebook</a>
+  <a href="#portfolio">Portfolio</a><a href="#glossary">Search &amp; Glossary</a><a href="#housecode">House Code</a>
+</nav>
+
+<section id="campuses">
+  <p class="eyebrow">Three doors, one House</p>
+  <h2>Walk back into your campus</h2>
+  <p class="sub">The Lounge is a crossroads, never a dead end. Every campus door below opens the live halls; every blog door opens the daily writing that feeds them.</p>
+  <div class="grid c3">
+    <article class="card">
+      <img class="poster" src="https://cdn.jsdelivr.net/gh/punisherxd606-sudo/thehouseofkong@main/doors/emdexter-entrance-poster.jpg" alt="EMDEXTER University entrance" loading="lazy" decoding="async">
+      <h3>EMDEXTER University</h3><p class="small">Business · AI · Cryptocurrency · Investing</p>
+      <div class="btnrow"><a class="btn small" href="https://punisherxd606-sudo.github.io/thehouseofkong/campuses/emdexter.html">ENTER CAMPUS →</a>
+      <a class="btn small ghost" href="https://emdexter.blogspot.com/">Read the blog</a></div>
+    </article>
+    <article class="card">
+      <img class="poster" src="https://cdn.jsdelivr.net/gh/punisherxd606-sudo/thehouseofkong@main/doors/pdl-entrance-poster.jpg" alt="Project D Lab University entrance" loading="lazy" decoding="async">
+      <h3>Project D Lab University</h3><p class="small">Self Development · Bodybuilding · Communication · Mental Health</p>
+      <div class="btnrow"><a class="btn small" href="https://punisherxd606-sudo.github.io/thehouseofkong/campuses/projectdlab.html">ENTER CAMPUS →</a>
+      <a class="btn small ghost" href="https://projectdlab.blogspot.com/">Read the blog</a></div>
+    </article>
+    <article class="card">
+      <img class="poster" src="https://cdn.jsdelivr.net/gh/punisherxd606-sudo/thehouseofkong@main/doors/academy-entrance-poster.jpg" alt="Kong Dance Academy entrance" loading="lazy" decoding="async">
+      <h3>Kong Dance Academy</h3><p class="small">Breaking · Popping · Locking · House · Krump</p>
+      <div class="btnrow"><a class="btn small" href="https://punisherxd606-sudo.github.io/thehouseofkong/campuses/academy.html">ENTER CAMPUS →</a>
+      <a class="btn small ghost" href="https://danceknightprime.blogspot.com/">DanceKnightPrime blog</a></div>
+    </article>
+  </div>
+</section>
+
+<section id="cohort">
+  <p class="eyebrow">You are not studying alone</p>
+  <h2>Cohort Board</h2>
+  <p class="sub">Pick your campus and studio, name your cohort, and check in each week. Your board lives on this device — export it from the Portfolio section to carry it to a new phone, or copy a check-in into Threads when you're ready to be seen.</p>
+  <div class="grid c2">
+    <form class="card" id="cohortForm">
+      <h3>1 · Claim your seat</h3>
+      <label for="cName">Your name or House name</label>
+      <input id="cName" autocomplete="name" maxlength="60" placeholder="e.g. Dee — DanceKnight" required>
+      <label for="cCampus">Campus</label>
+      <select id="cCampus">
+        <option>EMDEXTER University</option><option>Project D Lab University</option><option>Kong Dance Academy</option>
+      </select>
+      <label for="cStudio">Studio / subject / form</label>
+      <input id="cStudio" maxlength="80" placeholder="e.g. Business — Run It in Public, or Breaking">
+      <label for="cCohort">Cohort name</label>
+      <input id="cCohort" maxlength="60" placeholder="e.g. Summer Cohort 2027 — Week 1 intake">
+      <div class="btnrow"><button class="btn" type="submit">Save my seat</button></div>
+      <p class="status" id="cohortStatus" aria-live="polite"></p>
+      <div id="cohortCard"></div>
+    </form>
+    <form class="card" id="boardForm">
+      <h3>2 · Post to the board</h3>
+      <label for="bKind">Kind of post</label>
+      <select id="bKind"><option>Weekly check-in</option><option>Win of the week</option><option>Stuck — need eyes</option><option>Offer of help</option><option>Training partner wanted</option></select>
+      <label for="bText">Your post</label>
+      <textarea id="bText" maxlength="600" placeholder="What did you build, lift, practise or learn this week? One honest line beats ten polished ones." required></textarea>
+      <div class="btnrow"><button class="btn violet" type="submit">Pin to board</button>
+      <button class="btn ghost" type="button" id="copyCheckin">Copy latest for Threads</button></div>
+      <p class="status" id="boardStatus" aria-live="polite"></p>
+    </form>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3>The board</h3>
+    <div class="chips" id="boardFilters" role="group" aria-label="Filter board">
+      <button class="chip" data-filter="All" aria-pressed="true">All</button>
+      <button class="chip" data-filter="Weekly check-in" aria-pressed="false">Check-ins</button>
+      <button class="chip" data-filter="Win of the week" aria-pressed="false">Wins</button>
+      <button class="chip" data-filter="Stuck — need eyes" aria-pressed="false">Stuck</button>
+      <button class="chip" data-filter="Offer of help" aria-pressed="false">Help offered</button>
+    </div>
+    <div id="boardList"></div>
+  </div>
+</section>
+
+<section id="prompts">
+  <p class="eyebrow">One hall, one prompt, one week</p>
+  <h2>Weekly Prompts — the 12-week rhythm</h2>
+  <p class="sub">Semester 2 runs on a cohort rhythm: one prompt a week, answered with evidence, not vibes. Pick your week, write your answer, and it is saved into your portfolio. Miss a week? Your pace is never punished — pick up where you left off.</p>
+  <div class="card">
+    <div class="weekdots" id="weekDots" role="group" aria-label="Choose week"></div>
+    <p class="meta" id="promptMeta"></p>
+    <div class="promptbox" id="promptText"></div>
+    <p class="small" id="promptEvidence"></p>
+    <label for="promptAnswer">Your answer (saved on this device, added to your portfolio)</label>
+    <textarea id="promptAnswer" maxlength="2000" placeholder="Show your work: the artefact, the number, the rep, the conversation, the clip…"></textarea>
+    <div class="btnrow">
+      <button class="btn" id="savePrompt" type="button">Save answer &amp; mark week done</button>
+      <button class="btn ghost" id="copyPrompt" type="button">Copy prompt for Threads</button>
+    </div>
+    <p class="status" id="promptStatus" aria-live="polite"></p>
+  </div>
+</section>
+
+<section id="showcase">
+  <p class="eyebrow">Proof over promises</p>
+  <h2>Showcase Wall</h2>
+  <p class="sub">Graduation is a thing you can point at: a business launched, a portfolio defended, a body rebuilt, a voice found, a round danced in the circle. Pin your artefact here — <strong>only with your consent</strong>, and you can take it down any time.</p>
+  <div class="notice"><strong>Consent first, always.</strong> Nothing you enter here is published anywhere. This wall is local to your device until <em>you</em> export a submission and choose to send it to the House. If other people appear in your work (photos, video, testimonials), you need their permission too.</div>
+  <div class="grid c2">
+    <form class="card" id="showForm">
+      <h3>Submit a showcase piece</h3>
+      <label for="sName">Name to display</label><input id="sName" maxlength="60" required placeholder="Your name or House name">
+      <label for="sCampus">Campus</label>
+      <select id="sCampus"><option>EMDEXTER University</option><option>Project D Lab University</option><option>Kong Dance Academy</option></select>
+      <label for="sTitle">Title of the work</label><input id="sTitle" maxlength="100" required placeholder="e.g. Week 12 — my first paying customer">
+      <label for="sLink">Link to the artefact (optional)</label><input id="sLink" type="url" inputmode="url" placeholder="https://…">
+      <label for="sDesc">What changed? (the before → after)</label>
+      <textarea id="sDesc" maxlength="800" required placeholder="Where you started, what you did for 12 weeks, what the evidence shows now."></textarea>
+      <label class="check"><input type="checkbox" id="sConsent1" required><span>This is my own work, and anyone else featured in it has given me permission.</span></label>
+      <label class="check"><input type="checkbox" id="sConsent2" required><span>I consent to this being shown on the House of Kong showcase if I choose to send it in — and I understand I can withdraw it at any time.</span></label>
+      <div class="btnrow"><button class="btn" type="submit">Pin to my wall</button>
+      <button class="btn ghost" type="button" id="exportShowcase">Export submissions (JSON)</button></div>
+      <p class="status" id="showStatus" aria-live="polite"></p>
+    </form>
+    <div class="card">
+      <h3>On the wall</h3>
+      <div id="showList"></div>
+    </div>
+  </div>
+</section>
+
+<section id="mentors">
+  <p class="eyebrow">Those who finished, guide</p>
+  <h2>Mentor Wall</h2>
+  <p class="sub">Mentors are graduates and House elders approved by Dee — never self-appointed, never selling you anything in the Lounge. Seats below open as each cohort graduates. Want to mentor, or be matched? Register your interest locally and export it with your portfolio.</p>
+  <div class="grid c3" id="mentorSeats"></div>
+  <div class="notice v"><strong>Mentor boundaries:</strong> a mentor shares experience, reviews artefacts and keeps you honest. A mentor is not a therapist, financial adviser or medical professional — Mental Health studio mentors are trained supporters, and anything beyond support goes to a qualified professional.</div>
+  <form class="card" id="mentorForm">
+    <h3>Register mentor interest / request a match</h3>
+    <div class="grid c2">
+      <div><label for="mName">Your name or House name</label><input id="mName" maxlength="60" required></div>
+      <div><label for="mRole">I want to…</label>
+      <select id="mRole"><option>Be matched with a mentor</option><option>Mentor the next cohort</option><option>Review showcase artefacts</option><option>Lead a cypher / practice circle</option></select></div>
+    </div>
+    <label for="mArea">Campus &amp; studio / form</label><input id="mArea" maxlength="100" placeholder="e.g. Academy — Popping, Intermediate graduate">
+    <label for="mNote">What you bring, or what you need</label>
+    <textarea id="mNote" maxlength="600" placeholder="One honest paragraph. Evidence beats adjectives."></textarea>
+    <div class="btnrow"><button class="btn violet" type="submit">Save my interest</button>
+    <button class="btn ghost" type="button" id="exportMentor">Export interest (JSON)</button></div>
+    <p class="status" id="mentorStatus" aria-live="polite"></p>
+    <div id="mentorList"></div>
+  </form>
+</section>
+
+<section id="alumni-mentors" data-hok-phase3="alumni-mentors">
+  <p class="eyebrow">Graduate. Return. Guide.</p>
+  <h2>Alumni &amp; Mentors</h2>
+  <p class="sub">Graduation is not the exit door — it is the moment the House starts trusting you with other people's becoming. Finish a capstone and you are <strong>alumni</strong>: proof on the wall, a name the next cohort can learn from. Proven graduates may then be <strong>invited back</strong> to help, review and lead. That invitation is Dee's to give: Dee approves and names every mentor, seats stay unnamed placeholders until she names them, and nobody in the House is a self-appointed mentor. Recording your interest below is exactly that — interest, honestly recorded. It is never an appointment, and it never puts a name on a seat.</p>
+
+  <div class="grid c3">
+    <article class="card">
+      <span class="tag">Step 1 · Graduate</span>
+      <h3>Finish with an artefact</h3>
+      <p class="small">Complete a Throne Room, a capstone, or the cross-floor <a href="emdexter.html#/house-project">House Project</a>, and pin the work on the <a href="#showcase">Showcase Wall</a> — with your consent, and the consent of anyone featured in it. No artefact, no alumni status: the House runs on evidence, not attendance.</p>
+    </article>
+    <article class="card">
+      <span class="tag">Step 2 · Alumni</span>
+      <h3>Your status, recorded</h3>
+      <p class="small">Alumni status is read from your badges and stamps in <a href="dorm.html">your Dorm</a> and from the alumni record you save below. Alumni keep walking: Semester 2 studios, the Bridges, the House Project, and teach-back sessions for the cohort behind them.</p>
+    </article>
+    <article class="card">
+      <span class="tag v">Step 3 · Invitation</span>
+      <h3>Invited back by Dee</h3>
+      <p class="small">Proven graduates — finished work, House Code kept, help already given — may be invited by Dee to mentor. Dee approves and names mentors personally; until she does, every mentor seat on the <a href="#mentors">Mentor Wall</a> stays an unnamed placeholder. No invented names, no quiet self-promotion.</p>
+    </article>
+  </div>
+
+  <h3 style="margin-top:26px">What mentors actually do</h3>
+  <div class="grid c2">
+    <div class="card"><h3>♛ Review artefacts</h3><p class="small">Read, watch or test a student's capstone or House Project work and return honest, usable feedback against the rubric below — evidence first, flattery never.</p></div>
+    <div class="card"><h3>♛ Lead a cohort prompt</h3><p class="small">Open a <a href="#prompts">weekly prompt</a> for the cohort: set the standard with your own answer, then keep the thread honest, kind and moving.</p></div>
+    <div class="card"><h3>♛ Showcase feedback</h3><p class="small">Help graduates present their before → after plainly on the <a href="#showcase">Showcase Wall</a> — and guard the consent rules that keep the wall safe to stand on.</p></div>
+    <div class="card"><h3>♛ Cypher &amp; session leadership</h3><p class="small">Hold the circle or the training session: lineage, etiquette, warm-ups, rounds, and the handshake at the end. Battle hard, honour the person.</p></div>
+  </div>
+
+  <div class="card gold" style="margin-top:16px">
+    <h3>The Mentor Code</h3>
+    <p class="small"><strong>Consent first.</strong> Feedback, photos, video and showcase use happen only with permission from everyone involved. “No” and “take it down” are complete sentences — for students and mentors alike.</p>
+    <p class="small"><strong>The feedback rubric.</strong> Every review names, in order: (1) the evidence you actually saw, (2) one genuine strength, (3) one honest gap, (4) one next step small enough to start this week. Critique the work, honour the person. No pile-ons, no mockery of beginners, no reviewing what you have not looked at.</p>
+    <p class="small"><strong>Safeguarding — know your lane.</strong> A mentor shares experience; a mentor is not a therapist, financial adviser, medical professional, or accredited coach, and must never claim to be. No therapy, no personal financial advice, no coaching-accreditation claims, nothing sold in the Lounge. Mental Health floor mentors are trained supporters only.</p>
+    <p class="small"><strong>Referral paths.</strong> If someone is in distress, stop mentoring and point to real help: their GP, Beyond Blue, or Lifeline on <strong>13 11 14</strong>. If someone may be in immediate danger, contact emergency services. You can stay kind and present while they reach a professional — that is support, and it is enough.</p>
+    <p class="small"><strong>Privacy.</strong> What a student shares with a mentor stays between them, except where safety requires referral. No recording of sessions, cyphers, reviews or conversations without the explicit consent of everyone recorded. Never share anyone's portfolio code, Dorm Key, address or account details.</p>
+  </div>
+
+  <h3 style="margin-top:26px">Alumni pathways — never a dead end</h3>
+  <div class="grid c2">
+    <div class="card"><h3>🏠 The House Project</h3><p class="small">One project across all three floors — Study, Forge and Stage working as one House. The strongest alumni proof there is, and the clearest path to a mentor invitation.</p>
+      <div class="btnrow"><a class="btn small" href="emdexter.html#/house-project">EMDEXTER →</a><a class="btn small ghost" href="projectdlab.html#/house-project">Project D Lab →</a><a class="btn small ghost" href="academy.html#/house-project">Academy →</a></div></div>
+    <div class="card"><h3>🎓 Semester 2 studios</h3><p class="small">Go deeper in your studio, or start a second floor as a beginner again. Alumni who keep learning stay worth listening to.</p>
+      <div class="btnrow"><a class="btn small" href="semester-2.html">Enter Semester 2 →</a><a class="btn small ghost" href="dorm.html">My Dorm →</a></div></div>
+    <div class="card"><h3>🌉 The Six Bridges</h3><p class="small">Walk a Bridge between floors — drill done, check passed — and carry what one floor taught you into another. Bridge Walkers make natural mentors.</p>
+      <div class="btnrow"><a class="btn small" href="emdexter.html#/bridges">Walk the Bridges →</a></div></div>
+    <div class="card"><h3>♛ Teach-back</h3><p class="small">Teach one thing you have learned to someone one step behind you. If you can explain it simply, you own it — and the House can see you are ready to guide. Record it in the form below.</p>
+      <div class="btnrow"><a class="btn small ghost" href="#alumni-mentor-form">Record a teach-back ↓</a></div></div>
+  </div>
+
+  <div class="notice"><strong>Showcase consent reminder.</strong> Alumni work is shown only with consent — yours, and that of anyone featured in photos, video or testimonials. Saving the record below publishes nothing and names nobody. Your record lives on this device until you export your portfolio or Dorm Key and choose to send it to the House.</div>
+
+  <form class="card" id="alumni-mentor-form" data-hok-phase3="alumni-mentor-form">
+    <h3>Alumni record &amp; mentor interest</h3>
+    <p class="small">Saved on this device under your House record, shown in <a href="dorm.html">your Dorm</a>, and carried inside your <a href="#portfolio">portfolio export</a> and Dorm Key. One record — update it as you grow.</p>
+    <div class="grid c2">
+      <div><label for="amName">Your name or House name</label><input id="amName" autocomplete="name" maxlength="60" required placeholder="The name Dee would know you by"></div>
+      <div><label for="amFloor">Your floor</label>
+      <select id="amFloor"><option>Study — EMDEXTER</option><option>Forge — Project D Lab</option><option>Stage — Dance Academy</option><option>Whole House — all three floors</option></select></div>
+    </div>
+    <label for="amCapstone">Capstone artefact (title, and link if you have one)</label>
+    <input id="amCapstone" maxlength="200" placeholder="e.g. House Project — pricing page, training log and first cypher round">
+    <fieldset style="border:1px solid var(--line);border-radius:14px;margin:16px 0;padding:6px 16px 12px">
+      <legend style="font-weight:700;padding:0 6px">What you can help with</legend>
+      <label class="check"><input type="checkbox" name="amHelp" value="Review artefacts"><span>Review artefacts</span></label>
+      <label class="check"><input type="checkbox" name="amHelp" value="Lead a cohort prompt"><span>Lead a cohort prompt</span></label>
+      <label class="check"><input type="checkbox" name="amHelp" value="Showcase feedback"><span>Showcase feedback</span></label>
+      <label class="check"><input type="checkbox" name="amHelp" value="Cypher / session leadership"><span>Cypher / session leadership</span></label>
+      <label class="check"><input type="checkbox" name="amHelp" value="Teach-back session"><span>Teach-back session</span></label>
+    </fieldset>
+    <label for="amAvailability">Availability</label>
+    <input id="amAvailability" maxlength="120" placeholder="e.g. One evening a week, Sydney time; more during showcase week">
+    <label class="check"><input type="checkbox" id="amTeachBack"><span>I have done a teach-back, or I am ready to lead one for the next cohort.</span></label>
+    <label class="check"><input type="checkbox" id="amCode" required><span>I have read the Mentor Code above. I understand Dee approves and names all mentors, seats stay unnamed until she does, and recording my interest is not an appointment.</span></label>
+    <div class="btnrow"><button class="btn violet" type="submit">Save my alumni record</button>
+    <button class="btn ghost" type="button" id="amClear">Clear record</button></div>
+    <p class="status" id="amStatus" aria-live="polite"></p>
+    <div id="amSummary"></div>
+  </form>
+</section>
+
+<section id="social">
+  <p class="eyebrow">The Lounge, out in the world</p>
+  <h2>Threads &amp; Facebook</h2>
+  <p class="sub">The weekly rhythm lives in public on Threads — check-ins, wins and prompts from the House. Bring your Lounge post with you: copy it above, paste it there, and let the cohort find you.</p>
+  <div class="grid c2">
+    <article class="card gold">
+      <span class="tag">Live now</span>
+      <h3>Threads — @chimp_magnettrillionaireclub</h3>
+      <p class="small">HOUSE OF KONG — Neal Lloyd — DANCEKNIGHT. Daily House writing, cohort check-ins and weekly prompt threads.</p>
+      <div class="btnrow"><a class="btn" href="https://www.threads.com/@chimp_magnettrillionaireclub" rel="noopener">Open Threads →</a></div>
+    </article>
+    <article class="card">
+      <!-- FACEBOOK_URL: no verified public Facebook profile/Page URL in House records yet
+           (personal profile connected; separate House Page undecided). Replace the
+           placeholder below with the confirmed URL once Dee decides. Do not guess one. -->
+      <span class="tag v">Being confirmed</span>
+      <h3>Facebook — House of Kong</h3>
+      <p class="small">The House Facebook home is being confirmed by Dee (personal profile vs a dedicated House of Kong Page). Until that link is verified, we won't send you to a guessed address — follow the weekly rhythm on Threads, and this card will open the moment the door is named.</p>
+      <div class="btnrow"><button class="btn ghost" type="button" disabled aria-disabled="true">Facebook door opening soon</button></div>
+    </article>
+  </div>
+  <p class="tiny" style="margin-top:12px">House socials are Threads and Facebook only. If you see the House name anywhere else, it isn't us until it is linked from this page or the blogs.</p>
+</section>
+
+<section id="portfolio">
+  <p class="eyebrow">Your work, in your hands</p>
+  <h2>Portfolio — export, import, print</h2>
+  <p class="sub">Semester 1 stamps proved you finished. Your portfolio proves what you can <em>do</em>. Everything in the Lounge — seat, board posts, prompt answers, showcase pieces, mentor interest, your alumni &amp; mentor record — plus artefacts you add here, travels as one code you own. No account, no lock-in: copy the code to a new device, download the JSON, or print it for your wall.</p>
+  <form class="card" id="artefactForm">
+    <h3>Add an artefact</h3>
+    <div class="grid c2">
+      <div><label for="aTitle">Artefact title</label><input id="aTitle" maxlength="100" required placeholder="e.g. Business capstone — pricing page v3"></div>
+      <div><label for="aCampus">Campus</label>
+      <select id="aCampus"><option>EMDEXTER University</option><option>Project D Lab University</option><option>Kong Dance Academy</option><option>Cross-campus quest</option></select></div>
+    </div>
+    <label for="aLink">Evidence link (optional)</label><input id="aLink" type="url" inputmode="url" placeholder="https://…">
+    <label for="aReflect">Reflection — what it proves, what you'd do next</label>
+    <textarea id="aReflect" maxlength="1000" placeholder="Judges and mentors read this first. Be specific."></textarea>
+    <div class="btnrow"><button class="btn" type="submit">Add to portfolio</button></div>
+    <p class="status" id="artefactStatus" aria-live="polite"></p>
+    <div id="artefactList"></div>
+  </form>
+  <div class="card" style="margin-top:16px">
+    <h3>Carry it anywhere</h3>
+    <label for="portCode">Your portfolio code (export — copy &amp; keep safe)</label>
+    <textarea id="portCode" readonly placeholder="Press “Generate export code” and your whole Lounge portfolio becomes one portable code."></textarea>
+    <div class="btnrow">
+      <button class="btn" type="button" id="genCode">Generate export code</button>
+      <button class="btn ghost" type="button" id="copyCode">Copy code</button>
+      <button class="btn ghost" type="button" id="downloadJson">Download JSON</button>
+      <button class="btn ghost" type="button" id="printPort">Print portfolio</button>
+    </div>
+    <label for="importCode">Import a portfolio code (from another device)</label>
+    <textarea id="importCode" placeholder="Paste a HOK1.… code here. Importing replaces this device's Lounge data — export first if you want to keep it."></textarea>
+    <div class="btnrow">
+      <button class="btn violet" type="button" id="doImport">Import code</button>
+      <label class="btn ghost" for="importFile" style="cursor:pointer">Import JSON file</label>
+      <input id="importFile" type="file" accept="application/json,.json" hidden>
+      <button class="btn ghost" type="button" id="clearAll">Clear this device</button>
+    </div>
+    <p class="status" id="portStatus" aria-live="polite"></p>
+    <p class="tiny">Treat your code like a key: it contains everything you wrote in the Lounge. Share it only where you'd share the portfolio itself.</p>
+  </div>
+</section>
+
+<section id="glossary">
+  <p class="eyebrow">Find your way around the House</p>
+  <h2>Search &amp; Glossary — starter</h2>
+  <p class="sub">Search the Lounge, the campuses, the blogs and the House vocabulary in one box. This is the starter index — it grows as Semester 2 studios open.</p>
+  <div class="card">
+    <label for="gSearch">Search terms, campuses, blogs, Lounge sections…</label>
+    <input id="gSearch" type="search" placeholder="Try: cypher, capstone, burn rate, progressive overload, cohort…">
+    <div class="chips" id="gChips" role="group" aria-label="Filter glossary">
+      <button class="chip" data-g="All" aria-pressed="true">All</button>
+      <button class="chip" data-g="House" aria-pressed="false">House</button>
+      <button class="chip" data-g="EMDEXTER" aria-pressed="false">EMDEXTER</button>
+      <button class="chip" data-g="Project D Lab" aria-pressed="false">Project D Lab</button>
+      <button class="chip" data-g="Academy" aria-pressed="false">Academy</button>
+      <button class="chip" data-g="Routes" aria-pressed="false">Routes &amp; links</button>
+    </div>
+    <p class="small" id="gCount" aria-live="polite"></p>
+    <dl class="gloss" id="gList"></dl>
+  </div>
+</section>
+
+<section id="housecode">
+  <p class="eyebrow">How we treat each other in here</p>
+  <h2>The House Code</h2>
+  <div class="grid c2">
+    <div class="card"><h3>♛ Show proof, give credit</h3><p class="small">Post evidence, name your sources and teachers, and never pass off another person's work, body or story as yours.</p></div>
+    <div class="card"><h3>♛ Consent is the door key</h3><p class="small">Showcase, photos and video only with permission from everyone in them. “No” and “take it down” are complete sentences here.</p></div>
+    <div class="card"><h3>♛ Critique the work, honour the person</h3><p class="small">Battle hard in the cypher, review hard in the studio — then shake hands. No pile-ons, no mockery of beginners.</p></div>
+    <div class="card"><h3>♛ Know your lane</h3><p class="small">Share experience freely; give medical, mental-health or financial <em>advice</em> only if you're qualified. Point people to professionals and to the sourced halls.</p></div>
+    <div class="card"><h3>♛ Keep private things private</h3><p class="small">Don't post addresses, account details, or anyone else's portfolio code. Your code is your key.</p></div>
+    <div class="card"><h3>♛ Leave every room better</h3><p class="small">Answer a stuck post before you post your win. The cohort that lifts together graduates together.</p></div>
+  </div>
+</section>
+
+<!-- House of Kong Social Lounge — Spotify stations + podcast. Paste additive into campuses/social-lounge.html. Live 2026-12-23: Dee profile + Muse-chosen Spotify editorial playlists; House podcast slate, no show claimed. -->
+<section id="hok-spotify-lounge" style="background:#f7ead0;color:#111;border:2px solid #b8860b;border-radius:18px;padding:18px;margin:18px auto;max-width:760px;font-family:Georgia,serif">
+<h2 style="color:#111;margin:0 0 6px">🎧 Lounge Stations</h2>
+<p style="color:#111;margin:0 0 12px">Tap to play. No autoplay, ever. By Neal Lloyd.</p>
+<p><a href="https://open.spotify.com/user/9l0pfu451bbqvmz8w71mrt879" target="_blank" rel="noopener" style="color:#111;font-weight:bold">House of Kong on Spotify — playlists &amp; podcast →</a></p>
+<div id="hok-stations"></div>
+<p style="color:#111;font-size:14px">No Spotify account? Cards still show the station — open the profile above, or pick a House bridge and keep reading.</p>
+</section>
+<script>
+(function(){
+var PROFILE="https://open.spotify.com/user/9l0pfu451bbqvmz8w71mrt879";
+/* IDs verified from Spotify search results 2026-12-23. Podcast id null = slate only. */
+var STATIONS=[
+ {icon:"📚",name:"Study Focus",bridge:"EMDEXTER · AI Fluency",type:"playlist",id:"37i9dQZF1DWZeKCadgRdKQ"},
+ {icon:"🔥",name:"Forge Fire",bridge:"Project D Lab · The Forge · explicit labelled in playlist",type:"playlist",id:"37i9dQZF1DWUVpAXiEPK8P"},
+ {icon:"🪩",name:"Cypher Classics",bridge:"Kong Dance Academy · breaking/popping/locking/house/krump",type:"playlist",id:"37i9dQZF1DX6vmXrF8Shld"},
+ {icon:"🛋️",name:"Lounge Gold",bridge:"Whole House",type:"playlist",id:"37i9dQZF1DWULEW2RfoSCi"},
+ {icon:"🎙️",name:"House of Kong Podcast",bridge:"Money Madness · Forge Drops · Academy",type:"show",id:null}
+];
+var box=document.getElementById("hok-stations");if(!box)return;
+STATIONS.forEach(function(s){
+ var card=document.createElement("div");
+ card.style.cssText="background:#fff8e7;color:#111;border:1px solid #b8860b;border-radius:14px;padding:14px;margin:10px 0";
+ var fav="";try{if(localStorage.getItem("hok-fav-"+s.name))fav=" ★ Dorm favourite";}catch(e){}
+ card.innerHTML="<strong style='color:#111'>"+s.icon+" "+s.name+"</strong><br><span style='color:#111'>"+s.bridge+fav+"</span><br>";
+ var btn=document.createElement("button");btn.textContent="▶ Tap to play";btn.style.cssText="margin-top:10px;padding:12px 18px;border-radius:999px;border:0;background:#111;color:#f7ead0;font-weight:bold;width:100%";
+ var slot=document.createElement("div");
+ btn.onclick=function(){
+   if(!s.id||!/^[A-Za-z0-9]{22}$/.test(s.id)){slot.innerHTML="<p style='color:#111'>House of Kong Podcast Season 1 slate is drafted — episodes publish only when Dee chooses. Follow the House profile meanwhile. <a style='color:#111' target='_blank' rel='noopener' href='"+PROFILE+"'>Open profile →</a></p>";return;}
+   slot.innerHTML="<iframe title='"+s.name+"' style='border:0;width:100%;height:352px;border-radius:12px' loading='lazy' allow='autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture' src='https://open.spotify.com/embed/"+s.type+"/"+s.id+"?utm_source=generator'></iframe>";
+   try{localStorage.setItem("hok-fav-"+s.name,"1");}catch(e){}
+ };
+ card.appendChild(btn);card.appendChild(slot);box.appendChild(card);
+});
+})();
+</script>
+
+<footer>
+  <div class="crown" aria-hidden="true">♛</div>
+  <p><strong>House of Kong</strong> — find the best version of yourself, together.<br>
+  <a href="https://punisherxd606-sudo.github.io/thehouseofkong/campuses/emdexter.html">EMDEXTER campus</a> ·
+  <a href="https://punisherxd606-sudo.github.io/thehouseofkong/campuses/projectdlab.html">Project D Lab campus</a> ·
+  <a href="https://punisherxd606-sudo.github.io/thehouseofkong/campuses/academy.html">Dance Academy</a><br>
+  <a href="https://emdexter.blogspot.com/">emdexter.blogspot.com</a> ·
+  <a href="https://projectdlab.blogspot.com/">projectdlab.blogspot.com</a> ·
+  <a href="https://danceknightprime.blogspot.com/">danceknightprime.blogspot.com</a><br>
+  <a href="https://www.threads.com/@chimp_magnettrillionaireclub" rel="noopener">Threads @chimp_magnettrillionaireclub</a></p>
+  <p class="tiny">Social Lounge · Semester 2 · Your Lounge data lives on your device until you export it.</p>
+</footer>
+</div>
+<div id="printArea" aria-hidden="true"></div>
+
+<script>
+"use strict";
+var LS={seat:"hok-lounge-seat",board:"hok-lounge-board",prompts:"hok-lounge-prompts",show:"hok-lounge-showcase",mentor:"hok-lounge-mentor",artefacts:"hok-lounge-artefacts",alumni:"hok-alumni-mentor"};
+function load(k,f){try{var v=localStorage.getItem(k);return v?JSON.parse(v):f}catch(e){return f}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function safeUrl(u){u=String(u||"").trim();return /^https?:\/\//i.test(u)?u:""}
+function today(){return new Date().toISOString().slice(0,10)}
+function setStatus(id,msg,err){var el=document.getElementById(id);el.textContent=msg;el.className="status"+(err?" err":"")}
+function download(name,text,type){var b=new Blob([text],{type:type||"application/json"});var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},400)}
+function copyText(t,id,ok){function done(){setStatus(id,ok)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else fallback();
+ function fallback(){var ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done()}catch(e){setStatus(id,"Copy failed — select and copy manually.",true)}ta.remove()}}
+
+/* ---------- Cohort seat + board ---------- */
+var boardFilter="All";
+function renderSeat(){var s=load(LS.seat,null),box=document.getElementById("cohortCard");
+ if(!s){box.innerHTML='<p class="small">No seat claimed yet on this device.</p>';return}
+ box.innerHTML='<div class="notice" style="margin-bottom:0"><span class="tag">Seat claimed</span><h3 style="margin-top:8px">'+esc(s.name)+'</h3><p class="small">'+esc(s.campus)+(s.studio?" · "+esc(s.studio):"")+(s.cohort?"<br>"+esc(s.cohort):"")+'<br>Checked in since '+esc(s.since)+'</p></div>';
+ document.getElementById("cName").value=s.name||"";document.getElementById("cCampus").value=s.campus||"EMDEXTER University";
+ document.getElementById("cStudio").value=s.studio||"";document.getElementById("cCohort").value=s.cohort||""}
+document.getElementById("cohortForm").addEventListener("submit",function(e){e.preventDefault();
+ var prev=load(LS.seat,null);
+ var s={name:document.getElementById("cName").value.trim(),campus:document.getElementById("cCampus").value,
+  studio:document.getElementById("cStudio").value.trim(),cohort:document.getElementById("cCohort").value.trim(),
+  since:(prev&&prev.since)||today()};
+ if(!s.name)return;save(LS.seat,s);renderSeat();setStatus("cohortStatus","Seat saved, "+s.name+". Welcome to the cohort.")});
+function renderBoard(){var posts=load(LS.board,[]),list=document.getElementById("boardList");
+ var shown=posts.filter(function(p){return boardFilter==="All"||p.kind===boardFilter});
+ if(!shown.length){list.innerHTML='<p class="small">Nothing pinned here yet. The first honest check-in sets the standard — make it yours.</p>';return}
+ list.innerHTML=shown.map(function(p){var i=posts.indexOf(p);
+  return '<div class="boarditem"><p class="meta">'+esc(p.kind)+' · '+esc(p.date)+' · '+esc(p.author)+(p.campus?" · "+esc(p.campus):"")+'</p><p>'+esc(p.text)+'</p><button class="btn ghost small" type="button" data-del-board="'+i+'">Remove</button></div>'}).join("");
+ list.querySelectorAll("[data-del-board]").forEach(function(b){b.addEventListener("click",function(){
+  var posts2=load(LS.board,[]);posts2.splice(+b.getAttribute("data-del-board"),1);save(LS.board,posts2);renderBoard()})})}
+document.getElementById("boardForm").addEventListener("submit",function(e){e.preventDefault();
+ var seat=load(LS.seat,null),text=document.getElementById("bText").value.trim();if(!text)return;
+ var posts=load(LS.board,[]);posts.unshift({kind:document.getElementById("bKind").value,text:text,date:today(),
+  author:seat?seat.name:"House member",campus:seat?seat.campus:""});
+ save(LS.board,posts);document.getElementById("bText").value="";renderBoard();
+ setStatus("boardStatus","Pinned to your board. Copy it to Threads when you're ready to be seen.")});
+document.getElementById("boardFilters").addEventListener("click",function(e){var b=e.target.closest("[data-filter]");if(!b)return;
+ boardFilter=b.getAttribute("data-filter");
+ this.querySelectorAll(".chip").forEach(function(c){c.setAttribute("aria-pressed",c===b?"true":"false")});renderBoard()});
+document.getElementById("copyCheckin").addEventListener("click",function(){var posts=load(LS.board,[]);
+ if(!posts.length){setStatus("boardStatus","Pin a post first, then copy it.",true);return}
+ var p=posts[0];copyText("♛ House of Kong — "+p.kind+"\n"+p.text+"\n#HouseOfKong","boardStatus","Copied — paste it into Threads @chimp_magnettrillionaireclub.")});
+
+/* ---------- Weekly prompts ---------- */
+var PROMPTS=[
+ ["Name the artefact","In one sentence: what will exist in 12 weeks that does not exist today? A launched offer, a defended portfolio, a rebuilt body, a found voice, a danced round.","Evidence: the sentence itself, dated. Vague goals don't graduate."],
+ ["Baseline, honestly","Measure where you actually are — revenue, savings, reps, weight, minutes of practice, one filmed round. No rounding in your favour.","Evidence: a number, a photo, or a clip you can compare against in Week 12."],
+ ["Steal like a student","Study one master in your studio. Break down exactly what they do that you don't — then drill the smallest piece of it.","Evidence: your breakdown notes + one rep, draft or round copying the piece."],
+ ["Ship the ugly first version","Put version one in front of a real human: a customer, a training partner, a cypher, a friend who will tell you the truth.","Evidence: what you shipped, who saw it, and the harshest useful thing they said."],
+ ["Find your leak","Where is the effort draining away — money, time, energy, attention, practice quality? Plug one leak this week.","Evidence: the leak named, the plug installed, the before/after number."],
+ ["Teach it to lock it","Teach one thing you've learned to someone one step behind you. If you can't explain it simply, you don't own it yet.","Evidence: who you taught, what they can now do, what teaching exposed in you."],
+ ["Halfway audit","Weeks 1–6 on the table. What is working, what is theatre, what gets cut? Re-aim the artefact if the evidence demands it.","Evidence: keep / cut / change list with reasons."],
+ ["Raise the standard","Deliberately make it harder: heavier, faster, public, paid, judged. Comfort is where Semester 2 goes to die.","Evidence: the harder condition you chose and how you scored under it."],
+ ["Build in public","Post the work where the House can see it — Threads check-in, showcase draft, practice clip. Let witnesses raise your standard.","Evidence: the link or a copy of what you posted."],
+ ["Defend your choices","Someone challenges your approach. Answer with sources, numbers and reps — not feelings. Where are they right?","Evidence: the challenge, your defence, and one thing you changed because of it."],
+ ["Polish the artefact","Final pass: presentation, clarity, form, finish. The work should look like the person you're becoming.","Evidence: before/after of the artefact itself."],
+ ["Graduation & the give-back","Present the finished artefact, state the before → after plainly, and name how you'll mentor the next cohort.","Evidence: your showcase submission + one give-back commitment."]];
+var curWeek=1;
+function promptState(){return load(LS.prompts,{})}
+function renderWeeks(){var st=promptState(),box=document.getElementById("weekDots");box.innerHTML="";
+ PROMPTS.forEach(function(_,i){var w=i+1,b=document.createElement("button");b.type="button";b.textContent=w;
+  b.setAttribute("aria-label","Week "+w+(st[w]&&st[w].done?" (done)":""));
+  b.setAttribute("aria-pressed",w===curWeek?"true":"false");
+  if(st[w]&&st[w].done)b.className="done";
+  b.addEventListener("click",function(){curWeek=w;renderWeeks();renderPrompt()});box.appendChild(b)})}
+function renderPrompt(){var p=PROMPTS[curWeek-1],st=promptState();
+ document.getElementById("promptMeta").textContent="Week "+curWeek+" of 12 — "+p[0];
+ document.getElementById("promptText").textContent=p[1];
+ document.getElementById("promptEvidence").textContent=p[2];
+ document.getElementById("promptAnswer").value=(st[curWeek]&&st[curWeek].answer)||""}
+document.getElementById("savePrompt").addEventListener("click",function(){
+ var ans=document.getElementById("promptAnswer").value.trim();
+ if(!ans){setStatus("promptStatus","Write your answer first — evidence, not vibes.",true);return}
+ var st=promptState();st[curWeek]={answer:ans,done:true,date:today()};save(LS.prompts,st);
+ renderWeeks();var done=Object.keys(st).filter(function(k){return st[k].done}).length;
+ setStatus("promptStatus","Week "+curWeek+" saved to your portfolio. "+done+" of 12 weeks done.")});
+document.getElementById("copyPrompt").addEventListener("click",function(){var p=PROMPTS[curWeek-1];
+ copyText("♛ House of Kong — Week "+curWeek+": "+p[0]+"\n"+p[1]+"\nAnswer with evidence. #HouseOfKong","promptStatus","Prompt copied for Threads.")});
+
+/* ---------- Showcase wall ---------- */
+function renderShow(){var items=load(LS.show,[]),list=document.getElementById("showList");
+ var example='<div class="wallitem"><span class="tag o">Example card</span><h3>Week 12 — the artefact speaks</h3><p class="meta">Your name · Your campus</p><p class="small">Before: where you honestly started. After: what 12 weeks of evidence shows. This card is a placeholder — the first real graduate replaces it.</p></div>';
+ if(!items.length){list.innerHTML=example;return}
+ list.innerHTML=items.map(function(s,i){var link=safeUrl(s.link);
+  return '<div class="wallitem"><span class="tag">Showcase</span><h3>'+esc(s.title)+'</h3><p class="meta">'+esc(s.name)+' · '+esc(s.campus)+' · '+esc(s.date)+'</p><p>'+esc(s.desc)+'</p>'+
+  (link?'<p><a href="'+esc(link)+'" rel="noopener">View the artefact →</a></p>':"")+
+  '<button class="btn ghost small" type="button" data-del-show="'+i+'">Withdraw this piece</button></div>'}).join("")+example;
+ list.querySelectorAll("[data-del-show]").forEach(function(b){b.addEventListener("click",function(){
+  var items2=load(LS.show,[]);items2.splice(+b.getAttribute("data-del-show"),1);save(LS.show,items2);renderShow();
+  setStatus("showStatus","Withdrawn. Consent can be taken back at any time — that's the rule.")})})}
+document.getElementById("showForm").addEventListener("submit",function(e){e.preventDefault();
+ if(!document.getElementById("sConsent1").checked||!document.getElementById("sConsent2").checked){
+  setStatus("showStatus","Both consent boxes are required — consent first, always.",true);return}
+ var items=load(LS.show,[]);
+ items.unshift({name:document.getElementById("sName").value.trim(),campus:document.getElementById("sCampus").value,
+  title:document.getElementById("sTitle").value.trim(),link:safeUrl(document.getElementById("sLink").value),
+  desc:document.getElementById("sDesc").value.trim(),consent:true,date:today()});
+ save(LS.show,items);e.target.reset();renderShow();
+ setStatus("showStatus","Pinned to your wall. Export the submission when you're ready to send it to the House.")});
+document.getElementById("exportShowcase").addEventListener("click",function(){var items=load(LS.show,[]);
+ if(!items.length){setStatus("showStatus","Nothing to export yet — pin a piece first.",true);return}
+ download("hok-showcase-submissions.json",JSON.stringify({house:"House of Kong",kind:"showcase-submissions",exported:today(),items:items},null,2));
+ setStatus("showStatus","Showcase submissions downloaded as JSON.")});
+
+/* ---------- Mentor wall ---------- */
+var MENTOR_SEATS=[
+ ["EMDEXTER — Studio Guide","Business & AI graduates who shipped in public and can review an artefact without flattery."],
+ ["Project D Lab — Forge Elder","Body, voice and mind: a supporter who keeps standards high and boundaries clear."],
+ ["Academy — Cypher Elder","A dancer who guards the circle: lineage, etiquette, and honest rounds for the next generation."]];
+document.getElementById("mentorSeats").innerHTML=MENTOR_SEATS.map(function(m){
+ return '<article class="card"><span class="tag v">Seat opening</span><h3>'+esc(m[0])+'</h3><p class="small">'+esc(m[1])+'</p><p class="tiny">Named by Dee from graduating cohorts. No self-appointed mentors.</p></article>'}).join("");
+function renderMentor(){var items=load(LS.mentor,[]),list=document.getElementById("mentorList");
+ if(!items.length){list.innerHTML="";return}
+ list.innerHTML='<h3 style="margin-top:18px">Your saved interest</h3>'+items.map(function(m,i){
+  return '<div class="wallitem"><p class="meta">'+esc(m.role)+' · '+esc(m.date)+'</p><p><strong>'+esc(m.name)+'</strong>'+(m.area?" — "+esc(m.area):"")+'</p><p class="small">'+esc(m.note)+'</p><button class="btn ghost small" type="button" data-del-mentor="'+i+'">Remove</button></div>'}).join("");
+ list.querySelectorAll("[data-del-mentor]").forEach(function(b){b.addEventListener("click",function(){
+  var items2=load(LS.mentor,[]);items2.splice(+b.getAttribute("data-del-mentor"),1);save(LS.mentor,items2);renderMentor()})})}
+document.getElementById("mentorForm").addEventListener("submit",function(e){e.preventDefault();
+ var items=load(LS.mentor,[]);
+ items.unshift({name:document.getElementById("mName").value.trim(),role:document.getElementById("mRole").value,
+  area:document.getElementById("mArea").value.trim(),note:document.getElementById("mNote").value.trim(),date:today()});
+ save(LS.mentor,items);e.target.reset();renderMentor();
+ setStatus("mentorStatus","Saved on this device. Export it with your portfolio to send it to the House.")});
+document.getElementById("exportMentor").addEventListener("click",function(){var items=load(LS.mentor,[]);
+ if(!items.length){setStatus("mentorStatus","Nothing saved yet — register your interest first.",true);return}
+ download("hok-mentor-interest.json",JSON.stringify({house:"House of Kong",kind:"mentor-interest",exported:today(),items:items},null,2));
+ setStatus("mentorStatus","Mentor interest downloaded as JSON.")});
+
+/* ---------- Portfolio export / import / print ---------- */
+function portfolioData(){return{house:"House of Kong",kind:"social-lounge-portfolio",version:1,exported:today(),
+ seat:load(LS.seat,null),board:load(LS.board,[]),prompts:load(LS.prompts,{}),
+ showcase:load(LS.show,[]),mentor:load(LS.mentor,[]),artefacts:load(LS.artefacts,[]),alumni:load(LS.alumni,null)}}
+function applyPortfolio(d){
+ if(!d||d.kind!=="social-lounge-portfolio")throw new Error("not a House portfolio");
+ save(LS.seat,d.seat||null);save(LS.board,Array.isArray(d.board)?d.board:[]);
+ save(LS.prompts,(d.prompts&&typeof d.prompts==="object")?d.prompts:{});
+ save(LS.show,Array.isArray(d.showcase)?d.showcase:[]);
+ save(LS.mentor,Array.isArray(d.mentor)?d.mentor:[]);
+ save(LS.artefacts,Array.isArray(d.artefacts)?d.artefacts:[]);
+ save(LS.alumni,(d.alumni&&typeof d.alumni==="object")?d.alumni:null);
+ renderAll()}
+function encodeCode(d){return "HOK1."+btoa(unescape(encodeURIComponent(JSON.stringify(d))))}
+function decodeCode(code){code=String(code||"").trim();
+ if(code.indexOf("HOK1.")!==0)throw new Error("code must start with HOK1.");
+ return JSON.parse(decodeURIComponent(escape(atob(code.slice(5)))))}
+function renderArtefacts(){var items=load(LS.artefacts,[]),list=document.getElementById("artefactList");
+ if(!items.length){list.innerHTML='<p class="small">No artefacts yet. Your Semester 1 capstone is page one — add it.</p>';return}
+ list.innerHTML=items.map(function(a,i){var link=safeUrl(a.link);
+  return '<div class="wallitem"><p class="meta">'+esc(a.campus)+' · '+esc(a.date)+'</p><h3>'+esc(a.title)+'</h3>'+
+  (a.reflect?'<p class="small">'+esc(a.reflect)+'</p>':"")+
+  (link?'<p><a href="'+esc(link)+'" rel="noopener">Evidence →</a></p>':"")+
+  '<button class="btn ghost small" type="button" data-del-art="'+i+'">Remove</button></div>'}).join("");
+ list.querySelectorAll("[data-del-art]").forEach(function(b){b.addEventListener("click",function(){
+  var items2=load(LS.artefacts,[]);items2.splice(+b.getAttribute("data-del-art"),1);save(LS.artefacts,items2);renderArtefacts()})})}
+document.getElementById("artefactForm").addEventListener("submit",function(e){e.preventDefault();
+ var items=load(LS.artefacts,[]);
+ items.unshift({title:document.getElementById("aTitle").value.trim(),campus:document.getElementById("aCampus").value,
+  link:safeUrl(document.getElementById("aLink").value),reflect:document.getElementById("aReflect").value.trim(),date:today()});
+ save(LS.artefacts,items);e.target.reset();renderArtefacts();
+ setStatus("artefactStatus","Artefact added. Generate an export code to carry your portfolio anywhere.")});
+document.getElementById("genCode").addEventListener("click",function(){
+ document.getElementById("portCode").value=encodeCode(portfolioData());
+ setStatus("portStatus","Export code generated — copy it somewhere safe. It holds your whole Lounge portfolio.")});
+document.getElementById("copyCode").addEventListener("click",function(){var v=document.getElementById("portCode").value;
+ if(!v){setStatus("portStatus","Generate the code first.",true);return}
+ copyText(v,"portStatus","Portfolio code copied. Keep it like a key.")});
+document.getElementById("downloadJson").addEventListener("click",function(){
+ download("hok-portfolio.json",JSON.stringify(portfolioData(),null,2));
+ setStatus("portStatus","Portfolio downloaded as hok-portfolio.json.")});
+document.getElementById("doImport").addEventListener("click",function(){
+ try{var d=decodeCode(document.getElementById("importCode").value);
+  if(!window.confirm("Importing replaces this device's Lounge data. Continue?"))return;
+  applyPortfolio(d);document.getElementById("importCode").value="";
+  setStatus("portStatus","Portfolio imported. Welcome back to the Lounge.");
+ }catch(err){setStatus("portStatus","That code didn't import — check it starts with HOK1. and was copied in full.",true)}});
+document.getElementById("importFile").addEventListener("change",function(){var f=this.files[0];if(!f)return;
+ var r=new FileReader();r.onload=function(){try{var d=JSON.parse(String(r.result));
+   if(!window.confirm("Importing replaces this device's Lounge data. Continue?"))return;
+   applyPortfolio(d);setStatus("portStatus","Portfolio JSON imported. Welcome back.");
+  }catch(err){setStatus("portStatus","That file isn't a House portfolio JSON.",true)}};
+ r.readAsText(f);this.value=""});
+document.getElementById("clearAll").addEventListener("click",function(){
+ if(!window.confirm("Clear ALL Lounge data on this device? Export first if you want to keep it."))return;
+ Object.keys(LS).forEach(function(k){try{localStorage.removeItem(LS[k])}catch(e){}});
+ document.getElementById("portCode").value="";renderAll();
+ setStatus("portStatus","Cleared. A clean seat in the Lounge.")});
+document.getElementById("printPort").addEventListener("click",function(){var d=portfolioData(),h="";
+ h+="<h1>♛ House of Kong — Portfolio</h1>";
+ if(d.seat)h+="<p><strong>"+esc(d.seat.name)+"</strong> · "+esc(d.seat.campus)+(d.seat.studio?" · "+esc(d.seat.studio):"")+(d.seat.cohort?"<br>"+esc(d.seat.cohort):"")+"</p>";
+ h+="<p>Exported "+esc(d.exported)+"</p><h2>Artefacts</h2>";
+ h+=d.artefacts.length?d.artefacts.map(function(a){return '<div class="pitem"><strong>'+esc(a.title)+"</strong> — "+esc(a.campus)+" · "+esc(a.date)+(a.reflect?"<br>"+esc(a.reflect):"")+(safeUrl(a.link)?"<br>"+esc(a.link):"")+"</div>"}).join(""):"<p>None yet.</p>";
+ h+="<h2>Weekly prompt answers</h2>";
+ var weeks=Object.keys(d.prompts).sort(function(a,b){return a-b});
+ h+=weeks.length?weeks.map(function(w){return '<div class="pitem"><strong>Week '+esc(w)+" — "+esc((PROMPTS[w-1]||[""])[0])+"</strong><br>"+esc(d.prompts[w].answer)+"</div>"}).join(""):"<p>None yet.</p>";
+ h+="<h2>Showcase</h2>";
+ h+=d.showcase.length?d.showcase.map(function(s){return '<div class="pitem"><strong>'+esc(s.title)+"</strong> — "+esc(s.campus)+"<br>"+esc(s.desc)+"</div>"}).join(""):"<p>None yet.</p>";
+ h+="<h2>Alumni &amp; mentor record</h2>";
+ h+=d.alumni?'<div class="pitem"><strong>'+esc(d.alumni.name||"")+"</strong> — "+esc(d.alumni.floor||"")+(d.alumni.capstone?"<br>Capstone: "+esc(d.alumni.capstone):"")+((d.alumni.helpWith&&d.alumni.helpWith.length)?"<br>Can help with: "+esc(d.alumni.helpWith.join(", ")):"")+(d.alumni.availability?"<br>Availability: "+esc(d.alumni.availability):"")+(d.alumni.teachBack?"<br>Teach-back: done or ready":"")+"</div>":"<p>None yet.</p>";
+ h+="<h2>Cohort board</h2>";
+ h+=d.board.length?d.board.map(function(p){return '<div class="pitem"><strong>'+esc(p.kind)+"</strong> · "+esc(p.date)+"<br>"+esc(p.text)+"</div>"}).join(""):"<p>None yet.</p>";
+ document.getElementById("printArea").innerHTML=h;window.print()});
+
+/* ---------- Search & glossary starter ---------- */
+var GLOSSARY=[
+ ["House","Cohort","Your intake group moving through the 12 weeks together — same prompts, same rhythm, individual pace never punished.","#cohort"],
+ ["House","Capstone","The finishing artefact of a course or studio: the thing you can point at and defend.","#showcase"],
+ ["House","Artefact","Real evidence of capability — a launched offer, a portfolio, a clip, a result — not a quiz score.","#portfolio"],
+ ["House","Portfolio code","Your whole Lounge record as one portable HOK1. code. Export it, keep it like a key, import it on any device.","#portfolio"],
+ ["House","Showcase","The consent-first wall where graduates pin finished work. Nothing is shown without permission; withdrawal is always allowed.","#showcase"],
+ ["House","Mentor","A graduate or elder approved by Dee who reviews work and keeps standards. Never self-appointed, never a substitute professional.","#mentors"],
+ ["House","Hall","One room of learning in a campus course. Semester 1 holds 468 halls across the three campuses.","#campuses"],
+ ["House","Stamp","Semester 1 completion mark. Stamps prove you finished; Semester 2 artefacts prove what you can do.","#portfolio"],
+ ["EMDEXTER","Run It in Public","Business studio: build the offer where witnesses can see it, week by week.","https://punisherxd606-sudo.github.io/thehouseofkong/campuses/emdexter.html"],
+ ["EMDEXTER","Burn rate","How fast a business spends cash before it runs out. Know it before it knows you.","https://emdexter.blogspot.com/"],
+ ["EMDEXTER","Build, Measure, Defend","AI studio: ship something real, measure it honestly, defend your choices with evidence.","https://punisherxd606-sudo.github.io/thehouseofkong/campuses/emdexter.html"],
+ ["EMDEXTER","Custody","Who actually holds your crypto keys — and therefore your coins. Not your keys, not your coins.","https://emdexter.blogspot.com/"],
+ ["EMDEXTER","Diversification","Spreading risk so one bad call can't end the whole portfolio.","https://emdexter.blogspot.com/"],
+ ["Project D Lab","Progressive overload","Gradually asking the body for a little more — load, reps, or quality — so it adapts.","https://projectdlab.blogspot.com/"],
+ ["Project D Lab","The Forge","Project D Lab's training pillar and library of practical guides.","https://projectdlab.blogspot.com/"],
+ ["Project D Lab","Sovereign Year","Self Development studio: design a year you actually own, then live it in public.","https://punisherxd606-sudo.github.io/thehouseofkong/campuses/projectdlab.html"],
+ ["Project D Lab","Voice Studio","Communication studio: find the voice, then use it where it counts.","https://punisherxd606-sudo.github.io/thehouseofkong/campuses/projectdlab.html"],
+ ["Project D Lab","Supportive Community","Mental Health studio: trained supporters, clear boundaries, professionals for anything beyond support.","https://punisherxd606-sudo.github.io/thehouseofkong/campuses/projectdlab.html"],
+ ["Academy","Cypher","The circle. Dancers enter one at a time, answer the music and each other, and honour the etiquette of the round.","https://punisherxd606-sudo.github.io/thehouseofkong/campuses/academy.html"],
+ ["Academy","Toprock / Footwork / Freeze","Breaking's standing dance, floor patterns, and held poses — the grammar of a round.","https://punisherxd606-sudo.github.io/thehouseofkong/campuses/academy.html"],
+ ["Academy","Hit (popping)","The sharp muscle contraction that makes popping pop — timed to the beat, clean and sudden.","https://punisherxd606-sudo.github.io/thehouseofkong/campuses/academy.html"],
+ ["Academy","Lock / Point (locking)","Locking's freeze-and-point vocabulary: big, funky, characterful, precise.","https://punisherxd606-sudo.github.io/thehouseofkong/campuses/academy.html"],
+ ["Academy","Jacking (house)","House dance's torso groove — the engine under the footwork.","https://punisherxd606-sudo.github.io/thehouseofkong/campuses/academy.html"],
+ ["Academy","Buck (krump)","Krump's raw, chest-led power and release — controlled intensity, never actual aggression.","https://punisherxd606-sudo.github.io/thehouseofkong/campuses/academy.html"],
+ ["Routes","EMDEXTER campus","Business · AI · Cryptocurrency · Investing — enter the halls.","https://punisherxd606-sudo.github.io/thehouseofkong/campuses/emdexter.html"],
+ ["Routes","Project D Lab campus","Self Development · Bodybuilding · Communication · Mental Health — enter the halls.","https://punisherxd606-sudo.github.io/thehouseofkong/campuses/projectdlab.html"],
+ ["Routes","Kong Dance Academy","Breaking · Popping · Locking · House · Krump — enter the circle.","https://punisherxd606-sudo.github.io/thehouseofkong/campuses/academy.html"],
+ ["Routes","EMDEXTER blog","Daily writing on business, AI, crypto and investing.","https://emdexter.blogspot.com/"],
+ ["Routes","Project D Lab blog","Daily writing on self development, training, communication and mental health.","https://projectdlab.blogspot.com/"],
+ ["Routes","DanceKnightPrime blog","The dance and House writing that feeds the Academy.","https://danceknightprime.blogspot.com/"],
+ ["Routes","Threads — @chimp_magnettrillionaireclub","The House in public: daily posts, cohort check-ins, weekly prompts.","https://www.threads.com/@chimp_magnettrillionaireclub"],
+ ["Routes","Weekly prompts","The 12-week cohort rhythm, one evidence-based prompt at a time.","#prompts"],
+ ["House","Alumni","A graduate with a finished artefact on record. Alumni keep walking — House Project, Semester 2, Bridges, teach-back — and proven alumni may be invited by Dee to mentor.","#alumni-mentors"],
+ ["House","House Project","One project across all three floors — Study, Forge and Stage as one House. The strongest alumni proof and the clearest path to a mentor invitation.","emdexter.html#/house-project"],
+ ["Routes","House Code","Consent, credit, critique and boundaries — how we treat each other in here.","#housecode"]];
+var gFilter="All";
+function renderGlossary(){var q=document.getElementById("gSearch").value.trim().toLowerCase();
+ var rows=GLOSSARY.filter(function(g){return (gFilter==="All"||g[0]===gFilter)&&
+  (!q||(g[1]+" "+g[2]+" "+g[0]).toLowerCase().indexOf(q)>-1)});
+ document.getElementById("gCount").textContent=rows.length+" of "+GLOSSARY.length+" entries";
+ document.getElementById("gList").innerHTML=rows.length?rows.map(function(g){
+  return "<div><dt>"+esc(g[1])+' <span class="tag o">'+esc(g[0])+"</span></dt><dd>"+esc(g[2])+
+  (g[3]?' <a href="'+esc(g[3])+'">Open →</a>':"")+"</dd></div>"}).join("")
+  :"<div><dt>Nothing found</dt><dd>Try a shorter word — or ask on the cohort board. The glossary grows each semester.</dd></div>"}
+document.getElementById("gSearch").addEventListener("input",renderGlossary);
+document.getElementById("gChips").addEventListener("click",function(e){var b=e.target.closest("[data-g]");if(!b)return;
+ gFilter=b.getAttribute("data-g");
+ this.querySelectorAll(".chip").forEach(function(c){c.setAttribute("aria-pressed",c===b?"true":"false")});renderGlossary()});
+
+function renderAll(){renderSeat();renderBoard();renderWeeks();renderPrompt();renderShow();renderMentor();renderArtefacts();renderGlossary();if(window.hokRenderAlumni)window.hokRenderAlumni()}
+renderAll();
+</script>
+<script data-hok-phase3="alumni-mentor-script">
+(function(){
+"use strict";
+if(window.__hokPhase3Alumni)return;window.__hokPhase3Alumni=true;
+var KEY="hok-alumni-mentor";
+var form=document.getElementById("alumni-mentor-form");
+if(!form||form.getAttribute("data-hok-bound")==="1")return;
+form.setAttribute("data-hok-bound","1");
+function load(){try{var v=localStorage.getItem(KEY);var r=v?JSON.parse(v):null;return (r&&typeof r==="object")?r:null}catch(e){return null}}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function setStatus(msg,err){var el=document.getElementById("amStatus");if(el){el.textContent=msg;el.className="status"+(err?" err":"")}}
+function render(){
+ var r=load(),box=document.getElementById("amSummary");
+ document.getElementById("amName").value=r?(r.name||""):"";
+ var floor=document.getElementById("amFloor");
+ if(r&&r.floor){for(var i=0;i<floor.options.length;i++){if(floor.options[i].value===r.floor)floor.selectedIndex=i}}
+ document.getElementById("amCapstone").value=r?(r.capstone||""):"";
+ var help=(r&&Array.isArray(r.helpWith))?r.helpWith:[];
+ form.querySelectorAll('input[name="amHelp"]').forEach(function(cb){cb.checked=help.indexOf(cb.value)>-1});
+ document.getElementById("amAvailability").value=r?(r.availability||""):"";
+ document.getElementById("amTeachBack").checked=!!(r&&r.teachBack);
+ document.getElementById("amCode").checked=!!(r&&r.codeAck);
+ if(!box)return;
+ if(!r){box.innerHTML='<p class="small">No alumni record saved on this device yet. Graduates: record yours here, and it will appear in your Dorm and travel inside your portfolio export and Dorm Key.</p>';return}
+ box.innerHTML='<div class="notice" style="margin-bottom:0"><span class="tag">Alumni record saved</span>'
+  +'<h3 style="margin-top:8px">'+esc(r.name||"House member")+'</h3>'
+  +'<p class="small">'+esc(r.floor||"")+(r.capstone?"<br>Capstone: "+esc(r.capstone):"")
+  +(help.length?"<br>Can help with: "+esc(help.join(", ")):"")
+  +(r.availability?"<br>Availability: "+esc(r.availability):"")
+  +(r.teachBack?"<br>Teach-back: done or ready":"")
+  +(r.updated?"<br>Updated "+esc(r.updated):"")+'</p>'
+  +'<p class="tiny">Interest recorded is not an appointment — Dee approves and names every mentor. Check your status in <a href="dorm.html">your Dorm</a>.</p></div>';
+}
+window.hokRenderAlumni=render;
+form.addEventListener("submit",function(e){
+ e.preventDefault();
+ var name=document.getElementById("amName").value.trim();
+ if(!name){setStatus("Add your name first — Dee names mentors, so she needs to know who is putting a hand up.",true);return}
+ if(!document.getElementById("amCode").checked){setStatus("Please read and acknowledge the Mentor Code first.",true);return}
+ var help=[];form.querySelectorAll('input[name="amHelp"]:checked').forEach(function(cb){help.push(cb.value)});
+ var prev=load();
+ var record={name:name,floor:document.getElementById("amFloor").value,
+  capstone:document.getElementById("amCapstone").value.trim(),helpWith:help,
+  availability:document.getElementById("amAvailability").value.trim(),
+  teachBack:document.getElementById("amTeachBack").checked,codeAck:true,
+  date:(prev&&prev.date)||new Date().toISOString().slice(0,10),
+  updated:new Date().toISOString().slice(0,10)};
+ try{localStorage.setItem(KEY,JSON.stringify(record))}catch(err){setStatus("This device would not save the record — export your portfolio first, then try again.",true);return}
+ render();
+ setStatus("Alumni record saved on this device, "+name+". It is in your Dorm, your portfolio export and your Dorm Key. Export your portfolio when you are ready to send it to the House.");
+});
+document.getElementById("amClear").addEventListener("click",function(){
+ if(!load()){setStatus("Nothing to clear — no record saved yet.",true);return}
+ if(!window.confirm("Clear your alumni record on this device? Your portfolio exports and Dorm Keys keep their copies."))return;
+ try{localStorage.removeItem(KEY)}catch(e){}
+ render();setStatus("Alumni record cleared on this device.");
+});
+window.addEventListener("storage",function(e){if(e.key===KEY)render()});
+render();
+})();
+</script>
+<div id="hok-byline" style="position:fixed;left:12px;bottom:12px;z-index:9998;background:rgba(10,8,4,.88);color:#f5c518;border:1px solid #6b5420;border-radius:999px;padding:7px 14px;font:600 12px/1.2 system-ui,sans-serif;letter-spacing:.08em">HOUSE OF KONG · By Neal Lloyd</div><style>
+#hok-hub{position:fixed;right:14px;bottom:14px;z-index:10000;font-family:system-ui,-apple-system,sans-serif}
+#hok-hub-btn{display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,#f5c518,#d4a017);color:#111;border:2px solid rgba(255,255,255,.55);padding:12px 18px;border-radius:999px;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 8px 28px rgba(0,0,0,.55)}
+#hok-hub-menu{position:absolute;right:0;bottom:58px;width:230px;background:rgba(16,12,6,.97);border:1px solid #b8912f;border-radius:18px;padding:10px;box-shadow:0 18px 50px rgba(0,0,0,.65);opacity:0;transform:translateY(10px) scale(.97);transform-origin:bottom right;pointer-events:none;transition:.22s ease}
+#hok-hub.open #hok-hub-menu{opacity:1;transform:none;pointer-events:auto}
+#hok-hub-menu a{display:flex;align-items:center;gap:10px;color:#f3ead8;text-decoration:none;font-weight:700;font-size:14px;padding:11px 12px;border-radius:12px}
+#hok-hub-menu a:hover,#hok-hub-menu a:focus{background:rgba(245,197,24,.16)}
+#hok-hub-menu .ic{font-size:19px;width:24px;text-align:center}
+#hok-hub-btn.pulse{animation:hokHubPulse 1.6s ease-in-out infinite}
+@keyframes hokHubPulse{0%,100%{box-shadow:0 8px 28px rgba(0,0,0,.55),0 0 0 0 rgba(245,197,24,.55)}50%{box-shadow:0 8px 28px rgba(0,0,0,.55),0 0 0 12px rgba(245,197,24,0)}}
+@media(prefers-reduced-motion:reduce){#hok-hub-btn.pulse{animation:none}}
+#hok-hub-head{color:#f5c518;font-size:11px;letter-spacing:.22em;font-weight:800;padding:4px 12px 8px}
+@media(max-width:640px){#hok-hub{right:10px;bottom:10px}#hok-hub-btn{padding:11px 15px;font-size:14px}#hok-hub-menu{width:min(230px,calc(100vw - 20px))}}
+</style>
+<div id="hok-hub">
+<div id="hok-hub-menu" role="menu" aria-label="House Hub menu">
+<div id="hok-hub-head">HOUSE HUB</div>
+<a href="emdexter.html"><span class="ic">🏛️</span>EMDEXTER University</a>
+<a href="projectdlab.html"><span class="ic">🔥</span>Project D Lab</a>
+<a href="academy.html"><span class="ic">🪩</span>Dance Academy</a>
+<a href="semester-2.html"><span class="ic">🎓</span>Semester 2 Studios</a>
+<a href="social-lounge.html"><span class="ic">👑</span>Social Lounge</a>
+<a href="dorm.html"><span class="ic">🚪</span>My Dorm</a>
+</div>
+<button id="hok-hub-btn" aria-haspopup="true" aria-expanded="false" aria-label="Open House Hub menu">👑 House Hub</button>
+</div>
+<script>
+(function(){var h=document.getElementById('hok-hub'),b=document.getElementById('hok-hub-btn');if(!h||!b)return;
+var seen=false;try{seen=localStorage.getItem('hok-hub-seen')==='1';}catch(e){}
+var timer=null;
+function label(o){b.innerHTML=o?'✕ Close':(seen?'👑 House Hub':'👑 House Hub — tap to explore');b.classList.toggle('pulse',!seen&&!o);}
+function arm(){clearTimeout(timer);if(h.classList.contains('open'))timer=setTimeout(function(){set(false);},8000);}
+function set(o){h.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');label(o);arm();}
+label(false);
+b.addEventListener('click',function(e){e.stopPropagation();if(!seen){seen=true;try{localStorage.setItem('hok-hub-seen','1');}catch(err){}}set(!h.classList.contains('open'));});
+['pointerdown','pointerover','touchstart','focusin','keydown'].forEach(function(ev){h.addEventListener(ev,function(){arm();},{passive:true});});
+document.addEventListener('click',function(e){if(!h.contains(e.target))set(false);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});})();
+</script><section style="max-width:980px;margin:18px auto;padding:20px;background:linear-gradient(#fff8e6,#f3dfae);border:3px solid #c9a227;border-radius:20px;color:#111;-webkit-text-fill-color:#111;font-family:Georgia,serif">
+<h2 style="color:#111;margin:.2em 0">👑 Trillionaire Club Gallery</h2>
+<p style="color:#111;line-height:1.55">Walk the immersive 3D gallery of House of Kong Instagram reels — King's Gallery ring, themed rooms, tap to play. By Neal Lloyd.</p>
+<p><a href="trillionaire-club-gallery.html" style="display:inline-block;background:#111;color:#f6d365;-webkit-text-fill-color:#f6d365;border:2px solid #c9a227;border-radius:999px;padding:12px 20px;font-weight:bold;text-decoration:none">Enter the Gallery →</a></p>
+</section>
+</body>
+</html>
