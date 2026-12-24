@@ -23,11 +23,23 @@ button.on{background:#c9a227;color:#111!important;-webkit-text-fill-color:#111}
 .tile img{width:100%;aspect-ratio:9/13;object-fit:cover;display:block;background:linear-gradient(160deg,#6b4e00,#111)}
 .tile div{padding:11px}.tile b{color:#f6d365;font-size:16px;display:block}.tile span{font-size:13px;color:#fff8e6;line-height:1.4;display:block;margin-top:4px}
 .foot{text-align:center;color:#f6d365;-webkit-text-fill-color:#f6d365;padding:18px}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.pillar{background:#fff8e6;color:#111!important;-webkit-text-fill-color:#111;border:2px solid #c9a227;border-radius:16px;padding:16px;text-align:center}
+.pillar h3{color:#111!important;-webkit-text-fill-color:#111;margin:4px 0}
+.pillar p{color:#111!important;-webkit-text-fill-color:#111;font-size:14px}
+.pillar .btn{margin:4px 2px}
+@media(max-width:640px){.pillars{grid-template-columns:1fr}}
 @media(max-width:640px){.stage{height:410px}.ring{width:160px;height:290px}.grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}button,.btn{padding:11px 14px}}
 </style></head><body><div class="wrap"><section class="card">
 <div>👑 HOUSE OF KONG · By Neal Lloyd</div>
 <h1>Trillionaire Club Gallery</h1>
 <p class="sub">An immersive 3D gallery of real reels from <b>@chimp_magnettrillionaireclub</b> — 39 unique portals from the latest 72 reels, duplicates folded. Spin the King's Gallery ring, tap a portal to play, then continue deeper into the House. No autoplay sound.</p>
+<h2>👑 The Three Pillars of the House</h2>
+<div class="pillars">
+<div class="pillar"><h3>📚 The Study — EMDEXTER</h3><p>Business · AI · Cryptocurrency · Investing</p><a class="btn" href="https://emdexter.blogspot.com/">EMDEXTER blog →</a><a class="btn alt" href="emdexter.html">University →</a></div>
+<div class="pillar"><h3>🔥 The Forge — Project D Lab</h3><p>Self Development · Bodybuilding · Communication · Mental Health</p><a class="btn" href="https://projectdlab.blogspot.com/">Project D Lab blog →</a><a class="btn alt" href="projectdlab.html">University →</a></div>
+<div class="pillar"><h3>🪩 The Stage — DanceKnightPrime</h3><p>Breaking · Popping · Locking · House · Krump</p><a class="btn" href="https://danceknightprime.blogspot.com/">DanceKnightPrime blog →</a><a class="btn alt" href="academy.html">Dance Academy →</a></div>
+</div>
 <h2>👑 King's Gallery — featured ring</h2>
 <div class="stage" id="stage"><div class="ring" id="ring"></div></div>
 <div class="controls"><button onclick="spin(-1)">← Spin</button><button class="alt" onclick="playFront()">▶ Play front reel</button><button onclick="spin(1)">Spin →</button></div>
