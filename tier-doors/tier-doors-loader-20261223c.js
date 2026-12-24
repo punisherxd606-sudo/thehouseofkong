@@ -126,3 +126,16 @@ var bf=document.createElement('script');bf.async=true;bf.src='https://subscribe-
 function mountBeehiiv(){var c=document.getElementById('hok-beehiiv-form');if(c&&!c.dataset.mounted){c.dataset.mounted='1';c.appendChild(bf);}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mountBeehiiv);else mountBeehiiv();setTimeout(mountBeehiiv,800);
 })();
+/* Premium offers polish Dee 2026-12-25 */
+(function(){'use strict';if(['emdexter.blogspot.com','projectdlab.blogspot.com','danceknightprime.blogspot.com'].indexOf(location.hostname)<0)return;
+var css='#hok-tier-doors,#hok-subscribe{font-family:Georgia,\'Times New Roman\',serif}'
++'#hok-tier-doors .hok-td-card{border-radius:22px;transition:transform .25s ease,box-shadow .25s ease}#hok-tier-doors .hok-td-card:hover{transform:translateY(-4px);box-shadow:0 22px 48px rgba(0,0,0,.6),0 0 0 2px rgba(212,175,55,.55)}'
++'#hok-tier-doors .hok-td-head h2{letter-spacing:4px;text-shadow:0 2px 14px rgba(212,175,55,.45)}#hok-tier-doors .hok-td-head img{box-shadow:0 0 0 4px rgba(212,175,55,.35),0 10px 28px rgba(0,0,0,.55)}'
++'#hok-nft,.hok-aes,#hok-subscribe .hok-sub-card{background:linear-gradient(180deg,#fbf3dd,#f3e3b8 55%,#ecd9ae)!important;border:2px solid #d4af37!important;outline:1px solid rgba(138,109,31,.55);outline-offset:-9px;border-radius:22px!important;box-shadow:0 24px 54px rgba(0,0,0,.55),inset 0 1px 0 #fff8e6}'
++'#hok-nft h3,.hok-aes h2,#hok-subscribe h2{text-align:center;letter-spacing:2px;text-transform:uppercase}'
++'#hok-nft .nft-head img,.hok-aes .logo,#hok-subscribe .hok-sub-logo{box-shadow:0 0 0 5px rgba(212,175,55,.35),0 12px 30px rgba(0,0,0,.45)}'
++'#hok-nft .nft-grid>div{background:rgba(255,252,240,.65);border:1px solid rgba(138,109,31,.45);border-radius:16px;padding:14px;text-align:center}'
++'#hok-nft .nft-btn,.hok-aes button{background:linear-gradient(180deg,#2a2110,#111)!important;color:#f5d67b!important;-webkit-text-fill-color:#f5d67b!important;border:1px solid #d4af37!important;letter-spacing:1px;box-shadow:0 10px 24px rgba(0,0,0,.35)}'
++'#hok-subscribe .hok-sub-price{text-shadow:0 2px 0 #fff8e6;letter-spacing:1px}#hok-subscribe .hok-sub-btn{background:linear-gradient(180deg,#0e8a3c,#0a6b2d)!important;box-shadow:0 14px 30px rgba(10,107,45,.4);letter-spacing:1px}'
++'@media(max-width:640px){#hok-nft,.hok-aes{outline-offset:-6px}#hok-nft h3,.hok-aes h2{font-size:20px;letter-spacing:1px}}';
+var st=document.createElement('style');st.id='hok-premium-offers';st.textContent=css;document.head.appendChild(st);})();
