@@ -139,3 +139,9 @@ var css='#hok-tier-doors,#hok-subscribe{font-family:Georgia,\'Times New Roman\',
 +'#hok-subscribe .hok-sub-price{text-shadow:0 2px 0 #fff8e6;letter-spacing:1px}#hok-subscribe .hok-sub-btn{background:linear-gradient(180deg,#0e8a3c,#0a6b2d)!important;box-shadow:0 14px 30px rgba(10,107,45,.4);letter-spacing:1px}'
 +'@media(max-width:640px){#hok-nft,.hok-aes{outline-offset:-6px}#hok-nft h3,.hok-aes h2{font-size:20px;letter-spacing:1px}}';
 var st=document.createElement('style');st.id='hok-premium-offers';st.textContent=css;document.head.appendChild(st);})();
+/* 20261225 cache-bust: NFT form off mainpage; subscription title bold centred premium */
+(function(){var css='#hok-aes-subscriber h2{font-family:Georgia,\'Playfair Display\',\'Times New Roman\',serif!important;font-weight:900!important;text-align:center!important;letter-spacing:2px!important;text-transform:uppercase!important;font-size:clamp(22px,4vw,32px)!important;color:#111!important;-webkit-text-fill-color:#111!important;margin:10px auto 4px!important}'
++'#hok-aes-subscriber>p{font-family:Georgia,\'Playfair Display\',\'Times New Roman\',serif!important;font-weight:800!important;text-align:center!important;letter-spacing:1px!important;font-size:clamp(15px,2.6vw,19px)!important;color:#111!important;-webkit-text-fill-color:#111!important;margin:2px auto 12px!important}'
++'#hok-subscribe h2{font-family:Georgia,\'Playfair Display\',\'Times New Roman\',serif!important;font-weight:900!important;text-align:center!important}';
+var st=document.createElement('style');st.id='hok-20261225-premium-title';st.textContent=css;(document.head||document.documentElement).appendChild(st);})();
+
