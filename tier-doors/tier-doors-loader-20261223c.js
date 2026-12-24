@@ -80,7 +80,7 @@ var css='.hok-aes{background:linear-gradient(180deg,#f6ecd2,#ecd9ae);color:#111!
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 function load(room,cb){if(window.HOK_AESTHETIC&&window.HOK_AESTHETIC[room])return cb(window.HOK_AESTHETIC[room]);var s=document.createElement('script');s.src=BASE+room+'.js?v=20261224';s.onload=function(){cb((window.HOK_AESTHETIC||{})[room]||[]);};document.head.appendChild(s);}
 function banner(room,title,sub){if(document.getElementById('hok-aes-'+room))return;load(room,function(a){if(!a.length||document.getElementById('hok-aes-'+room))return;var sec=document.createElement('section');sec.className='hok-aes';sec.id='hok-aes-'+room;var h='<h2>'+title+'</h2><p>'+sub+' By Neal Lloyd.</p><img class="hero" src="'+a[0]+'" alt="'+title+' hero artwork">';if(a.length>1){h+='<div class="strip">';for(var i=1;i<a.length;i++)h+='<img loading="lazy" src="'+a[i]+'" alt="'+title+' artwork '+(i+1)+'">';h+='</div>';}sec.innerHTML=h;var main=document.querySelector('.post-body,.entry-content,#main,.main,main')||document.body;main.insertBefore(sec,main.firstChild);});}
-function subscription(){var wrap=document.getElementById('hok-tier-doors');if(!wrap||document.getElementById('hok-aes-subscriber'))return false;load('subscriber',function(a){if(!a.length||document.getElementById('hok-aes-subscriber'))return;var sec=document.createElement('section');sec.className='hok-aes';sec.id='hok-aes-subscriber';sec.innerHTML='<h2>👑 House of Kong Subscription</h2><p>Premium Monday House Letter. By Neal Lloyd.</p><img class="hero" src="'+a[0]+'" alt="House of Kong subscription artwork"><div class="strip"><img loading="lazy" src="'+a[1]+'" alt="Subscription artwork 2"><img loading="lazy" src="'+a[2]+'" alt="Subscription artwork 3"></div><div class="subcard"><img class="logo" src="https://punisherxd606-sudo.github.io/thehouseofkong/doors/logo.jpg" alt="House of Kong logo"><div class="free">$0 FREE</div><p><b>THE MONDAY HOUSE LETTER</b><br>Personalised coach letter · Thought of the Day · AI + Tech · Forge Body · Mind · Latest in the House</p><p>Subscribe opens soon — pay ZERO dollars when it does. No card. No catch.</p><button disabled aria-disabled="true">SUBSCRIBE — $0 FREE · OPENING SOON</button></div>';wrap.appendChild(sec);});return true;}
+function subscription(){var wrap=document.getElementById('hok-tier-doors');if(!wrap||document.getElementById('hok-aes-subscriber'))return false;load('subscriber',function(a){if(!a.length||document.getElementById('hok-aes-subscriber'))return;var sec=document.createElement('section');sec.className='hok-aes';sec.id='hok-aes-subscriber';sec.innerHTML='<h2>👑 House of Kong Subscription</h2><p>Premium Monday House Letter. By Neal Lloyd.</p><img class="hero" src="'+a[0]+'" alt="House of Kong subscription artwork"><div class="strip"><img loading="lazy" src="'+a[1]+'" alt="Subscription artwork 2"><img loading="lazy" src="'+a[2]+'" alt="Subscription artwork 3"></div><div class="subcard"><img class="logo" src="https://punisherxd606-sudo.github.io/thehouseofkong/doors/logo.jpg" alt="House of Kong logo"><div class="free">$0 FREE</div><p><b>THE MONDAY HOUSE LETTER</b><br>Personalised coach letter · Thought of the Day · AI + Tech · Forge Body · Mind · Latest in the House</p><p>Hit Subscribe below — pay ZERO dollars. No card. No catch.</p><button onclick="var e=document.getElementById('hok-subscribe');if(e)e.scrollIntoView({behavior:'smooth'})">SUBSCRIBE — $0 FREE</button></div>';wrap.appendChild(sec);});return true;}
 function run(){var txt=(location.pathname+' '+document.title+' '+(document.body?document.body.innerText.slice(0,4000):'')).toLowerCase();
  if(host==='projectdlab.blogspot.com'&&/forge|flagship|train-like/.test(txt))banner('forge','🔥 THE FORGE','Dee approved Forge artwork.');
  if(host==='emdexter.blogspot.com'&&/money-madness|money madness|financial independence|your-super|fortnight-lever|caps-carry/.test(txt))banner('money','💰 MONEY MADNESS','Dee approved Money Madness artwork.');
@@ -89,9 +89,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 var n=0,iv=setInterval(function(){n++;if(subscription()||n>40)clearInterval(iv);},250);
 })();
 /* House of Kong — $0 FREE Monday House Letter subscribe widget (Dee approved live 24 Dec 2026)
-   Operational fallback: reader's own email app sends subscribe request to House Gmail.
-   Muse reads alerts via connected Gmail, adds to Subscriber Register, welcome reply.
-   Upgrade path: beehiiv free form replaces mailto when account created (browser signup). */
+   beehiiv form 3486a4c4-e7d6-4ade-a6c7-c1a24285fd98 (one-tap, double opt-in).
+   Gmail 0houseofkong0@gmail.com receives beehiiv alerts; Muse reads via connected Gmail, register/welcome/digest. */
 (function(){'use strict';
 var host=location.hostname;
 if(host!=='emdexter.blogspot.com'&&host!=='projectdlab.blogspot.com'&&host!=='danceknightprime.blogspot.com')return;
@@ -133,17 +132,8 @@ s.innerHTML='<div class="hok-sub-card">'
 +'<li>🧠 Self-improvement idea, quote + question</li>'
 +'<li>👑 Latest in the House roundup with links + House News first</li>'
 +'<li>📬 Every Monday. No daily flood.</li></ul>'
-+'<div class="hok-sub-grid">'
-+'<div><label>Your name</label><input id="hok-sub-name" autocomplete="name" placeholder="First name"></div>'
-+'<div><label>Your email *</label><input id="hok-sub-email" type="email" autocomplete="email" placeholder="you@email.com"></div>'
-+'<div><label>Focus</label><select id="hok-sub-focus"><option>Whole human — all of it</option><option>AI + Tech</option><option>Fitness / Forge Body</option><option>Mind / Self Improvement</option><option>Business + Money</option><option>Dance / Stage</option></select></div>'
-+'<div><label>Coach tone</label><select id="hok-sub-tone"><option>Gentle encouragement</option><option>Push me</option><option>Wisdom</option></select></div>'
-+'<div><label>Your goal</label><input id="hok-sub-goal" placeholder="e.g. get fit, build income"></div>'
-+'<div><label>Biggest challenge</label><input id="hok-sub-challenge" placeholder="e.g. consistency"></div>'
-+'</div>'
-+'<div class="hok-sub-consent"><input type="checkbox" id="hok-sub-consent"><label for="hok-sub-consent">Yes — subscribe me FREE ($0) to The Monday House Letter. I agree House of Kong may email me weekly and use my answers only to personalise my letter. Unsubscribe anytime.</label></div>'
-+'<button class="hok-sub-btn" id="hok-sub-btn">SUBSCRIBE — $0 FREE<small>Zero dollars · No card required · Opens your email to confirm</small></button>'
-+'<p class="hok-sub-msg" id="hok-sub-msg"></p>'
++'<div id="hok-beehiiv-form" style="min-height:90px"></div>'
++'<p class="hok-sub-note">One tap, $0 FREE. Check your inbox to confirm — that protects you from spam sign-ups.</p>'
 +'<p class="hok-sub-note">House of Kong · By Neal Lloyd · Free House open forever 👑</p>'
 +'</div></div>';
 function place(){
@@ -152,19 +142,7 @@ function place(){
   document.body.appendChild(s);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',place);else place();
-document.addEventListener('click',function(e){
-  if(!e.target.closest||!e.target.closest('#hok-sub-btn'))return;
-  var v=function(id){var el=document.getElementById(id);return el?el.value.trim():'';};
-  var msg=document.getElementById('hok-sub-msg');
-  var email=v('hok-sub-email');
-  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){msg.textContent='Please add a valid email so your letter can reach you.';return;}
-  if(!document.getElementById('hok-sub-consent').checked){msg.textContent='Please tick the consent box — it is FREE ($0), promise.';return;}
-  var body='SUBSCRIBE ME — $0 FREE to The Monday House Letter\n\n'
-    +'Name: '+v('hok-sub-name')+'\nEmail: '+email+'\nFocus: '+v('hok-sub-focus')
-    +'\nCoach tone: '+v('hok-sub-tone')+'\nGoal: '+v('hok-sub-goal')
-    +'\nBiggest challenge: '+v('hok-sub-challenge')
-    +'\nSource: '+location.hostname+'\nConsent: Yes, FREE ($0) weekly Monday House Letter, personalise my letter, unsubscribe anytime.';
-  msg.textContent='Opening your email — just hit Send and you are in 👑 $0 FREE.';
-  location.href='mailto:0houseofkong0@gmail.com?subject='+encodeURIComponent('SUBSCRIBE $0 FREE — Monday House Letter')+'&body='+encodeURIComponent(body);
-});
+var bf=document.createElement('script');bf.async=true;bf.src='https://subscribe-forms.beehiiv.com/v3/loader.js';bf.setAttribute('data-beehiiv-form','3486a4c4-e7d6-4ade-a6c7-c1a24285fd98');
+function mountBeehiiv(){var c=document.getElementById('hok-beehiiv-form');if(c&&!c.dataset.mounted){c.dataset.mounted='1';c.appendChild(bf);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mountBeehiiv);else mountBeehiiv();setTimeout(mountBeehiiv,800);
 })();
