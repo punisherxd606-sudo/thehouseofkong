@@ -1,0 +1,138 @@
+<!-- HOK ROYAL HUB — D LAB HOMEPAGE SNIPPET (INSTALL FINAL D LAB ONLY)
+     Install UNDER the existing Chimp Magnet Trillionaire Club Penthouse block.
+     Replace HERO_IMAGE_URL with the hosted hero-queen-king.png URL before install.
+     Replace #hok-notice-board and https://house-of-kong-monday-house-letter.beehiiv.com. -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Cinzel:wght@600;700&family=Montserrat:wght@400;600;700;800&display=swap');
+.hok-royal{--gold:#c9a227;--gold2:#f0d98c;--bg:#050508;--card:linear-gradient(160deg,#171722,#0c0c14 60%,#12101a);--line:rgba(201,162,39,.38);--txt:#f7f2e3;--mut:#c4bda9;
+background:radial-gradient(120% 60% at 50% 0%,#1b1626 0%,var(--bg) 55%);color:var(--txt);font-family:Montserrat,Arial,sans-serif;max-width:760px;margin:0 auto;padding:26px 18px 36px;box-sizing:border-box;letter-spacing:.01em}
+.hok-royal *{box-sizing:border-box}
+.hok-royal a{color:inherit;text-decoration:none}
+.hok-bar{display:flex;justify-content:space-between;align-items:center;font-family:Cinzel,Georgia,serif;font-weight:700;letter-spacing:.28em;font-size:13px;color:var(--gold2);padding:4px 4px 18px}
+.hok-hero{position:relative;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.08)}
+.hok-hero img{width:100%;display:block;aspect-ratio:4/3;object-fit:cover;object-position:center 28%}
+.hok-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 38%,rgba(5,5,10,.88) 100%)}
+.hok-hero-txt{position:absolute;z-index:2;left:22px;bottom:20px;right:22px}
+.hok-hero-txt h2{font-family:Anton,Arial Black,sans-serif;font-weight:400;font-size:clamp(30px,7.4vw,50px);line-height:1.04;margin:0;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.7)}
+.hok-hero-txt p{color:var(--gold2);font-weight:700;letter-spacing:.14em;font-size:12px;text-transform:uppercase;margin:12px 0 0}
+.hok-sec{font-family:Cinzel,Georgia,serif;font-weight:700;letter-spacing:.22em;color:var(--gold2);text-align:center;margin:40px 0 10px;font-size:clamp(20px,5vw,30px)}
+.hok-sec:after{content:"";display:block;width:64px;height:1px;margin:14px auto 0;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.hok-sub{text-align:center;color:var(--mut);margin:0 auto 22px;max-width:52ch;line-height:1.65;font-size:15px}
+.hok-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:340px){.hok-grid{grid-template-columns:1fr}}
+.hok-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:block;box-shadow:0 14px 34px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06);transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease}
+.hok-card:hover{transform:translateY(-3px);border-color:rgba(240,217,140,.85);box-shadow:0 20px 44px rgba(0,0,0,.55),0 0 0 1px rgba(201,162,39,.25)}
+@media(prefers-reduced-motion:reduce){.hok-card{transition:none}.hok-card:hover{transform:none}}
+.hok-tag{font-size:10px;letter-spacing:.3em;color:var(--gold2);font-weight:800}
+.hok-name{font-family:Anton,Arial Black,sans-serif;font-weight:400;font-size:26px;letter-spacing:.02em;margin:10px 0 4px;color:#fff}
+.hok-price{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);font-size:20px}
+.hok-line{color:var(--mut);font-size:14px;line-height:1.65;margin:12px 0 0}
+.hok-cta{display:inline-block;margin-top:18px;background:linear-gradient(180deg,#e8c766,#b98f1d);color:#171205;font-weight:800;font-size:12px;letter-spacing:.14em;padding:13px 16px;border-radius:999px;box-shadow:0 8px 20px rgba(201,162,39,.28)}
+.hok-wide{margin-top:16px}
+.hok-slim{display:flex;justify-content:space-between;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-top:16px;transition:border-color .35s ease}
+.hok-slim:hover{border-color:rgba(240,217,140,.85)}
+.hok-slim b{color:#fff;letter-spacing:.04em}.hok-slim span{color:var(--mut);font-size:14px;line-height:1.55}
+.hok-slim .hok-cta{margin-top:0;white-space:nowrap}
+.hok-post img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;background:#1c1c2b}
+.hok-post h3{font-size:16px;line-height:1.4;margin:14px 0 8px;color:#fff}
+.hok-post p{color:var(--mut);font-size:13px;line-height:1.6;margin:0}
+.hok-read{color:var(--gold2);font-weight:800;font-size:11px;letter-spacing:.24em;margin-top:12px!important}
+.hok-faq{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin-top:14px}
+.hok-faq b{color:var(--gold2);letter-spacing:.03em}.hok-faq p{color:var(--mut);line-height:1.7;margin:8px 0 0}
+.hok-foot{text-align:center;color:var(--mut);margin-top:34px;line-height:1.8;font-size:14px}
+/* C — RECOMMENDED: red ribbon + sparse corner glitter + crown seal */
+.hok-royal-hub--royal{border:3px solid #8f1020;
+  outline:1px solid rgba(240,217,140,.55);outline-offset:-9px;
+  box-shadow:0 0 0 1px #4a0612,0 24px 60px rgba(0,0,0,.6),
+  0 0 26px rgba(143,16,32,.26),0 0 18px rgba(201,162,39,.16)}
+.hok-royal-hub--royal:before{content:"";position:absolute;inset:-7px;border-radius:32px;
+  pointer-events:none;background:
+  radial-gradient(circle at 2% 1%,#fff3c4 0 2px,transparent 3px),
+  radial-gradient(circle at 9% 0,#c9a227 0 2px,transparent 3px),
+  radial-gradient(circle at 0 8%,#f0d98c 0 2px,transparent 3px),
+  radial-gradient(circle at 98% 99%,#fff3c4 0 2px,transparent 3px),
+  radial-gradient(circle at 91% 100%,#c9a227 0 2px,transparent 3px),
+  radial-gradient(circle at 100% 92%,#f0d98c 0 2px,transparent 3px)}
+.hok-royal-seal{position:absolute;top:-30px;right:14px;width:74px;height:74px;
+  border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 35% 30%,#a3162c,#5c0a18 70%);
+  border:3px solid #c9a227;outline:1px dotted #f0d98c;outline-offset:-8px;
+  color:#f0d98c;font:700 10px Montserrat,Arial,sans-serif;letter-spacing:.22em;
+  box-shadow:0 10px 26px rgba(0,0,0,.55);z-index:2}
+.hok-royal-seal span{font-size:26px;line-height:1;letter-spacing:0}
+/* HTML for C seal, inside hub wrapper:
+   <div class="hok-royal-seal" aria-hidden="true"><span>&#128081;</span>ROYAL</div> */
+
+@media(prefers-reduced-motion:reduce){.hok-royal-hub{transition:none}}
+
+/* D Lab pilot: old tier/NFT explanation block replaced by Royal hub static pages */
+#hok-tier-doors{display:none!important}
+</style>
+<div class="hok-royal">
+ <div class="hok-bar"><span>&#128081; HOUSE OF KONG</span><span>ALL FREE</span></div>
+ <div class="hok-hero">
+  <img src="HERO_IMAGE_URL" alt="Queen and King of the House of Kong">
+  <div class="hok-hero-txt"><h2>Find the best version<br>of yourself.</h2>
+  <p>EMDEXTER &middot; Project D Lab &middot; DanceKnightPrime</p></div>
+ </div>
+ <div class="hok-sec">LATEST IN THE HOUSE</div>
+ <p class="hok-sub">Today&rsquo;s posts, one tap in.</p>
+ <div class="hok-grid" id="hok-latest-four"></div>
+ <a class="hok-slim" href="#hok-notice-board"><span><b>Notice Board</b><br><span>What&rsquo;s on in the House this week.</span></span><span class="hok-cta">OPEN</span></a>
+ <a class="hok-slim" href="https://house-of-kong-monday-house-letter.beehiiv.com"><span><b>Monday House Letter</b><br><span>FREE every Monday. No spam, ever.</span></span><span class="hok-cta">JOIN FREE</span></a>
+ 
+<div class="hok-royal-hub hok-royal-hub--royal"><div class="hok-royal-seal" aria-hidden="true"><span>&#128081;</span>ROYAL</div><div class="hok-sec">&#128081; ROYAL SUBSCRIPTION TIERS</div>
+<p class="hok-sub">The House stays <b>ALL FREE</b>. These doors are for going deeper &mdash; always optional, always last.</p>
+<div class="hok-grid">
+ <a class="hok-card" href="/p/inner-circle.html"><div class="hok-tag">MOST LOVED</div>
+  <div class="hok-name">INNER CIRCLE</div><div class="hok-price">$19/month</div>
+  <p class="hok-line">Full pack sets, chapters, in-depth letter, frame-my-photo.</p>
+  <span class="hok-cta">UPGRADE HERE &middot; CLAIM YOUR BENEFITS</span></a>
+ <a class="hok-card" href="/p/moon-base.html"><div class="hok-tag">WHOLE HOUSE TODAY</div>
+  <div class="hok-name">MOON BASE</div><div class="hok-price">$79/month</div>
+  <p class="hok-line">Instant archive, priority, custom badge, six editions.</p>
+  <span class="hok-cta">UPGRADE HERE &middot; CLAIM YOUR BENEFITS</span></a>
+</div>
+<a class="hok-card hok-wide" href="/p/ig-subscription.html"><div class="hok-tag">CHIMP MAGNET TRILLIONAIRE CLUB</div>
+ <div class="hok-name">IG SUBSCRIPTION</div><div class="hok-price">AU$4.99/month</div>
+ <p class="hok-line">Elusive Arc in full, For Her / For Him first look, weekly unlock.</p>
+ <span class="hok-cta">TAP THE CROWN</span></a>
+<a class="hok-card hok-wide" href="/p/crown-commission.html"><div class="hok-tag">ADD-ON &middot; LIMITED SLOTS</div>
+ <div class="hok-name">CROWN COMMISSION</div><div class="hok-price">AU$79 one-off</div>
+ <p class="hok-line">One original artwork made for you. Your request, style, story.</p>
+ <span class="hok-cta">CLAIM YOUR SLOT</span></a>
+<p class="hok-foot">Belonging is never the price. Start free, stay free.<br>
+EMDEXTER &middot; Project D Lab &middot; DanceKnightPrime &mdash; ALL FREE, you&rsquo;re invited.</p></div>
+
+</div>
+
+<script>
+(function(){
+ var box=document.getElementById('hok-latest-four'); if(!box) return;
+ function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+ window.hokLatestFour=function(data){
+  try{
+   var entries=(data&&data.feed&&data.feed.entry)||[]; if(!entries.length){box.style.display='none';return;}
+   var out='';
+   entries.slice(0,4).forEach(function(e){
+    var title=(e.title&&e.title.$t)||'Latest in the House';
+    var link='#'; (e.link||[]).forEach(function(l){if(l.rel==='alternate')link=l.href;});
+    var thumb=(e['media$thumbnail']&&e['media$thumbnail'].url)||'';
+    if(thumb) thumb=thumb.replace(/\/s[0-9]+(-c)?\//,'/s640-c/');
+    var desc=((e.summary&&e.summary.$t)||'').replace(/<[^>]*>/g,'').trim();
+    if(desc.length>110) desc=desc.slice(0,107)+'\u2026';
+    out+='<a class="hok-card hok-post" href="'+esc(link)+'">'
+      +(thumb?'<img loading="lazy" src="'+esc(thumb)+'" alt="">':'')
+      +'<h3>'+esc(title)+'</h3><p>'+esc(desc)+'</p>'
+      +'<p class="hok-read">READ NOW</p></a>';
+   });
+   box.innerHTML=out;
+  }catch(err){ box.style.display='none'; }
+ };
+ var s=document.createElement('script');
+ s.src='/feeds/posts/summary?alt=json-in-script&max-results=4&callback=hokLatestFour';
+ s.onerror=function(){box.style.display='none';};
+ document.body.appendChild(s);
+})();
+</script>
+
